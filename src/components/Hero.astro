@@ -8,9 +8,19 @@ import Phone from './Phone.astro';
 import Tank from './Tank.astro';
 import Badge from './Badge.astro';
 import { heroTank } from '../lib/tanks';
+import { sizesAttr } from '../lib/pictures';
 import { useLocale } from '../i18n/index.ts';
 
 const { t } = useLocale(Astro.url);
+
+// How wide the phone is drawn (--phone-w in the styles below), so its pictures are
+// fetched no larger than needed. The widget is 164.33 points of the phone's 450.
+const phoneSizes = [
+  { media: '(min-width: 1100px)', width: 'min(29vw, 620px)' },
+  { media: '(min-width: 768px)', width: 'min(40vw, 420px)' },
+  { width: 'min(78vw, 360px)' },
+];
+const widgetSizes = sizesAttr(phoneSizes, 164.33 / 450);
 
 // On wide screens the headline is two fixed lines beside the phone, sized so that the
 // English "on your Home Screen." (15.5 times the font size wide) ends just short of it.
@@ -50,12 +60,13 @@ const fit = Math.min(1, ENGLISH_EM / Math.max(...lines.map(lineEm)));
     </div>
 
     <div class="hero__phone">
-      <Phone loading="eager">
+      <Phone loading="eager" sizes={phoneSizes}>
         <Tank
           id={heroTank.id}
           size={heroTank.size}
           style={heroTank.style}
           look="widget"
+          sizes={widgetSizes}
           fish={heroTank.fish}
           props={heroTank.props}
           fishSize={0}

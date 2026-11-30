@@ -36,7 +36,7 @@ const dictionary: Dictionary = {
     features: (c: { species: number; packs: number; props: number }) => [
       'Animiertes Aquarium als Home-Bildschirm-Widget in Klein, Mittel und Groß',
       `${count(c.species, 'Fischart', 'Fischarten')} in ${count(c.packs, 'Paket', 'Paketen')}, bis zu fünf Fische pro Aquarium`,
-      `Acht Aquarium-Stile und ${count(c.props, 'Deko-Teil', 'Deko-Teile')} zum Anordnen`,
+      `Neun Aquarium-Stile und ${count(c.props, 'Deko-Teil', 'Deko-Teile')} zum Anordnen`,
       'Komplikationen für Uhrzeit, Datum, Wetter, Schrittziel und Mondphase in einer Ecke des Aquariums',
       'Unterstützt StandBy, die Apple Watch und den Mac (über iPhone-Widgets)',
       'Aquarien als Code oder Bild mit Freunden teilen',
@@ -133,7 +133,7 @@ const dictionary: Dictionary = {
       lead: 'Füge das Widget einmal hinzu, und deine Fische sind da, sooft du aufs Handy schaust. Dieselben Fische, dasselbe Wasser – ohne dass du die App öffnen musst.',
       homeScreen: {
         title: 'Home-Bildschirm',
-        text: 'Klein, mittel oder groß, in einem von acht Stilen. Behalte ein einziges Aquarium oder gleich ein ganzes Regal voll – mit anderen Fischen in jeder Größe.',
+        text: 'Klein, mittel oder groß, in einem von neun Stilen. Behalte ein einziges Aquarium oder gleich ein ganzes Regal voll – mit anderen Fischen in jeder Größe.',
       },
       standby: {
         title: 'StandBy',
@@ -166,7 +166,7 @@ const dictionary: Dictionary = {
     customize: {
       kicker: 'Ganz deins',
       title: 'Dein Aquarium, deine Regeln.',
-      lead: 'Acht Farben fürs Wasser, neunzehn Deko-Teile, die du anordnest, wie du willst, etwas Nützliches in der Ecke und ein App-Symbol, das dazu passt.',
+      lead: 'Neun Farben fürs Wasser, dreiundzwanzig Deko-Teile, die du anordnest, wie du willst, etwas Nützliches in der Ecke und ein App-Symbol, das dazu passt.',
       props: {
         kicker: (props: number) => count(props, 'Deko-Teil', 'Deko-Teile'),
         title: 'Gestalte den Boden',
@@ -229,7 +229,7 @@ const dictionary: Dictionary = {
 
   /** The three widget sizes with the style picker, on the home page. */
   sizes: {
-    kicker: 'Drei Größen, acht Stile',
+    kicker: 'Drei Größen, neun Stile',
     title: 'Ein Aquarium. Jede Widget-Größe.',
     lead: 'Das Widget gibt es in Klein, Mittel und Groß, und jede Größe hat ihre eigenen Fische. Wähle einen Stil, und alle Aquarien ziehen mit.',
     pickerLabel: 'Aquarium-Stil',
@@ -392,7 +392,7 @@ const dictionary: Dictionary = {
   },
 
   styles: {
-    title: 'Die acht Aquarium-Stile fürs Widget',
+    title: 'Die neun Aquarium-Stile fürs Widget',
     /** `styles` is the styles' names, already joined as a list. */
     description: (styles: string) =>
       `Alle Stile, in denen es das Aquarium-Widget Companions gibt: ${styles}. Wie jeder aussieht, welche Fische dazu passen und wie du den Stil eines Aquariums änderst.`,
@@ -413,6 +413,8 @@ const dictionary: Dictionary = {
       dark: 'So schwarz, wie es der Home-Bildschirm zulässt, für alle, die ihn ganz in Schwarz halten: neutrales Anthrazit an der Oberfläche, das unter dem Boden in echtes Schwarz übergeht. Die Glanzlichter im Glas sind gedimmt, damit sich das Aquarium ruhig zwischen dunkle Symbole fügt.',
       pumpkin:
         'Sanftes Kürbisorange an der Oberfläche, das in ein tieferes Orange übergeht, über weißem Dunst. Bewusst nicht zu gelb, damit Goldfisch und Gold-Koi weiter auffallen.',
+      holly:
+        'Ein festliches Rot, das Rot einer Stechpalmenbeere: eine Spur tiefer als die anderen hellen Stile, über einem zartrosa statt weißen Dunst. Das Wasser der fertigen Weihnachtsaquarien. Blaue und weiße Fische leuchten darin; die Krake verschwindet fast.',
       lavender:
         '„Minimal“ und „Blüte“, im Farbton zur Lavendelblüte gedreht: so kräftig, wie ein derart helles Lavendel nur sein kann, über demselben weißen Dunst. Diskus und Grundel passen gut hinein.',
     },
@@ -486,7 +488,7 @@ const dictionary: Dictionary = {
     sentenceTitle: 'In einem Satz',
     paragraphTitle: 'In einem Absatz',
     paragraph: (c: { species: number; props: number; languages: number; developer: string }) =>
-      `Companions ist eine kostenlose iPhone-App, die ein kleines Aquarium als Widget auf den Home-Bildschirm bringt. Du wählst deine Fische aus ${count(c.species, 'handgezeichneten Art', 'handgezeichneten Arten')}, gibst jedem einen Namen, und sie schwimmen auf ihre ganz eigene Weise und in ihrem eigenen Tempo, jedes Mal, wenn du dein Handy entsperrst: im Widget, im StandBy, während das iPhone lädt, auf dem Schreibtisch deines Mac und auf der Apple Watch. Du musst nichts füttern, und nichts kann sterben; Füttern ist ein Spiel, das du spielen kannst, wenn du Lust hast. Die Aquarien gibt es in acht Stilen mit ${count(c.props, 'Deko-Teil', 'Deko-Teilen')} zum Anordnen, und in einer Ecke können sie die Uhrzeit, das Datum, das Wetter, dein Schrittziel oder den Mond zeigen. Acht Fische sind in der App enthalten; die übrigen gibt es in Paketen, die du einmal kaufst, oder alle auf einmal mit „Alle Fische“. Companions kommt ohne Konto, ohne Werbung und ohne Tracking aus und ist in ${count(c.languages, 'Sprache', 'Sprachen')} übersetzt. Hinter der App stehen ${c.developer} und Shea in Südkorea.`,
+      `Companions ist eine kostenlose iPhone-App, die ein kleines Aquarium als Widget auf den Home-Bildschirm bringt. Du wählst deine Fische aus ${count(c.species, 'handgezeichneten Art', 'handgezeichneten Arten')}, gibst jedem einen Namen, und sie schwimmen auf ihre ganz eigene Weise und in ihrem eigenen Tempo, jedes Mal, wenn du dein Handy entsperrst: im Widget, im StandBy, während das iPhone lädt, auf dem Schreibtisch deines Mac und auf der Apple Watch. Du musst nichts füttern, und nichts kann sterben; Füttern ist ein Spiel, das du spielen kannst, wenn du Lust hast. Die Aquarien gibt es in neun Stilen mit ${count(c.props, 'Deko-Teil', 'Deko-Teilen')} zum Anordnen, und in einer Ecke können sie die Uhrzeit, das Datum, das Wetter, dein Schrittziel oder den Mond zeigen. Acht Fische sind in der App enthalten; die übrigen gibt es in Paketen, die du einmal kaufst, oder alle auf einmal mit „Alle Fische“. Companions kommt ohne Konto, ohne Werbung und ohne Tracking aus und ist in ${count(c.languages, 'Sprache', 'Sprachen')} übersetzt. Hinter der App stehen ${c.developer} und Shea in Südkorea.`,
     factsTitle: 'Fakten',
     facts: {
       name: 'Name',

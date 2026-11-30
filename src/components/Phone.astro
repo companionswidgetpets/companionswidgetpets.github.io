@@ -11,15 +11,21 @@ import { Image } from 'astro:assets';
 import bezel from '../assets/phone/bezel.png';
 import home from '../assets/phone/home-minimal.png';
 import { useLocale } from '../i18n/index.ts';
+import { sizesAttr, type DrawnSize } from '../lib/pictures';
 
 interface Props {
   class?: string;
-  /** Loading priority for the pictures; the hero's phone is `eager`. */
+  /** Loading priority for the pictures; the hero's phone is `eager`, and fetched first. */
   loading?: 'eager' | 'lazy';
-  sizes?: string;
+  /** How wide the phone is drawn, for the pictures' `sizes`. */
+  sizes: DrawnSize[];
 }
-const { class: className = '', loading = 'lazy', sizes = '(min-width: 1100px) 29vw, (min-width: 768px) 40vw, 78vw' } = Astro.props;
+const { class: className = '', loading = 'lazy', sizes } = Astro.props;
 const { t } = useLocale(Astro.url);
+const fetchpriority = loading === 'eager' ? 'high' : 'auto';
+// The bezel is the phone's full width; the Home Screen inside it is 402 of its 450 points.
+const bezelSizes = sizesAttr(sizes);
+const homeSizes = sizesAttr(sizes, 402 / 450);
 ---
 
 <div class={`phone ${className}`} aria-hidden="false">
@@ -27,12 +33,12 @@ const { t } = useLocale(Astro.url);
     <Image
       src={home}
       alt={t.hero.phoneAlt}
-      widths={[480, 720, 1206]}
-      sizes={sizes}
+      widths={[400, 520, 640, 800, 1000, 1206]}
+      sizes={homeSizes}
       format="webp"
       quality={82}
       loading={loading}
-      fetchpriority={loading === 'eager' ? 'high' : 'auto'}
+      fetchpriority={fetchpriority}
       class="phone__home"
     />
     <div class="phone__widget">
@@ -42,11 +48,12 @@ const { t } = useLocale(Astro.url);
   <Image
     src={bezel}
     alt=""
-    widths={[540, 810, 1350]}
-    sizes={sizes}
+    widths={[450, 600, 750, 900, 1100, 1350]}
+    sizes={bezelSizes}
     format="webp"
     quality={85}
     loading={loading}
+    fetchpriority={fetchpriority}
     class="phone__bezel"
   />
 </div>

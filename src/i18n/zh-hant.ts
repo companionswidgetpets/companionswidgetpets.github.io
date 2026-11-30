@@ -28,7 +28,7 @@ const dictionary: Dictionary = {
     features: (c: { species: number; packs: number; props: number }) => [
       '會動的魚缸主畫面小工具，有小型、中型、大型三種尺寸',
       `${c.species} 種魚、${c.packs} 個套組，每個魚缸最多可養五隻魚`,
-      `八種魚缸樣式，還有 ${c.props} 種裝飾任你擺放`,
+      `九種魚缸樣式，還有 ${c.props} 種裝飾任你擺放`,
       '複雜功能：在魚缸一角顯示時間、日期、天氣、步數目標或月相',
       '支援待機模式、Apple Watch 和 Mac（透過 iPhone 小工具）',
       '用代碼或圖片和朋友分享魚缸',
@@ -109,7 +109,7 @@ const dictionary: Dictionary = {
       lead: '小工具只要加一次，之後每次瞄一眼手機，你的魚都在那裡。同樣的魚、同樣的水，不必打開 App。',
       homeScreen: {
         title: '主畫面',
-        text: '小型、中型、大型都有，八種樣式任你選。可以只放一個魚缸，也能擺上一整排，而且每種尺寸都能養不同的魚。',
+        text: '小型、中型、大型都有，九種樣式任你選。可以只放一個魚缸，也能擺上一整排，而且每種尺寸都能養不同的魚。',
       },
       standby: {
         title: '待機模式',
@@ -140,7 +140,7 @@ const dictionary: Dictionary = {
     customize: {
       kicker: '專屬於你',
       title: '你的魚缸，你作主。',
-      lead: '八種水色，19 種裝飾隨你擺，角落放點實用資訊，再配上一個相襯的 App 圖像。',
+      lead: '九種水色，23 種裝飾隨你擺，角落放點實用資訊，再配上一個相襯的 App 圖像。',
       props: {
         kicker: (count: number) => `${count} 種裝飾`,
         title: '布置缸底',
@@ -199,7 +199,7 @@ const dictionary: Dictionary = {
   },
 
   sizes: {
-    kicker: '三種尺寸，八種水色',
+    kicker: '三種尺寸，九種水色',
     title: '同一個魚缸，大小隨你選。',
     lead: '小工具有小型、中型、大型三種尺寸，每種尺寸都有自己的一組魚。選一種樣式，所有魚缸都會跟著換。',
     pickerLabel: '魚缸樣式',
@@ -343,7 +343,7 @@ const dictionary: Dictionary = {
   },
 
   styles: {
-    title: '八種魚缸樣式一覽',
+    title: '九種魚缸樣式一覽',
     description: (styles: string) =>
       `Companions 魚缸小工具的所有水色：${styles}。看看每種樣式長什麼樣子、適合哪些魚，以及如何更換魚缸樣式。`,
     kicker: (count: number) => `${count} 種樣式`,
@@ -363,6 +363,8 @@ const dictionary: Dictionary = {
       dark: '在主畫面上能多黑就多黑，專為全黑配置打造：水面是中性的炭灰，往下沉到缸底下方的純黑，玻璃反光也調暗了，安安靜靜地待在深色圖像之間。',
       pumpkin:
         '水面是柔和的南瓜橘，往下漸漸轉為更深的橘色，底下是一片白色薄霧。刻意不偏黃，讓金魚和黃金錦鯉依然顯眼。',
+      holly:
+        '節慶的紅，冬青果實的那種紅：比其他明亮的樣式深一階，底下不是白色薄霧，而是一片淡淡的粉色薄霧。現成的聖誕魚缸用的就是這種水。藍色和白色的魚在裡面特別顯眼，章魚則幾乎融進水裡。',
       lavender:
         '把「極簡」和「櫻花」的色相轉到薰衣草花的顏色：以這麼淺的色調來說，已經是最鮮豔的薰衣草紫，底下一樣是白色薄霧。適合七彩神仙和雷達魚。',
     },
@@ -428,7 +430,7 @@ const dictionary: Dictionary = {
     sentenceTitle: '一句話介紹',
     paragraphTitle: '一段話介紹',
     paragraph: (c: { species: number; props: number; languages: number; developer: string }) =>
-      `Companions 是一款免費的 iPhone App，把一個小魚缸放進主畫面小工具裡。你可以從 ${c.species} 種手繪魚種中挑選、幫每隻魚取名字，每次解鎖手機，牠們都會用自己的方式和步調游來游去：在小工具裡、在手機充電時的待機模式中、在 Mac 桌面上，也在 Apple Watch 上。不需要餵食，也不會死掉；想餵的話，餵魚就是一個可以玩的小遊戲。魚缸有八種水色樣式，還有 ${c.props} 種裝飾可以擺放，角落也能顯示時間、日期、天氣、步數目標或月亮。App 內建八種魚，其他的魚收錄在單次購買的套組裡，也可以透過「全部魚種」一次全部取得。Companions 不需要帳號、沒有廣告，也不追蹤，並提供 ${c.languages} 種語言。由 ${c.developer} 和 Shea 在韓國打造。`,
+      `Companions 是一款免費的 iPhone App，把一個小魚缸放進主畫面小工具裡。你可以從 ${c.species} 種手繪魚種中挑選、幫每隻魚取名字，每次解鎖手機，牠們都會用自己的方式和步調游來游去：在小工具裡、在手機充電時的待機模式中、在 Mac 桌面上，也在 Apple Watch 上。不需要餵食，也不會死掉；想餵的話，餵魚就是一個可以玩的小遊戲。魚缸有九種水色樣式，還有 ${c.props} 種裝飾可以擺放，角落也能顯示時間、日期、天氣、步數目標或月亮。App 內建八種魚，其他的魚收錄在單次購買的套組裡，也可以透過「全部魚種」一次全部取得。Companions 不需要帳號、沒有廣告，也不追蹤，並提供 ${c.languages} 種語言。由 ${c.developer} 和 Shea 在韓國打造。`,
     factsTitle: '基本資料',
     facts: {
       name: '名稱',

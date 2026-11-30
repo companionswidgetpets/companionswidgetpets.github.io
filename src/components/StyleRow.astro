@@ -1,5 +1,5 @@
 ---
-/** The eight tank styles as small live tanks, in a row that scrolls sideways on phones. */
+/** The tank styles with water as small live tanks, in a row that scrolls sideways on phones. */
 import Tank from './Tank.astro';
 import { styles } from '../lib/site';
 import { styleFish, premadeProps } from '../lib/tanks';
@@ -8,24 +8,29 @@ import { useLocale } from '../i18n/index.ts';
 const { t, l, name } = useLocale(Astro.url);
 ---
 
-<div class="style-row" role="list">
+<!-- A real list of links. Putting role="listitem" on the <a> itself would replace its link
+     role, so agents and screen readers would no longer know the items can be followed.
+     role="list" keeps the list in Safari, which drops it from lists drawn without bullets. -->
+<ul class="style-row" role="list">
   {
     styles.map((s) => (
-      <a class="style-row__item" href={`${l('/styles/')}#${s.id}`} role="listitem">
-        <Tank
-          id={`style-${s.id}`}
-          size="small"
-          style={s.id}
-          fish={styleFish[s.id]}
-          props={premadeProps('small', s.id)}
-          bubbles={false}
-          label={t.styleRow.label(name(s))}
-        />
-        <span>{name(s)}</span>
-      </a>
+      <li>
+        <a class="style-row__item" href={`${l('/styles/')}#${s.id}`}>
+          <Tank
+            id={`style-${s.id}`}
+            size="small"
+            style={s.id}
+            fish={styleFish[s.id]}
+            props={premadeProps('small', s.id)}
+            bubbles={false}
+            label={t.styleRow.label(name(s))}
+          />
+          <span>{name(s)}</span>
+        </a>
+      </li>
     ))
   }
-</div>
+</ul>
 
 <style>
   .style-row {
@@ -34,7 +39,9 @@ const { t, l, name } = useLocale(Astro.url);
     grid-auto-columns: minmax(150px, 1fr);
     gap: 16px;
     overflow-x: auto;
+    list-style: none;
     padding: 6px var(--gutter) 18px;
+    margin-block: 0;
     margin-inline: calc(-1 * var(--gutter));
     scroll-snap-type: x proximity;
     scrollbar-width: thin;
@@ -47,8 +54,11 @@ const { t, l, name } = useLocale(Astro.url);
       margin-inline: 0;
     }
   }
-  .style-row__item {
+  .style-row > li {
     scroll-snap-align: start;
+  }
+  .style-row__item {
+    display: block;
     color: var(--ink-2);
     font-weight: 600;
     font-size: 0.95rem;

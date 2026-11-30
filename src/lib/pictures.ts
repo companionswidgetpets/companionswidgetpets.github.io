@@ -34,15 +34,42 @@ export function propMeta(id: string): ImageMetadata {
   return file.default;
 }
 
-/** The URL of a fish picture as served, 256px (the pictures' own size), WebP. */
-export async function fishUrl(id: string): Promise<string> {
-  const image = await getImage({ src: fishMeta(id), width: 256, format: 'webp', quality: 88 });
-  return image.src;
+/** How wide a picture is drawn under a media condition (none: everywhere else). */
+export interface DrawnSize {
+  media?: string;
+  width: string;
 }
 
-/** The URL of a prop picture as served, at its own size, WebP. */
-export async function propUrl(id: string): Promise<string> {
-  const meta = propMeta(id);
-  const image = await getImage({ src: meta, width: meta.width, format: 'webp', quality: 88 });
-  return image.src;
+/** A `sizes` attribute for a picture drawn at `scale` times the given widths. */
+export function sizesAttr(sizes: DrawnSize[], scale = 1): string {
+  return sizes
+    .map(({ media, width }) => `${media ? `${media} ` : ''}${scale === 1 ? width : `calc(${width} * ${scale.toFixed(4)})`}`)
+    .join(', ');
+}
+
+/** A picture the tank script draws: a fallback URL and the same picture at smaller widths. */
+export interface Picture {
+  src: string;
+  srcset: string;
+}
+
+/* The widths a tank picture is offered at. A fish is drawn 20–80 CSS pixels across and a
+   prop up to about 120, so on most screens the browser takes one of the small ones; the
+   tank script tells it the drawn width (`sizes`) once it knows it. */
+const tankWidths = [64, 128, 192];
+
+async function tankPicture(meta: ImageMetadata): Promise<Picture> {
+  const widths = [...tankWidths.filter((w) => w < meta.width), meta.width];
+  const image = await getImage({ src: meta, widths, format: 'webp', quality: 88 });
+  return { src: image.src, srcset: image.srcSet.attribute };
+}
+
+/** A fish picture for a tank, up to 256px (the pictures' own size), WebP. */
+export function fishPicture(id: string): Promise<Picture> {
+  return tankPicture(fishMeta(id));
+}
+
+/** A prop picture for a tank, up to its own size, WebP. */
+export function propPicture(id: string): Promise<Picture> {
+  return tankPicture(propMeta(id));
 }

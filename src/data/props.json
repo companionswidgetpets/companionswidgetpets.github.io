@@ -28,7 +28,8 @@
    155
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": false,
+  "isSeasonal": false
  },
  {
   "id": "coral",
@@ -59,7 +60,8 @@
    288
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "ferns",
@@ -90,7 +92,8 @@
    289
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "sponge",
@@ -121,7 +124,8 @@
    283
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "branches",
@@ -152,7 +156,8 @@
    244
   ],
   "fitAllowance": 1.1,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "plants",
@@ -178,12 +183,13 @@
   ],
   "footprint": [
    9,
-   7,
-   286,
-   289
+   6,
+   283,
+   292
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "vallisneria",
@@ -208,13 +214,14 @@
    300
   ],
   "footprint": [
-   32,
-   8,
-   242,
-   284
+   33,
+   9,
+   240,
+   283
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "rock",
@@ -245,7 +252,8 @@
    160
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "pebble",
@@ -276,7 +284,8 @@
    105
   ],
   "fitAllowance": 0.5,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "murexShell",
@@ -307,7 +316,8 @@
    237
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "scallop",
@@ -338,7 +348,8 @@
    219
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "pearl",
@@ -369,7 +380,8 @@
    216
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "conch",
@@ -400,7 +412,8 @@
    172
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "coralReef",
@@ -425,13 +438,14 @@
    300
   ],
   "footprint": [
-   27,
-   18,
-   242,
-   251
+   25,
+   19,
+   244,
+   249
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "anemone",
@@ -462,7 +476,8 @@
    261
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "brainCoral",
@@ -493,7 +508,8 @@
    183
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "tubeSponge",
@@ -524,7 +540,8 @@
    239
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "pineappleHouse",
@@ -555,7 +572,8 @@
    272
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "moaiHouse",
@@ -586,7 +604,8 @@
    258
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
  },
  {
   "id": "rockHouse",
@@ -617,6 +636,135 @@
    201
   ],
   "fitAllowance": 1.0,
-  "isDecoration": true
+  "isDecoration": true,
+  "isSeasonal": false
+ },
+ {
+  "id": "christmasTree",
+  "raw": "christmas_tree",
+  "image": "props/christmas_tree.png",
+  "names": {
+   "en": "Christmas Tree",
+   "ar": "شجرة الميلاد",
+   "de": "Tannenbaum",
+   "es": "Árbol de Navidad",
+   "fr": "Sapin de Noël",
+   "it": "Albero di Natale",
+   "ja": "ツリー",
+   "ko": "크리스마스 트리",
+   "pt": "Árvore de Natal",
+   "ru": "Ёлка",
+   "zh-Hans": "圣诞树",
+   "zh-Hant": "聖誕樹"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   46,
+   16,
+   203,
+   269
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": true
+ },
+ {
+  "id": "snowman",
+  "raw": "snowman",
+  "image": "props/snowman.png",
+  "names": {
+   "en": "Snowman",
+   "ar": "رجل الثلج",
+   "de": "Schneemann",
+   "es": "Muñeco de nieve",
+   "fr": "Bonhomme de neige",
+   "it": "Pupazzo di neve",
+   "ja": "雪だるま",
+   "ko": "눈사람",
+   "pt": "Boneco de neve",
+   "ru": "Снеговик",
+   "zh-Hans": "雪人",
+   "zh-Hant": "雪人"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   39,
+   26,
+   222,
+   237
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": true
+ },
+ {
+  "id": "present",
+  "raw": "present",
+  "image": "props/present.png",
+  "names": {
+   "en": "Present",
+   "ar": "هدية",
+   "de": "Geschenk",
+   "es": "Regalo",
+   "fr": "Cadeau",
+   "it": "Regalo",
+   "ja": "プレゼント",
+   "ko": "선물",
+   "pt": "Presente",
+   "ru": "Подарок",
+   "zh-Hans": "礼物",
+   "zh-Hant": "禮物"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   54,
+   23,
+   191,
+   205
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": true
+ },
+ {
+  "id": "wreath",
+  "raw": "wreath",
+  "image": "props/wreath.png",
+  "names": {
+   "en": "Wreath",
+   "ar": "إكليل",
+   "de": "Kranz",
+   "es": "Corona navideña",
+   "fr": "Couronne",
+   "it": "Ghirlanda",
+   "ja": "リース",
+   "ko": "리스",
+   "pt": "Guirlanda",
+   "ru": "Венок",
+   "zh-Hans": "圣诞花环",
+   "zh-Hant": "聖誕花圈"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   28,
+   25,
+   244,
+   246
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": true
  }
 ]

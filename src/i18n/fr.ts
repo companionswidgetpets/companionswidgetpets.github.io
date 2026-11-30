@@ -40,7 +40,7 @@ const dictionary: Dictionary = {
     features: (c: { species: number; packs: number; props: number }) => [
       'Widget aquarium animé pour l’écran d’accueil, en petit, moyen et grand format',
       `${c.species} ${plural(c.species, 'espèce', 'espèces')} de poissons en ${c.packs} ${plural(c.packs, 'pack', 'packs')}, jusqu’à cinq poissons par aquarium`,
-      `Huit styles d’aquarium et ${c.props} ${plural(c.props, 'décoration', 'décorations')} à disposer`,
+      `Neuf styles d’aquarium et ${c.props} ${plural(c.props, 'décoration', 'décorations')} à disposer`,
       'Complications dans un coin de l’aquarium : heure, date, météo, objectif de pas et phase lunaire',
       'Compatible avec le mode En veille (StandBy), l’Apple Watch et le Mac (widgets pour iPhone)',
       'Partage d’aquariums entre amis, sous forme de code ou d’image',
@@ -127,7 +127,7 @@ const dictionary: Dictionary = {
       lead: 'Ajoutez le widget une fois, et vos poissons sont là à chaque coup d’œil sur votre téléphone. Les mêmes poissons, la même eau, sans avoir à ouvrir l’app.',
       homeScreen: {
         title: 'Écran d’accueil',
-        text: 'Petit, moyen ou grand, dans l’un des huit styles. Gardez un seul aquarium ou toute une étagère, avec des poissons différents pour chaque taille.',
+        text: 'Petit, moyen ou grand, dans l’un des neuf styles. Gardez un seul aquarium ou toute une étagère, avec des poissons différents pour chaque taille.',
       },
       standby: {
         title: 'Mode En veille',
@@ -159,7 +159,7 @@ const dictionary: Dictionary = {
     customize: {
       kicker: 'À votre image',
       title: 'Votre aquarium, à votre façon.',
-      lead: 'Huit couleurs d’eau, dix-neuf décorations à disposer à votre guise, une info utile dans un coin et une icône d’app assortie.',
+      lead: 'Neuf couleurs d’eau, vingt-trois décorations à disposer à votre guise, une info utile dans un coin et une icône d’app assortie.',
       props: {
         kicker: (count: number) => `${count} ${plural(count, 'décoration', 'décorations')}`,
         title: 'Décorez le fond',
@@ -218,7 +218,7 @@ const dictionary: Dictionary = {
   },
 
   sizes: {
-    kicker: 'Trois tailles, huit eaux',
+    kicker: 'Trois tailles, neuf eaux',
     title: 'Un aquarium. Toutes les tailles de widget.',
     lead: 'Le widget existe en petit, moyen et grand format, et chaque taille garde ses propres poissons. Choisissez un style, et tous les aquariums l’adoptent aussitôt.',
     pickerLabel: 'Style d’aquarium',
@@ -369,7 +369,7 @@ const dictionary: Dictionary = {
   },
 
   styles: {
-    title: 'Les huit styles d’aquarium',
+    title: 'Les neuf styles d’aquarium',
     description: (styles: string) =>
       `Toutes les eaux du widget aquarium Companions : ${styles}. À quoi ressemble chaque style, quels poissons lui vont bien, et comment changer le style d’un aquarium.`,
     kicker: (count: number) => `${count} ${plural(count, 'style', 'styles')}`,
@@ -389,6 +389,8 @@ const dictionary: Dictionary = {
       dark: 'Aussi noir que l’écran d’accueil le permet, pour les écrans tout en noir : un anthracite neutre en surface, qui descend jusqu’au noir pur sous le fond, avec des reflets de vitre atténués, pour rester discret parmi les icônes sombres.',
       pumpkin:
         'Un orange citrouille tout doux en surface, qui fonce en un orange plus profond, sur une brume blanche. Il s’arrête avant le jaune, pour que le carassin et le koï doré continuent de se détacher.',
+      holly:
+        'Un rouge de fête, le rouge d’une baie de houx : un cran plus profond que les autres eaux claires, sur une brume à peine rosée plutôt que blanche. C’est l’eau des aquariums de Noël tout prêts. Les poissons bleus et blancs y brillent ; la pieuvre s’y fond presque.',
       lavender:
         'Minimal et Fleur, en version lavande : un mauve aussi éclatant que le permet une teinte aussi claire, sur la même brume blanche. Les discus et les fléchettes s’y plaisent.',
     },
@@ -455,7 +457,7 @@ const dictionary: Dictionary = {
     sentenceTitle: 'En une phrase',
     paragraphTitle: 'En un paragraphe',
     paragraph: (c: { species: number; props: number; languages: number; developer: string }) =>
-      `Companions est une app iPhone gratuite qui loge un petit aquarium dans un widget de l’écran d’accueil. Vous choisissez vos poissons parmi ${c.species} ${plural(c.species, 'espèce dessinée', 'espèces dessinées')} à la main, vous donnez un nom à chacun, et ils nagent à leur façon, à leur rythme, chaque fois que vous déverrouillez votre téléphone : dans le widget, en mode En veille pendant que le téléphone charge, sur le bureau de votre Mac et sur votre Apple Watch. Pas besoin de les nourrir, et rien ne peut mourir ; le repas est un jeu, si le cœur vous en dit. Les aquariums se déclinent en huit styles d’eau, avec ${c.props} ${plural(c.props, 'décoration', 'décorations')} à disposer, et peuvent afficher dans un coin l’heure, la date, la météo, votre objectif de pas ou la Lune. Huit poissons sont fournis avec l’app ; les autres arrivent par packs achetés une seule fois, ou tous ensemble avec l’offre Tous les poissons. Companions fonctionne sans compte, sans publicité et sans suivi, et existe en ${c.languages} ${plural(c.languages, 'langue', 'langues')}. Il est conçu en Corée du Sud par ${c.developer} et Shea.`,
+      `Companions est une app iPhone gratuite qui loge un petit aquarium dans un widget de l’écran d’accueil. Vous choisissez vos poissons parmi ${c.species} ${plural(c.species, 'espèce dessinée', 'espèces dessinées')} à la main, vous donnez un nom à chacun, et ils nagent à leur façon, à leur rythme, chaque fois que vous déverrouillez votre téléphone : dans le widget, en mode En veille pendant que le téléphone charge, sur le bureau de votre Mac et sur votre Apple Watch. Pas besoin de les nourrir, et rien ne peut mourir ; le repas est un jeu, si le cœur vous en dit. Les aquariums se déclinent en neuf styles d’eau, avec ${c.props} ${plural(c.props, 'décoration', 'décorations')} à disposer, et peuvent afficher dans un coin l’heure, la date, la météo, votre objectif de pas ou la Lune. Huit poissons sont fournis avec l’app ; les autres arrivent par packs achetés une seule fois, ou tous ensemble avec l’offre Tous les poissons. Companions fonctionne sans compte, sans publicité et sans suivi, et existe en ${c.languages} ${plural(c.languages, 'langue', 'langues')}. Il est conçu en Corée du Sud par ${c.developer} et Shea.`,
     factsTitle: 'Fiche technique',
     facts: {
       name: 'Nom',

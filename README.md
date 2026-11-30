@@ -160,8 +160,11 @@ This copies every fish and prop picture and reads the app's source for the speci
 (and which are free), styles and palettes, props (with each picture's opaque footprint, so
 props stand where the app stands them) and the Explore page's ready-made tanks, writing
 `src/data/*.json`. Run it after adding a fish, a prop or a style to the app, then build.
-It asserts the counts it expects (58 species, 12 packs, 8 styles, 20 props) and fails loudly
-if the app changes shape.
+It asserts the counts it expects (58 species, 12 packs, 11 styles, 24 props, and per size a
+Christmas tank and six for any time of year) and fails loudly if the app changes shape.
+The two glass styles, Clear Glass and Frosted Glass, have no water for the site to draw,
+so `styles.json` lists the nine waters. To sync only what has shipped, point it at a
+checkout of the release tag (`git clone --shared --branch v5.2 ../companions /tmp/app`).
 
 Hand-kept facts live in `src/data/app.json`: bump `version` and `versionDate` with each release
 and add a release note under `src/content/news/`.

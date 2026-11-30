@@ -62,6 +62,7 @@
    ],
    "shadowOpacity": 0.35,
    "highlight": 1.0,
+   "hazeReach": 1.0,
    "buttonTint": [
     0.02,
     0.56,
@@ -132,6 +133,7 @@
    ],
    "shadowOpacity": 0.35,
    "highlight": 1.0,
+   "hazeReach": 1.0,
    "buttonTint": [
     0.18,
     0.42,
@@ -202,6 +204,7 @@
    ],
    "shadowOpacity": 0.35,
    "highlight": 1.0,
+   "hazeReach": 1.0,
    "buttonTint": [
     0.18,
     0.61,
@@ -272,6 +275,7 @@
    ],
    "shadowOpacity": 0.35,
    "highlight": 1.0,
+   "hazeReach": 1.0,
    "buttonTint": [
     0.02,
     0.61,
@@ -342,6 +346,7 @@
    ],
    "shadowOpacity": 0.35,
    "highlight": 1.0,
+   "hazeReach": 1.0,
    "buttonTint": [
     0.89,
     0.33,
@@ -412,6 +417,7 @@
    ],
    "shadowOpacity": 0.35,
    "highlight": 0.4,
+   "hazeReach": 1.0,
    "buttonTint": [
     0.15,
     0.15,
@@ -482,10 +488,82 @@
    ],
    "shadowOpacity": 0.35,
    "highlight": 1.0,
+   "hazeReach": 1.0,
    "buttonTint": [
     0.88,
     0.4,
     0.06
+   ]
+  }
+ },
+ {
+  "id": "holly",
+  "names": {
+   "en": "Holly",
+   "ar": "بهشية",
+   "de": "Stechpalme",
+   "es": "Acebo",
+   "fr": "Houx",
+   "it": "Agrifoglio",
+   "ja": "ヒイラギ",
+   "ko": "호랑가시나무",
+   "pt": "Azevinho",
+   "ru": "Остролист",
+   "zh-Hans": "冬青",
+   "zh-Hant": "冬青"
+  },
+  "palette": {
+   "water": [
+    {
+     "at": 0.0,
+     "rgb": [
+      1.0,
+      0.44,
+      0.43
+     ]
+    },
+    {
+     "at": 0.25,
+     "rgb": [
+      1.0,
+      0.34,
+      0.35
+     ]
+    },
+    {
+     "at": 0.6,
+     "rgb": [
+      0.99,
+      0.26,
+      0.28
+     ]
+    },
+    {
+     "at": 1.0,
+     "rgb": [
+      0.99,
+      0.29,
+      0.31
+     ]
+    }
+   ],
+   "bed": [
+    1.0,
+    0.88,
+    0.89
+   ],
+   "shadow": [
+    0.6,
+    0.02,
+    0.08
+   ],
+   "shadowOpacity": 0.35,
+   "highlight": 1.0,
+   "hazeReach": 0.9,
+   "buttonTint": [
+    0.92,
+    0.23,
+    0.31
    ]
   }
  },
@@ -552,6 +630,7 @@
    ],
    "shadowOpacity": 0.35,
    "highlight": 1.0,
+   "hazeReach": 1.0,
    "buttonTint": [
     0.69,
     0.41,

@@ -5,7 +5,7 @@ published: 2026-11-09
 category: app-picks
 order: 3
 tank: { style: deepOcean, size: medium, fish: [jellyfish, manta, sea_turtle], complication: time }
-related: ["cutest-widget-apps-iphone", "iphone-widget-sizes", "best-standby-widgets"]
+related: ["christmas-widgets-iphone", "cutest-widget-apps-iphone", "iphone-widget-sizes", "best-standby-widgets"]
 ---
 The best widgets earn their space. You see your Home Screen a hundred times a day, so every square should either tell you something useful or make you glad you looked. These are the widget apps that do one or the other better than anything else, grouped by the job they do.
 

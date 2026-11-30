@@ -4,9 +4,8 @@ description: "Eight calm, colourful iPhone Home Screen setups for iOS 26 and iOS
 published: 2026-11-09
 category: home-screen
 order: 1
-featured: true
 tank: { style: blossom, size: medium, fish: [betta, guppy, discus, axolotl] }
-related: ["all-black-iphone-home-screen", "cutest-widget-apps-iphone", "aquarium-live-wallpaper-iphone"]
+related: ["christmas-iphone-home-screen-ideas", "all-black-iphone-home-screen", "cutest-widget-apps-iphone", "aquarium-live-wallpaper-iphone"]
 ---
 An aesthetic Home Screen isn't about having more on it. It's about choosing one colour, one centrepiece and a little breathing room, and letting everything else follow. Here are eight complete looks to copy, each built around a Companions aquarium in matching water, with the wallpaper, icons and layout that go with it.
 

@@ -10,10 +10,13 @@ the facts the pages are built from, so the site can never drift from the app:
                           its name in all 12 languages (from Localizable.xcstrings)
   src/data/packs.json     the packs in the app's order, with names, taglines and which
                           come free
-  src/data/styles.json    the tank styles with their names and GlassPalette numbers
+  src/data/styles.json    the tank styles with water, with their names and GlassPalette
+                          numbers (the two glass tanks have no water to draw)
   src/data/props.json     the props with names and the opaque footprint of each picture
-                          (measured by tools/footprints.swift, as the app does)
-  src/data/premade.json   the Explore page's ready-made tanks, per widget size
+                          (measured by tools/footprints.swift, as the app does), and which
+                          are seasonal
+  src/data/premade.json   the Explore page's ready-made tanks, per widget size: the
+                          Christmas tank, then the six for any time of year
   src/data/sync.json      when this ran and from which app commit
 
 The Swift sources are read with small, deliberate regular expressions that match the
@@ -163,9 +166,17 @@ assert all(len(p["species"]) in (3, 5) for p in packs), [(p["id"], len(p["specie
 style_body = block(read("Models/TankStyle.swift"), r"enum TankStyle\b")
 style_cases = cases(style_body)
 style_names = localized_switch(block(style_body, r"var displayName: String"))
-assert len(style_cases) == 8, style_cases
+assert len(style_cases) == 11, style_cases
 
 glass_src = read("Views/Tank/GlassBackground.swift")
+# The styles with no water of their own (Clear Glass and Frosted Glass), which show
+# whatever is behind the tank through the system's glass. The site has no way to draw
+# them yet, so they're left out of styles.json, and every page that lists the styles
+# lists the waters.
+see_through = set(
+    re.findall(r"\.(\w+)", re.search(r"case ((?:\.\w+(?:, )?)+): nil", block(glass_src, r"var palette: GlassPalette\?")).group(1))
+)
+assert see_through == {"clearGlass", "frostedGlass"}, see_through
 rgb = r"GlassRGB\(r: ([\d.]+), g: ([\d.]+), b: ([\d.]+)\)"
 
 
@@ -188,6 +199,7 @@ for m in re.finditer(r"static let (\w+) = GlassPalette\(\n(.*?)\n    \)", glass_
     shadow = re.search(r"shadow: (GlassRGB\([^)]*\))", body).group(1)
     highlight = re.search(r"highlight: ([\d.]+)", body)
     shadow_opacity = re.search(r"shadowOpacity: ([\d.]+)", body)
+    haze_reach = re.search(r"hazeReach: ([\d.]+)", body)
     button = re.search(r"buttonTint: (GlassRGB\([^)]*\))", body).group(1)
     palettes[m.group(1)] = {
         "water": water,
@@ -195,6 +207,9 @@ for m in re.finditer(r"static let (\w+) = GlassPalette\(\n(.*?)\n    \)", glass_
         "shadow": parse_rgb(shadow),
         "shadowOpacity": float(shadow_opacity.group(1)) if shadow_opacity else 0.35,
         "highlight": float(highlight.group(1)) if highlight else 1.0,
+        # How far up the glass the haze from the bed climbs, as a share of the usual
+        # (`GlassPalette.haze`): Holly's climbs nine tenths as far.
+        "hazeReach": float(haze_reach.group(1)) if haze_reach else 1.0,
         "buttonTint": parse_rgb(button),
     }
 haze_src = re.search(r"static let hazeRamp[^\[]*\[(.*?)\n    \]", glass_src, re.S).group(1)
@@ -203,17 +218,27 @@ assert len(haze) == 5, haze
 
 styles = []
 for name, raw in style_cases:
+    if name in see_through:
+        continue
     assert name in palettes, f"no palette for {name}"
     styles.append({"id": name, "names": names(style_names[name]), "palette": palettes[name]})
+assert len(styles) == 9, [s["id"] for s in styles]
 
 # ---- props ----------------------------------------------------------------------------
 prop_src = read("Support/Image+Prop.swift")
 prop_body = block(prop_src, r"enum Prop\b")
 prop_cases = cases(prop_body)
 prop_names = localized_switch(block(prop_body, r"var displayName: String"))
-decorations = re.findall(r"\.(\w+)", block(prop_body, r"static let decorations: \[Prop\] = presets \+"))
+# The Add prop sheet offers the seasonal props first, under a heading of their own, then
+# the ones for any time of year: the presets, then the rest as they were added.
 presets = re.findall(r"\.(\w+)", re.search(r"static let presets: \[Prop\] = \[([^\]]*)\]", prop_body).group(1))
-assert len(prop_cases) == 20, prop_cases
+seasonal = re.findall(r"\.(\w+)", re.search(r"static let seasonal: \[Prop\] = \[([^\]]*)\]", prop_body).group(1))
+year_round = presets + re.findall(r"\.(\w+)", block(prop_body, r"static let yearRound: \[Prop\] = presets \+", "[", "]"))
+assert re.search(r"static let decorations: \[Prop\] = seasonal \+ yearRound", prop_body), "decorations changed shape"
+decorations = seasonal + year_round
+assert len(prop_cases) == 24, prop_cases
+assert seasonal == ["christmasTree", "snowman", "present", "wreath"], seasonal
+assert len(decorations) == 23, decorations  # every prop but the bubble, which the tank draws itself
 fit_allowance = grouped_switch(block(prop_src, r"private var fitAllowance: CGFloat"))
 
 shutil.rmtree(ASSETS / "props", ignore_errors=True)
@@ -250,15 +275,17 @@ for name, raw in prop_cases:
             "size": measured["size"],
             "footprint": measured["footprint"],
             "fitAllowance": float(fit_allowance.get(name, "1")),
-            "isDecoration": name in decorations or name in presets,
+            "isDecoration": name in decorations,
+            "isSeasonal": name in seasonal,
         }
     )
 
 # ---- the ready-made tanks -------------------------------------------------------------
 premade_src = read("Models/PremadeTanks.swift")
-premade = {}
-for size in ("small", "medium", "large"):
-    body = block(premade_src, rf"private static let {size}: \[TankDesign\] =", "[", "]")
+
+
+def tanks_in(body: str) -> list[dict]:
+    """Every `tank(.style, [standing(…), …])` in `body`, in order."""
     tanks = []
     for m in re.finditer(r"tank\(\.(\w+), \[(.*?)\]\)", body, re.S):
         placed = [
@@ -268,8 +295,20 @@ for size in ("small", "medium", "large"):
             )
         ]
         tanks.append({"style": m.group(1), "props": placed})
-    assert len(tanks) == 6, (size, len(tanks))
-    premade[size] = tanks
+    return tanks
+
+
+# Each size lists its Christmas tank first, then the six for any time of year, as the
+# Explore page does (`PremadeTanks.designs(for:)`). The site draws the three sizes there
+# were before the extra large one, which is the large tank's six under more water.
+assert re.search(r"\[christmas\(for: size\)\] \+ yearRound\(for: size\)", premade_src), "Explore's order changed"
+premade = {}
+for size in ("small", "medium", "large"):
+    christmas = tanks_in(re.search(rf"private static let christmas{size.capitalize()} = (tank\(.*?\]\))\n", premade_src, re.S).group(1))
+    year_round_tanks = tanks_in(block(premade_src, rf"private static let {size}: \[TankDesign\] =", "[", "]"))
+    assert len(christmas) == 1 and christmas[0]["style"] == "holly", (size, christmas)
+    assert len(year_round_tanks) == 6, (size, len(year_round_tanks))
+    premade[size] = christmas + year_round_tanks
 
 # ---- write ------------------------------------------------------------------------------
 DATA.mkdir(parents=True, exist_ok=True)

@@ -5,7 +5,7 @@ published: 2026-11-09
 category: fish
 order: 4
 tank: { style: pond, size: medium, fish: [spotted_koi, gold_koi, spotted_koi, gold_koi] }
-related: ["cute-fish-names", "aquarium-tank-ideas", "why-watching-fish-is-relaxing"]
+related: ["fish-on-christmas-eve", "cute-fish-names", "aquarium-tank-ideas", "why-watching-fish-is-relaxing"]
 ---
 Few fish carry as much meaning as the koi. In Japan and China a carp stands for perseverance, success and good fortune, and in Japanese its very name sounds like love. Here is where those meanings come from, what the colours are said to mean, and how to keep a little koi pond where you'll see it every day.
 

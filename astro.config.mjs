@@ -103,6 +103,10 @@ export default defineConfig({
     // Every page is a folder with an index.html, so URLs end in a slash and GitHub Pages
     // serves them without redirects.
     format: 'directory',
+    // The site's CSS is small (about 10 KiB a page, gzipped), so it goes in each page rather
+    // than in files the browser must fetch before it can draw anything. Measured on the home
+    // page, this drew it about 150 ms sooner, larger HTML and all.
+    inlineStylesheets: 'always',
   },
   markdown: {
     shikiConfig: { theme: 'github-light' },

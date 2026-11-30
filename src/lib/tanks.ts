@@ -4,10 +4,11 @@ type Size = 'small' | 'medium' | 'large';
 
 /** The props of the Explore page's ready-made tank in `style` for `size`, or Minimal's
  *  layout for the styles that have none (Pumpkin and Lavender are the orange and
- *  lavender Minimal). */
+ *  lavender Minimal). Holly's is the Christmas tank, which Explore lists first, so
+ *  Minimal's is looked up by name rather than taken from the top of the list. */
 export function premadeProps(size: Size, styleId: string) {
   const tanks = premade[size];
-  const tank = tanks.find((t) => t.style === styleId) ?? tanks[0];
+  const tank = tanks.find((t) => t.style === styleId) ?? tanks.find((t) => t.style === 'minimal')!;
   return tank.props;
 }
 
@@ -59,6 +60,7 @@ export const styleFish: Record<string, { species: string; seed: string }[]> = {
   blossom: [{ species: 'betta', seed: 'st-blos-1' }, { species: 'guppy', seed: 'st-blos-2' }],
   dark: [{ species: 'ghost', seed: 'st-dark-1' }, { species: 'skeleton', seed: 'st-dark-2' }],
   pumpkin: [{ species: 'goldfish', seed: 'st-pump-1' }, { species: 'mahi_mahi', seed: 'st-pump-2' }],
+  holly: [{ species: 'regal_tang', seed: 'st-holly-1' }, { species: 'seahorse', seed: 'st-holly-2' }],
   lavender: [{ species: 'discus', seed: 'st-lav-1' }, { species: 'dartfish', seed: 'st-lav-2' }],
 };
 

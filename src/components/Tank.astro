@@ -9,7 +9,7 @@
  * and no rim at all, only the props and the fish, as StandBy shows the widget.
  */
 import { getImage } from 'astro:assets';
-import { fishUrl, propUrl } from '../lib/pictures';
+import { fishPicture, propPicture } from '../lib/pictures';
 import { paletteVars, speciesById, styleById, props as allProps } from '../lib/site';
 import widgetSmall from '../assets/widget/small-minimal.png';
 import widgetMedium from '../assets/widget/medium-minimal.png';
@@ -45,6 +45,9 @@ interface Props {
   class?: string;
   /** Accessible description of the whole tank. */
   label?: string;
+  /** How wide the tank is drawn, as a `sizes` attribute, so `look="widget"` fetches its
+      capture no larger than needed. Without it the capture comes at full size. */
+  sizes?: string;
 }
 
 const {
@@ -60,6 +63,7 @@ const {
   bubbles = true,
   class: className = '',
   label,
+  sizes,
 } = Astro.props;
 
 const { t, name } = useLocale(Astro.url);
@@ -75,6 +79,7 @@ const corner = size === 'watch' ? (52 * 190) / 208 : 28;
 const fishConfig = await Promise.all(
   fish.map(async (f) => {
     const s = speciesById(f.species);
+    const picture = await fishPicture(s.id);
     return {
       seed: f.seed,
       name: f.name,
@@ -83,7 +88,8 @@ const fishConfig = await Promise.all(
       species: {
         id: s.id,
         name: name(s),
-        image: await fishUrl(s.id),
+        image: picture.src,
+        srcset: picture.srcset,
         tankScale: s.tankScale,
         swimStyle: s.swimStyle,
         footing: s.footing,
@@ -95,12 +101,13 @@ const propConfig = await Promise.all(
   placed.map(async (p) => {
     const prop = allProps.find((x) => x.id === p.prop);
     if (!prop) throw new Error(`Unknown prop "${p.prop}"`);
+    const picture = await propPicture(prop.raw);
     return {
       x: p.x,
       y: p.y,
       side: p.side,
       flipped: Boolean(p.flipped),
-      prop: { id: prop.id, image: await propUrl(prop.raw), size: prop.size, footprint: prop.footprint },
+      prop: { id: prop.id, image: picture.src, srcset: picture.srcset, size: prop.size, footprint: prop.footprint },
     };
   })
 );
@@ -117,8 +124,16 @@ const config = {
 };
 
 const widgetSource = { small: widgetSmall, medium: widgetMedium, large: widgetLarge, watch: widgetSmall }[size];
+const captureWidths = [...[200, 300, 400, 600, 800].filter((w) => w < widgetSource.width), widgetSource.width];
 const widget =
-  look === 'widget' ? await getImage({ src: widgetSource, width: widgetSource.width, format: 'webp', quality: 92 }) : null;
+  look === 'widget'
+    ? await getImage({
+        src: widgetSource,
+        ...(sizes ? { widths: captureWidths } : { width: widgetSource.width }),
+        format: 'webp',
+        quality: 92,
+      })
+    : null;
 
 const inline = `--dw:${design.w.toFixed(3)};--dh:${design.h.toFixed(3)};--r:${corner.toFixed(2)};${paletteVars(style)}`;
 const cornerClass = complication?.corner ?? 'topRight';
@@ -134,7 +149,15 @@ const cornerClass = complication?.corner ?? 'topRight';
   >
     {
       widget ? (
-        <img class="tank__capture" src={widget.src} width={widget.attributes.width} height={widget.attributes.height} alt="" />
+        <img
+          class="tank__capture"
+          src={widget.src}
+          srcset={sizes ? widget.srcSet.attribute : undefined}
+          sizes={sizes}
+          width={widget.attributes.width}
+          height={widget.attributes.height}
+          alt=""
+        />
       ) : (
         look === 'app' && <div class="tank__glass" aria-hidden="true" />
       )
@@ -174,17 +197,19 @@ const cornerClass = complication?.corner ?? 'topRight';
     height: 100%;
     display: block;
   }
-  /* The app's GlassBackground, layer for layer: water, bloom, haze, inner shadow and glow */
+  /* The app's GlassBackground, layer for layer: water, bloom, haze, inner shadow and glow.
+     The haze is GlassPalette.hazeRamp (src/data/glass.json), drawn in towards the foot of
+     the glass by the palette's reach (Holly's climbs nine tenths as far). */
   .tank__glass {
     position: absolute;
     inset: 0;
     background:
       linear-gradient(
         to bottom,
-        rgb(var(--bed) / 0) 64%,
-        rgb(var(--bed) / 0.12) 78%,
-        rgb(var(--bed) / 0.45) 90%,
-        rgb(var(--bed) / 0.85) 97%,
+        rgb(var(--bed) / 0) calc(100% - 36% * var(--haze-reach, 1)),
+        rgb(var(--bed) / 0.12) calc(100% - 22% * var(--haze-reach, 1)),
+        rgb(var(--bed) / 0.45) calc(100% - 10% * var(--haze-reach, 1)),
+        rgb(var(--bed) / 0.85) calc(100% - 3% * var(--haze-reach, 1)),
         rgb(var(--bed) / 1) 100%
       ),
       radial-gradient(calc(130 * var(--u)) at 15% 5%, rgb(255 255 255 / calc(0.28 * var(--hl))), transparent 100%),

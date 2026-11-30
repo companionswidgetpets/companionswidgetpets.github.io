@@ -68,6 +68,7 @@ export function paletteVars(style: Style): string {
     `--shadow:${rgbParts(p.shadow)}`,
     `--shadow-a:${p.shadowOpacity}`,
     `--hl:${p.highlight}`,
+    `--haze-reach:${p.hazeReach}`,
   ].join(';');
 }
 

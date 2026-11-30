@@ -1,6 +1,39 @@
 {
  "small": [
   {
+   "style": "holly",
+   "props": [
+    {
+     "prop": "christmasTree",
+     "x": 0.2102,
+     "y": 0.9786,
+     "side": 0.8026,
+     "flipped": false
+    },
+    {
+     "prop": "snowman",
+     "x": 0.8069,
+     "y": 0.9944,
+     "side": 0.38,
+     "flipped": false
+    },
+    {
+     "prop": "present",
+     "x": 0.3729,
+     "y": 1.0119,
+     "side": 0.1895,
+     "flipped": false
+    },
+    {
+     "prop": "wreath",
+     "x": 0.7172,
+     "y": 0.4164,
+     "side": 0.2785,
+     "flipped": false
+    }
+   ]
+  },
+  {
    "style": "minimal",
    "props": [
     {
@@ -137,6 +170,46 @@
   }
  ],
  "medium": [
+  {
+   "style": "holly",
+   "props": [
+    {
+     "prop": "snowman",
+     "x": 0.8491,
+     "y": 0.9655,
+     "side": 0.6222,
+     "flipped": false
+    },
+    {
+     "prop": "christmasTree",
+     "x": 0.1588,
+     "y": 0.9905,
+     "side": 0.9399,
+     "flipped": false
+    },
+    {
+     "prop": "wreath",
+     "x": 0.3903,
+     "y": 0.5109,
+     "side": 0.3394,
+     "flipped": false
+    },
+    {
+     "prop": "present",
+     "x": 0.7407,
+     "y": 0.995,
+     "side": 0.2796,
+     "flipped": false
+    },
+    {
+     "prop": "present",
+     "x": 0.6459,
+     "y": 1.0018,
+     "side": 0.2449,
+     "flipped": true
+    }
+   ]
+  },
   {
    "style": "minimal",
    "props": [
@@ -295,6 +368,46 @@
   }
  ],
  "large": [
+  {
+   "style": "holly",
+   "props": [
+    {
+     "prop": "christmasTree",
+     "x": 0.1914,
+     "y": 0.9958,
+     "side": 0.6112,
+     "flipped": false
+    },
+    {
+     "prop": "wreath",
+     "x": 0.7447,
+     "y": 0.324,
+     "side": 0.2061,
+     "flipped": false
+    },
+    {
+     "prop": "snowman",
+     "x": 0.8051,
+     "y": 0.9937,
+     "side": 0.3142,
+     "flipped": false
+    },
+    {
+     "prop": "present",
+     "x": 0.3118,
+     "y": 1.0048,
+     "side": 0.1393,
+     "flipped": false
+    },
+    {
+     "prop": "present",
+     "x": 0.3992,
+     "y": 1.0079,
+     "side": 0.1096,
+     "flipped": true
+    }
+   ]
+  },
   {
    "style": "minimal",
    "props": [

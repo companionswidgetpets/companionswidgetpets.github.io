@@ -6,7 +6,7 @@ category: fish
 order: 1
 featured: true
 tank: { style: minimal, size: medium, fish: [clownfish, regal_tang, moorish_idol, starfish, puffer] }
-related: ["design-a-tank", "aesthetic-iphone-home-screen-ideas", "cute-fish-names"]
+related: ["christmas-fish-tank-ideas", "design-a-tank", "aesthetic-iphone-home-screen-ideas", "cute-fish-names"]
 ---
 A tank looks best with a theme: fish that belong together, water that suits them, and a few props that tell a little story. Here are twelve aquariums to build in the Companions widget, from a reef everyone will recognise to a tank full of things that have no business being in water.
 

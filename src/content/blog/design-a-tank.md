@@ -5,7 +5,7 @@ published: 2026-11-09
 category: guides
 order: 5
 tank: { style: blossom, size: medium, fish: [betta, guppy, angel_fish] }
-related: ["aquarium-tank-ideas", "aesthetic-iphone-home-screen-ideas", "complications"]
+related: ["christmas-aquarium-widget", "aquarium-tank-ideas", "aesthetic-iphone-home-screen-ideas", "complications"]
 ---
 A tank in Companions is a design: a water style, props standing on the bed, and perhaps a complication in a corner. Fish are kept separately, per widget size, so you can change the whole look of a tank and the same fish swim on in it.
 

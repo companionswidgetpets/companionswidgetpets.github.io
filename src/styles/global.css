@@ -42,8 +42,10 @@
   /* Ink */
   --ink: #0b1220;
   --ink-2: #39424f;
-  --ink-3: #6a7483;
-  --ink-4: #98a2b0;
+  /* Both greys are used for small text, so both keep at least 4.5:1 (WCAG AA) on --surface
+     and on the pale sky: --ink-4 just clears it, --ink-3 is a step darker. */
+  --ink-3: #565f6b;
+  --ink-4: #646e7c;
 
   /* Accent: the Minimal tank's button tint, as the app uses it on blue pages */
   --accent: #0a8de3;

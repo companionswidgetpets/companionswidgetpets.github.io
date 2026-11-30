@@ -10,7 +10,9 @@
  * scrolled away or hidden simply shows where the fish got to when it comes back.
  *
  * Usage: any element with a `data-tank` attribute holding JSON (see Tank.astro) is picked
- * up on load. Tanks animate only while on screen and only while the tab is visible.
+ * up on load and filled in as it comes near the screen, so a long page doesn't lay out
+ * and download every tank before it can draw the first. Tanks animate only while on
+ * screen and only while the tab is visible.
  */
 
 const DESIGN = {
@@ -230,7 +232,8 @@ class Breath {
 /* ---------- a tank on the page */
 
 class Tank {
-  constructor(el) {
+  /** `width` is the element's width, read by the caller with the other tanks' widths. */
+  constructor(el, width) {
     this.el = el;
     const config = JSON.parse(el.dataset.tank);
     this.config = config;
@@ -238,7 +241,8 @@ class Tank {
     this.rate = 1 + (config.speed ?? -1) / 8;
     this.fishScale = [0.75, 0.9, 1, 1.1, 1.25][(config.fishSize ?? -1) + 2];
     this.scene = el.querySelector('.tank__scene');
-    this.u = el.clientWidth / this.size.w || 1;
+    this.u = width / this.size.w || 1;
+    this.pictures = [];
     this.offset = (hash(config.id || 'tank') % 100000) / 7;
     this.active = false;
     this.breaths = [];
@@ -252,9 +256,33 @@ class Tank {
 
     new ResizeObserver(() => {
       this.u = el.clientWidth / this.size.w || 1;
+      this.resizePictures();
       this.draw(now());
     }).observe(el);
     this.draw(now());
+  }
+
+  /* Each picture is offered at a few widths, and the browser is told how wide it is drawn
+     (`sizes`) so it fetches the smallest that is sharp. `w` is in design units. */
+  addPicture(img, picture, w) {
+    const p = { img, w, px: 0 };
+    this.pictures.push(p);
+    this.sizePicture(p); // before the sources, so the browser never picks for 100vw
+    img.srcset = picture.srcset;
+    img.src = picture.image;
+  }
+
+  sizePicture(p) {
+    const px = Math.max(1, Math.ceil(p.w * this.u));
+    if (px !== p.px) {
+      p.px = px;
+      p.img.sizes = `${px}px`;
+    }
+  }
+
+  /** A tank that grows gets sharper pictures. */
+  resizePictures() {
+    for (const p of this.pictures) this.sizePicture(p);
   }
 
   layoutProps() {
@@ -262,9 +290,9 @@ class Tank {
       const f = propFrame(placed.prop, placed, this.size);
       const img = document.createElement('img');
       img.className = 'tank__prop';
-      img.src = placed.prop.image;
       img.alt = '';
       img.decoding = 'async';
+      this.addPicture(img, placed.prop, f.w);
       img.style.left = `${(f.x / this.size.w) * 100}%`;
       img.style.top = `${(f.y / this.size.h) * 100}%`;
       img.style.width = `${(f.w / this.size.w) * 100}%`;
@@ -293,10 +321,10 @@ class Tank {
       taken.push(pattern.depth);
       const img = document.createElement('img');
       img.className = 'tank__fish';
-      img.src = species.image;
       img.alt = entry.alt ?? species.name;
       img.decoding = 'async';
       img.style.setProperty('--g', String(DESIGN.glyph * scale));
+      this.addPicture(img, species, DESIGN.glyph * scale);
       this.scene.appendChild(img);
       this.fish.push({ species, scale, pattern, el: img, area: swimArea(species, scale, this.size), lastPose: null });
     });
@@ -386,15 +414,57 @@ const observer = new IntersectionObserver(
 
 document.addEventListener('visibilitychange', wake);
 
-export function mount(root = document) {
-  for (const el of root.querySelectorAll('[data-tank]')) {
-    if (el.__tank) continue;
-    const tank = new Tank(el);
+/* A tank is filled in (its props and fish made, their pictures fetched) when it comes
+   within a screen of the viewport. All the widths are read before any tank is built: each
+   build adds elements, and reading a width after that would make the browser lay the page
+   out again, once per tank. */
+function build(els) {
+  const widths = els.map((el) => el.clientWidth);
+  els.forEach((el, i) => {
+    const tank = new Tank(el, widths[i]);
     el.__tank = tank;
     tanks.add(tank);
     observer.observe(el);
-  }
+  });
   wake();
+}
+
+/* What is watched for nearness: the tank, or the row it scrolls sideways in. A tank
+   scrolled out of sight in a row never counts as near, however close the row is, so the
+   whole row is built together and swiping along it never shows an empty tank. */
+function nearTarget(el) {
+  for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+    const overflow = getComputedStyle(p).overflowX;
+    if (overflow === 'auto' || overflow === 'scroll') return p;
+  }
+  return el;
+}
+
+const waiting = new Map();
+const nearby = new IntersectionObserver(
+  (entries) => {
+    const els = [];
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      nearby.unobserve(e.target);
+      els.push(...waiting.get(e.target));
+      waiting.delete(e.target);
+    }
+    if (els.length) build(els.filter((el) => !el.__tank));
+  },
+  { rootMargin: '100% 0px' }
+);
+
+export function mount(root = document) {
+  for (const el of root.querySelectorAll('[data-tank]')) {
+    if (el.__tank) continue;
+    const target = nearTarget(el);
+    if (!waiting.has(target)) {
+      waiting.set(target, []);
+      nearby.observe(target);
+    }
+    if (!waiting.get(target).includes(el)) waiting.get(target).push(el);
+  }
 }
 
 /** Repaint a tank in another style: swaps the palette variables and the widget look. */

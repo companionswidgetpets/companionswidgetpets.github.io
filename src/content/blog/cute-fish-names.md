@@ -5,7 +5,7 @@ published: 2026-11-09
 category: fish
 order: 2
 tank: { style: blossom, size: medium, fish: [goldfish, betta, puffer, angel_fish] }
-related: ["aquarium-tank-ideas", "little-things", "koi-fish-meaning"]
+related: ["christmas-fish-names", "aquarium-tank-ideas", "little-things", "koi-fish-meaning"]
 ---
 A fish with a name stops being "the orange one" and becomes somebody. Whether it lives in a real tank on your desk or in a widget on your Home Screen, the right name makes you smile every time you see it. Here are 150 ideas, sorted so you can find one that fits.
 

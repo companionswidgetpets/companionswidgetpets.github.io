@@ -33,7 +33,7 @@ const dictionary: Dictionary = {
     features: (c: { species: number; packs: number; props: number }) => [
       'Widget de aquário animado para a Tela de Início, nos tamanhos pequeno, médio e grande',
       `${c.species} ${n(c.species, 'espécie de peixe', 'espécies de peixes')} em ${c.packs} ${n(c.packs, 'pacote', 'pacotes')}; cada aquário comporta até cinco peixes`,
-      `Oito estilos de aquário e ${c.props} ${n(c.props, 'enfeite', 'enfeites')} para arrumar`,
+      `Nove estilos de aquário e ${c.props} ${n(c.props, 'enfeite', 'enfeites')} para arrumar`,
       'Complicações de hora, data, clima, meta de passos e fase da Lua em um canto do aquário',
       'Compatível com o modo Em Espera (StandBy), o Apple Watch e o Mac (widgets do iPhone)',
       'Compartilhamento de aquários com amigos, por código ou imagem',
@@ -121,7 +121,7 @@ const dictionary: Dictionary = {
       lead: 'Adicione o widget uma vez e seus peixes estarão lá sempre que você der uma olhada no celular. Os mesmos peixes, a mesma água, sem precisar abrir o app.',
       homeScreen: {
         title: 'Tela de Início',
-        text: 'Pequeno, médio ou grande, em qualquer um dos oito estilos. Tenha um aquário só ou uma prateleira cheia deles, com peixes diferentes em cada tamanho.',
+        text: 'Pequeno, médio ou grande, em qualquer um dos nove estilos. Tenha um aquário só ou uma prateleira cheia deles, com peixes diferentes em cada tamanho.',
       },
       standby: {
         title: 'Modo Em Espera',
@@ -153,7 +153,7 @@ const dictionary: Dictionary = {
     customize: {
       kicker: 'Deixe com a sua cara',
       title: 'Seu aquário, do seu jeito.',
-      lead: 'Oito águas, dezenove enfeites para arrumar como você quiser, algo útil no canto e um ícone do app para combinar.',
+      lead: 'Nove águas, vinte e três enfeites para arrumar como você quiser, algo útil no canto e um ícone do app para combinar.',
       props: {
         kicker: (count: number) => `${count} ${n(count, 'enfeite', 'enfeites')}`,
         title: 'Decore o fundo do aquário',
@@ -212,7 +212,7 @@ const dictionary: Dictionary = {
   },
 
   sizes: {
-    kicker: 'Três tamanhos, oito águas',
+    kicker: 'Três tamanhos, nove águas',
     title: 'Um aquário. Qualquer tamanho de widget.',
     lead: 'O widget vem nos tamanhos pequeno, médio e grande, e cada tamanho tem seus próprios peixes. Escolha um estilo e todos os aquários mudam com ele.',
     pickerLabel: 'Estilo do aquário',
@@ -364,7 +364,7 @@ const dictionary: Dictionary = {
   },
 
   styles: {
-    title: 'Os oito estilos de aquário',
+    title: 'Os nove estilos de aquário',
     description: (styles: string) =>
       `Todas as águas do Companions, o widget de aquário: ${styles}. Como é cada uma, quais peixes combinam com ela e como mudar o estilo de um aquário.`,
     kicker: (count: number) => `${count} ${n(count, 'estilo', 'estilos')}`,
@@ -384,6 +384,8 @@ const dictionary: Dictionary = {
       dark: 'Tão preto quanto a Tela de Início permite, para quem monta a tela toda em preto: um cinza-carvão neutro na superfície, que desce até o preto puro abaixo do fundo, com os reflexos do vidro atenuados para ficar discreto entre ícones escuros.',
       pumpkin:
         'Um laranja-abóbora suave na superfície, que se aprofunda em um laranja mais intenso, sobre uma névoa branca. Não chega ao amarelo, para que o Kinguio e o Koi ouro continuem se destacando.',
+      holly:
+        'Um vermelho festivo, o vermelho do fruto do azevinho: um tom mais fundo que as outras águas claras, sobre uma névoa levemente rosada em vez de branca. É a água dos aquários de Natal prontos. Peixes azuis e brancos se destacam nele; o Polvo quase desaparece.',
       lavender:
         'Os estilos Minimalista e Flor com o matiz levado para a cor da lavanda: o lavanda mais vivo que um tom tão claro permite, sobre a mesma névoa branca. O Disco e o Dardo combinam com ele.',
     },
@@ -450,7 +452,7 @@ const dictionary: Dictionary = {
     sentenceTitle: 'Em uma frase',
     paragraphTitle: 'Em um parágrafo',
     paragraph: (c: { species: number; props: number; languages: number; developer: string }) =>
-      `O Companions é um app gratuito para iPhone que mantém um pequeno aquário em um widget da Tela de Início. Você escolhe seus peixes entre ${c.species} ${n(c.species, 'espécie desenhada', 'espécies desenhadas')} à mão e dá um nome a cada um, e eles nadam cada um do seu jeito, no seu ritmo, sempre que você desbloqueia o celular: no widget, no modo Em Espera enquanto o iPhone carrega, na Mesa do Mac e no Apple Watch. Não é preciso alimentar ninguém e nada pode morrer; dar comida é uma brincadeira para quem quiser. Os aquários vêm em oito estilos de água, com ${c.props} ${n(c.props, 'enfeite', 'enfeites')} para arrumar, e podem mostrar em um canto a hora, a data, o clima, sua meta de passos ou a Lua. Oito peixes já vêm com o app; os outros chegam em pacotes comprados uma única vez, ou todos juntos, com Todos os Peixes. O Companions não tem conta, publicidade nem rastreamento, e está traduzido para ${c.languages} ${n(c.languages, 'idioma', 'idiomas')}. É feito por ${c.developer} e Shea, na Coreia do Sul.`,
+      `O Companions é um app gratuito para iPhone que mantém um pequeno aquário em um widget da Tela de Início. Você escolhe seus peixes entre ${c.species} ${n(c.species, 'espécie desenhada', 'espécies desenhadas')} à mão e dá um nome a cada um, e eles nadam cada um do seu jeito, no seu ritmo, sempre que você desbloqueia o celular: no widget, no modo Em Espera enquanto o iPhone carrega, na Mesa do Mac e no Apple Watch. Não é preciso alimentar ninguém e nada pode morrer; dar comida é uma brincadeira para quem quiser. Os aquários vêm em nove estilos de água, com ${c.props} ${n(c.props, 'enfeite', 'enfeites')} para arrumar, e podem mostrar em um canto a hora, a data, o clima, sua meta de passos ou a Lua. Oito peixes já vêm com o app; os outros chegam em pacotes comprados uma única vez, ou todos juntos, com Todos os Peixes. O Companions não tem conta, publicidade nem rastreamento, e está traduzido para ${c.languages} ${n(c.languages, 'idioma', 'idiomas')}. É feito por ${c.developer} e Shea, na Coreia do Sul.`,
     factsTitle: 'Ficha técnica',
     facts: {
       name: 'Nome',

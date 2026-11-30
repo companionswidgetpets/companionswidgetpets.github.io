@@ -1,11 +1,12 @@
 # Companions - Widget Pets
 
-> Companions is a free iPhone app that puts a little animated aquarium in a Home Screen widget. You pick your fish from 58 hand-drawn species, name them, and they swim on your Home Screen, in StandBy, on your Mac desktop and on Apple Watch. Nothing needs feeding and nothing can die. Made by Tiaan van der Riel and Shea in South Korea. App Store ID 6811950512, iOS 26.0 or later, current version 4.5 (November 4, 2026).
+> Companions is a free iPhone app that puts a little animated aquarium in a Home Screen widget. You pick your fish from 58 hand-drawn species, name them, and they swim on your Home Screen, in StandBy, on your Mac desktop and on Apple Watch. Nothing needs feeding and nothing can die. Made by Tiaan van der Riel and Shea in South Korea. App Store ID 6811950512, iOS 26.0 or later, current version 5.2 (November 30, 2026).
 
 Key facts:
 - Free download with eight fish (Tang, Sardine, Puffer, Neon, Guppy, Goldfish, Angelfish, Betta). Other fish come in 10 packs of five, each a one-time in-app purchase, or all at once with "All Fish" (lifetime purchase or monthly plan).
 - Widgets in small, medium and large; each size keeps its own set of up to five fish. The fish animate continuously in the widget without the app running.
-- Eight tank styles: Minimal, Twilight, Pond, Reed, Blossom, Dark, Pumpkin, Lavender. 19 props to arrange. Multiple tanks per size ("My Tanks"), 18 ready-made tanks ("Explore").
+- Nine water styles: Minimal, Twilight, Pond, Reed, Blossom, Dark, Pumpkin, Holly (a festive red, added for Christmas in version 5.0), Lavender. 23 props to arrange, including four Christmas props (Christmas Tree, Snowman, Present, Wreath). Multiple tanks per size ("My Tanks"); ready-made tanks on the Explore page, starting with a Christmas tank in every size. All styles and props are free.
+- At Christmas (15 November to 7 January), snow falls on the app's main page and settles on the tanks; it can be turned off with Settings › Seasonal Effects. The snow is in the app only, not on the widget.
 - Complications in a tank corner: time, date, weather, step goal, Moon phase (included with All Fish).
 - Works in StandBy, on iPad, on Apple Watch (watch app shows the small tank), and on Mac via iPhone widgets on Mac. No Lock Screen widget.
 - No account, no ads, no tracking. Anonymous usage statistics can be switched off. Translated into 12 languages.
@@ -18,7 +19,7 @@ Key facts:
 - [Help and questions](https://companionswidgetpets.github.io/help/): one page per question
 - [Blog](https://companionswidgetpets.github.io/blog/): app picks (aquarium, pet, cute and cozy widget apps), Home Screen ideas, fish facts, and guides to setting up Companions on the Home Screen, StandBy, Apple Watch and Mac
 - [Fish and packs](https://companionswidgetpets.github.io/packs/): every species, pack by pack, with names in 12 languages
-- [Tank styles](https://companionswidgetpets.github.io/styles/): the eight waters
+- [Tank styles](https://companionswidgetpets.github.io/styles/): the nine waters
 - [What's new](https://companionswidgetpets.github.io/whats-new/): release notes by version
 - [Press kit](https://companionswidgetpets.github.io/press/): facts, description, icon, screenshots
 - [Privacy policy](https://companionswidgetpets.github.io/privacy/)
@@ -42,6 +43,14 @@ Key facts:
 - [StandBy not working on iPhone? How to fix it](https://companionswidgetpets.github.io/blog/standby-not-working/)
 - [Fish tank ideas: 12 themed aquariums](https://companionswidgetpets.github.io/blog/aquarium-tank-ideas/)
 - [Cute fish names: 150 ideas](https://companionswidgetpets.github.io/blog/cute-fish-names/)
+- [Christmas iPhone Home Screen ideas](https://companionswidgetpets.github.io/blog/christmas-iphone-home-screen-ideas/): nine festive setups with wallpaper, icon look, widgets and a matching Christmas tank
+- [The best Christmas widgets for iPhone](https://companionswidgetpets.github.io/blog/christmas-widgets-iphone/): countdowns, an advent calendar, Santa trackers and a Christmas aquarium, checked against their App Store listings
+- [A Christmas fish tank widget](https://companionswidgetpets.github.io/blog/christmas-aquarium-widget/): Companions' Holly water, Christmas props, ready-made Christmas tanks and in-app snow
+- [Christmas fish tank ideas](https://companionswidgetpets.github.io/blog/christmas-fish-tank-ideas/): ten festive tanks to build, and how to decorate a real aquarium for Christmas safely
+- [Christmas fish names: 140 ideas](https://companionswidgetpets.github.io/blog/christmas-fish-names/)
+- [Why do people eat fish on Christmas Eve?](https://companionswidgetpets.github.io/blog/fish-on-christmas-eve/): carp in the bathtub, Wigilia, the Feast of the Seven Fishes, bacalhau, lutefisk
+- [Clownfish facts](https://companionswidgetpets.github.io/blog/clownfish-facts/): sex change, anemones, which species Nemo is
+- [Do goldfish really have a 3-second memory?](https://companionswidgetpets.github.io/blog/goldfish-memory/): what the experiments actually found
 - [Koi fish meaning](https://companionswidgetpets.github.io/blog/koi-fish-meaning/): the Dragon Gate legend, koinobori, colours
 - [Axolotl facts](https://companionswidgetpets.github.io/blog/axolotl-facts/)
 - [Why watching fish is relaxing, according to science](https://companionswidgetpets.github.io/blog/why-watching-fish-is-relaxing/)

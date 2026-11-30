@@ -32,7 +32,7 @@ const dictionary: Dictionary = {
     features: (c: { species: number; packs: number; props: number }) => [
       'Widget de acuario animado para la pantalla de inicio, en tamaño pequeño, mediano y grande',
       `${n(c.species, 'especie', 'especies')} de peces en ${n(c.packs, 'pack', 'packs')}; cada pecera admite hasta cinco peces`,
-      `Ocho estilos de pecera y ${n(c.props, 'adorno', 'adornos')} para colocar`,
+      `Nueve estilos de pecera y ${n(c.props, 'adorno', 'adornos')} para colocar`,
       'Complicaciones de hora, fecha, clima, meta de pasos y fase lunar en una esquina de la pecera',
       'Funciona en el modo En reposo, en el Apple Watch y en Mac (widgets del iPhone)',
       'Comparte peceras con tus amigos como códigos o imágenes',
@@ -119,7 +119,7 @@ const dictionary: Dictionary = {
       lead: 'Agrega el widget una vez y tus peces estarán ahí cada vez que mires el teléfono. Los mismos peces, la misma agua, sin tener que abrir la app.',
       homeScreen: {
         title: 'Pantalla de inicio',
-        text: 'Pequeño, mediano o grande, en cualquiera de los ocho estilos. Ten una sola pecera o toda una colección, con peces distintos en cada tamaño.',
+        text: 'Pequeño, mediano o grande, en cualquiera de los nueve estilos. Ten una sola pecera o toda una colección, con peces distintos en cada tamaño.',
       },
       standby: {
         title: 'Modo En reposo',
@@ -150,7 +150,7 @@ const dictionary: Dictionary = {
     customize: {
       kicker: 'Hazla tuya',
       title: 'Tu pecera, a tu manera.',
-      lead: 'Ocho aguas distintas, diecinueve adornos para colocar como quieras, algo útil en una esquina y un ícono de la app a juego.',
+      lead: 'Nueve aguas distintas, veintitrés adornos para colocar como quieras, algo útil en una esquina y un ícono de la app a juego.',
       props: {
         kicker: (count: number) => n(count, 'adorno', 'adornos'),
         title: 'Decora el fondo',
@@ -209,7 +209,7 @@ const dictionary: Dictionary = {
   },
 
   sizes: {
-    kicker: 'Tres tamaños, ocho aguas',
+    kicker: 'Tres tamaños, nueve aguas',
     title: 'Una pecera, del tamaño que quieras.',
     lead: 'El widget viene en tamaño pequeño, mediano y grande, y cada tamaño tiene sus propios peces. Elige un estilo y todas las peceras cambian a juego.',
     pickerLabel: 'Estilo de pecera',
@@ -357,7 +357,7 @@ const dictionary: Dictionary = {
   },
 
   styles: {
-    title: 'Los ocho estilos de pecera',
+    title: 'Los nueve estilos de pecera',
     description: (styles: string) =>
       `Todos los estilos del widget de acuario Companions: ${styles}. Cómo se ve cada uno, con qué peces luce más y cómo cambiar el estilo de una pecera.`,
     kicker: (count: number) => n(count, 'estilo', 'estilos'),
@@ -377,6 +377,8 @@ const dictionary: Dictionary = {
       dark: 'Tan negro como lo permite la pantalla de inicio, para quienes lo llevan todo en negro: un gris carbón neutro en la superficie que baja hasta un negro puro en el fondo, con los reflejos del vidrio atenuados para que pase desapercibido entre íconos oscuros.',
       pumpkin:
         'Un naranja calabaza suave en la superficie que se asienta en un naranja más intenso, sobre una bruma blanca. Sin llegar al amarillo, para que los peces dorados y los koi de oro sigan destacando.',
+      holly:
+        'Un rojo festivo, el rojo de una baya de acebo: un punto más intenso que las demás aguas claras, sobre una bruma apenas rosada en lugar de blanca. Es el agua de las peceras navideñas ya preparadas. Los peces azules y blancos brillan en ella; el pulpo casi desaparece.',
       lavender:
         'Los estilos Minimalista y Flor, con el tono llevado a la flor de lavanda: lo más intenso que puede ser un color lavanda tan claro, sobre la misma bruma blanca. Al pez disco y al pez dardo les sienta de maravilla.',
     },
@@ -443,7 +445,7 @@ const dictionary: Dictionary = {
     sentenceTitle: 'En una frase',
     paragraphTitle: 'En un párrafo',
     paragraph: (c: { species: number; props: number; languages: number; developer: string }) =>
-      `Companions es una app gratuita para iPhone que lleva una pequeña pecera a un widget de la pantalla de inicio. Eliges tus peces entre ${n(c.species, 'especie dibujada', 'especies dibujadas')} a mano, a cada uno le pones un nombre y nadan a su manera y a su ritmo cada vez que desbloqueas el teléfono: en el widget, en el modo En reposo mientras el teléfono se carga, en el escritorio de tu Mac y en el Apple Watch. No hay que darles de comer y ninguno puede morir; alimentarlos es solo un juego, para quien quiera. Las peceras tienen ocho estilos de agua y ${n(c.props, 'adorno', 'adornos')} para colocar, y pueden mostrar en una esquina la hora, la fecha, el clima, tu meta de pasos o la Luna. Ocho peces vienen con la app; los demás llegan en packs de pago único o todos juntos con Todos los peces. Companions no tiene cuentas, ni publicidad, ni rastreo, y está traducida a ${n(c.languages, 'idioma', 'idiomas')}. La crean ${c.developer} y Shea en Corea del Sur.`,
+      `Companions es una app gratuita para iPhone que lleva una pequeña pecera a un widget de la pantalla de inicio. Eliges tus peces entre ${n(c.species, 'especie dibujada', 'especies dibujadas')} a mano, a cada uno le pones un nombre y nadan a su manera y a su ritmo cada vez que desbloqueas el teléfono: en el widget, en el modo En reposo mientras el teléfono se carga, en el escritorio de tu Mac y en el Apple Watch. No hay que darles de comer y ninguno puede morir; alimentarlos es solo un juego, para quien quiera. Las peceras tienen nueve estilos de agua y ${n(c.props, 'adorno', 'adornos')} para colocar, y pueden mostrar en una esquina la hora, la fecha, el clima, tu meta de pasos o la Luna. Ocho peces vienen con la app; los demás llegan en packs de pago único o todos juntos con Todos los peces. Companions no tiene cuentas, ni publicidad, ni rastreo, y está traducida a ${n(c.languages, 'idioma', 'idiomas')}. La crean ${c.developer} y Shea en Corea del Sur.`,
     factsTitle: 'Datos',
     facts: {
       name: 'Nombre',

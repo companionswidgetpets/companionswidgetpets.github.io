@@ -50,7 +50,7 @@ const en = {
     features: (c: { species: number; packs: number; props: number }) => [
       'Animated aquarium Home Screen widget in small, medium and large',
       `${c.species} fish species in ${c.packs} packs, each tank keeps up to five fish`,
-      `Eight tank styles and ${c.props} props to arrange`,
+      `Nine tank styles and ${c.props} props to arrange`,
       'Time, date, weather, step goal and Moon phase complications in a tank corner',
       'StandBy, Apple Watch and Mac (iPhone widgets) support',
       'Share tanks with friends as codes or pictures',
@@ -138,7 +138,7 @@ const en = {
       lead: 'Add the widget once and your fish are there every time you glance at your phone. Same fish, same water, no need to open the app.',
       homeScreen: {
         title: 'Home Screen',
-        text: 'Small, medium or large, in any of eight styles. Keep one tank or a shelf of them, and a different set of fish in each size.',
+        text: 'Small, medium or large, in any of nine styles. Keep one tank or a shelf of them, and a different set of fish in each size.',
       },
       standby: {
         title: 'StandBy',
@@ -170,7 +170,7 @@ const en = {
     customize: {
       kicker: 'Make it yours',
       title: 'Your tank, your way.',
-      lead: 'Eight waters, nineteen props to arrange however you like, something useful in the corner, and an app icon to match.',
+      lead: 'Nine waters, twenty-three props to arrange however you like, something useful in the corner, and an app icon to match.',
       props: {
         kicker: (count: number) => `${count} props`,
         title: 'Decorate the bed',
@@ -232,7 +232,7 @@ const en = {
 
   /** The three widget sizes with the style picker, on the home page. */
   sizes: {
-    kicker: 'Three sizes, eight waters',
+    kicker: 'Three sizes, nine waters',
     title: 'One tank. Any widget size.',
     lead: 'The widget comes in small, medium and large, and each size keeps its own fish. Pick a style and every tank changes to match.',
     pickerLabel: 'Tank style',
@@ -399,7 +399,7 @@ const en = {
   },
 
   styles: {
-    title: 'The eight tank styles',
+    title: 'The nine tank styles',
     /** `styles` is the styles' names, already joined as a list. */
     description: (styles: string) =>
       `Every water the Companions aquarium widget comes in: ${styles}. What each looks like, which fish suit it, and how to change the style of a tank.`,
@@ -420,6 +420,8 @@ const en = {
       dark: 'As black as the Home Screen allows, for all-black setups: neutral charcoal at the surface falling to true black under the bed, with the glass highlights turned down so it sits quietly among dark icons.',
       pumpkin:
         'Soft pumpkin orange at the surface settling into a deeper orange, over a white mist. Kept short of yellow so the goldfish and the gold koi still stand out.',
+      holly:
+        'A festive red, the red of a holly berry: a step deeper than the other bright waters, over a faint blush of mist rather than white. It is the water of the ready-made Christmas tanks. Blue and white fish shine in it; the octopus all but disappears.',
       lavender:
         'Minimal and Blossom with the hue turned to the lavender flower: as vivid as a lavender this light can be, over the same white mist. Discus and dartfish suit it.',
     },
@@ -493,7 +495,7 @@ const en = {
     sentenceTitle: 'In one sentence',
     paragraphTitle: 'In a paragraph',
     paragraph: (c: { species: number; props: number; languages: number; developer: string }) =>
-      `Companions is a free iPhone app that keeps a little fish tank in a Home Screen widget. You pick your fish from ${c.species} hand-drawn species, give each a name, and they swim in their own way at their own pace, every time you unlock your phone: in the widget, in StandBy while the phone charges, on your Mac desktop and on Apple Watch. There is nothing to feed and nothing can die; feeding is a game you can play if you like. Tanks come in eight water styles with ${c.props} props to arrange, and can carry the time, the date, the weather, your step goal or the Moon in a corner. Eight fish come with the app; the rest arrive in packs bought once, or all together with All Fish. Companions has no account, no advertising and no tracking, and is translated into ${c.languages} languages. It is made by ${c.developer} and Shea in South Korea.`,
+      `Companions is a free iPhone app that keeps a little fish tank in a Home Screen widget. You pick your fish from ${c.species} hand-drawn species, give each a name, and they swim in their own way at their own pace, every time you unlock your phone: in the widget, in StandBy while the phone charges, on your Mac desktop and on Apple Watch. There is nothing to feed and nothing can die; feeding is a game you can play if you like. Tanks come in nine water styles with ${c.props} props to arrange, and can carry the time, the date, the weather, your step goal or the Moon in a corner. Eight fish come with the app; the rest arrive in packs bought once, or all together with All Fish. Companions has no account, no advertising and no tracking, and is translated into ${c.languages} languages. It is made by ${c.developer} and Shea in South Korea.`,
     factsTitle: 'Facts',
     facts: {
       name: 'Name',
