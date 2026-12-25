@@ -5,9 +5,10 @@ The website for **Companions - Widget Pets**, the aquarium and garden Home Scree
 published free by GitHub Pages, written to be read by people, search engines and AI assistants
 alike.
 
-The home page is the design mockup brought to life: the phone stands in the middle with the
-fish really swimming in its widget, and as the page scrolls the phone slides right and shrinks
-while the headline arrives. Every tank and garden on the site is live, drawn by a port of the
+Every page opens in open water, or in a garden: the sea fills the top of the window with fish
+going about in it, and pales into the white that the rest of the page is written on. On the
+home page it fills the whole window, and scrolling pulls back from it until all of it is the
+widget on an iPhone. Everything that swims or flies on the site is live, drawn by a port of the
 app's own swim pattern, swim areas, prop placement, bubbles, bugs and petals
 (`src/scripts/tank.js`), so the website shows what the app shows.
 
@@ -26,22 +27,21 @@ npm run preview      # serves dist/ the way GitHub Pages will
 
 | Path | What |
 |---|---|
-| `src/pages/[...locale]/` | One file per page or route, each built once per language: `index.astro` (home), `help/`, `blog/` (with `rss.xml.ts`, the feed), `packs/`, `gardens/`, `styles/`, `whats-new/`, `press/`, `support.astro`, `privacy.astro`. `src/pages/404.astro` is the one page outside it |
+| `src/pages/[...locale]/` | One file per page or route, each built once per language: `index.astro` (home), `help/`, `blog/` (with `rss.xml.ts`, the feed), `packs/`, `gardens/`, `styles/`, `whats-new/`, `press/`, `support.astro`, `privacy.astro`. The two 404 pages are outside it: `src/pages/404.astro`, and `src/pages/[locale]/404.astro` for the other languages |
 | `src/i18n/` | The languages (`locales.ts`) and every word of the pages and components: `en.ts` is the original, with one file of the same shape per language (see "Languages" below) |
 | `src/content/help/*.md` | One question and answer per file, in English; the file name is the URL (`/help/<name>/`) |
 | `src/content/blog/*.md` | Blog posts (`/blog/<name>/`): app picks, Home Screen ideas, fish, guides to the app and troubleshooting. The blog used to be "Guides"; the old `/guides/` addresses redirect (`redirects` in `astro.config.mjs`) |
 | `src/content/news/*.md` | Release notes, one per version (`/whats-new/<name>/`) |
 | `src/content/i18n/<language>/` | The translations of those three folders, file for file |
 | `src/content.config.ts` | The frontmatter each kind of entry must have |
-| `src/lib/content.ts` | Gives a page its help answers, blog posts and release notes in its own language |
-| `src/components/` | `Hero`, `Phone`, `Tank`, `TopBar`, `Footer`, `SizesDemo`, `PackGrid`, `StyleRow`, `Badge`, `Analytics`, and the blog's `BlogCard`, `BlogCover` (a card's picture: the post's tank, live, as a medium widget) and `BlogCta` (the App Store box at the end of a post) |
-| `src/layouts/Base.astro` | The page shell: metadata, Open Graph, JSON-LD, Smart App Banner, fonts |
-| `src/scripts/` | `tank.js` (the simulation), `hero.js` (scroll choreography), `site.js` (menu, style picker), `glass.js` (what is glass, and how much each browser gets), `analytics.js` (visitor statistics) |
-| `src/styles/global.css` | Design tokens (light only, like the app), the title faces, buttons, cards, prose |
-| `src/styles/glass.css` | The water behind the pages, and the glass look of the top bar, buttons and containers |
-| `src/vendor/liquid-glass/` | The Liquid Glass for the Web library, unmodified (see "Liquid glass" below) |
+| `src/components/` | `Hero` and `Phone` (the home page's sea, and the phone it turns into), `Opening` (how every other page begins) with its plants in `Bed`, `Shore` (how every page ends), `Tank` (a widget, live), `Shoal` (every animal in one crowd), `PackGrid`, `PostRows` (blog posts in a list), `Badge`, `TopBar`, `Footer`, `NotFound` and `Analytics` |
+| `src/layouts/Base.astro` | The page shell: metadata, Open Graph, JSON-LD, Smart App Banner, fonts, the colours of the page's water |
+| `src/lib/` | `content.ts` gives a page its help answers, blog posts and release notes in its own language. `scenes.ts`, `water.ts` and `beds.ts` decide what a page opens in (see "The design"), and `scene.ts` hands that to `tank.js`. `tanks.ts` has the ready-made tanks, `pictures.ts` the fish and props at the size they are drawn, `fit.ts` and `phrases.ts` make headlines fit and break well in every language |
+| `src/middleware.ts` | Marks where Japanese headings may break, as the pages are built |
+| `src/scripts/` | `tank.js` (the simulation), `hero.js` (pulling back from the sea on the home page), `site.js` (the menu on a phone), `analytics.js` (visitor statistics) |
+| `src/styles/global.css` | Design tokens (light only, like the app), titles, sections, lists, buttons and prose. `scene.css` beside it has what `tank.js` draws |
 | `src/data/*.json` | Facts pulled from the app by the sync script, plus `app.json` (hand-kept facts: version, new packs, URLs, languages) |
-| `src/assets/` | Pictures that go through Astro's image pipeline (fish, props, phone, widget capture, icon, screenshots) |
+| `src/assets/` | Pictures that go through Astro's image pipeline (fish, props, the two reefs of the home page, phone, icon, screenshots) |
 | `public/` | Served as-is: fonts, `robots.txt`, `llms.txt`, icons, `og/` (the social card in each language) |
 | `tools/` | `sync-from-app.py`, `footprints.swift`, `check-i18n.mjs` (checks the translations), `shots.mjs` (headless screenshots), `og/` (social cards, one per language) |
 
@@ -55,7 +55,7 @@ question: "How do I …?"              # the page title and H1, as people ask it
 summary: "One or two sentences that answer it."   # meta description, list text, FAQ schema
 category: widgets                     # see content.config.ts for the list
 order: 10                             # position within the category
-featured: false                       # true puts it on the home page (keep to about nine)
+featured: false                       # true lists it on the support page (keep to about nine)
 updated: 2026-11-09
 related: ["another-help-slug", "/blog/some-post/"]
 ---
@@ -63,6 +63,7 @@ The full answer in Markdown. Numbered steps can use <ol class="steps"> … </ol>
 ```
 
 One question per page, answered in the first two sentences, with facts taken from the app.
+The six questions on the home page are named in `src/pages/[...locale]/index.astro` (`asked`).
 Release notes work the same way; their fields are in `src/content.config.ts`.
 
 ### Writing a blog post
@@ -73,24 +74,27 @@ it the English search phrase (`best-aquarium-widget-apps-iphone`).
 ```md
 ---
 title: "The best aquarium widget apps for iPhone in 2026"   # <title> and H1; about 50 characters
-description: "One or two sentences, about 150 characters."    # meta description and card text
+description: "One or two sentences, about 150 characters."    # meta description and the line under the title
 published: 2026-11-09
 updated: 2026-12-01                   # optional, when the post is revised
 category: app-picks                   # app-picks, home-screen, fish, guides or troubleshooting
 order: 1                              # position within its topic
-featured: true                        # true puts it on the home page (keep to three)
+featured: true                        # true puts it first on the home page (keep to three)
 tank: { style: minimal, size: medium, fish: [clownfish, regal_tang], complication: time }
 related: ["another-post-slug"]        # suggested at the end, before others on the same topic
 ---
 ```
 
-The `tank` is the live tank at the top of the post (any style id from `styles.json`, size
-`small`, `medium`, `large` or `watch`, up to five species ids from `species.json`); its card
-shows the same water and fish as a medium tank, among the props of the Explore page's
-ready-made medium tank in that style. Add `habitat: garden` to it, and give it bugs instead of
-fish, to draw a garden. The topics' names live in
-`src/i18n/<language>.ts` under `blog.categories`; adding a topic means adding it there and
-to `blogCategories` in `src/lib/blog.ts`.
+The `tank` is what the post opens with: the page is in its water, with its fish in it (any
+style id from `styles.json`, up to five species ids from `species.json`), and in lists the post
+stands beside one of them. In a guide to the app the fish are in a live widget instead, in the
+given size (`small`, `medium`, `large` or `watch`), with the props of the Explore page's
+ready-made tank in that style. Add `habitat: garden`, and give it bugs instead of fish, for a
+garden. The home page shows six posts: the featured ones, then the ones named in
+`src/pages/[...locale]/index.astro` (`classics`).
+
+The topics' names live in `src/i18n/<language>.ts` under `blog.categories`; adding a topic means
+adding it there and to `blogCategories` in `src/lib/blog.ts`.
 
 Write for search first: the title is what someone would type, the post answers it in the
 opening paragraphs, and the headings and the closing questions ("Questions people ask", as
@@ -169,46 +173,50 @@ so `styles.json` lists the nine waters. To sync only what has shipped, point it 
 checkout of the release tag (`git clone --shared --branch v5.2 ../companions /tmp/app`).
 
 Hand-kept facts live in `src/data/app.json`: bump `version` and `versionDate` with each release
-and add a release note under `src/content/news/`. Packs listed in `newPacks` there come first on
-the home page and are marked "New pack"; take them off when they no longer are.
+and add a release note under `src/content/news/`. Packs listed in `newPacks` there are marked
+"New pack"; take them off when they no longer are.
 
 Fish and bugs share the same files. A pack's `habitat` is `tank` or `garden`, and that decides
 where it is shown: fish packs on the home page and `/packs/`, bug packs on `/gardens/` as well.
-A new pack needs a style in `packStyle` (`src/lib/tanks.ts`), and a true line about each animal
-in `pack.facts` (`src/i18n/`), which on a pack of bugs is all an animal's card says.
+A new pack needs the water its page opens in (`packStyle` in `src/lib/tanks.ts`), and a true
+line about each animal in `pack.facts` (`src/i18n/`), which on a pack of bugs is all that is
+said about it.
 
-### Liquid glass
+### The design
 
-The top bar, the buttons, the chips and the containers (cards, the question list, a blog
-post's contents box) are liquid glass, drawn by [Liquid Glass for the Web](https://liquidglass.dev)
-(`src/vendor/liquid-glass/`). The pages themselves stay plain HTML: `src/scripts/glass.js`
-slips one of the library's `<lg-panel>` elements behind each of those elements as its body,
-and turns the top bar's links into the library's `<lg-navbar>`. Until an element has a body,
-and wherever it never gets one, it wears the frosted stand-in from `src/styles/glass.css`.
+The look is called open water. A few rules keep it from filling up again:
 
-How much glass a visitor gets is decided once per page load (`MODE` in `glass.js`, also set
-as `data-glass-mode` on `<html>`):
+- A page opens in water or in a garden, which pales to white. The rest is plain text on that
+  white: one idea to a section, hairlines between the things in a list, no boxes, no labels
+  over the headings.
+- The only decoration is alive. Animals keep below the words, and what grows stands at the
+  sides.
+- Every page ends on the shore: the App Store badge, and someone walking past it.
+- Colours, sizes and spacing are the tokens at the top of `src/styles/global.css`. The pieces
+  to build a page from are there too: `.part` (a section), `.two` (a heading on the left, what
+  belongs to it on the right), `.rows` (a list with hairlines), `.links`, `.btn` and `.prose`.
 
-| Mode | Who | What they see |
-| --- | --- | --- |
-| `refract` | Chrome and Edge on a computer | Everything bends light. The top bar refracts the page scrolling under it |
-| `frost` | Safari and Firefox, so every iPhone and iPad | The library's frosted glass: blur, tint and rim, with the same springy press and sliding lens |
-| `none` | Reduce Transparency, Increase Contrast, forced colours, Chrome on a phone, no JavaScript | The stand-ins, solid where transparency is unwanted |
+What a page opens with:
 
-Safari is on `frost` for two reasons. It cannot refract a live page at all, and when it
-refracts a copy of the background instead, each element stalls the page as it appears: about
-60 ms for a button and up to half a second for a card, which took scrolling on the home page
-from 60 frames a second to 14. Measure again before changing that.
+| What | Where |
+|---|---|
+| Which water, and who swims in it | `src/lib/scenes.ts` for the site's own pages and the help topics, `packStyle` in `src/lib/tanks.ts` for a pack, `tank` in a blog post's frontmatter |
+| The colours of each water | `src/lib/water.ts`. The words on it need at least 4.5:1 against it, all the way down |
+| What grows at the sides | `src/lib/beds.ts` |
+| The home page's sea and phone | `Hero.astro`, `Phone.astro` and `src/scripts/hero.js`. The two reefs are pictures (`src/assets/sea/`), and `growing` in `Hero.astro` lists the plants in them, so that the tank on the phone has the same ones in the same places. Change one and the other has to follow |
 
-To make something else glass, add its selector to `TARGETS` in `glass.js` as a `bar`,
-`button` or `panel`, and give it `--lg-tint`, `--glass-rim` and `--lg-shadow-2` in
-`glass.css`, as the others have. The glass refracts the background of `<main>` (the water in
-`glass.css`), so anything that paints its own background behind glass belongs in `ISLANDS`.
+Easy to break:
 
-To update the library, replace `liquid-glass.js` and `components.js` in
-`src/vendor/liquid-glass/` with the new ones from its repository and note the commit in the
-README there. `glass.js` relies on `<lg-panel>` keeping its glass in a `surface` property,
-and on `<lg-navbar>` having `moveTo()`.
+- **Headlines in other languages.** A headline is set only as large as its longest word allows,
+  so that a German or Russian one doesn't run off a phone. Give every `h1` its
+  `style={fitWords(title)}` (`src/lib/fit.ts`), and look at a new page in German and Russian
+  at 320 pixels wide.
+- **The home page without its scrolling.** For visitors who asked for less movement, without
+  JavaScript, and in the very tall window a search engine reads pages in, the sea and the phone
+  simply follow each other. Keep all of its words in the HTML and visible there.
+- **The weight of the pictures.** Give a fish or a prop its size with `drawn()`
+  (`src/lib/pictures.ts`), so that no more is fetched than is shown. `tank.js` fetches the
+  animals of a scene only as it nears the screen.
 
 ### Checking the pages
 
@@ -302,8 +310,8 @@ question on the site, so new ones are counted without being marked up:
 | `button_click` | every other link and button, and a question being opened |
 
 Each carries *Link text* (the button's label), *Link URL* (where it leads; not for email) and
-*Content type* (the part of the page: `top bar`, `hero`, `footer`, a home page section such as
-`fish` or `questions`, or `page`). Page views, and Google's own `click` for links that leave
+*Content type* (the part of the page: `top bar`, `hero`, `footer`, a section by its id, such as
+`fish`, `questions` or `shore`, or `page`). Page views, and Google's own `click` for links that leave
 the site, come from Enhanced measurement. Safari's Smart App Banner is the browser's own, so
 taps on it cannot be counted.
 
@@ -324,6 +332,12 @@ Who is counted:
 
 ## Still to do
 
+- Nothing uses these any more since the redesign of December 2026, and they can be deleted:
+  `BlogCard`, `BlogCover`, `BlogCta`, `SizesDemo` and `StyleRow` in `src/components/` (with
+  `demoFish` in `src/lib/tanks.ts` and `pageTint` in `src/lib/site.ts`), `src/scripts/glass.js`,
+  `src/styles/glass.css`, `src/vendor/`, and in `src/assets/` the folders `app-icons/`, `glass/`,
+  `watch/` and `widget/`, `icon/get_app.svg` and `phone/home-minimal.png`. `redesign/` holds the
+  sketches of the three designs that were considered.
 - Prices are described but not quoted; add them once the words "from $…" are wanted.
 - Versions 5.3 to 5.6 and 5.8 have no release note yet, and most older notes are in English and
   German only. The texts are in App Store Connect and in the app repo's `AppStore/release_notes/`.
@@ -349,5 +363,3 @@ may not be served as a web font under Apple's licence, so elsewhere Plus Jakarta
 used under the SIL Open Font License (`public/fonts/PlusJakartaSans-OFL.txt`).
 The App Store badge is Apple's, used as Apple's guidelines allow, to link to the app. The
 phone bezel and Home Screen pictures are the ones made for the promo film.
-The glass is [Liquid Glass for the Web](https://github.com/gentpan/liquidglass) by gentpan,
-used under the MIT licence (`src/vendor/liquid-glass/LICENSE`).

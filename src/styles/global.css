@@ -39,6 +39,10 @@
   --line: rgb(11 18 32 / 0.12);
   --link: #0873c4;
 
+  /* The headings that have a window's width to themselves. On the narrowest phones they are a
+     little smaller, so that ten characters of Japanese still fit on a line. */
+  --big: clamp(min(2rem, 8.4vw), 4.2vw, 3.875rem);
+
   /* The space at either side of the window. */
   --side: clamp(20px, 5vw, 72px);
   /* Above each section. */
@@ -223,9 +227,8 @@ h3 {
 .part--middle {
   text-align: center;
 }
-/* The headings that have a whole window's width to themselves. */
 .part--middle > h2 {
-  font-size: clamp(2rem, 4.2vw, 3.875rem);
+  font-size: var(--big);
 }
 .part--middle > .lead {
   max-width: 34em;
@@ -516,6 +519,9 @@ html:lang(ja) {
    break only between phrases, which are marked when the page is built (lib/phrases.ts). */
 html:lang(ja) :is(h1, h2, h3, .title, .lead, .meta, summary) {
   word-break: keep-all;
+}
+html:lang(ja) .held {
+  white-space: nowrap;
 }
 html:lang(ko) {
   --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic",

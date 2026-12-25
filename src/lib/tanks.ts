@@ -56,7 +56,7 @@ export const demoFish = {
   ],
 };
 
-/** Two fish that suit each style's water, for the style row. */
+/** Two fish that suit each style's water, for the styles page. */
 export const styleFish: Record<string, { species: string; seed: string }[]> = {
   minimal: [{ species: 'clownfish', seed: 'st-min-1' }, { species: 'regal_tang', seed: 'st-min-2' }],
   deepOcean: [{ species: 'jellyfish', seed: 'st-deep-1' }, { species: 'lion_fish', seed: 'st-deep-2' }],
@@ -69,7 +69,7 @@ export const styleFish: Record<string, { species: string; seed: string }[]> = {
   lavender: [{ species: 'discus', seed: 'st-lav-1' }, { species: 'dartfish', seed: 'st-lav-2' }],
 };
 
-/** A style that flatters each pack, for the pack pages' live tank. */
+/** The water that flatters each pack: its page opens in it (scenes.ts). */
 export const packStyle: Record<string, string> = {
   stock: 'minimal',
   freshwater: 'reed',

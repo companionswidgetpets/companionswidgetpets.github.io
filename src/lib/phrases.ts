@@ -3,7 +3,8 @@
  * anywhere, and a headline's "ウィジェット" ends up half on one line and half on the next. This
  * marks the places between its phrases (<wbr>), and global.css asks for a break only there.
  *
- * Works on a page's HTML: its headings, questions and opening lines, their text only.
+ * Works on a page's HTML: its headings, questions, opening lines and small print, their text
+ * only.
  */
 const words = new Intl.Segmenter('ja', { granularity: 'word' });
 
@@ -26,8 +27,14 @@ export function mark(text: string): string {
   return out;
 }
 
-const PARTS = /(<(h[1-3]|summary)\b[^>]*>|<p class="lead"[^>]*>)([\s\S]*?)(<\/(?:h[1-3]|summary|p)>)/g;
+/** A short link and the comma or full stop after it. Safari would put them on separate lines. */
+const HELD = /<a\b[^>]*>(?:[^<]|<wbr>){1,16}<\/a>[、。！？]/g;
+
+const PARTS = /(<(h[1-3]|summary)\b[^>]*>|<p class="(?:lead|meta)"[^>]*>)([\s\S]*?)(<\/(?:h[1-3]|summary|p)>)/g;
 
 export function phrases(html: string): string {
-  return html.replace(PARTS, (_, open, _tag, inner, close) => open + inner.split(/(<[^>]*>|&[^;\s]+;)/).map((part: string, i: number) => (i % 2 ? part : mark(part))).join('') + close);
+  return html.replace(PARTS, (_, open, _tag, inner, close) => {
+    const marked = inner.split(/(<[^>]*>|&[^;\s]+;)/).map((part: string, i: number) => (i % 2 ? part : mark(part))).join('');
+    return open + marked.replace(HELD, '<span class="held">$&</span><wbr>') + close;
+  });
 }
