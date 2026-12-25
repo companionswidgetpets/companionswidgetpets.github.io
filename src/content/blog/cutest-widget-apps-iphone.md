@@ -2,6 +2,7 @@
 title: "The cutest widget apps for your iPhone (2026)"
 description: "Swimming fish, pixel pets in the Dynamic Island, your friends' photos and tiny games: the cutest widget apps for iPhone, what each one does and what it costs."
 published: 2026-11-09
+updated: 2026-12-25
 category: app-picks
 order: 2
 tank: { style: blossom, size: medium, fish: [axolotl, puffer, seahorse, betta] }
@@ -20,11 +21,13 @@ These are the cutest widget apps for iPhone right now. We make the first one, Co
 
 ## 1. Companions: a tiny aquarium that really swims
 
-Companions puts a fish tank in a Home Screen widget, and the fish swim all day, turning to face the way they go and letting out the odd bubble, with the app closed. All 58 species are drawn by hand: clownfish, seahorses, a smiling axolotl, a frog that floats instead of swimming, a pufferfish, a blue whale, and a few things that have no business in a tank, like a ghost and a little submarine.
+Companions puts a fish tank in a Home Screen widget, and the fish swim all day, turning to face the way they go and letting out the odd bubble, with the app closed. All 68 species are drawn by hand: clownfish, seahorses, a smiling axolotl, a frog that floats instead of swimming, a pufferfish, a blue whale, and a few things that have no business in a tank, like a ghost and a little submarine.
 
 The cute details are everywhere. Name each fish after anyone you like. Some mornings one of them says hello in a thought bubble. Tap the glass and bubbles rise. Choose pink Blossom water or pale Lavender, put a pineapple house on the bed, and switch the app icon to match.
 
-The widget is free in small, medium and large, with eight fish and every style and prop. No ads, no account. More fish come in packs you buy once.
+Swipe up and there is [a garden](/gardens/) as well, with a widget of its own, where butterflies land on the flowers and a caterpillar goes for walks.
+
+The widget is free in every size, with eight fish, three bugs and every style and prop. No ads, no account. More fish come in packs you buy once.
 
 ## 2. Pixel Pals: a pet in the Dynamic Island
 

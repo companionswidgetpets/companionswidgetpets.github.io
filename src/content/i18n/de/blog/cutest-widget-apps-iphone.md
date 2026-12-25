@@ -15,11 +15,13 @@ Das sind gerade die süßesten Widget-Apps fürs iPhone. Die erste, Companions, 
 
 ## 1. Companions: ein Mini-Aquarium, in dem die Fische wirklich schwimmen
 
-Companions steckt ein Aquarium in ein Widget für den Home-Bildschirm, und die Fische schwimmen den ganzen Tag, drehen sich in ihre Schwimmrichtung und lassen ab und zu ein Bläschen aufsteigen, auch wenn die App geschlossen ist. Alle 58 Arten sind von Hand gezeichnet: Clownfische, Seepferdchen, ein lächelnder Axolotl, ein Frosch, der schwebt, statt zu schwimmen, ein Kugelfisch, ein Blauwal und ein paar Dinge, die in einem Aquarium eigentlich nichts verloren haben, etwa ein Geist und ein kleines U-Boot.
+Companions steckt ein Aquarium in ein Widget für den Home-Bildschirm, und die Fische schwimmen den ganzen Tag, drehen sich in ihre Schwimmrichtung und lassen ab und zu ein Bläschen aufsteigen, auch wenn die App geschlossen ist. Alle 68 Arten sind von Hand gezeichnet: Clownfische, Seepferdchen, ein lächelnder Axolotl, ein Frosch, der schwebt, statt zu schwimmen, ein Kugelfisch, ein Blauwal und ein paar Dinge, die in einem Aquarium eigentlich nichts verloren haben, etwa ein Geist und ein kleines U-Boot.
 
 Süße Details gibt es überall. Benenne jeden Fisch nach jemandem, den du magst. An manchen Morgen sagt dir einer von ihnen in einer Denkblase Hallo. Tippe ans Glas, und Bläschen steigen auf. Wähl rosa Wasser („Blüte“) oder blasses Lila („Lavendel“), stell ein Ananashaus auf den Boden und such dir das passende App-Symbol aus.
 
-Das Widget ist kostenlos, in Klein, Mittel und Groß, mit acht Fischen und allen Stilen und Deko-Teilen. Keine Werbung, kein Konto. Weitere Fische gibt es in Paketen, die du einmal kaufst.
+Wisch nach oben, und du findest auch [einen Garten](/de/gardens/) mit eigenem Widget, in dem Schmetterlinge auf den Blumen landen und eine Raupe spazieren geht.
+
+Das Widget ist in jeder Größe kostenlos, mit acht Fischen, drei Insekten und allen Stilen und Deko-Teilen. Keine Werbung, kein Konto. Weitere Fische gibt es in Paketen, die du einmal kaufst.
 
 ## 2. Pixel Pals: ein Haustier in der Dynamic Island
 

@@ -10,9 +10,9 @@ Companions, en tête de liste, est notre app. Les autres sont des apps que nous 
 
 ### Companions : un aquarium où les poissons nagent vraiment
 
-La plupart des widgets sont des images fixes qu’iOS remplace de temps en temps. Le widget Companions est un aquarium où les poissons nagent en continu : ils se retournent, glissent et lâchent de temps en temps une bulle, app fermée et sans vider votre batterie. Vous choisissez les poissons parmi 58 espèces dessinées à la main, vous leur donnez un nom et vous décorez leur aquarium.
+La plupart des widgets sont des images fixes qu’iOS remplace de temps en temps. Le widget Companions est un aquarium où les poissons nagent en continu : ils se retournent, glissent et lâchent de temps en temps une bulle, app fermée et sans vider votre batterie. Vous choisissez les poissons parmi 68 espèces dessinées à la main, vous leur donnez un nom et vous décorez leur aquarium. Balayez vers le haut dans l’app, et il y a aussi [un jardin](/fr/gardens/) avec des papillons, qui a son propre widget.
 
-Il sait aussi se rendre utile : avec l’offre Tous les poissons, un coin de l’aquarium peut afficher l’heure, la date, la météo, votre objectif de pas ou la phase de la Lune, et le widget fait d’une pierre deux coups. Il est gratuit en petit, moyen et grand format, avec huit poissons, et il fonctionne en mode En veille, sur l’Apple Watch, l’iPad et le Mac. [Comment les poissons nagent](/fr/blog/how-the-widget-animates/) vous dévoile l’astuce.
+Il sait aussi se rendre utile : avec l’offre Tous les poissons + insectes, un coin de l’aquarium peut afficher l’heure, la date, la météo, votre objectif de pas, un décompte ou la phase de la Lune, et le widget fait d’une pierre deux coups. Il est gratuit dans toutes les tailles, avec huit poissons, et il fonctionne en mode En veille, sur l’Apple Watch, l’iPad et le Mac. [Comment les poissons nagent](/fr/blog/how-the-widget-animates/) vous dévoile l’astuce.
 
 ### Pixel Pals : un animal qui se promène
 

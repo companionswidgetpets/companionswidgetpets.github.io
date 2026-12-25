@@ -1,18 +1,18 @@
 ---
-title: "Ideas para peceras: 12 acuarios temáticos para tu iPhone"
-description: "Del arrecife de Buscando a Nemo a una pecera de miedo para Halloween: 12 acuarios temáticos para el widget de Companions, con los peces, el agua y los adornos de cada uno."
+title: "Ideas para peceras: 14 acuarios temáticos para tu iPhone"
+description: "Del arrecife de Buscando a Nemo a una pecera de miedo para Halloween: 14 acuarios temáticos para el widget de Companions, con los peces, el agua y los adornos de cada uno."
 ---
-Una pecera luce más con un tema: peces que combinan entre sí, un agua que les siente bien y unos cuantos adornos que cuenten una pequeña historia. Aquí tienes doce acuarios para crear en el widget de Companions, desde un arrecife que todo el mundo reconocerá hasta una pecera llena de cosas que no tienen nada que hacer en el agua.
+Una pecera luce más con un tema: peces que combinan entre sí, un agua que les siente bien y unos cuantos adornos que cuenten una pequeña historia. Aquí tienes catorce acuarios para crear en el widget de Companions, desde un arrecife que todo el mundo reconocerá hasta una pecera llena de cosas que no tienen nada que hacer en el agua.
 
 Para cada uno te damos sus peces (en una pecera caben cinco), su estilo de agua y sus adornos. Dos no cuestan nada.
 
 ## Cómo crear cualquiera de estas peceras
 
 <ol class="steps">
-<li>Abre Companions y desliza hasta el tamaño que quieras: pequeño, mediano o grande. Cada tamaño es una pecera aparte, con sus propios cinco peces.</li>
+<li>Abre Companions y desliza hasta el tamaño que quieras. Cada tamaño es una pecera aparte, con sus propios cinco peces.</li>
 <li>Toca el <strong>+</strong> al final de la bandeja que hay debajo de la pecera para agregar cada pez.</li>
 <li>Toca <strong>⋯</strong> y luego <strong>Editar esta pecera</strong>. Elige el agua en el menú de estilos de arriba y luego toca <strong>Adorno</strong> para agregar cada uno. Arrastra, pellizca para cambiar el tamaño, voltea.</li>
-<li>Toca <strong>Cerrar</strong>. La pecera se guarda sola y tu widget se actualiza.</li>
+<li>Toca el <strong>✓</strong> en la parte superior de la página para guardar la pecera. Tu widget se actualiza a juego.</li>
 </ol>
 
 En [cómo diseñar una pecera](/es/blog/design-a-tank/) tienes todos los detalles de la página Editar pecera.
@@ -89,17 +89,31 @@ Todo lo que salta, se retuerce y acecha entre los nenúfares: la rana y el sapo 
 
 Pececitos tranquilos de cálidos ríos tropicales en un agua lavanda pálido, con el camarón paseando por el fondo entre los guijarros. Pack de agua dulce 2.
 
+## 13. Una poza de marea
+
+**Peces:** Gobio, Cangrejo, Sepia, Ermitaño, Erizo. **Agua:** Junco. **Adornos:** Pilar de roca, Roca marrón, Múrice.
+
+Todos los que esperabas encontrar debajo de una piedra en tus vacaciones de playa. Dos cangrejos corretean por el fondo, el erizo de mar no tiene ninguna prisa y la sepia se desliza por encima de todos. Pack de pozas de marea.
+
+## 14. El mar prehistórico
+
+**Peces:** Megalodón, Plesiosaurio, Mosasaurio, Ictiosaurio, Amonita. **Agua:** Crepúsculo. **Adornos:** Cráneo, Fósil, Pilar de roca.
+
+Cinco animales que nadie ha tenido nunca en casa, en un agua casi negra en el fondo. Dales el widget grande, porque el megalodón y el mosasaurio están dibujados un 50 % más grandes que los peces normales. En sentido estricto, ninguno era un dinosaurio, y en nuestro artículo sobre los [dinosaurios marinos](/es/blog/sea-dinosaurs/) te explicamos por qué. Pack de dinosaurios.
+
 ## Hazla tuya y compártela
 
-Cuando una pecera te quede como quieres, guárdala: **Mis peceras** guarda todos los diseños que quieras de cada tamaño, así que puedes pasar del arrecife a la pecera de miedo en octubre y volver después. La página **Explorar**, en el menú ⋯, tiene dieciocho peceras prediseñadas para empezar.
+Cuando una pecera te quede como quieres, guárdala: **Mis peceras** guarda todos los diseños que quieras de cada tamaño, así que puedes pasar del arrecife a la pecera de miedo en octubre y volver después. **Explorar peceras**, en el menú ⋯, tiene peceras prediseñadas en todos los tamaños para empezar.
 
 Para mostrársela a un amigo, toca **⋯** y luego **Compartir esta pecera**. Companions crea una imagen de la pecera y un código; si tu amigo abre el código, recibe tu agua y tus adornos en su estante, con sus propios peces dentro.
+
+Y si te quedas sin peceras que crear, desliza hacia arriba. Debajo de cada pecera hay [un jardín](/es/gardens/) para plantar, con mariposas dentro.
 
 ## Preguntas frecuentes
 
 ### ¿Cuántos peces caben en una pecera?
 
-Cinco por pecera. Cada tamaño de widget (pequeño, mediano y grande) es una pecera aparte con sus propios cinco, así que puedes tener quince peces entre los tres. Más detalles en [cuántos peces puedes tener](/es/help/how-many-fish/).
+Cinco por pecera, o siete en la extragrande de iOS 27. Cada tamaño de widget es una pecera aparte con sus propios peces, así que puedes tener quince entre la pequeña, la mediana y la grande. Más detalles en [cuántos peces puedes tener](/es/help/how-many-fish/).
 
 ### ¿Cuáles de estas peceras son gratis?
 

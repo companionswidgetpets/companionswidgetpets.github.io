@@ -4,8 +4,8 @@ summary: "No. Nothing in Companions needs feeding, cleaning or attention, and no
 category: fish-and-packs
 order: 4
 featured: true
-updated: 2026-11-09
-related: ["/blog/little-things/"]
+updated: 2026-12-25
+related: ["water-the-garden", "/blog/little-things/"]
 ---
 No. Companions is deliberately the easy kind of pet. Your fish don't get hungry, they don't get sick, the water never needs changing and nothing ever dies. Leave the app for a month and the tank is exactly as you left it.
 
@@ -16,5 +16,6 @@ A few other things happen only because they're nice:
 - **Tap the glass** and a puff of bubbles rises from under your finger.
 - Fish breathe out the odd small bubble as they swim.
 - Some mornings and afternoons, a fish greets you in a little thought bubble as the app opens. Tap it to pop it.
+- Down in the garden, the fork and knife turns into a [watering can](/help/water-the-garden/).
 
 None of it is kept score of, and none of it is ever asked of you.

@@ -1,60 +1,106 @@
 ---
-/** Every pack as a card: its fish, its tagline and whether it comes with the app. */
+/** Packs, each a little crowd over its name and the names of who is in it, and all of it a
+    link to the pack's page. */
 import { Image } from 'astro:assets';
-import { packs, speciesById } from '../lib/site';
-import { fishMeta } from '../lib/pictures';
+import { isNewPack, speciesById, type Pack } from '../lib/site';
+import { drawn, fishMeta } from '../lib/pictures';
 import { useLocale } from '../i18n/index.ts';
 
 interface Props {
-  /** Fewer words per card, for the home page. */
-  compact?: boolean;
+  packs: Pack[];
+  /** The heading level of the names, to fit the page's outline. */
+  level?: 'h2' | 'h3';
 }
-const { compact = false } = Astro.props;
-const { t, l, name, tagline } = useLocale(Astro.url);
+const { packs, level: Heading = 'h2' } = Astro.props;
+const { t, l, name, list } = useLocale(Astro.url);
 ---
 
-<div class="packs grid grid--3">
+<ul class="packs">
   {
     packs.map((pack) => (
-      <a class="card card--link pack" href={l(`/packs/${pack.id}/`)}>
-        <div class="pack__fish" aria-hidden="true">
-          {pack.species.map((id) => (
-            <Image
-              src={fishMeta(id)}
-              alt=""
-              width={160}
-              height={160}
-              densities={[1, 2]}
-              format="webp"
-              loading="lazy"
-              class="fish-pic"
-            />
-          ))}
-        </div>
-        <p class="card__kicker">{pack.comesWithApp ? t.packGrid.comesWithApp : t.packGrid.pack}</p>
-        <h3>{name(pack)}</h3>
-        {!compact && <p>{tagline(pack)}</p>}
-        <p class="pack__names">{pack.species.map((id) => name(speciesById(id))).join(' · ')}</p>
-      </a>
+      <li>
+        <a href={l(`/packs/${pack.id}/`)}>
+          <div class="packs__crowd">
+            {pack.species.map((id) => {
+              const s = speciesById(id).tankScale;
+              return <Image src={fishMeta(id)} alt="" {...drawn(84 * s, 64 * s)} format="webp" loading="lazy" style={`--s:${s}`} />;
+            })}
+          </div>
+          <Heading>{name(pack)}</Heading>
+          <p>{list(pack.species.map((id) => name(speciesById(id))))}</p>
+          {(pack.comesWithApp || isNewPack(pack)) && <p class="packs__note">{pack.comesWithApp ? t.packGrid.comesWithApp : t.packGrid.newPack}</p>}
+        </a>
+      </li>
     ))
   }
-</div>
+</ul>
 
 <style>
-  .pack__fish {
+  .packs {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 6px;
-    margin-bottom: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(48px, 5.4vw, 80px) clamp(24px, 5vw, 80px);
+    text-align: center;
   }
-  .pack__fish img {
-    width: 100%;
-    height: auto;
-    animation: none;
+  .packs a {
+    display: block;
+    max-width: 520px;
+    margin-inline: auto;
+    color: var(--ink-2);
+    font-size: 1.0625rem;
   }
-  .pack__names {
-    margin-top: 10px;
-    font-size: 0.9rem;
-    color: var(--ink-4) !important;
+  .packs a:hover {
+    text-decoration: none;
+  }
+  .packs__crowd {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 124px;
+    container-type: inline-size;
+  }
+  /* Five to a row in whatever room there is. Bigger ones overlap their neighbours a little, as
+     in a real crowd. */
+  .packs__crowd img {
+    --room: min(92px, 19cqw);
+    --drawn: calc(var(--room) * 0.92 * var(--s));
+    flex: none;
+    width: var(--drawn);
+    height: var(--drawn);
+    max-width: none;
+    margin-inline: calc((var(--room) - var(--drawn)) / 2);
+    transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .packs a:is(:hover, :focus-visible) img {
+    transform: translateY(-7px) rotate(-6deg);
+  }
+  .packs a:is(:hover, :focus-visible) img:nth-child(even) {
+    transform: translateY(6px) rotate(5deg);
+  }
+  .packs :is(h2, h3) {
+    margin: 6px 0;
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 750;
+    font-stretch: 150%;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .packs__note {
+    margin-top: 4px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  @media (max-width: 700px) {
+    .packs {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 44px;
+    }
+    .packs__crowd {
+      height: 100px;
+    }
+    .packs :is(h2, h3) {
+      font-stretch: 125%;
+    }
   }
 </style>

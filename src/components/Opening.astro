@@ -1,0 +1,135 @@
+---
+/**
+ * How every page but the home page begins: in the water, or in a garden, with the page's own
+ * animals going about under its first words (lib/scenes.ts). The colours are the page's
+ * water, which Base.astro sets on the body so the top bar is in it too; the animals are
+ * scripts/tank.js. A tap drops a pinch of food, or sends petals flying.
+ *
+ * Put the headline and what goes with it in the default slot.
+ */
+import Bed from './Bed.astro';
+import { bedOf } from '../lib/beds';
+import { bubble, sceneFish, type Animal } from '../lib/scene';
+import type { PageScene } from '../lib/scenes';
+import { speciesById } from '../lib/site';
+import { useLocale } from '../i18n/index.ts';
+
+interface Props extends PageScene {
+  /** A page of plain reading: less sea, and nothing tall in it. */
+  low?: boolean;
+  /** What there is to see, for screen readers, where that is part of the story. */
+  label?: string;
+  id?: string;
+}
+const { habitat = 'tank', style, fish, bed, low = false, label, id = 'opening' } = Astro.props;
+const { name } = useLocale(Astro.url);
+const garden = habitat === 'garden';
+
+const near: Animal[] = fish.map((f, i) => (typeof f === 'string' ? { species: f, only: i > 4 ? 'wide' : undefined } : f));
+// A wide window has room for more than five: some of the same again, in the distance.
+const paddlers = near.filter(({ species }) => !['creeper', 'uprightCreeper', 'crawler'].includes(speciesById(species).swimStyle));
+const far: Animal[] = garden || low ? [] : paddlers.slice(0, 4).map(({ species }, i) => ({ species, far: [0.62, 0.5, 0.56, 0.46][i], only: 'wide' }));
+
+const scene = `${Astro.url.pathname}${id}`;
+const config = {
+  id: scene,
+  habitat,
+  unit: garden ? [1.45, 2] : low ? [1.4, 1.75] : [1.5, 2.1],
+  below: '.opening__words',
+  bed: garden ? 8 : 6,
+  perches: garden ? '.plant' : undefined,
+  fish: await sceneFish(scene, [...far, ...near], name),
+  tap: garden ? 'petals' : 'food',
+  bubble: garden ? undefined : await bubble(),
+  dash: 1.6,
+};
+---
+
+<header class:list={['opening', { 'opening--low': low }]} data-tank={JSON.stringify(config)}>
+  <Bed bed={bed ?? bedOf(style, habitat)} tall={low ? [0.6, 0.7] : [1, 1]} eager />
+  <div class="stage"></div>
+  <div class="opening__words">
+    <slot />
+  </div>
+  {label && <p class="visually-hidden">{label}</p>}
+</header>
+
+<style is:global>
+  .opening {
+    /* The water under the words, which is the animals'. */
+    --play: clamp(210px, 19vw, 280px);
+    position: relative;
+    padding: clamp(104px, 16svh, 160px) var(--side) var(--play);
+    overflow: clip;
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    background: linear-gradient(
+      var(--sky),
+      var(--sky-words) calc(100% - var(--play)),
+      var(--sky-bed) calc(100% - var(--play) * 0.3),
+      #fff
+    );
+  }
+  .opening--low {
+    --play: clamp(140px, 12vw, 176px);
+    --tall: 0.6;
+  }
+  .opening__words {
+    position: relative;
+    z-index: 4;
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+  .opening h1 {
+    max-width: 17em;
+    margin-inline: auto;
+  }
+  .opening .lead {
+    max-width: 36em;
+    margin: 14px auto 0;
+    color: #1d2b38;
+  }
+  .opening .meta {
+    margin-top: 14px;
+    color: #2b3a4a;
+  }
+  .opening .badge-link {
+    margin-top: 24px;
+  }
+  .opening .lead a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  /* The way back up, over the headline. */
+  .opening .up {
+    margin-bottom: 14px;
+    font-size: 1rem;
+  }
+  .opening .up a {
+    color: inherit;
+  }
+  /* The deep waters, with white words. */
+  .deep .opening,
+  .deep .opening :is(.lead, .meta) {
+    color: #fff;
+  }
+  .deep .opening :focus-visible {
+    outline-color: #fff;
+  }
+  @media (max-width: 700px) {
+    .opening {
+      --play: 200px;
+      padding-top: 92px;
+    }
+    .opening--low {
+      --play: 132px;
+      --tall: 0.7;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/tank.js';
+</script>

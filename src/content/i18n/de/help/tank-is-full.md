@@ -9,4 +9,4 @@ So kannst du trotzdem einen Fisch hinzufügen:
 - **Platz schaffen**: Tippe in der Leiste auf einen Fisch und wähle **Entfernen**. Er löst sich im Wasser auf, und sein Platz wird frei.
 - **Ein anderes Aquarium nehmen**: Wisch auf der Hauptseite seitwärts zum mittleren oder großen Aquarium. Jede Widget-Größe hat ihre eigenen fünf Fische, in allen drei zusammen ist also Platz für fünfzehn.
 
-Die Grenze gilt für jedes Aquarium, ob kostenlos oder nicht. Sie sorgt dafür, dass auch ein kleines Widget übersichtlich bleibt.
+Die Grenze gilt für jedes Aquarium, ob kostenlos oder nicht. Sie sorgt dafür, dass auch ein kleines Widget übersichtlich bleibt. In einen Garten passen ebenfalls fünf Insekten, dann meldet die App **Der Garten ist voll**. In die Größe Extragroß unter iOS 27 passen sieben.

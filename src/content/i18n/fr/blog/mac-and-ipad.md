@@ -25,6 +25,6 @@ Sur l’écran d’accueil de l’iPhone, les poissons nagent en continu, car c�
 
 ## Sur l’iPad
 
-Companions est une app iPad native, avec les trois mêmes tailles de widget, pour iPadOS 26 ou version ultérieure. Les aquariums y sont disposés comme sur l’iPhone : un aquarium composé sur l’un a le même aspect sur l’autre. Le widget s’ajoute à l’écran d’accueil de l’iPad de la même façon : maintenez le doigt sur l’écran d’accueil, touchez **Modifier**, puis **Ajouter un widget**.
+Companions est une app iPad native, avec les mêmes aquariums, jardins et widgets, pour iPadOS 26 ou version ultérieure. Les aquariums y sont disposés comme sur l’iPhone : un aquarium composé sur l’un a le même aspect sur l’autre. Le widget s’ajoute à l’écran d’accueil de l’iPad de la même façon : maintenez le doigt sur l’écran d’accueil, touchez **Modifier**, puis **Ajouter un widget**.
 
-Les packs et l’offre Tous les poissons suivent votre compte Apple : tout ce que vous avez acheté sur l’iPhone vous appartient aussi sur l’iPad, et si un pack apparaît verrouillé, touchez **Restaurer l’achat** dans les Réglages de l’app. Les aquariums et les poissons, eux, restent sur chaque appareil : pour transférer la composition d’un aquarium, utilisez **Partager cet aquarium** sur l’un et ouvrez le code sur l’autre.
+Les packs et l’offre Tous les poissons + insectes suivent votre compte Apple : tout ce que vous avez acheté sur l’iPhone vous appartient aussi sur l’iPad, et si un pack apparaît verrouillé, touchez **Restaurer l’achat** dans les Réglages de l’app. Les aquariums et les poissons, eux, restent sur chaque appareil : pour transférer la composition d’un aquarium, utilisez **Partager cet aquarium** sur l’un et ouvrez le code sur l’autre.

@@ -4,35 +4,38 @@ description: "Tout sur « Modifier l’aquarium » et « Mes aquariums » :
 ---
 Dans Companions, un aquarium est une composition : un style d’eau, des décorations posées sur le fond, et parfois une complication dans un coin. Les poissons sont gardés à part, par taille de widget : vous pouvez donc changer complètement l’allure d’un aquarium, et les mêmes poissons continuent d’y nager.
 
+Les jardins se composent exactement de la même façon. Balayez vers le haut depuis votre aquarium : tout ce qui suit fonctionne là aussi, avec des fleurs et des arbres.
+
 ## Ranger vos aquariums : la page « Mes aquariums »
 
-Touchez **⋯** en haut de la page principale et choisissez **Mes aquariums**. La page comporte une étagère d’aquariums pour chaque taille de widget ; balayez pour passer du petit au moyen puis au grand, comme sur la page principale. Sur chaque étagère, un aquarium est **utilisé** : c’est celui qu’affiche le widget de cette taille.
+Touchez **⋯** en haut de la page principale et choisissez **Mes aquariums**. La page comporte une étagère d’aquariums pour chaque taille de widget ; balayez pour passer d’une taille à l’autre, comme sur la page principale. Sur chaque étagère, un aquarium est **utilisé** : c’est celui qu’affiche le widget de cette taille.
 
-- Touchez un aquarium de l’étagère pour le voir en grand, avec vos poissons au repos dedans, puis touchez **Utiliser cet aquarium** pour l’adopter.
-- Touchez le **+** en pointillés pour créer un nouvel aquarium, vide.
+- Touchez un aquarium de l’étagère pour l’utiliser. L’app et le widget l’adoptent aussitôt.
+- Touchez le **+** au bout de l’étagère pour créer un nouvel aquarium, vide.
 - Maintenez le doigt sur un aquarium pour afficher **Modifier**, **Dupliquer** et **Supprimer**. Dupliquer permet d’essayer une variante sans perdre l’original.
-- Le bouton **Modifier** ouvre la page « Modifier l’aquarium » de l’aquarium affiché.
+- **Modifier**, en haut de la page, ouvre la page « Modifier l’aquarium » de l’aquarium utilisé.
 
 ## Des aquariums tout prêts : la page « Découvrir »
 
-**⋯ › Découvrir** présente dix-huit aquariums tout prêts, six par taille, dans les six premiers styles. Touchez **Ajouter** : une copie rejoint votre étagère, prête à être utilisée ou modifiée. L’original reste sur la page « Découvrir », et vous pourrez l’ajouter de nouveau plus tard.
+**⋯ › Découvrir des aquariums** en présente de tout prêts pour chaque taille, où vos propres poissons nagent déjà. Touchez-en un, puis **Enregistrer et utiliser** : une copie rejoint votre étagère et votre widget. L’original reste sur la page « Découvrir », et vous pourrez l’ajouter de nouveau plus tard.
 
 ## La page « Modifier l’aquarium »
 
-Ouvrez-la avec **⋯ › Modifier cet aquarium** pour l’aquarium utilisé, ou depuis « Mes aquariums ». C’est une carte qui glisse par-dessus la page, avec l’aquarium en haut, dessiné à la taille de son widget.
+Ouvrez-la avec **⋯ › Modifier cet aquarium** pour l’aquarium utilisé, ou depuis « Mes aquariums ». L’aquarium est en haut, dessiné comme sur la page principale, avec ses poissons qui nagent.
 
 ### L’eau
 
-Le **menu des styles**, en haut, présente les huit eaux sous forme de pastilles : Minimal, Crépuscule, Étang, Roseau, Fleur, Sombre, Citrouille et Lavande. Touchez-en une, et l’aquarium change aussitôt. La page [Les huit styles d’aquarium](/fr/styles/) les montre chacun en entier.
+Le **menu des styles**, en haut, présente les neuf eaux sous forme de pastilles : Minimal, Crépuscule, Étang, Roseau, Fleur, Sombre, Citrouille, Houx et Lavande. Touchez-en une, et l’aquarium change aussitôt. La page [Les neuf styles d’aquarium](/fr/styles/) les montre chacun en entier.
 
 ### Les décorations
 
-Touchez **Décor** et choisissez parmi les dix-neuf : Corail, Fougères, Éponge, Branches, Plantes, Vallisnérie, Rocher, Galet, Murex, Saint-Jacques, Perle, Conque, Récif, Anémone, Corail cerveau, Éponge tubulaire, Maison ananas, Maison moaï et Maison rocher. La décoration se pose sur le fond, un peu à gauche ; ensuite :
+Touchez **Décor** et choisissez parmi trente-neuf décorations : coraux, fougères, rochers, coquillages et petites maisons pour l’eau, un crâne et un fossile, douze fleurs, arbres et autres objets de jardin, et quatre décorations pour Noël. Toutes sont gratuites, et [décorer l’aquarium](/fr/help/decorate-tank/) en donne la liste complète. Un aquarium en accueille jusqu’à quinze. Une fois la décoration en place :
 
-- **Faites-la glisser** où vous voulez. Les décorations ont les pieds sur la ligne du fond, celle-là même où vivent l’étoile de mer et la crevette.
-- **Redimensionnez-la** à deux doigts, ou en faisant glisser un coin du cadre qui entoure la décoration sélectionnée. Le grand aquarium accepte des décorations plus grandes que le petit.
-- Touchez une décoration pour la sélectionner, puis **Retourner** pour l’inverser, ou **Supprimer le décor** pour l’enlever.
-- Les décorations sont dessinées du fond de l’aquarium vers l’avant, dans l’ordre où vous les avez ajoutées : commencez donc par l’arrière-plan.
+- **Faites-la glisser** où vous voulez : en bas sur le fond, où vivent l’étoile de mer et le crabe, ou plus haut contre la vitre, si c’est une couronne.
+- **Redimensionnez-la** à deux doigts, ou en faisant glisser un coin du cadre qui l’entoure.
+- **Retourner** l’inverse, et **Supprimer le décor** l’enlève.
+- Touchez une décoration, et elle passe devant. **Mettre à l’arrière-plan** la place derrière les autres.
+- **Vider l’aquarium** enlève tout, pour repartir de zéro.
 
 Une même décoration peut figurer plusieurs fois dans un aquarium, et les décorations sont placées en proportion de la vitre : un aquarium disposé sur l’iPhone a donc le même aspect dans le widget et sur un iPad.
 
@@ -42,11 +45,11 @@ Les deux flèches à côté du menu des styles annulent et rétablissent. Chaque
 
 ### Les complications
 
-Sous les boutons d’action, **Complications** ajoute dans un coin l’heure, la date, la météo, vos pas ou la Lune. Elles sont incluses dans l’offre Tous les poissons ; voir [le guide des complications](/fr/blog/complications/).
+À côté de « Décor », **Complication** ajoute dans un coin l’heure, la météo, vos pas, un décompte ou la Lune. Il y en a huit, incluses dans l’offre Tous les poissons + insectes ; voir [le guide des complications](/fr/blog/complications/).
 
 ### Enregistrer
 
-Il n’y a pas de bouton Enregistrer. Touchez **Fermer**, ou balayez la carte vers le bas : l’aquarium est enregistré tel quel, et le widget se met à jour en conséquence.
+Touchez le **✓** en haut de la page pour conserver l’aquarium. Il rejoint son étagère, devient l’aquarium utilisé, et le widget se met à jour. Le **✕** ferme la page sans enregistrer.
 
 ## Partager une composition
 

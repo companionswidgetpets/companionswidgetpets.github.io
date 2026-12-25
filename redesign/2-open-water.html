@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open water</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="art/icon.webp">
+<link rel="stylesheet" href="base.css">
+<style>
+body { --side: clamp(20px, 5vw, 72px); font-size: 19px; }
+h1 { font-size: clamp(36px, 5.2vw, 78px); line-height: 1.08; }
+h2 { font-size: clamp(32px, 4.2vw, 62px); line-height: 1.1; }
+.lead { font-size: clamp(18px, 1.6vw, 23px); text-wrap: balance; }
+
+.nav { position: absolute; inset: 0 0 auto; z-index: 9; display: flex; align-items: center; gap: 28px; height: 72px; padding: 0 var(--side); font-size: 16px; }
+.nav a { color: var(--ink); }
+.nav__home { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 750 17px var(--title); font-stretch: 130%; }
+.nav__home:hover, .nav__get:hover { text-decoration: none; }
+.nav__home img { border-radius: 8px; }
+.nav__links { display: flex; gap: 28px; }
+.nav__get { background: var(--ink); border-radius: 12px; padding: 9px 16px; font-weight: 600; }
+.nav a.nav__get { color: #fff; }
+.nav__menu { display: none; }
+
+/* The sea fills the window; scrolling pulls back until it is the widget on the phone. */
+.dive { height: calc(100lvh + 190svh); }
+.dive__view { position: sticky; top: 0; height: 100lvh; min-height: 560px; overflow: clip; background: #fff; }
+.sea { position: absolute; inset: 0; z-index: 3; overflow: hidden; transform-origin: 0 0; background: linear-gradient(rgb(110 185 250), #fff 96%); cursor: pointer; will-change: transform, clip-path; }
+.sea__scene { position: absolute; inset: 0; }
+.reef { position: absolute; bottom: 0; width: auto; max-width: none; pointer-events: none; }
+.reef--1 { left: 0; height: min(56svh, 40vw); }
+.reef--2 { right: 0; height: min(49svh, 35.2vw); }
+.sea__say { position: absolute; z-index: 4; left: 0; right: 0; top: 15.5svh; text-align: center; padding: 0 var(--side); pointer-events: none; }
+.sea__say h1 span { display: block; }
+.sea__say .lead { margin: 16px auto 24px; }
+.sea__say .badge { pointer-events: auto; }
+.sea__tip { margin-top: 16px; font-size: 16px; color: #26313f; }
+
+.fits { position: absolute; inset: 0; z-index: 2; }
+.fits__say { position: absolute; z-index: 1; left: 0; right: 0; top: clamp(76px, 11svh, 120px); text-align: center; padding: 0 var(--side); }
+.dive__mist { position: absolute; inset: auto 0 0; height: 130px; z-index: 2; background: linear-gradient(rgb(255 255 255 / 0), #fff); }
+.fits__say .lead { color: var(--ink-2); margin-top: 12px; }
+.phone { --pw: min(430px, 82vw, 62svh); position: absolute; left: 50%; top: clamp(236px, 33svh, 320px); width: var(--pw); margin-left: calc(var(--pw) / -2); aspect-ratio: 450 / 920; container-type: inline-size; transform-origin: 0 0; will-change: transform; }
+.phone__screen { position: absolute; left: 5.222%; top: 2.446%; width: 89.333%; height: 95%; overflow: hidden; border-radius: 13.4cqw; background: #000; }
+.phone__screen > img { width: 100%; height: 100%; }
+.phone > img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.slot { position: absolute; left: 6.63%; top: 10.3%; width: 86.73%; }
+.slot p { text-align: center; color: #fff; font-size: 2.72cqw; line-height: 1.2; margin-top: 1.6cqw; }
+.slot--phone, .slot--garden { display: none; }
+.dive.is-still { height: auto; }
+.dive.is-still .dive__view { position: relative; height: auto; overflow: visible; }
+.dive.is-still .sea { position: relative; height: 100svh; }
+.dive.is-still .fits { position: relative; height: 100svh; overflow: hidden; }
+
+.meadow { position: relative; min-height: min(96svh, 860px); padding: clamp(70px, 11svh, 120px) var(--side) 400px; text-align: center; overflow: clip; cursor: pointer; background: linear-gradient(#fff, rgb(207 236 255) 30%, rgb(190 234 184) 74%, rgb(196 236 190) 86%, #fff); }
+.meadow h2, .meadow .lead { position: relative; z-index: 4; }
+.meadow .lead { margin: 14px auto 0; max-width: 34em; color: #2b3a2f; }
+.meadow a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.bed { position: absolute; inset: auto 0 0; height: 420px; overflow: hidden; pointer-events: none; }
+.bed::after { content: ""; position: absolute; inset: auto 0 0; height: 46px; background: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / .6) 50%, #fff); }
+.plant { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--s) * -1px); height: calc(var(--h) * var(--k, 1) * 1px); width: auto; max-width: none; translate: -50% 0; }
+.meadow .stage { z-index: 3; }
+
+.all { padding: clamp(80px, 11vw, 150px) var(--side) 0; text-align: center; }
+.all .lead { max-width: 33em; margin: 14px auto 0; color: var(--ink-2); }
+.shoal { --per: 11; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 1.8vw, 26px) 0; max-width: 1240px; margin: clamp(40px, 5vw, 64px) auto 0; }
+.shoal a { position: relative; display: grid; place-items: center; width: calc(100% / var(--per)); height: 104px; -webkit-tap-highlight-color: transparent; }
+.shoal a:hover { text-decoration: none; }
+.shoal img { width: calc(66px * var(--s)); height: calc(66px * var(--s)); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+.shoal span { position: absolute; bottom: -6px; font-size: 14px; color: var(--ink); white-space: nowrap; opacity: 0; translate: 0 -4px; transition: opacity .15s, translate .15s; }
+.shoal a:hover img, .shoal a:focus-visible img { transform: translateY(-9px) rotate(-8deg) scale(1.12); }
+.shoal a:hover span, .shoal a:focus-visible span { opacity: 1; translate: 0 0; }
+.shoal--bugs { --per: 9; margin-top: 44px; max-width: 1015px; }
+.packlist { max-width: 42em; margin: 40px auto 0; color: var(--ink-2); text-wrap: balance; }
+
+.part { padding: clamp(80px, 11vw, 150px) var(--side) 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(48px, 7vw, 110px); max-width: 1240px; margin-inline: auto; }
+.two h2 { font-size: clamp(28px, 2.8vw, 42px); }
+.words p { font-size: clamp(20px, 1.6vw, 23px); line-height: 1.5; text-wrap: pretty; }
+.words p + p { margin-top: .7em; }
+.lists h2 { margin-bottom: 16px; }
+.lists li, .lists details { border-top: 1px solid var(--line); }
+.lists li a, .lists summary { display: block; padding: 15px 0; color: var(--ink); }
+.lists summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.lists summary::-webkit-details-marker { display: none; }
+.lists summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 7px 5px 0 0; border: solid var(--ink-2); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .2s; }
+.lists details[open] summary::after { rotate: 225deg; translate: 0 5px; }
+.lists details p { padding: 0 28px 18px 0; color: var(--ink-2); font-size: 18px; }
+.lists .more { display: inline-block; margin-top: 18px; }
+
+.shore { position: relative; margin-top: clamp(80px, 11vw, 150px); padding: clamp(60px, 8vw, 110px) var(--side) 150px; text-align: center; background: linear-gradient(#fff, rgb(178 219 252)); }
+.shore .badge { margin-top: 26px; }
+.shore .stage { z-index: 2; }
+.foot { padding: 36px var(--side) 40px; display: grid; gap: 18px; font-size: 16px; color: var(--ink-2); }
+.foot a { color: var(--ink-2); }
+.foot__made { display: flex; align-items: center; color: var(--ink); }
+.foot__made img { border-radius: 50%; } .foot__made img + img { margin-left: -10px; box-shadow: 0 0 0 2px #fff; } .foot__made span { margin-left: 12px; }
+.foot__links, .foot__lang { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot__legal { font-size: 13px; }
+
+@media (max-width: 1100px) { .shoal { --per: 8; } .plant { --k: .84; } .plant[data-i="1"], .plant[data-i="3"], .plant[data-i="7"], .plant[data-i="11"], .plant[data-i="14"], .plant[data-i="16"], .plant[data-i="18"], .plant[data-i="21"], .plant[data-i="23"] { display: none; } }
+@media (max-width: 700px) {
+  body { font-size: 18px; }
+  h1 { font-stretch: 125%; font-size: clamp(34px, 10.2vw, 46px); }
+  h2 { font-stretch: 125%; }
+  .nav { height: 58px; gap: 12px; }
+  .nav__links { display: none; }
+  .nav__get { padding: 7px 13px; font-size: 15px; }
+  .nav__menu { display: block; position: relative; }
+  .nav__menu summary { display: grid; gap: 6px; padding: 14px 4px; list-style: none; cursor: pointer; } .nav__menu summary::-webkit-details-marker { display: none; }
+  .nav__menu i { width: 22px; height: 2px; border-radius: 2px; background: var(--ink); }
+  .nav__menu nav { position: absolute; right: -4px; top: 46px; z-index: 20; width: 190px; padding: 8px 0; background: #fff; border-radius: 18px; box-shadow: 0 10px 40px rgb(11 18 32 / .2); }
+  .nav__menu nav a { display: block; padding: 11px 20px; font-size: 18px; }
+  .sea__say { top: 11svh; }
+  .reef--1 { height: 58vw; left: -17vw; } .reef--2 { height: 50vw; right: -21vw; }
+  .slot { width: 40.88%; } .slot--wide { display: none; } .slot--phone, .slot--garden { display: block; } .slot--garden { left: 52.48%; }
+  .phone { --pw: min(76vw, 50svh); }
+  .plant--0 { --k: .62; } .plant--1 { --k: .74; }
+  .plant[data-i="1"], .plant[data-i="5"], .plant[data-i="7"], .plant[data-i="10"], .plant[data-i="12"], .plant[data-i="14"], .plant[data-i="16"], .plant[data-i="18"], .plant[data-i="20"], .plant[data-i="22"], .plant[data-i="6"], .plant[data-i="23"] { display: none; }
+  .meadow { min-height: 640px; padding-bottom: 300px; }
+  .shoal, .shoal--bugs { --per: 5; gap: 10px 0; } .shoal a { height: 72px; } .shoal img { width: calc(46px * var(--s)); height: calc(46px * var(--s)); }
+  .two { grid-template-columns: 1fr; gap: 14px 0; } .lists { gap: 56px 0; }
+}
+</style>
+</head>
+<body id="top">
+<header class="nav">
+  <a class="nav__home" href="#top"><img src="art/icon.webp" width="32" height="32" alt="">Companions</a>
+  <nav class="nav__links" aria-label="Site"><a href="/packs/">Fish</a><a href="/gardens/">Gardens</a><a href="/blog/">Blog</a><a href="/help/">Help</a></nav>
+  <a class="nav__get" href="https://apps.apple.com/app/companions-widget-pets/id6811950512" target="_blank" rel="noopener">Get the app</a>
+  <details class="nav__menu"><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Menu"><a href="/packs/">Fish</a><a href="/gardens/">Gardens</a><a href="/blog/">Blog</a><a href="/help/">Help</a></nav></details>
+</header>
+<main>
+<section class="dive">
+  <div class="dive__view">
+    <div class="sea">
+      <div class="sea__scene" id="far"></div>
+      <img class="reef reef--1" src="art/reef-1.webp" width="467" height="546" alt=""><img class="reef reef--2" src="art/reef-2.webp" width="574" height="480" alt="">
+      <div class="sea__scene" id="near"></div>
+      <div class="sea__say">
+        <h1><span>A tiny aquarium</span> <span>on your Home&nbsp;Screen.</span></h1>
+        <p class="lead">Companions is a free aquarium widget for iPhone. Your fish swim there all day.</p>
+        <a class="badge " href="https://apps.apple.com/app/companions-widget-pets/id6811950512" target="_blank" rel="noopener" aria-label="Download Companions on the App Store"><img src="art/badge.webp" width="184" height="52" alt="Download on the App Store"></a>
+        <p class="sea__tip">Tap the water to feed them.</p>
+      </div>
+    </div>
+    <div class="fits">
+      <div class="fits__say"><h2>All of it fits in a widget.</h2><p class="lead">Small, medium or large, on your iPhone, iPad and Mac, and on Apple Watch too.</p></div>
+      <div class="phone"><div class="phone__screen"><img src="art/home-two.webp" alt="An iPhone Home Screen with the Companions aquarium widget">
+        <div class="slot slot--wide"><div class="tank tank--medium" id="in-widget"></div><p>Companions</p></div>
+        <div class="slot slot--phone"><div class="tank tank--small" id="in-widget-small"></div><p>Companions</p></div>
+        <div class="slot slot--garden"><div class="tank tank--small" id="in-widget-garden"></div><p>Companions</p></div>
+      </div><img src="art/bezel.webp" alt=""></div>
+      <div class="dive__mist"></div>
+    </div>
+  </div>
+</section>
+
+<section class="meadow" id="meadow">
+  <h2>Swipe up and there’s a garden.</h2>
+  <p class="lead words-end">It has a <a href="/gardens/">widget of its own</a>, where butterflies, moths, a bee and one slow caterpillar go from flower to flower.</p>
+  <div class="bed" aria-hidden="true"><img class="plant plant--0" data-i="0" src="art/props/tree.webp" alt="" loading="lazy" style="--x:6;--h:300;--s:26"><img class="plant plant--0" data-i="1" src="art/props/evergreen.webp" alt="" loading="lazy" style="--x:17.5;--h:250;--s:22"><img class="plant plant--0" data-i="2" src="art/props/tree.webp" alt="" loading="lazy" style="--x:95;--h:280;--s:24"><img class="plant plant--0" data-i="3" src="art/props/evergreen.webp" alt="" loading="lazy" style="--x:84;--h:226;--s:20"><img class="plant plant--0" data-i="4" src="art/props/bush.webp" alt="" loading="lazy" style="--x:27;--h:130;--s:22"><img class="plant plant--0" data-i="5" src="art/props/bush.webp" alt="" loading="lazy" style="--x:73;--h:126;--s:22"><img class="plant plant--0" data-i="6" src="art/props/fence.webp" alt="" loading="lazy" style="--x:33.5;--h:116;--s:12"><img class="plant plant--0" data-i="7" src="art/props/fence.webp" alt="" loading="lazy" style="--x:40.5;--h:116;--s:12"><img class="plant plant--0" data-i="8" src="art/props/post_box.webp" alt="" loading="lazy" style="--x:66.5;--h:132;--s:12"><img class="plant plant--1" data-i="9" src="art/props/sunflower.webp" alt="" loading="lazy" style="--x:12;--h:168;--s:14"><img class="plant plant--1" data-i="10" src="art/props/lavender.webp" alt="" loading="lazy" style="--x:2.5;--h:150;--s:14"><img class="plant plant--1" data-i="11" src="art/props/tulip.webp" alt="" loading="lazy" style="--x:22;--h:122;--s:12"><img class="plant plant--1" data-i="12" src="art/props/rose.webp" alt="" loading="lazy" style="--x:30;--h:116;--s:12"><img class="plant plant--1" data-i="13" src="art/props/lavender.webp" alt="" loading="lazy" style="--x:36.5;--h:138;--s:14"><img class="plant plant--1" data-i="14" src="art/props/tulip.webp" alt="" loading="lazy" style="--x:45;--h:104;--s:12"><img class="plant plant--1" data-i="15" src="art/props/sunflower.webp" alt="" loading="lazy" style="--x:51;--h:138;--s:14"><img class="plant plant--1" data-i="16" src="art/props/rose.webp" alt="" loading="lazy" style="--x:56.5;--h:104;--s:12"><img class="plant plant--1" data-i="17" src="art/props/lavender.webp" alt="" loading="lazy" style="--x:61.5;--h:130;--s:14"><img class="plant plant--1" data-i="18" src="art/props/tulip.webp" alt="" loading="lazy" style="--x:71;--h:114;--s:12"><img class="plant plant--1" data-i="19" src="art/props/sunflower.webp" alt="" loading="lazy" style="--x:77.5;--h:162;--s:14"><img class="plant plant--1" data-i="20" src="art/props/rose.webp" alt="" loading="lazy" style="--x:82.5;--h:120;--s:12"><img class="plant plant--1" data-i="21" src="art/props/lavender.webp" alt="" loading="lazy" style="--x:89;--h:152;--s:14"><img class="plant plant--1" data-i="22" src="art/props/tulip.webp" alt="" loading="lazy" style="--x:98;--h:128;--s:12"><img class="plant plant--1" data-i="23" src="art/props/water_can.webp" alt="" loading="lazy" style="--x:47.8;--h:84;--s:8"></div>
+</section>
+
+<section class="all">
+  <h2>Pick your fish.</h2>
+  <p class="lead">There are 68 of them, from a goldfish to a megalodon. Eight are free, and the others come in packs of five that you buy once and keep.</p>
+  <div class="shoal"><a href="/packs/stock/" style="--s:0.9"><img src="art/fish/tang.webp" width="66" height="66" alt="" loading="lazy"><span>Tang</span></a><a href="/packs/stock/" style="--s:0.9"><img src="art/fish/sardine.webp" width="66" height="66" alt="" loading="lazy"><span>Sardine</span></a><a href="/packs/stock/" style="--s:0.9"><img src="art/fish/puffer.webp" width="66" height="66" alt="" loading="lazy"><span>Puffer</span></a><a href="/packs/freshwater/" style="--s:1"><img src="art/fish/neon.webp" width="66" height="66" alt="" loading="lazy"><span>Neon</span></a><a href="/packs/freshwater/" style="--s:1"><img src="art/fish/guppy.webp" width="66" height="66" alt="" loading="lazy"><span>Guppy</span></a><a href="/packs/freshwater/" style="--s:1"><img src="art/fish/goldfish.webp" width="66" height="66" alt="" loading="lazy"><span>Goldfish</span></a><a href="/packs/freshwater/" style="--s:1"><img src="art/fish/angel_fish.webp" width="66" height="66" alt="" loading="lazy"><span>Angelfish</span></a><a href="/packs/freshwater/" style="--s:1"><img src="art/fish/betta.webp" width="66" height="66" alt="" loading="lazy"><span>Betta</span></a><a href="/packs/reef/" style="--s:1"><img src="art/fish/clownfish.webp" width="66" height="66" alt="" loading="lazy"><span>Clownfish</span></a><a href="/packs/reef/" style="--s:0.9"><img src="art/fish/moorish_idol.webp" width="66" height="66" alt="" loading="lazy"><span>Idol</span></a><a href="/packs/reef/" style="--s:1"><img src="art/fish/regal_tang.webp" width="66" height="66" alt="" loading="lazy"><span>Regal tang</span></a><a href="/packs/reef/" style="--s:1"><img src="art/fish/parrot_fish.webp" width="66" height="66" alt="" loading="lazy"><span>Parrotfish</span></a><a href="/packs/reef/" style="--s:1"><img src="art/fish/lion_fish.webp" width="66" height="66" alt="" loading="lazy"><span>Lionfish</span></a><a href="/packs/pond/" style="--s:1"><img src="art/fish/spotted_koi.webp" width="66" height="66" alt="" loading="lazy"><span>Koi</span></a><a href="/packs/pond/" style="--s:1"><img src="art/fish/gold_koi.webp" width="66" height="66" alt="" loading="lazy"><span>Gold koi</span></a><a href="/packs/pond/" style="--s:1"><img src="art/fish/catfish.webp" width="66" height="66" alt="" loading="lazy"><span>Catfish</span></a><a href="/packs/pond/" style="--s:1"><img src="art/fish/trout.webp" width="66" height="66" alt="" loading="lazy"><span>Trout</span></a><a href="/packs/pond/" style="--s:1"><img src="art/fish/terrapin.webp" width="66" height="66" alt="" loading="lazy"><span>Terrapin</span></a><a href="/packs/seaCreatures/" style="--s:1"><img src="art/fish/sea_turtle.webp" width="66" height="66" alt="" loading="lazy"><span>Sea turtle</span></a><a href="/packs/seaCreatures/" style="--s:1"><img src="art/fish/seahorse.webp" width="66" height="66" alt="" loading="lazy"><span>Seahorse</span></a><a href="/packs/seaCreatures/" style="--s:1"><img src="art/fish/squid.webp" width="66" height="66" alt="" loading="lazy"><span>Squid</span></a><a href="/packs/seaCreatures/" style="--s:1"><img src="art/fish/jellyfish.webp" width="66" height="66" alt="" loading="lazy"><span>Jellyfish</span></a><a href="/packs/seaCreatures/" style="--s:1"><img src="art/fish/octopus.webp" width="66" height="66" alt="" loading="lazy"><span>Octopus</span></a><a href="/packs/pondCreatures/" style="--s:1"><img src="art/fish/minnow.webp" width="66" height="66" alt="" loading="lazy"><span>Minnow</span></a><a href="/packs/pondCreatures/" style="--s:1"><img src="art/fish/axolotl.webp" width="66" height="66" alt="" loading="lazy"><span>Axolotl</span></a><a href="/packs/pondCreatures/" style="--s:1"><img src="art/fish/frog.webp" width="66" height="66" alt="" loading="lazy"><span>Frog</span></a><a href="/packs/pondCreatures/" style="--s:1"><img src="art/fish/toad.webp" width="66" height="66" alt="" loading="lazy"><span>Toad</span></a><a href="/packs/pondCreatures/" style="--s:1"><img src="art/fish/tadpole.webp" width="66" height="66" alt="" loading="lazy"><span>Tadpole</span></a><a href="/packs/shark/" style="--s:1.25"><img src="art/fish/great_white.webp" width="66" height="66" alt="" loading="lazy"><span>Great white</span></a><a href="/packs/shark/" style="--s:1.1"><img src="art/fish/manta.webp" width="66" height="66" alt="" loading="lazy"><span>Manta</span></a><a href="/packs/shark/" style="--s:1.15"><img src="art/fish/hammerhead.webp" width="66" height="66" alt="" loading="lazy"><span>Hammer</span></a><a href="/packs/shark/" style="--s:1.25"><img src="art/fish/whale_shark.webp" width="66" height="66" alt="" loading="lazy"><span>Whale shark</span></a><a href="/packs/shark/" style="--s:1.15"><img src="art/fish/thresher.webp" width="66" height="66" alt="" loading="lazy"><span>Thresher</span></a><a href="/packs/whale/" style="--s:1.1"><img src="art/fish/dolphin.webp" width="66" height="66" alt="" loading="lazy"><span>Dolphin</span></a><a href="/packs/whale/" style="--s:1.25"><img src="art/fish/orca.webp" width="66" height="66" alt="" loading="lazy"><span>Orca</span></a><a href="/packs/whale/" style="--s:1.5"><img src="art/fish/blue_whale.webp" width="66" height="66" alt="" loading="lazy"><span>Blue whale</span></a><a href="/packs/whale/" style="--s:1.5"><img src="art/fish/sperm_whale.webp" width="66" height="66" alt="" loading="lazy"><span>Sperm whale</span></a><a href="/packs/whale/" style="--s:1.5"><img src="art/fish/humpback_whale.webp" width="66" height="66" alt="" loading="lazy"><span>Humpback</span></a><a href="/packs/reef2/" style="--s:1"><img src="art/fish/angelfish.webp" width="66" height="66" alt="" loading="lazy"><span>Emperor</span></a><a href="/packs/reef2/" style="--s:1"><img src="art/fish/yellow_butterfly.webp" width="66" height="66" alt="" loading="lazy"><span>Butterfly</span></a><a href="/packs/reef2/" style="--s:1"><img src="art/fish/triggerfish.webp" width="66" height="66" alt="" loading="lazy"><span>Triggerfish</span></a><a href="/packs/reef2/" style="--s:1"><img src="art/fish/dartfish.webp" width="66" height="66" alt="" loading="lazy"><span>Dartfish</span></a><a href="/packs/reef2/" style="--s:1"><img src="art/fish/starfish.webp" width="66" height="66" alt="" loading="lazy"><span>Starfish</span></a><a href="/packs/freshwater2/" style="--s:1.1"><img src="art/fish/discus.webp" width="66" height="66" alt="" loading="lazy"><span>Discus</span></a><a href="/packs/freshwater2/" style="--s:1"><img src="art/fish/zebra_danio.webp" width="66" height="66" alt="" loading="lazy"><span>Zebrafish</span></a><a href="/packs/freshwater2/" style="--s:1"><img src="art/fish/rummynose.webp" width="66" height="66" alt="" loading="lazy"><span>Rummynose</span></a><a href="/packs/freshwater2/" style="--s:1"><img src="art/fish/pearl_gourami.webp" width="66" height="66" alt="" loading="lazy"><span>Gourami</span></a><a href="/packs/freshwater2/" style="--s:1"><img src="art/fish/ghost_shrimp.webp" width="66" height="66" alt="" loading="lazy"><span>Shrimp</span></a><a href="/packs/openOcean/" style="--s:1.1"><img src="art/fish/tuna.webp" width="66" height="66" alt="" loading="lazy"><span>Tuna</span></a><a href="/packs/openOcean/" style="--s:1.1"><img src="art/fish/barracuda.webp" width="66" height="66" alt="" loading="lazy"><span>Barracuda</span></a><a href="/packs/openOcean/" style="--s:1.1"><img src="art/fish/mahi_mahi.webp" width="66" height="66" alt="" loading="lazy"><span>Mahi-mahi</span></a><a href="/packs/openOcean/" style="--s:1.1"><img src="art/fish/swordfish.webp" width="66" height="66" alt="" loading="lazy"><span>Swordfish</span></a><a href="/packs/openOcean/" style="--s:1"><img src="art/fish/snapper.webp" width="66" height="66" alt="" loading="lazy"><span>Snapper</span></a><a href="/packs/special/" style="--s:1"><img src="art/fish/ghost.webp" width="66" height="66" alt="" loading="lazy"><span>Ghost</span></a><a href="/packs/special/" style="--s:1"><img src="art/fish/skeleton.webp" width="66" height="66" alt="" loading="lazy"><span>Skeleton</span></a><a href="/packs/special/" style="--s:1"><img src="art/fish/robot.webp" width="66" height="66" alt="" loading="lazy"><span>Robot</span></a><a href="/packs/special/" style="--s:1"><img src="art/fish/balloon.webp" width="66" height="66" alt="" loading="lazy"><span>Balloon</span></a><a href="/packs/special/" style="--s:1"><img src="art/fish/submarine.webp" width="66" height="66" alt="" loading="lazy"><span>Submarine</span></a><a href="/packs/tidePool/" style="--s:1"><img src="art/fish/rock_goby.webp" width="66" height="66" alt="" loading="lazy"><span>Rock goby</span></a><a href="/packs/tidePool/" style="--s:1"><img src="art/fish/crab.webp" width="66" height="66" alt="" loading="lazy"><span>Crab</span></a><a href="/packs/tidePool/" style="--s:1"><img src="art/fish/cuttlefish.webp" width="66" height="66" alt="" loading="lazy"><span>Cuttlefish</span></a><a href="/packs/tidePool/" style="--s:1"><img src="art/fish/hermit_crab.webp" width="66" height="66" alt="" loading="lazy"><span>Hermit crab</span></a><a href="/packs/tidePool/" style="--s:1"><img src="art/fish/sea_urchin.webp" width="66" height="66" alt="" loading="lazy"><span>Sea urchin</span></a><a href="/packs/dinosaur/" style="--s:1.25"><img src="art/fish/plesiosaur.webp" width="66" height="66" alt="" loading="lazy"><span>Plesiosaur</span></a><a href="/packs/dinosaur/" style="--s:1.5"><img src="art/fish/mosasaur.webp" width="66" height="66" alt="" loading="lazy"><span>Mosasaur</span></a><a href="/packs/dinosaur/" style="--s:1.1"><img src="art/fish/ichthyosaurus.webp" width="66" height="66" alt="" loading="lazy"><span>Ichthyosaur</span></a><a href="/packs/dinosaur/" style="--s:1.5"><img src="art/fish/megalodon.webp" width="66" height="66" alt="" loading="lazy"><span>Megalodon</span></a><a href="/packs/dinosaur/" style="--s:1"><img src="art/fish/ammonite.webp" width="66" height="66" alt="" loading="lazy"><span>Ammonite</span></a></div>
+  <p class="packlist">The packs: <a href="/packs/stock/">Stock Fish</a>, <a href="/packs/freshwater/">Freshwater</a>, <a href="/packs/reef/">Reef</a>, <a href="/packs/pond/">Pond</a>, <a href="/packs/seaCreatures/">Sea Creatures</a>, <a href="/packs/pondCreatures/">Pond Creatures</a>, <a href="/packs/shark/">Shark</a>, <a href="/packs/whale/">Whale</a>, <a href="/packs/reef2/">Reef II</a>, <a href="/packs/freshwater2/">Freshwater II</a>, <a href="/packs/openOcean/">Open Ocean</a>, <a href="/packs/special/">Special</a>, <a href="/packs/tidePool/">Tide Pool</a> and <a href="/packs/dinosaur/">Dinosaur</a>.</p>
+  <div class="shoal shoal--bugs"><a href="/packs/stockBugs/" style="--s:0.9"><img src="art/fish/blue_morpho.webp" width="66" height="66" alt="" loading="lazy"><span>Blue morpho</span></a><a href="/packs/stockBugs/" style="--s:0.9"><img src="art/fish/honey_bee.webp" width="66" height="66" alt="" loading="lazy"><span>Honey bee</span></a><a href="/packs/stockBugs/" style="--s:0.9"><img src="art/fish/caterpillar.webp" width="66" height="66" alt="" loading="lazy"><span>Caterpillar</span></a><a href="/packs/butterfly/" style="--s:0.9"><img src="art/fish/monarch.webp" width="66" height="66" alt="" loading="lazy"><span>Monarch</span></a><a href="/packs/butterfly/" style="--s:1"><img src="art/fish/cabbage_white.webp" width="66" height="66" alt="" loading="lazy"><span>Cabbage white</span></a><a href="/packs/butterfly/" style="--s:0.9"><img src="art/fish/tiger_swallowtail.webp" width="66" height="66" alt="" loading="lazy"><span>Tiger swallowtail</span></a><a href="/packs/butterfly/" style="--s:1"><img src="art/fish/pink_glasswing.webp" width="66" height="66" alt="" loading="lazy"><span>Pink glasswing</span></a><a href="/packs/butterfly/" style="--s:0.9"><img src="art/fish/red_admiral.webp" width="66" height="66" alt="" loading="lazy"><span>Red admiral</span></a><a href="/packs/moth/" style="--s:1"><img src="art/fish/rosy_maple_moth.webp" width="66" height="66" alt="" loading="lazy"><span>Rosy maple moth</span></a><a href="/packs/moth/" style="--s:1"><img src="art/fish/atlas_moth.webp" width="66" height="66" alt="" loading="lazy"><span>Atlas moth</span></a><a href="/packs/moth/" style="--s:1"><img src="art/fish/white_moth.webp" width="66" height="66" alt="" loading="lazy"><span>White moth</span></a><a href="/packs/moth/" style="--s:1"><img src="art/fish/luna_moth.webp" width="66" height="66" alt="" loading="lazy"><span>Luna moth</span></a><a href="/packs/moth/" style="--s:1"><img src="art/fish/tiger_moth.webp" width="66" height="66" alt="" loading="lazy"><span>Tiger moth</span></a><a href="/packs/butterfly2/" style="--s:0.9"><img src="art/fish/blue_swallowtail.webp" width="66" height="66" alt="" loading="lazy"><span>Blue swallowtail</span></a><a href="/packs/butterfly2/" style="--s:0.9"><img src="art/fish/buckeye.webp" width="66" height="66" alt="" loading="lazy"><span>Buckeye</span></a><a href="/packs/butterfly2/" style="--s:0.9"><img src="art/fish/peacock.webp" width="66" height="66" alt="" loading="lazy"><span>Peacock</span></a><a href="/packs/butterfly2/" style="--s:0.9"><img src="art/fish/sulphur.webp" width="66" height="66" alt="" loading="lazy"><span>Sulphur</span></a><a href="/packs/butterfly2/" style="--s:1"><img src="art/fish/zebra_longwing.webp" width="66" height="66" alt="" loading="lazy"><span>Zebra longwing</span></a></div>
+  <p class="packlist">And 18 bugs for the garden: <a href="/packs/stockBugs/">Stock Bugs</a>, <a href="/packs/butterfly/">Butterfly</a>, <a href="/packs/moth/">Moth</a> and <a href="/packs/butterfly2/">Butterfly II</a>.</p>
+</section>
+
+<section class="part two words">
+  <h2>Easy to look after.</h2>
+  <div><p>Nothing needs feeding or cleaning, and nothing ever dies. If you forget about your fish for a month they’ll be exactly as happy as you left them.</p>
+  <p>The app has no ads and no account to make. Every water, every plant and every widget size comes with it, <a href="/help/packs-and-pricing/">free</a>.</p></div>
+</section>
+
+<section class="part two lists">
+  <div><h2>Questions</h2><details name="q"><summary>How do I add the Companions widget to my Home Screen?</summary><p>Touch and hold an empty spot on your Home Screen, tap Edit, then Add Widget, search for Companions, choose the small, medium or large tank and tap Add Widget. <a href="/help/add-widget-home-screen/">Read more</a></p></details><details name="q"><summary>Do the fish actually move in the widget?</summary><p>Yes. The fish swim continuously in the Home Screen widget, smoothly, without the app running, because their paths are built from the same kind of motion iOS uses to sweep a clock widget's hands. <a href="/help/do-fish-move-in-widget/">Read more</a></p></details><details name="q"><summary>Does Companions drain my battery?</summary><p>No. The widget runs no code of its own: iOS draws the fish from a description the app hands it, the same way it sweeps a clock widget's hands. Nothing runs in the background. <a href="/help/battery/">Read more</a></p></details><details name="q"><summary>Do I have to feed the fish?</summary><p>No. Nothing in Companions needs feeding, cleaning or attention, and no fish ever dies. Feeding is a little game you can play when you feel like it: tap the fork and knife, pinch some food into the water and watch them chase it. <a href="/help/feeding/">Read more</a></p></details><details name="q"><summary>Which fish are free?</summary><p>Eight: every tank can have the Tang, Sardine and Puffer, and the Freshwater Pack (Neon, Guppy, Goldfish, Angelfish and Betta) comes with the app. The other packs are one-time purchases. <a href="/help/first-fish-and-free-fish/">Read more</a></p></details><details name="q"><summary>How do I put a butterfly garden on my Home Screen?</summary><p>Open Companions and swipe up on your tank to meet your garden. Then touch and hold your Home Screen, tap Edit and Add Widget, search for Companions and swipe along to Garden. It is free, in every size. <a href="/help/garden-widget/">Read more</a></p></details><a class="more" href="/help/">All questions</a></div>
+  <div><h2>From the blog</h2><ul><li><a href="/blog/best-aquarium-widget-apps-iphone/">The best aquarium widget apps for iPhone in 2026</a></li><li><a href="/blog/aquarium-tank-ideas/">Fish tank ideas: 14 themed aquariums for your Home Screen</a></li><li><a href="2-article.html">The best garden, flower and butterfly widgets for iPhone</a></li><li><a href="/blog/cute-fish-names/">Cute fish names: 150 ideas for every kind of fish</a></li><li><a href="/blog/iphone-widget-sizes/">iPhone widget sizes: small, medium, large and extra large</a></li><li><a href="/blog/christmas-iphone-home-screen-ideas/">Christmas iPhone Home Screen ideas: 9 festive setups</a></li></ul><a class="more" href="/blog/">All posts</a></div>
+</section>
+
+<section class="shore" id="shore">
+  <h2>Take a few home.</h2>
+  <a class="badge " href="https://apps.apple.com/app/companions-widget-pets/id6811950512" target="_blank" rel="noopener" aria-label="Download Companions on the App Store"><img src="art/badge.webp" width="184" height="52" alt="Download on the App Store"></a>
+</section>
+</main>
+<footer class="foot">
+  <p class="foot__made"><img src="art/tiaan.webp" width="44" height="44" alt=""><img src="art/shea.webp" width="44" height="44" alt=""><span>Made by Tiaan and Shea in South Korea.</span></p>
+  <nav class="foot__links" aria-label="Footer"><a href="/packs/">Fish and packs</a><a href="/gardens/">Gardens</a><a href="/styles/">Tank styles</a><a href="/blog/">Blog</a><a href="/help/">Help</a><a href="/whats-new/">What's new</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+  <nav class="foot__lang" aria-label="Language"><span aria-current="true">English</span><a href="/de/">Deutsch</a><a href="/es/">Español</a><a href="/fr/">Français</a><a href="/pt/">Português</a><a href="/ru/">Русский</a><a href="/ja/">日本語</a><a href="/ko/">한국어</a><a href="/zh-hans/">简体中文</a><a href="/zh-hant/">繁體中文</a></nav>
+  <p class="foot__legal">© 2026 Companions. Apple, the Apple logo, iPhone, iPad, Mac, Apple Watch and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="sketch.js"></script>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const D = DATA, small = innerWidth < 700;
+const unit = (w, h) => Math.max(1.45, Math.min(w / 480, h / 345));
+
+/* The words stay clear: everyone swims below them, but for one pale whale behind the headline. */
+const clear = (u) => ({ top: ($('.sea__say').offsetTop + $('.sea__say').offsetHeight) / u, bed: 4 });
+/* Far off: paler, smaller and slower, behind the plants. */
+const far = new Scene($('#far'), { size: { unit }, breath: false, keep: clear, fish: (small
+  ? [['humpback_whale', 0.9], ['sardine', 0.5], ['tuna', 0.55]]
+  : [['humpback_whale', 1, [0.05, 0.36]], ['sardine', 0.5], ['tuna', 0.6], ['barracuda', 0.6], ['hammerhead', 0.7]]).map(([id, f, lane], i) => ({ id, far: f, lane, seed: 'far' + i })) });
+for (const f of far.fish) f.el.style.opacity = 0.34;
+/* Near: in front of the plants. */
+const near = new Scene($('#near'), { size: { unit }, tap: 'food', tapOn: $('.sea'), waterline: 4, dash: 2.1, room: 0.95, keep: clear, fish: small
+  ? ['clownfish', 'regal_tang', 'sea_turtle', 'parrot_fish', 'puffer', 'jellyfish', 'starfish']
+  : ['clownfish', 'regal_tang', 'sea_turtle', 'parrot_fish', 'puffer', 'yellow_butterfly', 'octopus', 'moorish_idol', 'jellyfish', 'starfish', 'crab'] });
+
+const crew = ['clownfish', 'regal_tang', 'sea_turtle', 'parrot_fish', 'puffer'];
+const wide = new Scene($('#in-widget'), { size: 'medium', fish: crew, props: D.tanks.medium.minimal, tap: 'bubbles' });
+const square = new Scene($('#in-widget-small'), { size: 'small', fish: crew.slice(0, 4), props: D.tanks.small.minimal, tap: 'bubbles' });
+
+new Scene($('#in-widget-garden'), { size: 'small', habitat: 'garden', style: 'pond', fish: ['monarch', 'blue_morpho', 'honey_bee'], props: D.gardens.small.pond, tap: 'petals' });
+
+/* The pull-back. The window is one camera: the sea and the phone move together, and the sea is trimmed to the widget's shape. */
+const dive = $('.dive'), view = $('.dive__view'), sea = $('.sea'), phone = $('.phone'), say = $('.sea__say'), mist = $('.dive__mist'), fits = $('.fits__say'), bar = $('.nav');
+const ease = (x) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
+let g = null;
+/* Where each plant and coral sits in the two cut-outs, in their own pixels: name, middle, foot, size, mirrored. */
+const REEF = [['ferns', 1, 220, 1109, 1105], ['ferns', 2, 843, 1015, 1011, true], ['brainCoral', 1, 449, 1124, 270], ['tubeSponge', 1, 219, 1134, 330], ['branches', 2, 249, 1000, 482], ['coral', 1, 641, 1126, 574], ['rock', 2, 288, 984, 132], ['sponge', 2, 563, 1016, 572]];
+function reef(crop, scene) {
+  const boxes = [null, $('.reef--1'), $('.reef--2')].map((el) => el && { x: el.offsetLeft, y: el.offsetTop, k: el.offsetHeight / (el.classList.contains('reef--1') ? 1093 : 961) });
+  scene.decorate(REEF.map(([prop, n, x, y, side, flipped]) => ({ prop, x: (boxes[n].x + x * boxes[n].k - crop.x) / crop.w, y: (boxes[n].y + y * boxes[n].k - crop.y) / crop.h, side: side * boxes[n].k / crop.h, flipped })), true);
+}
+function layout() {
+  dive.classList.toggle('is-still', calm.matches);
+  if (calm.matches) { for (const el of [sea, phone, say, fits, mist]) el.style.cssText = '';
+    const s = $$('.slot .tank').find((t) => t.offsetParent), W = sea.offsetWidth, H = sea.offsetHeight, w = Math.min(W, H * s.offsetWidth / s.offsetHeight), h = w * s.offsetHeight / s.offsetWidth;
+    s.style.visibility = '';
+    reef({ x: (W - w) / 2, y: H - h, w, h }, s.id === 'in-widget' ? wide : square);
+    g = null;
+    return;
+  }
+  phone.style.transform = 'none';
+  const v = view.getBoundingClientRect(), slot = $$('.slot .tank').find((t) => t.offsetParent), s = slot.getBoundingClientRect(), p = phone.getBoundingClientRect();
+  const W = v.width, H = v.height, ratio = s.width / s.height, cw = Math.min(W, H * ratio), ch = cw / ratio;
+  g = { W, H, cw, ch, cx: (W - cw) / 2, cy: H - ch, x: s.left - v.left, y: s.top - v.top, k: s.width / cw, px: p.left - v.left, py: p.top - v.top, r: parseFloat(getComputedStyle(slot).borderTopLeftRadius) / s.width * cw, slot };
+  g.sx = g.x - g.px; g.sy = g.y - g.py;
+  reef({ x: g.cx, y: g.cy, w: cw, h: ch }, slot.id === 'in-widget' ? wide : square);
+  move();
+}
+function move() {
+  if (!g) return;
+  const box = dive.getBoundingClientRect(), p = Math.min(1, Math.max(0, -box.top / (box.height - g.H) / 0.86));
+  const z = Math.exp(Math.log(g.k) * ease(p)), t = (1 - z) / (1 - g.k), trim = ease(p / 0.55);
+  // where the widget-shaped part of the sea is just now
+  const x = g.cx + (g.x - g.cx) * t, y = g.cy + (g.y - g.cy) * t;
+  sea.style.transform = 'translate(' + (x - g.cx * z) + 'px,' + (y - g.cy * z) + 'px) scale(' + z + ')';
+  sea.style.clipPath = p ? 'inset(' + g.cy * trim + 'px ' + g.cx * trim + 'px 0px ' + g.cx * trim + 'px round ' + g.r * trim + 'px)' : 'none';
+  phone.style.transform = 'translate(' + (x - g.x + g.sx - g.sx * z / g.k) + 'px,' + (y - g.y + g.sy - g.sy * z / g.k) + 'px) scale(' + z / g.k + ')';
+  const words = 1 - ease(p / 0.16);
+  say.style.opacity = words; say.style.visibility = words ? '' : 'hidden';
+  const over = ease((p - 0.9) / 0.1);
+  sea.style.opacity = 1 - over; sea.style.visibility = over === 1 ? 'hidden' : '';
+  const arrive = ease((p - 0.66) / 0.24);
+  mist.style.opacity = arrive;
+  g.slot.style.visibility = over ? '' : 'hidden';
+  fits.style.opacity = arrive; fits.style.translate = '0 ' + (1 - arrive) * 26 + 'px';
+}
+let asked = false;
+addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; move(); }); } }, { passive: true });
+addEventListener('resize', layout);
+calm.addEventListener('change', layout);
+layout();
+document.fonts.ready.then(() => { far.settle(); near.settle(); layout(); });
+
+/* Nobody reads instructions: the first pinch of food falls on its own. */
+setTimeout(() => { if (scrollY < 60 && !near.effects.some((e) => e.all && e.end > e.start + 20)) near.tapAt({ x: near.size.w * 0.5, y: near.size.h * (small ? 0.62 : 0.64) }, 'food'); }, 2600);
+
+const meadow = $('#meadow');
+const wild = new Scene(meadow, {
+  size: { unit: (w) => (w < 700 ? 1.5 : 2.2) }, habitat: 'garden', tap: 'petals', keep: (u) => ({ bed: 10, top: ($('.words-end').getBoundingClientRect().bottom - $('#meadow').getBoundingClientRect().top) / u }),
+  fish: small ? ['monarch', 'luna_moth', 'blue_morpho', 'honey_bee'] : ['monarch', 'luna_moth', 'blue_morpho', 'honey_bee', 'tiger_swallowtail', 'rosy_maple_moth', 'zebra_longwing', 'caterpillar'],
+  perches: () => {
+    const box = meadow.getBoundingClientRect();
+    return $$('.plant').filter((p) => p.offsetParent && p.complete && p.naturalWidth).map((p) => { const r = p.getBoundingClientRect(); return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height * 0.16 }; }).filter((p) => p.x > 40 && p.x < box.width - 40);
+  },
+});
+new IntersectionObserver((e, me) => { if (e[0].isIntersecting) { me.disconnect(); setTimeout(() => wild.settle(), 600); } }, { rootMargin: '400px' }).observe(meadow);
+addEventListener('load', () => wild.settle());
+
+/* Someone is always walking along the bottom of the page. */
+new Scene($('#shore'), { size: { unit: (w) => (w < 700 ? 1.6 : 2.1) }, breath: false, keep: { bed: 2 }, speed: 2, fish: small ? ['crab', 'hermit_crab'] : ['crab', 'hermit_crab', 'starfish', 'sea_urchin'] });
+</script>
+</body>
+</html>

@@ -1,22 +1,23 @@
 ---
 /**
  * Every page's shell: metadata for search engines and link previews, the Smart App
- * Banner, structured data, fonts, the top bar and the footer, and visitor statistics once
- * app.json names a Google Analytics property.
+ * Banner, structured data, fonts, the colours of the page's water, the top bar and the
+ * footer, and visitor statistics once app.json names a Google Analytics property.
  */
 import '../styles/global.css';
-import '../styles/glass.css';
+import '../styles/scene.css';
 import TopBar from '../components/TopBar.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
-import { app, absolute, species, packs, props as allProps } from '../lib/site';
+import { app, absolute, fishSpecies, fishPacks, bugSpecies, bugPacks, props as allProps } from '../lib/site';
 import sync from '../data/sync.json';
+import { waterOf } from '../lib/water';
 import { useLocale, locales, localeCodes, localePath, splitLocale, defaultLocale, hreflangsOf, type LocaleCode } from '../i18n/index.ts';
 
 interface Props {
   title: string;
   description: string;
-  /** Set for the home page, which has its own title and hero top bar. */
+  /** Set for the home page, whose title is whole as it is. */
   home?: boolean;
   /** Absolute URL of the social preview picture; the default card otherwise. */
   image?: string;
@@ -29,6 +30,11 @@ interface Props {
   /** The languages this page is published in, when not all of them (an entry whose
       translation has not been written yet). Search engines are told about these only. */
   locales?: LocaleCode[];
+  /** The section the top bar marks, where the page's own path doesn't say: a pack of
+      bugs is under /packs/ but belongs to the gardens. */
+  section?: string;
+  /** The water the page opens in, one of the nine styles, and whether that is a garden. */
+  water?: { style: string; habitat?: string };
 }
 const {
   title,
@@ -41,7 +47,10 @@ const {
   published,
   modified,
   locales: available = localeCodes,
+  section,
+  water: opensIn = { style: 'minimal' },
 } = Astro.props;
+const water = waterOf(opensIn.style, opensIn.habitat);
 
 const { locale, t, l } = useLocale(Astro.url);
 
@@ -121,7 +130,13 @@ const appLd = {
   author: { '@id': `${app.siteUrl}/#developer` },
   publisher: { '@id': `${app.siteUrl}/#developer` },
   inLanguage: sync.languages,
-  featureList: t.ld.features({ species: species.length, packs: packs.length, props: allProps.filter((p) => p.isDecoration).length }),
+  featureList: t.ld.features({
+    species: fishSpecies.length,
+    packs: fishPacks.length,
+    bugs: bugSpecies.length,
+    bugPacks: bugPacks.length,
+    props: allProps.filter((p) => p.isDecoration).length,
+  }),
   screenshot: ogImage,
 };
 ---
@@ -139,7 +154,7 @@ const appLd = {
     {home && app.googleSiteVerification && <meta name="google-site-verification" content={app.googleSiteVerification} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#b9d9fb" />
+    <meta name="theme-color" content={water.surface} />
     <meta name="color-scheme" content="only light" />
 
     <meta name="apple-itunes-app" content={`app-id=${app.appStoreId}`} />
@@ -175,16 +190,15 @@ const appLd = {
     {jsonLd.map((item) => <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...(languageless.includes(String(item['@type'])) ? {} : { inLanguage: locale.lang }), ...item })} />)}
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={[{ deep: water.deep }]} style={water.vars}>
     <a class="skip-link" href="#main">{t.common.skipToContent}</a>
-    <TopBar current={shared} hero={home} />
+    <TopBar current={section ?? shared} />
     <main id="main">
       <slot />
     </main>
-    <Footer flush={home} languages={languages} />
+    <Footer languages={languages} />
     <script>
       import '../scripts/site.js';
-      import '../scripts/glass.js';
     </script>
     {app.googleAnalyticsId && <Analytics />}
   </body>

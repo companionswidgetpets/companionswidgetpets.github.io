@@ -16,6 +16,10 @@ Touchez la vitre n’importe où : un nuage de bulles s’élève sous votre do
 
 Certains matins, après-midi et soirs, l’un de vos poissons vous dit bonjour à l’ouverture de l’app : un petit mot dans une bulle de pensée, au-dessus du plateau, qui reste quelques secondes puis disparaît. Certains après-midi, ce ne sont que des bulles. Touchez la bulle pour la faire éclater. Pour qu’un poisson prenne la parole sur commande, les versions de test ont un bouton **Say hello** dans la section « Developer » des Réglages ; dans la version de l’App Store, c’est le hasard qui décide, environ une fois sur deux, et une seule fois par moment de la journée.
 
+## Au fond du jardin
+
+Balayez vers le haut depuis l’aquarium, et vous voilà [au jardin](/fr/gardens/), qui a ses petits plaisirs à lui. Touchez-le, et des pétales et des brins d’herbe s’envolent. Touchez l'**arrosoir** en haut, puis touchez le jardin ou gardez le doigt appuyé pour faire pleuvoir : une fleur pousse là où l’eau tombe. Une fois qu’un insecte y a bu, elle laisse partir ses pétales.
+
 ## Donner un nom à ses poissons
 
 Chaque poisson porte d’abord le nom de son espèce. Touchez-en un dans le plateau pour le renommer : un ami, un membre de la famille, un chat qui vous manque, toute la bande d’une sitcom. Les noms s’affichent dans le plateau, et VoiceOver les lit depuis le widget. Deux poissons de la même espèce ne se distinguent que par leur nom, et c’est bien là tout l’intérêt. Les noms restent sur votre appareil ; voir la [politique de confidentialité](/fr/privacy/).
@@ -39,7 +43,7 @@ Les **Réglages** proposent **Partager Companions**, qui ouvre la feuille de par
 
 ## Vitesse, taille et langue
 
-Également dans les Réglages : **Vitesse de nage** (cinq crans, d’un quart plus lent à un quart plus rapide), **Taille des poissons** (cinq crans, de 75 % à 125 %), **Température** pour la complication Météo, et **Langue**, qui fait passer l’app d’une de ses douze langues à l’autre sans toucher à celle de votre téléphone.
+Également dans les Réglages : **Vitesse de nage** (cinq crans, d’un quart plus lent à un quart plus rapide), **Taille des animaux** (cinq crans, de 75 % à 125 %), et **Langue et accessibilité**, qui fait passer l’app d’une de ses quatorze langues à l’autre sans toucher à celle de votre téléphone, et propose aussi un texte plus grand, plus de contraste et un mode sombre à essayer.
 
 ## Au premier lancement
 

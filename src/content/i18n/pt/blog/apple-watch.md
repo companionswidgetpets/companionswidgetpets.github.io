@@ -21,6 +21,8 @@ Duas coisas são diferentes no pulso:
 
 No Companions do iPhone, abra **⋯ › Ajustes › Apple Watch**. A página desenha o seu relógio com o aquário na tela, do jeito que ele vai ficar. Deslize pelos aquários pequenos da sua prateleira para ver a prévia de cada um e toque em **Salvar e Usar Aquário** para que o que está na tela passe a ser o aquário pequeno em uso, tanto no relógio quanto na Tela de Início.
 
+Seus jardins pequenos também estão lá, então o relógio pode mostrar [borboletas em vez de peixes](/pt/gardens/).
+
 ## Como funciona a sincronização
 
 O iPhone envia o aquário para o relógio pela conexão que os dois já têm, sempre que o aquário muda e o relógio está ao alcance. Os dois aparelhos precisam estar ligados e perto um do outro, ou na mesma rede Wi-Fi, para a mudança chegar; senão, o relógio fica com o último aquário que recebeu e se atualiza quando os dois voltam a se encontrar.

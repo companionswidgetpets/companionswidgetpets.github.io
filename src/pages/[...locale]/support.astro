@@ -1,7 +1,12 @@
 ---
+/** How to reach the two people who make the app, and what to try first. */
 import Base from '../../layouts/Base.astro';
+import Opening from '../../components/Opening.astro';
+import Shore from '../../components/Shore.astro';
 import { absolute, app } from '../../lib/site';
 import { getHelp } from '../../lib/content';
+import { fitWords } from '../../lib/fit';
+import { scenes } from '../../lib/scenes';
 import { useLocale, localePaths } from '../../i18n/index.ts';
 
 export function getStaticPaths() {
@@ -27,17 +32,14 @@ const contact = {
 const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
 ---
 
-<Base title={s.title} description={s.description(app.supportEmail)} jsonLd={[crumbs, contact]}>
-  <section class="page-head">
-    <div class="container container--narrow">
-      <span class="kicker">{s.kicker}</span>
-      <h1>{s.h1}</h1>
-      <p class="lead" set:html={s.leadHtml(email)} />
-    </div>
-  </section>
+<Base title={s.title} description={s.description(app.supportEmail)} jsonLd={[crumbs, contact]} water={scenes.support}>
+  <Opening {...scenes.support} low>
+    <h1 style={fitWords(s.h1)}>{s.h1}</h1>
+    <p class="lead" set:html={s.leadHtml(email)} />
+  </Opening>
 
-  <section class="section--tight">
-    <div class="container container--narrow prose">
+  <div class="part part--first">
+    <div class="prose">
       <h2>{s.beforeTitle}</h2>
       <p set:html={s.beforeHtml(l('/help/'))} />
       <ul>
@@ -58,5 +60,7 @@ const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
       <h2>{s.wishTitle}</h2>
       <p>{s.wish}</p>
     </div>
-  </section>
+  </div>
+
+  <Shore />
 </Base>

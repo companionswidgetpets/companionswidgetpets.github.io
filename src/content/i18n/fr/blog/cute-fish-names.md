@@ -71,7 +71,7 @@ Ou donnez-lui le nom de quelqu’un que vous aimez. Un poisson qui porte le nom 
 
 Dans Companions, chaque poisson porte au départ le nom de son espèce. Touchez-le dans le plateau sous l’aquarium pour le renommer. Les noms s’affichent dans le plateau, et VoiceOver les lit quand il décrit le widget : votre écran d’accueil peut donc héberger le Capitaine Haddock et Fin Diesel. Deux poissons de la même espèce ne se distinguent que par leur nom, et ça fait partie du plaisir. Les noms restent sur votre appareil et ne le quittent jamais.
 
-Il vous faut d’abord des poissons à baptiser ? Huit sont offerts, et [les 58 sont présentés ici](/fr/blog/all-the-fish/).
+Il vous faut d’abord des poissons à baptiser ? Huit sont offerts, et [les 68 sont présentés ici](/fr/blog/all-the-fish/).
 
 ## Questions fréquentes
 

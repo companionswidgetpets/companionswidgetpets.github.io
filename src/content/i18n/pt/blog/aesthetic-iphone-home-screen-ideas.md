@@ -104,4 +104,4 @@ Mantenha a Tela de Início pressionada, toque em **Editar** e depois em **Person
 
 ### Dá para os widgets combinarem com o papel de parede?
 
-Sim. Com os ícones em Transparente, muitos widgets viram um vidro que deixa o papel de parede aparecer. No Companions, a água vira vidro e os peixes nadam por cima do seu papel de parede; se preferir, escolha um dos oito estilos de água para combinar com ele.
+Sim. Com os ícones em Transparente, muitos widgets viram um vidro que deixa o papel de parede aparecer. No Companions, a água vira vidro e os peixes nadam por cima do seu papel de parede; se preferir, escolha um dos nove estilos de água para combinar com ele.

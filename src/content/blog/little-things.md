@@ -2,6 +2,7 @@
 title: "Feeding, bubbles, names and sharing: the little things"
 description: "The small pleasures in Companions that nobody has to use: feeding your fish, tapping the glass, the morning hello, naming fish after people you love, sharing a tank."
 published: 2026-11-09
+updated: 2026-12-25
 category: guides
 order: 8
 tank: { style: pond, size: medium, fish: [spotted_koi, gold_koi, frog] }
@@ -16,6 +17,10 @@ On the main page, tap the **fork and knife** at the top of the tank. Pinch above
 ## Bubbles
 
 Tap the glass anywhere and a puff of bubbles rises from under your finger, swaying as it climbs, flattening against the surface and bursting with a little ring. The fish let out the odd small bubble as they swim, too. Bubbles are the one prop you don't place: the tank makes its own.
+
+## Down in the garden
+
+Swipe up from the tank and you are in [the garden](/gardens/), which has little things of its own. Tap it, and petals and blades of grass fly up. Tap the **watering can** at the top, then tap or hold to make it rain, and a flower grows where the water falls. Once a bug has drunk from it, it lets its petals go.
 
 ## Greetings
 
@@ -44,7 +49,7 @@ You can also save the code's QR to Photos.
 
 ## Speed, size and language
 
-Also in Settings: **Swim Speed** (five notches, a quarter slower to a quarter faster), **Fish Size** (five notches, 75% to 125%), **Temperature** for the weather complication, and **Language**, which switches the app between its twelve languages without changing your phone's.
+Also in Settings: **Swim Speed** (five notches, a quarter slower to a quarter faster), **Animal Size** (five notches, 75% to 125%), and **Language and Accessibility**, which switches the app between its fourteen languages without changing your phone's and has larger text, more contrast and a dark mode to try.
 
 ## First-time notes
 

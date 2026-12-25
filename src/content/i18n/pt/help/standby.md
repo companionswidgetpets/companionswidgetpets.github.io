@@ -12,6 +12,6 @@ Sim. O modo Em Espera é aquela tela cheia que o iPhone mostra quando está carr
 <li>Escolha <strong>Companions</strong>, depois <strong>Adicionar Widget</strong> e, por fim, <strong>OK</strong>.</li>
 </ol>
 
-O aquário que aparece é o pequeno, com os peixes, os enfeites e o estilo que você escolheu, ampliado, ao lado do outro widget. O estilo **Escuro** foi pensado para a mesa de cabeceira: é tão preto quanto a tela permite, então o aquário fica discreto no escuro.
+O aquário que aparece é o pequeno, com os peixes, os enfeites e o estilo que você escolheu, ampliado, ao lado do outro widget. O jardim pequeno também funciona aqui. O estilo **Escuro** foi pensado para a mesa de cabeceira: é tão preto quanto a tela permite, então o aquário fica discreto no escuro.
 
 Nos iPhones com tela Sempre Ativa, o modo Em Espera continua visível a noite toda, diminuindo o brilho conforme o quarto escurece; nos outros iPhones, ele aparece quando você toca na tela ou na mesa.

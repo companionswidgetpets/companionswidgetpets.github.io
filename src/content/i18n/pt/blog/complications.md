@@ -1,25 +1,28 @@
 ---
-title: "Hora, clima, passos e fase da Lua no seu widget de aquário"
-description: "Coloque a hora, a data, o clima, sua meta de passos ou a Lua desta noite em um canto do widget de aquário: as cinco complicações, como configurar e do que elas precisam."
+title: "Relógio, clima e contagem de dias no seu widget de aquário"
+description: "Coloque a hora, o clima, seus passos, uma contagem regressiva ou a Lua em um canto do widget de aquário: as oito complicações e como configurar cada uma."
 ---
-O nome vem dos mostradores de relógio: uma complicação é uma coisinha útil em um canto do vidro, um texto ou um símbolo em branco sobre a água, com uma sombra suave para ficar legível em qualquer estilo. Cada aquário tem uma, no canto que você escolher, e ela aparece onde quer que o aquário apareça: nas páginas do app, no widget e num aquário que você compartilha. As complicações vêm com **Todos os Peixes**, vitalício ou mensal.
+O nome vem dos mostradores de relógio: uma complicação é uma coisinha útil em um canto do vidro, um texto ou um símbolo em branco sobre a água, com uma sombra suave para ficar legível em qualquer estilo. Cada aquário tem uma, no canto que você escolher, e cada [jardim](/pt/gardens/) também. Ela aparece onde quer que o aquário apareça: nas páginas do app, no widget e num aquário que você compartilha. As complicações vêm com **Todos os Peixes + Insetos**, vitalício ou mensal.
 
-## As cinco complicações
+## As oito complicações
 
 - **Hora** mostra a hora do dia no formato do seu dispositivo, de 12 ou 24 horas.
 - **Data** mostra o dia da semana, o dia e o mês, na ordem usada na sua região.
 - **Clima** mostra as condições do tempo e a temperatura onde você está, abaixo de um símbolo do clima. Nomes de condições mais compridos quebram em duas linhas.
 - **Meta de passos** mostra os passos de hoje, do app Saúde, com uma barra que vai se enchendo rumo à meta que você definiu.
 - **Fase da Lua** desenha a Lua desta noite, iluminada como ela está de verdade, e diz o nome da fase: lua nova, lua crescente, quarto crescente e assim por diante, ao longo do mês. Ela aparece na posição certa para o seu hemisfério.
+- **Dias decorridos** conta os dias desde uma data à sua escolha, com um título só seu: dias juntos, dias desde a mudança, dias desde que o gato chegou.
+- **Dias restantes** conta os dias que faltam para uma data: um aniversário, uma viagem, o Natal.
+- **Relógio** desenha um pequeno relógio, com o ponteiro das horas e o dos minutos.
 
 ## Como configurar uma complicação
 
 <ol class="steps">
-<li>Abra o aquário: <strong>⋯ › Editar Este Aquário</strong>, ou pela página Meus Aquários.</li>
-<li>Toque em <strong>Complicações</strong>, abaixo dos botões de ação.</li>
-<li>Escolha um tipo. A prévia aparece no aquário, no alto da tela.</li>
-<li>Escolha um canto: superior esquerdo, superior direito, inferior esquerdo ou inferior direito. Prefira um que os peixes e os enfeites não ocupem.</li>
-<li>Feche essa tela e depois toque em <strong>Fechar</strong> na página “Editar aquário”. O aquário é salvo sozinho.</li>
+<li>Toque em <strong>⋯</strong> e depois em <strong>Editar Este Aquário</strong>.</li>
+<li>Toque em <strong>Complicação</strong>, na parte de baixo da página.</li>
+<li>Deslize por todas elas. Cada uma aparece em um canto do seu próprio aquário. Toque na que você gostar.</li>
+<li>Em <strong>Ajustes</strong>, escolha a <strong>Posição</strong>. Prefira um canto que os enfeites não ocupem. Dias decorridos e Dias restantes também pedem um título e uma data.</li>
+<li>Toque no <strong>✓</strong> dessa tela e depois no <strong>✓</strong> da página “Editar aquário” para salvar o aquário.</li>
 </ol>
 
 Para tirar a complicação, escolha **Nenhuma**.
@@ -41,5 +44,5 @@ Se o canto continuar vazio, veja [Por que o clima não aparece no meu aquário?]
 ## Onde as complicações não aparecem
 
 - O **Apple Watch** deixa a complicação de fora, já que o relógio tem a própria hora.
-- Um aquário **compartilhado** com alguém que não tem Todos os Peixes chega sem a complicação, com um aviso de que ela ficou de fora.
+- Um aquário **compartilhado** com alguém que não tem Todos os Peixes + Insetos chega sem a complicação, com um aviso de que ela ficou de fora. A data e o título de Dias decorridos e Dias restantes nunca são compartilhados.
 - Cada aquário tem uma complicação só. Para ter a hora e a data juntas, use dois aquários em dois widgets.

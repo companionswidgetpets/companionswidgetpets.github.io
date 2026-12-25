@@ -19,7 +19,7 @@ Cuatro preguntas separan los buenos del resto.
 
 | App | El widget | Cuidados | Ideal para |
 |---|---|---|---|
-| Companions | Gratis en tamaño pequeño, mediano y grande, con ocho peces | Ninguno: nada que alimentar, nada se muere | Peces que nadan todo el día, en todas partes |
+| Companions | Gratis en todos los tamaños, con ocho peces | Ninguno: nada que alimentar, nada se muere | Peces que nadan todo el día, en todas partes |
 | Aquarium Widgets | Requiere la versión premium | Alimentar, limpiar, felicidad, niveles | Quien busca un juego de cuidados |
 | ReefPocket | Gratis, con packs de peces de pago | Tocar para echar comida; los peces nunca mueren | Un arrecife gratis con widget para la pantalla bloqueada |
 | Glass Aquarium | Gratis, con versión premium de pago único | Modo mascota opcional | Peceras de vidrio para decorar |
@@ -31,13 +31,15 @@ Companions se creó en torno a una sola idea: que los peces nadaran en tu pantal
 
 Lo que tienes gratis:
 
-- el widget en los tres tamaños, y en el modo En reposo
+- el widget en todos los tamaños, incluido el extragrande de iOS 27, y en el modo En reposo
 - ocho peces: el Tropical, la Sardina y el Globo con los que empieza toda pecera, y el Pack de agua dulce
-- los ocho estilos de agua, los diecinueve adornos, Mis peceras para guardar todo un estante de diseños y dieciocho peceras prediseñadas en la página Explorar
+- los nueve colores de agua, los 39 adornos, Mis peceras para guardar todo un estante de diseños y peceras prediseñadas en todos los tamaños
 
-En total hay 58 especies dibujadas a mano, en doce packs. Los demás packs se compran una sola vez, o llegan de golpe con Todos los peces, que además agrega un reloj, la fecha, el clima, tu meta de pasos o la fase lunar en una esquina de la pecera. Cada tamaño de widget es una pecera aparte, con sus propios cinco peces, así que una pecera pequeña de arrecife y una grande de ballenas pueden compartir la misma pantalla de inicio.
+En total hay 68 especies dibujadas a mano, en catorce packs. Los demás packs se compran una sola vez, o llegan de golpe con Todos los peces + insectos, que además pone la hora, la fecha, el clima, tu meta de pasos, una cuenta atrás o la fase lunar en una esquina de la pecera. Cada tamaño de widget es una pecera aparte, con sus propios cinco peces, así que una pecera pequeña de arrecife y una grande de ballenas pueden compartir la misma pantalla de inicio.
 
-No hay nada que cuidar. Puedes darles de comer porque es divertido (pellizca unas escamas sobre el agua y mira cómo van tras ellas), pero nadie pasa hambre si no lo haces nunca. No hay cuenta, ni publicidad, ni rastreo, y la app habla doce idiomas. La misma pecera aparece en el Apple Watch y, con los widgets del iPhone, en el escritorio de tu Mac, y además hay una app de Companions completa para iPad.
+No hay nada que cuidar. Puedes darles de comer porque es divertido (pellizca unas escamas sobre el agua y mira cómo van tras ellas), pero nadie pasa hambre si no lo haces nunca. No hay cuenta, ni publicidad, ni rastreo, y la app habla catorce idiomas. La misma pecera aparece en el Apple Watch y, con los widgets del iPhone, en el escritorio de tu Mac, y además hay una app de Companions completa para iPad.
+
+Los insectos de Todos los peces + insectos viven en la casa de al lado. Desliza hacia arriba desde la pecera y encontrarás [un jardín](/es/gardens/) con mariposas, polillas y una abeja, y con su propio widget.
 
 Lo que no hace: Companions vive en la pantalla de inicio, no en la pantalla bloqueada, cuyos widgets se dibujan en un solo tono que convertiría a los peces en contornos grises. En cambio, el modo En reposo sí muestra la pecera a todo color. Requiere iOS 26 o posterior.
 
@@ -76,7 +78,7 @@ Si quieres peces que naden de verdad, todo el día, gratis en todos los tamaños
 
 ### ¿Hay algún widget de acuario gratis para iPhone?
 
-Sí. Companions pone su pecera en tu pantalla de inicio gratis en tamaño pequeño, mediano y grande, con ocho peces, todos los estilos de agua y todos los adornos. Los widgets de ReefPocket también son gratis. Otras apps de acuario se descargan gratis, pero cobran por el propio widget, así que revísalo antes de suscribirte.
+Sí. Companions pone su pecera en tu pantalla de inicio gratis en todos los tamaños, con ocho peces, todos los colores de agua y todos los adornos. Los widgets de ReefPocket también son gratis. Otras apps de acuario se descargan gratis, pero cobran por el propio widget, así que revísalo antes de suscribirte.
 
 ### ¿Los widgets de acuario consumen mucha batería?
 

@@ -1,8 +1,13 @@
 ---
+/** One question, answered in full. */
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import Opening from '../../../components/Opening.astro';
+import Shore from '../../../components/Shore.astro';
 import { absolute, app, isoDate, packs } from '../../../lib/site';
 import { entryPaths, getHelp, getBlog } from '../../../lib/content';
+import { dotted, fitWords } from '../../../lib/fit';
+import { helpScenes } from '../../../lib/scenes';
 import { useLocale } from '../../../i18n/index.ts';
 
 export async function getStaticPaths() {
@@ -11,6 +16,7 @@ export async function getStaticPaths() {
 const { item, locales } = Astro.props;
 const { locale, t, l, name, date } = useLocale(Astro.url);
 const { Content } = await render(item.entry);
+const scene = helpScenes[item.data.category];
 
 // "Related" names other questions by file name, and blog posts and pages by path. Whatever has
 // no translation in this language yet is left out rather than linked to in English.
@@ -18,6 +24,7 @@ const questions = await getHelp(locale.code);
 const posts = await getBlog(locale.code);
 const pages: Record<string, string> = {
   '/packs/': t.footer.packs,
+  '/gardens/': t.footer.gardens,
   '/styles/': t.footer.styles,
   '/privacy/': t.footer.privacy,
   '/support/': t.footer.support,
@@ -27,13 +34,13 @@ const related = item.data.related
   .map((ref) => {
     if (ref.startsWith('/blog/')) {
       const post = posts.find((x) => `/blog/${x.id}/` === ref);
-      return post ? { href: l(ref), label: t.help.kindArticle, title: post.data.title } : null;
+      return post ? { href: l(ref), title: post.data.title } : null;
     }
-    if (ref.startsWith('/')) return pages[ref] ? { href: l(ref), label: t.help.kindPage, title: pages[ref] } : null;
+    if (ref.startsWith('/')) return pages[ref] ? { href: l(ref), title: pages[ref] } : null;
     const q = questions.find((x) => x.id === ref);
-    return q ? { href: l(`/help/${q.id}/`), label: t.help.kindQuestion, title: q.data.question } : null;
+    return q ? { href: l(`/help/${q.id}/`), title: q.data.question } : null;
   })
-  .filter(Boolean) as { href: string; label: string; title: string }[];
+  .filter((r) => r !== null);
 
 const faqLd = {
   '@type': 'FAQPage',
@@ -57,67 +64,49 @@ const crumbs = {
 const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
 ---
 
-<Base title={item.data.question} description={item.data.summary} type="article" jsonLd={[faqLd, crumbs]} modified={isoDate(item.data.updated)} locales={locales}>
+<Base title={item.data.question} description={item.data.summary} type="article" jsonLd={[faqLd, crumbs]} modified={isoDate(item.data.updated)} locales={locales} water={scene}>
   <article>
-    <header class="page-head">
-      <div class="container container--narrow">
-        <nav class="breadcrumbs" aria-label={t.common.breadcrumb}>
-          <ol>
-            <li><a href={l('/')}>Companions</a></li>
-            <li><a href={l('/help/')}>{t.nav.help}</a></li>
-          </ol>
-        </nav>
-        <h1>{item.data.question}</h1>
-        <p class="lead">{item.data.summary}</p>
-        <p class="meta">{t.common.updated(date(item.data.updated))} · Companions {app.version}</p>
-      </div>
-    </header>
-    <div class="container container--narrow">
+    <Opening {...scene} low>
+      <nav class="up" aria-label={t.common.breadcrumb}><a href={l('/help/')}>{t.nav.help}</a></nav>
+      <h1 style={fitWords(item.data.question)}>{item.data.question}</h1>
+      <p class="lead">{item.data.summary}</p>
+      <p class="meta">{dotted([t.common.updated(date(item.data.updated)), `Companions ${app.version}`])}</p>
+    </Opening>
+    <div class="part part--first article">
       <div class="prose">
         <Content />
       </div>
-      {
-        related.length > 0 && (
-          <aside class="related">
-            <h2>{t.help.related}</h2>
-            <ul>
-              {related.map((r) => (
-                <li>
-                  <a href={r.href}>{r.title}</a> <span class="meta">{r.label}</span>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        )
-      }
-      <aside class="help-foot card">
-        <h2>{t.help.stuckTitle}</h2>
-        <p set:html={t.help.stuckHtml(email, l('/help/'))} />
-      </aside>
     </div>
   </article>
+  <aside class="part">
+    {
+      related.length > 0 && (
+        <div class="column">
+          <h2>{t.help.related}</h2>
+          <ul class="rows">
+            {related.map((r) => (
+              <li>
+                <a href={r.href}>{r.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    <div class="column prose stuck">
+      <h2>{t.help.stuckTitle}</h2>
+      <p set:html={t.help.stuckHtml(email, l('/help/'))} />
+    </div>
+  </aside>
+
+  <Shore explain />
 </Base>
 
 <style>
-  .related {
-    margin-top: clamp(40px, 6vw, 64px);
+  .column > h2 {
+    font-size: clamp(1.5625rem, 2.2vw, 2rem);
   }
-  .related h2,
-  .help-foot h2 {
-    font-size: 1.05rem;
-    margin-bottom: 12px;
-  }
-  .related ul {
-    padding-left: 1.2em;
-    color: var(--ink-2);
-  }
-  .related li + li {
-    margin-top: 6px;
-  }
-  .help-foot {
-    margin-top: clamp(32px, 5vw, 48px);
-  }
-  .help-foot p {
-    color: var(--ink-2);
+  .column + .stuck {
+    margin-top: clamp(48px, 5.4vw, 72px);
   }
 </style>

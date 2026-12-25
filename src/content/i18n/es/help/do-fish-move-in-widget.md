@@ -10,4 +10,6 @@ Companions describe el nado de cada pez como un puñado de esas manecillas que g
 
 Los peces se dibujan con la velocidad y el tamaño elegidos en Configuración, con el estilo que tenga la pecera. Hay dos cosas que solo están en la app: el chapuzón cuando un pez cae al agua y la opción de darles de comer.
 
+Las mariposas, las polillas y las abejas de un [widget de jardín](/es/help/garden-widget/) se mueven de la misma manera. En el **modo de bajo consumo**, iOS dibuja los widgets con menos frecuencia, así que todos pueden verse un poco entrecortados hasta que lo desactives.
+
 En Mac, los widgets del iPhone se reflejan desde el teléfono, así que lo que ves depende de cada cuánto pide macOS una imagen nueva.

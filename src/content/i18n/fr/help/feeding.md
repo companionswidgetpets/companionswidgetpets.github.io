@@ -11,5 +11,6 @@ D’autres petites choses n’existent que parce qu’elles font plaisir :
 - **Touchez la vitre** : un nuage de bulles s’élève sous votre doigt.
 - En nageant, les poissons lâchent de temps en temps une petite bulle.
 - Certains matins et certains après-midi, un poisson vous salue dans une petite bulle de pensée à l’ouverture de l’app. Touchez-la pour la faire éclater.
+- Au jardin, la fourchette et le couteau se changent en [arrosoir](/fr/help/water-the-garden/).
 
 Personne ne compte les points, et rien de tout cela ne vous est jamais demandé.

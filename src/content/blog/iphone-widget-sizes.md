@@ -2,6 +2,7 @@
 title: "iPhone widget sizes: small, medium, large and extra large"
 description: "What each iPhone widget size is in app icons, what fits in it, the new extra-large widget in iOS 27, how to resize a widget, and which size suits an aquarium."
 published: 2026-11-09
+updated: 2026-12-25
 category: home-screen
 order: 4
 tank: { style: minimal, size: large, fish: [blue_whale, manta, tuna, sardine, clownfish] }
@@ -50,11 +51,14 @@ Drag a widget onto another of the same size and they become a **Smart Stack**: o
 
 ## Which size suits an aquarium?
 
-Companions comes in small, medium and large, and each size is its own tank with its own five fish, so you can use more than one:
+Companions comes in all of them, and each size is its own tank with its own fish, so you can use more than one:
 
 - **Small** for a little tank in a corner, and for StandBy at night.
 - **Medium** for a wide reef or a pond with koi gliding across it.
 - **Large** for whales and sharks, or a whole reef with a shelf of props.
+- **Extra large**, on iOS 27, for a whole page of water, with seven fish instead of five.
+
+Its [garden widget](/gardens/), with butterflies in place of the fish, comes in the same sizes.
 
 In the app, swipe the main page sideways to see each size exactly as it will look on your Home Screen. [How to add an aquarium widget](/blog/add-the-widget/) has the steps.
 

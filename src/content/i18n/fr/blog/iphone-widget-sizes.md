@@ -45,11 +45,14 @@ Faites glisser un widget sur un autre de la même taille, et ils forment un **d�
 
 ## Quelle taille pour un aquarium ?
 
-Companions existe en petit, moyen et grand format, et chaque taille est un aquarium à part, avec ses cinq poissons à lui. Rien ne vous empêche donc d’en utiliser plusieurs :
+Companions existe dans toutes ces tailles, et chacune est un aquarium à part, avec ses poissons à lui. Rien ne vous empêche donc d’en utiliser plusieurs :
 
 - **Petit** pour un petit aquarium dans un coin, et pour le mode En veille la nuit.
 - **Moyen** pour un récif tout en largeur, ou un étang que traversent des koïs.
 - **Grand** pour les baleines et les requins, ou tout un récif avec une belle brochette de décorations.
+- **Très grand**, sous iOS 27, pour une page entière d’eau, avec sept poissons au lieu de cinq.
+
+Le [widget jardin](/fr/gardens/), avec des papillons à la place des poissons, existe dans les mêmes tailles.
 
 Dans l’app, balayez la page principale latéralement pour voir chaque taille exactement telle qu’elle apparaîtra sur votre écran d’accueil. [Comment ajouter un widget aquarium](/fr/blog/add-the-widget/) détaille les étapes.
 

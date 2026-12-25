@@ -15,11 +15,13 @@ Estas son las apps de widgets más adorables para iPhone ahora mismo. La primera
 
 ## 1. Companions: un pequeño acuario con peces que nadan de verdad
 
-Companions pone una pecera en un widget de la pantalla de inicio, y los peces nadan todo el día con la app cerrada, girándose hacia donde van y soltando alguna que otra burbuja. Las 58 especies están dibujadas a mano: peces payaso, caballitos de mar, un ajolote sonriente, una rana que flota en lugar de nadar, un pez globo, una ballena azul y unas cuantas cosas que no tienen nada que hacer en una pecera, como un fantasma y un pequeño submarino.
+Companions pone una pecera en un widget de la pantalla de inicio, y los peces nadan todo el día con la app cerrada, girándose hacia donde van y soltando alguna que otra burbuja. Las 68 especies están dibujadas a mano: peces payaso, caballitos de mar, un ajolote sonriente, una rana que flota en lugar de nadar, un pez globo, una ballena azul y unas cuantas cosas que no tienen nada que hacer en una pecera, como un fantasma y un pequeño submarino.
 
 Los detalles adorables están por todas partes. Ponle a cada pez el nombre de quien quieras. Algunas mañanas, uno de ellos te saluda con una burbuja de pensamiento. Toca el vidrio y suben burbujas. Elige el agua rosa del estilo Flor o el lila pálido del estilo Lavanda, pon una casa piña en el fondo y cambia el ícono de la app a juego.
 
-El widget es gratis en tamaño pequeño, mediano y grande, con ocho peces y todos los estilos y adornos. Sin anuncios y sin cuenta. Hay más peces en packs que compras una sola vez.
+Desliza hacia arriba y encontrarás también [un jardín](/es/gardens/), con su propio widget, donde las mariposas se posan en las flores y una oruga sale a pasear.
+
+El widget es gratis en todos los tamaños, con ocho peces, tres insectos y todos los estilos y adornos. Sin anuncios y sin cuenta. Hay más peces en packs que compras una sola vez.
 
 ## 2. Pixel Pals: una mascota en la Dynamic Island
 

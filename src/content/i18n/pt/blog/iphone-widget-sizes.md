@@ -45,11 +45,14 @@ Arraste um widget para cima de outro do mesmo tamanho e eles viram uma **Pilha I
 
 ## Qual tamanho combina com um aquário?
 
-O Companions vem nos tamanhos pequeno, médio e grande, e cada tamanho é um aquário à parte, com seus próprios cinco peixes, então dá para usar mais de um:
+O Companions vem em todos eles, e cada tamanho é um aquário à parte, com seus próprios peixes, então dá para usar mais de um:
 
 - **Pequeno** para um aquariozinho num canto, e para o modo Em Espera à noite.
 - **Médio** para um recife largo ou um lago com kois deslizando de um lado a outro.
 - **Grande** para baleias e tubarões, ou um recife inteiro com uma boa coleção de enfeites.
+- **Extragrande**, no iOS 27, para uma página inteira de água, com sete peixes em vez de cinco.
+
+O [widget de jardim](/pt/gardens/), com borboletas no lugar dos peixes, vem nos mesmos tamanhos.
 
 No app, deslize a página principal para o lado para ver cada tamanho exatamente como ele vai ficar na sua Tela de Início. [Como adicionar um widget de aquário](/pt/blog/add-the-widget/) mostra o passo a passo.
 

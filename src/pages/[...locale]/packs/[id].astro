@@ -1,10 +1,13 @@
 ---
+/** One pack: its water with the pack in it, each of the five up close, and how to add them. */
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
-import Tank from '../../../components/Tank.astro';
-import { absolute, packs, speciesById, styleById } from '../../../lib/site';
-import { fishMeta } from '../../../lib/pictures';
-import { packStyle, premadeProps } from '../../../lib/tanks';
+import Opening from '../../../components/Opening.astro';
+import Shore from '../../../components/Shore.astro';
+import { absolute, isNewPack, packs, speciesById } from '../../../lib/site';
+import { drawn, fishMeta } from '../../../lib/pictures';
+import { fitWords } from '../../../lib/fit';
+import { packScene } from '../../../lib/scenes';
 import { useLocale, localeCodes, localeParam } from '../../../i18n/index.ts';
 
 export function getStaticPaths() {
@@ -13,112 +16,138 @@ export function getStaticPaths() {
 const { pack } = Astro.props;
 const { t, l, name, tagline, list } = useLocale(Astro.url);
 const p = t.pack;
+// A pack of bugs has a garden where a pack of fish has a tank, and words to match.
+const isGarden = pack.habitat === 'garden';
+const how = isGarden ? p.garden : p;
+const parent = isGarden ? { path: '/gardens/', label: t.footer.gardens } : { path: '/packs/', label: t.footer.packs };
+const scene = packScene(pack);
+const note = pack.comesWithApp ? t.packGrid.comesWithApp : isNewPack(pack) ? t.packGrid.newPack : null;
 
 const fish = pack.species.map((id) => speciesById(id));
-const styleId = packStyle[pack.id] ?? 'minimal';
-const style = styleById(styleId);
 const names = list(fish.map((s) => name(s)));
-
-const others = packs.filter((x) => x.id !== pack.id);
+const others = packs.filter((x) => x.id !== pack.id && x.habitat === pack.habitat);
 const title = p.title(name(pack), names);
-const description = p.description({ tagline: tagline(pack), pack: name(pack), count: fish.length, fish: names, free: pack.comesWithApp });
+const facts = { tagline: tagline(pack), pack: name(pack), count: fish.length, free: pack.comesWithApp };
+const description = isGarden ? p.garden.description({ ...facts, bugs: names }) : p.description({ ...facts, fish: names });
 const crumbs = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Companions', item: absolute(l('/')) },
-    { '@type': 'ListItem', position: 2, name: t.footer.packs, item: absolute(l('/packs/')) },
+    { '@type': 'ListItem', position: 2, name: parent.label, item: absolute(l(parent.path)) },
     { '@type': 'ListItem', position: 3, name: name(pack), item: absolute(l(`/packs/${pack.id}/`)) },
   ],
 };
 ---
 
-<Base title={title} description={description} jsonLd={[crumbs]}>
-  <section class="page-head">
-    <div class="container">
-      <nav class="breadcrumbs" aria-label={t.common.breadcrumb}>
-        <ol>
-          <li><a href={l('/')}>Companions</a></li>
-          <li><a href={l('/packs/')}>{t.footer.packs}</a></li>
-        </ol>
-      </nav>
-      <span class="kicker">{pack.comesWithApp ? p.kickerFree : p.kickerPaid}</span>
-      <h1>{name(pack)}</h1>
-      <p class="lead">{tagline(pack)}</p>
-    </div>
-  </section>
+<Base title={title} description={description} jsonLd={[crumbs]} section={parent.path} water={scene}>
+  <Opening {...scene}>
+    <nav class="up" aria-label={t.common.breadcrumb}><a href={l(parent.path)}>{parent.label}</a></nav>
+    <h1 style={fitWords(name(pack))}>{name(pack)}</h1>
+    <p class="lead">{tagline(pack)}</p>
+    {note && <p class="meta">{note}</p>}
+  </Opening>
 
-  <section class="section--tight">
-    <div class="container pack-page">
-      <div class="pack-page__tank">
-        <Tank
-          id={`pack-${pack.id}`}
-          size="medium"
-          style={styleId}
-          fish={fish.map((s, i) => ({ species: s.id, seed: `pack-${pack.id}-${i}` }))}
-          props={premadeProps('medium', styleId)}
-          label={p.tankLabel(name(style), name(pack), names)}
-        />
-        <p class="meta" style="text-align:center;margin-top:10px">{p.tankCaption(name(pack), name(style))}</p>
-      </div>
-
-      <div class="grid grid--3 pack-page__fish">
-        {
-          fish.map((s) => (
-            <article class="card fishcard" id={s.id}>
-              <Image src={fishMeta(s.id)} alt={p.fishAlt(name(s))} width={200} height={200} densities={[1, 2]} format="webp" loading="lazy" class="fish-pic" />
+  <section class="part part--first">
+    <ul class="five">
+      {
+        fish.map((s) => (
+          <li id={s.id}>
+            <Image src={fishMeta(s.id)} alt={p.fishAlt(name(s))} {...drawn(118 * Math.min(s.tankScale, 1.25), 82 * Math.min(s.tankScale, 1.2))} format="webp" loading="lazy" style={`--s:${s.tankScale}`} />
+            <div>
               <h2>{name(s)}</h2>
-              <p>{p.fishText(name(s), s.swimStyle as 'swimmer' | 'floater' | 'creeper' | 'crawler', s.tankScale)}</p>
-            </article>
-          ))
-        }
-      </div>
-
-      <div class="prose pack-page__text">
-        <h2>{p.howTitle}</h2>
-        <ol class="steps">
-          <li set:html={p.step1Html} />
-          <li set:html={p.step2Html(name(pack))} />
-          <li set:html={pack.comesWithApp ? p.step3FreeHtml : p.step3PaidHtml} />
-        </ol>
-        <p>{p.after}</p>
-
-      </div>
-
-      <aside class="pack-page__others">
-        <h2>{p.others}</h2>
-        <div class="chip-row">
-          {others.map((x) => <a class="chip" href={l(`/packs/${x.id}/`)}>{name(x)}</a>)}
-        </div>
-      </aside>
-    </div>
+              {!isGarden && <p>{p.fishText(name(s), s.swimStyle as Parameters<typeof p.fishText>[1], s.tankScale)}</p>}
+              {p.facts[s.id] && <p>{p.facts[s.id]}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </section>
+
+  <section class="part">
+    <div class="two">
+      <h2>{how.howTitle}</h2>
+      <div class="prose">
+        <ol>
+          <li set:html={how.step1Html} />
+          <li set:html={how.step2Html(name(pack))} />
+          <li set:html={pack.comesWithApp ? how.step3FreeHtml : how.step3PaidHtml} />
+        </ol>
+        <p>{how.after}</p>
+      </div>
+    </div>
+    <aside class="two">
+      <h2>{p.others}</h2>
+      <ul class="links">
+        {others.map((x) => <li><a href={l(`/packs/${x.id}/`)}>{name(x)}</a></li>)}
+        {isGarden && <li><a href={l('/gardens/')}>{t.footer.gardens}</a></li>}
+      </ul>
+    </aside>
+  </section>
+
+  <Shore explain />
 </Base>
 
 <style>
-  .pack-page__tank {
-    max-width: 760px;
-    margin: 0 auto clamp(32px, 5vw, 56px);
-  }
-  .fishcard {
+  /* Five in a row, or three and two; the three every tank starts with keep the same size. */
+  .five {
+    --row: 5;
+    --between: clamp(20px, 2.6vw, 36px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 48px var(--between);
     text-align: center;
   }
-  .fishcard img {
-    width: 140px;
-    height: 140px;
-    margin: 0 auto 14px;
+  .five li {
+    flex: 0 0 calc((100% - (var(--row) - 1) * var(--between)) / var(--row) - 0.1px);
   }
-  .fishcard h2 {
-    font-size: 1.05rem;
+  .five img {
+    width: calc(118px * min(var(--s), 1.25));
+    height: calc(118px * min(var(--s), 1.25));
+    margin: calc((148px - 118px * min(var(--s), 1.25)) / 2) auto;
+  }
+  .five h2 {
     margin-bottom: 8px;
+    font-size: 1.25rem;
+    font-stretch: 130%;
+    line-height: 1.2;
   }
-  .pack-page__text {
-    margin: clamp(40px, 6vw, 64px) auto 0;
+  .five p {
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+    text-wrap: balance;
   }
-  .pack-page__others {
-    margin-top: clamp(40px, 6vw, 64px);
+  .five p + p {
+    margin-top: 0.6em;
   }
-  .pack-page__others h2 {
-    font-size: 1.15rem;
-    margin-bottom: 14px;
+  @media (max-width: 1180px) {
+    .five {
+      --row: 3;
+    }
+  }
+  @media (max-width: 700px) {
+    .five {
+      display: block;
+      text-align: left;
+    }
+    .five li {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+    }
+    .five li + li {
+      margin-top: 34px;
+    }
+    .five img {
+      width: calc(82px * min(var(--s), 1.2));
+      height: calc(82px * min(var(--s), 1.2));
+      margin: 0 auto;
+    }
+    .five p {
+      text-wrap: pretty;
+    }
   }
 </style>

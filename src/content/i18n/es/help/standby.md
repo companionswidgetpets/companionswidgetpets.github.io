@@ -12,6 +12,6 @@ Sí. El modo En reposo es la vista a pantalla completa que muestra el iPhone cua
 <li>Elige <strong>Companions</strong>, luego <strong>Agregar widget</strong> y después <strong>OK</strong>.</li>
 </ol>
 
-La pecera es la pequeña, con sus peces, sus adornos y el estilo que le diste, dibujada a tamaño completo junto al otro widget. El estilo **Oscuro** se pensó para la mesita de noche: es tan negro como lo permite la pantalla, así que la pecera no molesta en la oscuridad.
+La pecera es la pequeña, con sus peces, sus adornos y el estilo que le diste, dibujada a tamaño completo junto al otro widget. Aquí también funciona el jardín pequeño. El estilo **Oscuro** se pensó para la mesita de noche: es tan negro como lo permite la pantalla, así que la pecera no molesta en la oscuridad.
 
 En los iPhone con pantalla siempre activa, el modo En reposo sigue visible toda la noche y se atenúa a medida que la habitación se oscurece; en los demás iPhone aparece cuando tocas la pantalla o das un golpecito en la mesa.

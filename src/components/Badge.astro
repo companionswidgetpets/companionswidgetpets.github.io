@@ -13,15 +13,15 @@ import { useLocale } from '../i18n/index.ts';
 
 interface Props {
   class?: string;
-  /** `eager` where the badge is on screen at once, as in the hero. */
+  /** `eager` where the badge is on screen at once, at the top of a page. */
   loading?: 'eager' | 'lazy';
 }
 const { class: className = '', loading = 'lazy' } = Astro.props;
 const { locale, t } = useLocale(Astro.url);
 const localized = import.meta.glob<{ default: ImageMetadata }>('../assets/badge/app-store-badge-*.svg', { eager: true });
 const badge = localized[`../assets/badge/app-store-badge-${locale.code}.svg`]?.default;
-// Shown 54px tall, like the English one (see .badge-link in global.css).
-const height = 54;
+// Shown 52px tall, like the English one (see .badge-link in global.css).
+const height = 52;
 ---
 
 <a class={`badge-link ${className}`} href={app.appStoreUrl} rel="noopener" aria-label={t.badge.label}>
@@ -29,7 +29,7 @@ const height = 54;
     badge ? (
       <img src={badge.src} alt={t.badge.alt} width={Math.round((height * badge.width) / badge.height)} height={height} loading={loading} decoding="async" />
     ) : (
-      <Image src={english} alt={t.badge.alt} width={226} densities={[1, 2, 3]} format="webp" quality={92} loading={loading} />
+      <Image src={english} alt={t.badge.alt} width={184} height={52} densities={[1, 2, 3]} format="webp" quality={92} loading={loading} />
     )
   }
 </a>

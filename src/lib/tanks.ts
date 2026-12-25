@@ -1,4 +1,5 @@
 import premade from '../data/premade.json';
+import gardens from '../data/gardens.json';
 
 type Size = 'small' | 'medium' | 'large';
 
@@ -12,20 +13,24 @@ export function premadeProps(size: Size, styleId: string) {
   return tank.props;
 }
 
-/** The hero's widget: the tank a fresh install starts with, with the reef fish from the
- *  design mockup swimming in it. */
-export const heroTank = {
-  id: 'hero',
-  size: 'small' as const,
-  style: 'minimal',
-  fish: [
-    { species: 'clownfish', seed: 'hero-clownfish' },
-    { species: 'moorish_idol', seed: 'hero-idol' },
-    { species: 'regal_tang', seed: 'hero-tang' },
-    { species: 'seahorse', seed: 'hero-seahorse' },
-  ],
-  props: premadeProps('small', 'minimal'),
-};
+/** The props of the Explore page's ready-made garden in `style` for `size`, or the first
+ *  one's for the styles that have none. */
+export function gardenProps(size: Size, styleId: string) {
+  const list = gardens[size];
+  return (list.find((g) => g.style === styleId) ?? list[0]).props;
+}
+
+/** Whichever of the two `habitat` asks for. */
+export const readyMadeProps = (habitat: string, size: Size, styleId: string) =>
+  habitat === 'garden' ? gardenProps(size, styleId) : premadeProps(size, styleId);
+
+/** The four small ready-made gardens in a row on the gardens page. */
+export const readyGardens = [
+  { style: 'blossom', bugs: ['peacock', 'sulphur', 'honey_bee'] },
+  { style: 'lavender', bugs: ['tiger_swallowtail', 'buckeye', 'caterpillar'] },
+  { style: 'minimal', bugs: ['red_admiral', 'zebra_longwing', 'cabbage_white'] },
+  { style: 'dark', bugs: ['luna_moth', 'rosy_maple_moth', 'atlas_moth'] },
+];
 
 /** Fish for the three-sizes demo, a different set per size as the app keeps them. */
 export const demoFish = {
@@ -78,4 +83,10 @@ export const packStyle: Record<string, string> = {
   freshwater2: 'lavender',
   openOcean: 'minimal',
   special: 'dark',
+  tidePool: 'minimal',
+  dinosaur: 'deepOcean',
+  stockBugs: 'pond',
+  butterfly: 'minimal',
+  moth: 'dark',
+  butterfly2: 'lavender',
 };

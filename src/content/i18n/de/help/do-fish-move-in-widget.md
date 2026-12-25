@@ -10,4 +10,6 @@ Companions beschreibt das Schwimmen jedes Fisches als eine Handvoll solcher krei
 
 Die Fische erscheinen in der Größe und im Tempo, die du in den Einstellungen gewählt hast, und in dem Stil, den das Aquarium gerade hat. Zwei Dinge gibt es nur in der App: den Platsch, wenn ein Fisch ins Wasser fällt, und das Füttern.
 
+Die Schmetterlinge, Nachtfalter und Bienen in einem [Garten-Widget](/de/help/garden-widget/) bewegen sich auf dieselbe Weise. Im **Stromsparmodus** zeichnet iOS Widgets seltener; dann können alle ein wenig ruckeln, bis du ihn ausschaltest.
+
 Auf dem Mac sind die Widgets deines iPhone nur gespiegelt. Was du dort siehst, hängt also davon ab, wie oft macOS ein neues Bild anfordert.

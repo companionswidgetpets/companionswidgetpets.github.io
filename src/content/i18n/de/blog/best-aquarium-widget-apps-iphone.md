@@ -19,7 +19,7 @@ Vier Fragen, und du weißt, welche etwas taugen.
 
 | App | Das Widget | Pflege | Ideal für |
 |---|---|---|---|
-| Companions | Kostenlos in Klein, Mittel und Groß, mit acht Fischen | Keine: nichts zu füttern, nichts stirbt | Fische, die den ganzen Tag schwimmen, überall |
+| Companions | Kostenlos in jeder Größe, mit acht Fischen | Keine: nichts zu füttern, nichts stirbt | Fische, die den ganzen Tag schwimmen, überall |
 | Aquarium Widgets | Nur mit Premium-Upgrade | Füttern, Putzen, Glücksanzeige, Level | Alle, die ein Pflegespiel wollen |
 | ReefPocket | Kostenlos, Fischpakete zum Kaufen | Futter per Tipp; die Fische sterben nie | Ein kostenloses Riff mit Sperrbildschirm-Widget |
 | Glass Aquarium | Kostenlos, Premium als Einmalkauf | Optionaler Haustiermodus | Schimmernde Fischgläser zum Dekorieren |
@@ -31,13 +31,15 @@ Companions ist um eine einzige Idee herum entstanden: Die Fische sollen auf dein
 
 Das bekommst du kostenlos:
 
-- das Widget in allen drei Größen und im StandBy
+- das Widget in jeder Größe, unter iOS 27 auch in Extragroß, und im StandBy
 - acht Fische: den Zierfisch, die Sardine und den Kugelfisch, mit denen jedes Aquarium beginnt, dazu das Süßwasser-Paket
-- alle acht Aquarium-Stile, alle neunzehn Deko-Teile, „Meine Aquarien“ für ein ganzes Regal voller Entwürfe und achtzehn fertige Aquarien auf der Seite „Entdecken“
+- alle neun Wasserfarben, alle 39 Deko-Teile, „Meine Aquarien“ für ein ganzes Regal voller Entwürfe und fertige Aquarien in jeder Größe
 
-Insgesamt gibt es 58 handgezeichnete Arten in zwölf Paketen. Die übrigen Pakete kaufst du einmalig, oder du bekommst sie alle zusammen mit „Alle Fische“. Damit kommen außerdem eine Uhr, das Datum, das Wetter, dein Schrittziel oder die Mondphase in eine Ecke des Aquariums. Jede Widget-Größe ist ein eigenes Aquarium mit fünf eigenen Fischen, so können sich ein kleines Riff und ein großes Wal-Aquarium einen Home-Bildschirm teilen.
+Insgesamt gibt es 68 handgezeichnete Arten in vierzehn Paketen. Die übrigen Pakete kaufst du einmalig, oder du bekommst sie alle zusammen mit „Alle Fische + Insekten“. Damit kommen außerdem die Uhrzeit, das Datum, das Wetter, dein Schrittziel, ein Countdown oder die Mondphase in eine Ecke des Aquariums. Jede Widget-Größe ist ein eigenes Aquarium mit fünf eigenen Fischen, so können sich ein kleines Riff und ein großes Wal-Aquarium einen Home-Bildschirm teilen.
 
-Pflegen musst du nichts. Füttern gibt es, weil es Spaß macht (streu mit zwei Fingern eine Prise Flocken ins Wasser und sieh zu, wie sie hinterherjagen), aber hungern muss keiner, auch wenn du es nie tust. Es gibt kein Konto, keine Werbung und kein Tracking, und die App spricht zwölf Sprachen. Dasselbe Aquarium erscheint auf der Apple Watch und über iPhone-Widgets auf dem Schreibtisch deines Mac, und fürs iPad gibt es eine vollwertige Companions-App.
+Pflegen musst du nichts. Füttern gibt es, weil es Spaß macht (streu mit zwei Fingern eine Prise Flocken ins Wasser und sieh zu, wie sie hinterherjagen), aber hungern muss keiner, auch wenn du es nie tust. Es gibt kein Konto, keine Werbung und kein Tracking, und die App spricht vierzehn Sprachen. Dasselbe Aquarium erscheint auf der Apple Watch und über iPhone-Widgets auf dem Schreibtisch deines Mac, und fürs iPad gibt es eine vollwertige Companions-App.
+
+Die Insekten aus „Alle Fische + Insekten“ wohnen gleich nebenan. Wisch auf dem Aquarium nach oben, und da ist [ein Garten](/de/gardens/) mit Schmetterlingen, Nachtfaltern und einer Honigbiene, der ein eigenes Widget hat.
 
 Was Companions nicht kann: Die App lebt auf dem Home-Bildschirm, nicht auf dem Sperrbildschirm. Dessen Widgets werden in einem einzigen Farbton gezeichnet, und die Fische wären dort nur graue Umrisse. Dafür zeigt StandBy das Aquarium in voller Farbe. Companions braucht iOS 26 oder neuer.
 
@@ -76,7 +78,7 @@ Wenn du Fische willst, die wirklich schwimmen, den ganzen Tag, kostenlos in jede
 
 ### Gibt es ein kostenloses Aquarium-Widget fürs iPhone?
 
-Ja. Companions bringt sein Aquarium kostenlos auf deinen Home-Bildschirm, in Klein, Mittel und Groß, mit acht Fischen, allen Aquarium-Stilen und allen Deko-Teilen. Auch die Widgets von ReefPocket sind kostenlos. Einige andere Aquarium-Apps kannst du zwar gratis laden, für das Widget selbst zahlst du aber. Schau also genau hin, bevor du ein Abo abschließt.
+Ja. Companions bringt sein Aquarium kostenlos auf deinen Home-Bildschirm, in jeder Größe, mit acht Fischen, allen Wasserfarben und allen Deko-Teilen. Auch die Widgets von ReefPocket sind kostenlos. Einige andere Aquarium-Apps kannst du zwar gratis laden, für das Widget selbst zahlst du aber. Schau also genau hin, bevor du ein Abo abschließt.
 
 ### Verbrauchen Aquarium-Widgets viel Akku?
 

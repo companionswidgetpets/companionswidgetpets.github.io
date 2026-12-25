@@ -27,17 +27,14 @@ const dictionary: Dictionary = {
     /** The app's name on the App Store. */
     name: 'Companions - Widget Pets',
     tagline: '홈 화면에 사는 작은 어항 하나.',
-    subtitle: '내 물고기가 하루 종일 위젯 속을 헤엄쳐 다닙니다.',
     oneLiner:
-      'Companions는 홈 화면 위젯 속에 살아 움직이는 작은 어항을 넣어 주는 무료 iPhone 앱으로, 물고기를 골라 이름을 지어 주면 휴대폰을 볼 때마다 헤엄치는 모습을 볼 수 있습니다.',
+      'Companions는 홈 화면 위젯 속에 살아 움직이는 작은 어항이나 나비와 꿀벌이 사는 정원을 넣어 주는 무료 iPhone 앱으로, 물고기와 곤충을 골라 이름을 지어 주면 휴대폰을 볼 때마다 만날 수 있습니다.',
     madeIn: '대한민국',
   },
 
   /** The link preview card. */
   og: {
-    titleHtml: '홈&nbsp;화면에 사는 작은&nbsp;어항 하나.',
     text: '내 물고기가 하루 종일 위젯 속을 헤엄쳐 다닙니다.',
-    facts: 'App Store에서 무료 · iPhone, iPad, Mac, Apple Watch',
     imageAlt: (appName: string, tagline: string) => `${appName}: ${tagline}`,
   },
 
@@ -45,16 +42,17 @@ const dictionary: Dictionary = {
   ld: {
     jobTitle: '인디 앱 개발자',
     /** 아이폰 in Hangul here only: it is how people type it into a search box. */
-    alternateNames: ['Companions 어항 위젯', 'Companions 물고기 위젯', 'Companions 아쿠아리움 위젯', 'Companions 아이폰 어항 위젯'],
+    alternateNames: ['Companions 어항 위젯', 'Companions 물고기 위젯', 'Companions 아쿠아리움 위젯', 'Companions 아이폰 어항 위젯', 'Companions 정원 위젯', 'Companions 나비 위젯'],
     offer:
-      '무료로 다운로드할 수 있으며 기본 물고기와 민물 팩이 들어 있습니다. 다른 물고기는 한 번 구입하면 계속 쓰는 팩이나 ‘모든 물고기’ 잠금 해제로 추가할 수 있습니다.',
-    features: (c: { species: number; packs: number; props: number }) => [
-      '소형, 중형, 대형 크기의 움직이는 어항 홈 화면 위젯',
+      '무료로 다운로드할 수 있으며 기본 물고기와 민물 팩, 정원의 곤충 세 종이 들어 있습니다. 다른 물고기와 곤충은 한 번 구입하면 계속 쓰는 팩이나 ‘모든 물고기 + 곤충’ 잠금 해제로 추가할 수 있습니다.',
+    features: (c: { species: number; packs: number; bugs: number; bugPacks: number; props: number }) => [
+      '소형, 중형, 대형, 그리고 iOS 27에서는 특대형 크기의 움직이는 어항 홈 화면 위젯',
       `${c.packs}개 팩에 담긴 물고기 ${c.species}종, 어항마다 최대 5마리`,
-      `어항 스타일 9가지와 자유롭게 배치하는 장식 ${c.props}개`,
-      '어항 한쪽 구석에 표시하는 시간, 날짜, 날씨, 걸음 목표, 달의 위상 컴플리케이션',
+      `${c.bugPacks}개 팩에 담긴 나비와 나방 등 곤충 ${c.bugs}종이 사는 움직이는 정원 위젯`,
+      `물빛 스타일 9가지와 어항이나 정원에 자유롭게 배치하는 장식 ${c.props}개`,
+      '한쪽 구석에 표시하는 시간, 날짜, 날씨, 걸음 목표, 달의 위상, 날수 세기, 카운트다운, 시계 컴플리케이션',
       '스탠바이, Apple Watch, Mac(iPhone 위젯) 지원',
-      '코드나 이미지로 친구에게 어항 공유',
+      '코드나 이미지로 친구에게 어항과 정원 공유',
       '계정, 광고, 추적 없음',
     ],
   },
@@ -73,28 +71,25 @@ const dictionary: Dictionary = {
     help: '도움말',
     blog: '블로그',
     fish: '물고기',
+    gardens: '정원',
     styles: '스타일',
     whatsNew: '업데이트',
     support: '지원',
     press: '프레스 킷',
     download: '앱 받기',
-    get: '받기',
   },
 
   footer: {
-    facts: (os: string) => `무료 · ${os} 이상 · iPhone, iPad, Mac, Apple Watch`,
-    columnSite: 'Companions',
-    columnAbout: '정보',
-    home: '홈',
+    site: 'Companions',
     help: '도움말 및 자주 묻는 질문',
     blog: '블로그',
     packs: '물고기와 팩',
+    gardens: '정원',
     styles: '어항 스타일',
     whatsNew: '업데이트 내역',
     press: '프레스 킷',
     support: '지원',
     privacy: '개인정보 처리방침',
-    email: '이메일 문의',
     /** As at the foot of the app's Settings page. */
     madeWith: '대한민국에서 ♡을 담아 만들었습니다',
     legal: (year: number, owner: string) =>
@@ -113,151 +108,76 @@ const dictionary: Dictionary = {
       const sizes = { small: '소형', medium: '중형', large: '대형', watch: 'Apple Watch용' };
       return `${style} 스타일 ${sizes[size]} 어항, 물고기 ${count}마리`;
     },
+    /** The same for a garden, which has bugs in it. */
+    gardenLabel: (size: 'small' | 'medium' | 'large' | 'watch', style: string, count: number) => {
+      const sizes = { small: '소형', medium: '중형', large: '대형', watch: 'Apple Watch용' };
+      return `${style} 스타일 ${sizes[size]} 정원, 곤충 ${count}마리`;
+    },
     /** A fish that has been given a name: "버블(흰동가리)". */
-    namedFish: (name: string, species: string) => `${name}(${species})`,
   },
 
   hero: {
-    label: '소개',
-    /** The headline, in two lines. */
     titleHtml: '홈&nbsp;화면에 사는<br />작은&nbsp;어항 하나.',
-    tankLabel: 'Companions 위젯: 고사리와 해면 사이를 헤엄치는 흰동가리, 깃대돔, 블루탱, 해마',
-    phoneAlt: '왼쪽 위에 Companions 어항 위젯이 놓인 iPhone 홈 화면',
-    scroll: '스크롤',
+    lead: 'Companions는 무료 iPhone 어항 위젯입니다. 물고기가 하루 종일 그 안에서 헤엄칩니다.',
+    tap: '물을 톡 누르면 먹이를 줄 수 있습니다.',
+    fitsTitle: '위젯 하나에 쏙 들어갑니다.',
+    fitsHtml: (to: { ipad: string; mac: string; standby: string; watch: string }) =>
+      `소형, 중형, 대형 수족관 위젯을 iPhone은 물론 <a href="${to.ipad}">iPad</a>와 <a href="${to.mac}">Mac</a>, <a href="${to.standby}">스탠바이</a>, <a href="${to.watch}">Apple Watch</a>에서도 만날 수 있습니다.`,
+    phoneAlt: 'Companions 어항 위젯이 놓인 iPhone 홈 화면',
   },
 
   home: {
-    title: (appName: string) => `${appName}: iPhone 홈 화면 속 작은 어항 위젯`,
+    title: (appName: string) => `${appName}: iPhone 어항 위젯과 정원 위젯`,
     description: (species: number) =>
-      `Companions는 무료 iPhone 어항 위젯입니다. 물고기 ${species}종 가운데 골라 이름을 지어 주고 홈 화면과 스탠바이, Mac, Apple Watch에서 헤엄치는 모습을 지켜보세요. 먹이도, 청소도, 미안할 일도 없습니다.`,
+      `Companions는 무료 iPhone 어항 위젯입니다. 물고기 ${species}종 가운데 골라 하루 종일 홈 화면에서 헤엄치는 모습을 지켜보거나, 나비와 꿀벌이 사는 정원 위젯을 놓아 보세요.`,
 
-    places: {
-      kicker: '언제나 눈앞에',
-      title: '눈길 닿는 곳에 삽니다.',
-      lead: '위젯을 한 번 추가해 두면 휴대폰을 볼 때마다 물고기가 그 자리에 있습니다. 물고기도 물도 앱과 똑같아서, 따로 앱을 열 필요가 없습니다.',
-      homeScreen: {
-        title: '홈 화면',
-        text: '크기는 소형, 중형, 대형 가운데, 물빛은 아홉 가지 스타일 가운데 마음대로 고를 수 있습니다. 어항을 하나만 두어도, 여러 개를 모아 두어도 좋고, 크기마다 다른 물고기를 넣을 수 있습니다.',
-      },
-      standby: {
-        title: '스탠바이',
-        text: '충전 중인 iPhone을 가로로 세워 두면, 어항이 시계 옆에서 밤새 함께해 줍니다.',
-        /** The date under the clock in the little StandBy picture, as iOS writes it. */
-        date: '1일 (화)',
-      },
-      watch: {
-        title: 'Apple Watch',
-        text: 'Companions 워치 앱이 iPhone에서 동기화한 소형 어항을 손목 위에 보여 줍니다. 시계는 워치에 이미 있으니, 어항에는 물고기만 담았습니다.',
-      },
-      ipad: {
-        title: 'iPad',
-        text: 'iPad에서 단독으로 쓸 수 있는, 기능을 모두 갖춘 Companions 앱입니다. 큰 화면에서 어항을 꾸미고 홈 화면에 위젯을 추가해 보세요. iPhone이 없어도 됩니다.',
-      },
-      mac: {
-        title: 'Mac',
-        text: '연속성 기능으로 iPhone 위젯을 Mac 데스크탑에 가져오거나, Mac 앱에서 바로 추가할 수 있습니다. 창 사이사이에서 물고기가 곁을 지켜 줍니다.',
-      },
+    gardens: {
+      title: '위로 쓸어올리면 정원이 있습니다.',
+      textHtml: (url: string) =>
+        `<a href="${url}">정원 위젯</a>도 따로 있습니다. 나비와 나방, 꿀벌, 그리고 느긋한 애벌레 한 마리가 이 꽃 저 꽃을 찾아다닙니다.`,
     },
 
     fish: {
-      kicker: (species: number, packs: number) => `${packs}개 팩에 담긴 ${species}종`,
-      title: '물고기를 만나 보세요.',
-      lead: '모든 어항은 열대어, 정어리, 복어와 함께 시작하고, 민물 팩은 무료로 들어 있습니다. 나머지는 한 번 구입하면 계속 쓰는 팩으로, 또는 ‘모든 물고기’로 한꺼번에 만날 수 있습니다. 물고기는 저마다 자기만의 방식과 속도로 헤엄치고, 이따금 작은 거품을 뽀글 내뿜습니다.',
-      more: '물고기와 팩 모두 보기',
-    },
-
-    customize: {
-      kicker: '나만의 어항 꾸미기',
-      title: '내 어항은 내 마음대로.',
-      lead: '아홉 가지 물빛, 원하는 대로 배치하는 장식 스물세 개, 구석에 띄우는 쓸모 있는 정보, 그리고 어항과 어울리는 앱 아이콘까지.',
-      props: {
-        kicker: (count: number) => `장식 ${count}개`,
-        title: '바닥을 꾸며 보세요',
-        text: '고사리, 산호, 조개껍데기, 파인애플 집, 모아이까지. 원하는 자리로 끌어다 놓고, 크기를 바꾸고, 뒤집고, 실행 취소도 할 수 있습니다. 어항은 얼마든지 저장해 두고 바꿔 가며 쓸 수 있습니다.',
-      },
-      complications: {
-        kicker: '컴플리케이션',
-        title: '한쪽 구석에는 쓸모 있는 정보를',
-        text: '시간, 날짜, 오늘의 날씨, 걸음 목표, 오늘 밤의 달을 물 위에 흰색으로 띄워 줍니다. ‘모든 물고기’에 포함되어 있습니다.',
-      },
-      icons: {
-        kicker: '앱 아이콘 6가지',
-        title: '어울리는 아이콘까지',
-        /** The six app icons, by the names the app gives them in Settings. */
-        names: { minimal: '미니멀', twilight: '황혼', pond: '연못', reed: '갈대', blossom: '벚꽃', dark: '다크' },
-        text: (names: string) => `${names} 중에서 내 홈 화면에 어울리는 아이콘을 설정에서 골라 보세요.`,
-      },
+      title: '물고기를 골라 보세요.',
+      lead: (species: number) =>
+        `금붕어부터 메갈로돈까지 모두 ${species}종입니다. 여덟 종은 무료이고, 나머지는 다섯 종씩 담긴 팩으로 만날 수 있습니다. 팩은 한 번 구입하면 계속 내 것입니다.`,
+      packsHtml: (list: string) => `팩: ${list}.`,
+      bugsHtml: (count: number, list: string) => `그리고 정원에 사는 곤충 ${count}종: ${list}.`,
     },
 
     calm: {
-      kicker: '손 갈 일 없는 반려동물',
-      title: '먹이도, 청소도, 미안할 일도 없습니다.',
-      lead: '늘 곁에 있어 주는 화사한 친구 몇 마리, 그게 전부입니다.',
-      cards: [
-        {
-          title: '죽는 일은 절대 없습니다',
-          text: '일주일, 한 달, 일 년을 떠나 있어도 괜찮습니다. 물고기는 두고 간 모습 그대로 헤엄치고 있습니다.',
-        },
-        {
-          title: '계정도 광고도 없습니다',
-          text: '가입할 것도, 따라붙는 추적도, 계속 즐기려면 꼭 사야 하는 것도 없습니다. 어항은 내 기기 안에만 머뭅니다.',
-        },
-        {
-          title: '먹이는 주고 싶을 때만',
-          text: '포크와 나이프 버튼을 누르고 먹이를 한 꼬집 집어 물에 뿌리면, 물고기들이 우르르 쫓아갑니다. 안 줘도 아무도 서운해하지 않습니다.',
-        },
-        {
-          title: '먼저 인사를 건넵니다',
-          text: '어떤 날 아침에는 앱을 열면 물고기가 반겨 줍니다. 유리를 톡 두드리면 거품이 뽀글뽀글 피어오릅니다. 이름은 좋아하는 사람의 이름을 따서 지어 주어도 좋습니다.',
-        },
-      ],
+      title: '손이 가지 않습니다.',
+      text: '부담 없이 키우는 가상 펫입니다. 먹이를 줄 필요도, 청소할 필요도 없고, 죽는 일도 없습니다. 한 달 동안 잊고 지내도 물고기들은 그때 그 모습 그대로 잘 지내고 있습니다.',
+      freeHtml: (to: { styles: string; prices: string }) =>
+        `광고도 없고 계정을 만들 필요도 없습니다. 모든 <a href="${to.styles}">물빛</a>과 모든 식물, 모든 위젯 크기를 <a href="${to.prices}">무료</a>로 쓸 수 있습니다.`,
     },
 
     questions: {
-      kicker: '자주 묻는 질문',
-      title: '물어보시기 전에 먼저 답해 드립니다.',
-      readFull: '전체 답변 읽기',
-      all: '질문과 답변 모두 보기',
-      /** The link after each answer in the structured data search engines read. */
+      title: '자주 묻는 질문',
       readMore: '자세히 보기',
+      all: '질문과 답변 모두 보기',
     },
 
     blog: {
-      kicker: '블로그',
-      title: '홈 화면이 더 즐거워지는 아이디어.',
+      title: '블로그',
       all: '블로그 보기',
     },
   },
 
-  /** The three widget sizes with the style picker, on the home page. */
-  sizes: {
-    kicker: '3가지 크기, 9가지 물빛',
-    title: '어항 하나, 위젯 크기는 원하는 대로.',
-    lead: '위젯은 소형, 중형, 대형으로 준비되어 있고, 크기마다 물고기를 따로 둡니다. 스타일을 고르면 모든 어항이 그에 맞춰 바뀝니다.',
-    pickerLabel: '어항 스타일',
-    large: '대형',
-    medium: '중형',
-    small: '소형',
-    /** `style` is the chosen style's name, already in bold; the page swaps it live, so the
-        name is always followed by the word 스타일 and never by a particle. */
-    captionHtml: (style: string) =>
-      `${style} 스타일 어항을 세 가지 크기로 모두 담았습니다. 스타일을 한 번만 바꾸면 홈 화면의 모든 위젯이 따라 바뀝니다.`,
+  shore: {
+    title: '몇 마리 데려가 보세요.',
+    text: 'Companions는 어항과 정원을 담은 무료 iPhone 위젯입니다.',
   },
 
   packGrid: {
     comesWithApp: '앱에 기본 포함',
-    pack: '팩',
-  },
-
-  styleRow: {
-    label: (style: string) => `${style} 어항 스타일`,
+    newPack: '새로운 팩',
   },
 
   help: {
     title: '어항 위젯 도움말 및 자주 묻는 질문',
     description:
-      'Companions 어항 위젯에 관해 자주 묻는 질문과 답변입니다. 홈 화면에 위젯을 추가하는 방법부터 물고기와 팩, 어항 스타일, 컴플리케이션, 스탠바이, Apple Watch, Mac, 구입, 개인정보 보호까지 다룹니다.',
-    kicker: '도움말',
+      'Companions 어항 위젯에 관해 자주 묻는 질문과 답변입니다. 홈 화면에 위젯을 추가하는 방법부터 물고기와 팩, 정원과 곤충, 어항 스타일, 컴플리케이션, 스탠바이, Apple Watch, Mac, 구입, 개인정보 보호까지 다룹니다.',
     h1: '궁금한 점에 답해 드립니다.',
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
@@ -267,6 +187,7 @@ const dictionary: Dictionary = {
       'getting-started': '시작하기',
       widgets: '위젯',
       'fish-and-packs': '물고기와 팩',
+      gardens: '정원과 곤충',
       'tanks-and-styles': '어항, 스타일, 장식',
       complications: '컴플리케이션',
       'other-devices': '스탠바이, Apple Watch, Mac, iPad',
@@ -275,10 +196,6 @@ const dictionary: Dictionary = {
     },
     fullAnswer: '전체 답변',
     related: '관련 항목',
-    /** What kind of page a related link leads to. */
-    kindQuestion: '질문',
-    kindArticle: '블로그 글',
-    kindPage: '페이지',
     stuckTitle: '그래도 해결되지 않는다면',
     /** `email` is the support address, already a link; `helpUrl` is the help index. */
     stuckHtml: (email: string, helpUrl: string) =>
@@ -289,7 +206,6 @@ const dictionary: Dictionary = {
     title: 'iPhone 홈 화면 꾸미기 아이디어와 위젯 앱 추천',
     description:
       'iPhone 어항 위젯, 펫 키우기 앱, 귀여운 위젯 앱 추천과 감성 홈 화면 꾸미기 아이디어, 물고기 상식, Companions 사용 가이드를 담았습니다.',
-    kicker: '블로그',
     h1: '홈 화면이 더 즐거워지는 아이디어.',
     lead: '써 볼 만한 위젯 앱과 펫 키우기 앱, 홈 화면 꾸미기 아이디어, 물고기 상식, 차근차근 따라 하는 가이드까지. Companions를 만드는 두 사람이 씁니다.',
     topicsLabel: '주제',
@@ -303,8 +219,8 @@ const dictionary: Dictionary = {
         lead: '잠금을 풀 때마다 기분 좋은 홈 화면을 만드는 색 조합과 배치, 위젯 아이디어를 모았습니다.',
       },
       fish: {
-        name: '물고기와 어항',
-        lead: '물고기 상식과 이름 짓기 아이디어, 직접 꾸며 볼 만한 테마 어항을 소개합니다.',
+        name: '물고기와 곤충',
+        lead: '물고기와 나비 상식, 이름 짓기 아이디어, 직접 꾸며 볼 만한 테마 어항을 소개합니다.',
       },
       guides: {
         name: 'Companions 가이드',
@@ -319,26 +235,26 @@ const dictionary: Dictionary = {
     readingTime: (minutes: number) => `읽는 데 ${minutes}분`,
     onThisPage: '목차',
     more: '함께 읽으면 좋은 글',
-    cta: (species: number) =>
-      `손으로 그린 물고기 ${species}종 가운데 골라 이름을 지어 주면, 하루 종일 위젯 속에서 헤엄칩니다. 물고기 여덟 종과 모든 어항 스타일, 세 가지 위젯 크기를 모두 무료로 쓸 수 있습니다.`,
     feedTitle: 'Companions 블로그',
     feed: 'RSS 피드',
   },
 
   packs: {
     title: '물고기 종류와 팩 한눈에 보기',
-    description: (species: number, free: number) =>
-      `Companions 어항 위젯의 물고기 ${species}종을 팩별로 모두 소개합니다. 무료로 제공되는 ${free}종, 팩마다 들어 있는 물고기, 한 번만 구입하는 팩과 ‘모든 물고기’의 이용 방법을 알려 드립니다.`,
-    kicker: (species: number, packs: number) => `${species}종 · ${packs}개 팩`,
+    description: (c: { species: number; free: number; bugs: number }) =>
+      `Companions 어항 위젯의 물고기 ${c.species}종과 정원의 곤충 ${c.bugs}종을 팩별로 모두 소개합니다. 무료 물고기 ${c.free}종, 팩마다 들어 있는 동물, ‘모든 물고기 + 곤충’의 이용 방법을 알려 드립니다.`,
     h1: '물고기도, 팩도 빠짐없이.',
     lead: (free: number) =>
-      `Companions에는 물고기 ${free}종이 기본으로 들어 있습니다. 모든 어항에 처음부터 들어 있는 세 종과 민물 팩의 다섯 종입니다. 나머지 팩은 앱에서 한 번 구입하면 계속 내 것으로 남습니다. ‘모든 물고기’는 앞으로 추가될 팩까지 모든 팩을 한 번에 잠금 해제하며, 어항 컴플리케이션도 함께 열어 줍니다.`,
+      `앱에는 물고기 ${free}종이 무료로 들어 있습니다. 모든 어항에 처음부터 사는 세 종과 민물 팩의 다섯 종입니다. 나머지 팩은 한 번 구입하면 계속 내 것이고, ‘모든 물고기 + 곤충’으로 한꺼번에 만날 수도 있습니다.`,
+    bugsTitle: '곤충도 빠질 수 없습니다.',
+    bugsLeadHtml: (url: string) =>
+      `어항 옆 <a href="${url}">정원</a>에는 나비와 나방, 꿀벌과 애벌레가 삽니다. 처음 세 마리는 앱에 기본으로 들어 있습니다.`,
     /** The name of the list of packs, for search engines. */
-    listName: 'Companions의 물고기 팩',
+    listName: 'Companions의 물고기 팩과 곤충 팩',
     howTitle: '팩 이용 방법',
     howHtml: [
       '팩은 App Store를 통해 현지 통화로 결제하는 일회성 구입 항목입니다. iPhone에서 구입하면 같은 Apple 계정으로 로그인한 iPad에서도 쓸 수 있고, 새 기기에서는 설정의 ‘구입 항목 복원’으로 다시 불러올 수 있습니다. 기한이 끝나는 일도, 어항에 있던 것을 도로 가져가는 일도 없습니다.',
-      '<strong>모든 물고기</strong>는 두 가지 방식으로 이용할 수 있습니다. 한 번 결제하는 평생 잠금 해제, 그리고 필요한 동안만 이용하는 월간 구독입니다. 어느 쪽이든 모든 팩과 앞으로 추가될 모든 팩, 그리고 컴플리케이션(어항 한쪽 구석에 띄우는 시간, 날짜, 날씨, 걸음 수, 달)이 열립니다. 월간 구독이 끝나도 이미 추가한 물고기는 계속 헤엄칩니다. 해당 팩에서 새 물고기를 추가하는 것만 구독을 갱신할 때까지 할 수 없습니다.',
+      '<strong>모든 물고기 + 곤충</strong>은 두 가지 방식으로 이용할 수 있습니다. 한 번 결제하는 평생 잠금 해제, 그리고 필요한 동안만 이용하는 월간 구독입니다. 어느 쪽이든 물고기 팩과 곤충 팩 모두, 앞으로 추가될 모든 팩, 그리고 컴플리케이션(어항 한쪽 구석에 띄우는 시간, 날씨, 카운트다운 등)이 열립니다. 월간 구독이 끝나도 이미 추가한 동물은 그대로 남습니다. 해당 팩에서 새 동물을 추가하는 것만 구독을 갱신할 때까지 할 수 없습니다.',
       '가격은 앱의 설정에서 현지 통화로 확인할 수 있습니다.',
     ],
   },
@@ -349,21 +265,18 @@ const dictionary: Dictionary = {
     title: (pack: string, fish: string) => `${pack}: ${fish}`,
     /** The list of fish ends the sentence before 입니다, which reads right after any name. */
     description: (c: { tagline: string; pack: string; count: number; fish: string; free: boolean }) =>
-      `${c.tagline} Companions 어항 위젯의 ‘${c.pack}’에 담긴 물고기 ${c.count}종은 ${c.fish}입니다. ${c.free ? '앱과 함께 무료로 제공됩니다.' : '한 번만 구입하면 되는 앱 내 구입 항목이며, ‘모든 물고기’에도 포함되어 있습니다.'}`,
-    kickerFree: '앱에 기본 포함',
-    kickerPaid: '물고기 팩',
-    tankLabel: (style: string, pack: string, fish: string) => `${style} 스타일 어항 속 ${pack}: ${fish}`,
-    tankCaption: (pack: string, style: string) => `중형 위젯 크기의 ${style} 스타일 어항에 담은 ${pack}.`,
+      `${c.tagline} Companions 어항 위젯의 ‘${c.pack}’에 담긴 물고기 ${c.count}종은 ${c.fish}입니다. ${c.free ? '앱과 함께 무료로 제공됩니다.' : '한 번만 구입하면 되는 앱 내 구입 항목이며, ‘모든 물고기 + 곤충’에도 포함되어 있습니다.'}`,
     fishAlt: (fish: string) => `Companions 속 ${fish} 그림`,
     /**
      * A sentence or two about one fish: how it moves (`swim`) and, when `scale` is not 1,
      * how big it is drawn beside a standard fish. The name takes 은 or 는 by its ending.
      */
-    fishText: (fish: string, swim: 'swimmer' | 'floater' | 'creeper' | 'crawler', scale: number) => {
+    fishText: (fish: string, swim: 'swimmer' | 'floater' | 'creeper' | 'uprightCreeper' | 'crawler', scale: number) => {
       const how = {
         swimmer: '물 중간쯤에서 살짝 오르내리며 경쾌하게 미끄러지듯 헤엄칩니다.',
         floater: '헤엄친다기보다 둥둥 떠 있습니다. 물고기가 있을 만한 곳이면 어디서든 머물며 천천히 떠다닙니다.',
         creeper: '바닥에 붙어 아주 조금씩 기어갑니다. 움직이는 줄도 모를 만큼 느리고, 가는 쪽으로 몸이 살짝 기웁니다.',
+        uprightCreeper: '바닥에 붙어 아주 조금씩 기어갑니다. 움직이는 줄도 모를 만큼 느립니다.',
         crawler: '바닥을 종종걸음으로 걸어 다니며, 다리를 놀릴 때마다 몸이 살짝 위아래로 흔들립니다.',
       }[swim];
       const size =
@@ -374,19 +287,127 @@ const dictionary: Dictionary = {
             : '';
       return `${fish}${josa(fish, '은', '는')} ${how}${size}`;
     },
+    /** A true thing about the real animal, for the packs that have them: by species id. */
+    facts: {
+      rock_goby: '배지느러미가 하나로 붙어 빨판이 되었습니다. 그래서 파도가 밀려와도 바위에 붙어 버틸 수 있습니다.',
+      crab: '게는 대부분 옆으로 걷습니다. 다리가 그쪽으로 굽혀지기 때문입니다.',
+      cuttlefish: '갑오징어는 심장이 세 개이고, 1초도 안 되는 사이에 몸 색깔을 바꿀 수 있습니다.',
+      hermit_crab: '빈 소라 껍데기 속에 살다가, 몸이 자라면 더 큰 껍데기로 이사합니다.',
+      sea_urchin: '성게는 가느다란 관족 수백 개로 움직입니다.',
+      plesiosaur: '공룡이 아니라 바다에 살던 파충류로, 지느러미발 네 개로 물속을 ‘날아다녔습니다’.',
+      mosasaur: '거대한 바다 도마뱀입니다. 지금 살아 있는 가장 가까운 친척은 뱀과 왕도마뱀입니다.',
+      ichthyosaurus: '돌고래처럼 생긴 파충류입니다. 학명은 ‘물고기 도마뱀’이라는 뜻입니다.',
+      megalodon: '지금까지 살았던 상어 가운데 가장 큰 상어로, 이빨 길이가 18센티미터에 이르렀습니다.',
+      ammonite: '돌돌 말린 껍데기 속에 살던, 오징어와 문어의 친척입니다. 마지막 암모나이트는 공룡과 함께 사라졌습니다.',
+      blue_morpho: '날개에 파란 색소는 거의 없습니다. 비늘에 난 미세한 돌기가 빛의 파란 부분만 반사합니다.',
+      honey_bee: '꿀벌은 춤을 춰서 꽃이 어디에 있는지 서로 알려 줍니다.',
+      caterpillar: '애벌레가 하는 일은 하나, 먹는 것입니다. 알에서 나왔을 때보다 천 배나 무거워지는 애벌레도 있습니다.',
+      monarch: '해마다 가을이면 캐나다와 미국에서 멕시코의 산지까지, 길게는 4,800킬로미터를 날아갑니다.',
+      cabbage_white: '세계에서 가장 널리 퍼져 사는 나비 가운데 하나입니다. 애벌레가 배추와 양배추 잎을 먹습니다.',
+      tiger_swallowtail: '암컷 가운데 일부는 노란색이 아니라 거의 검은색입니다. 새들은 이 암컷을 맛이 고약한 다른 나비로 착각합니다.',
+      pink_glasswing: '날개가 거의 투명합니다. 열대 우림 바닥 가까이를 낮게 날아다녀서 좀처럼 눈에 띄지 않습니다.',
+      red_admiral: '붙임성이 좋아서 가끔 사람에게 내려앉기도 합니다. 애벌레는 쐐기풀에서 자랍니다.',
+      blue_swallowtail: '호랑나비와 한집안인 파란 나비로, 호주와 뉴기니의 열대 우림에 삽니다.',
+      buckeye: '날개의 커다란 눈알 무늬는 배고픈 새를 놀라게 하는 것으로 여겨집니다.',
+      peacock: '귀찮게 하면 네 개의 눈알 무늬를 번쩍 펼치고, 날개를 비벼 쉭쉭 소리를 냅니다.',
+      sulphur: '물웅덩이 둘레에 모여 진흙 속의 염분을 빨아 먹기를 좋아합니다.',
+      zebra_longwing: '꿀뿐 아니라 꽃가루도 먹습니다. 나비는 대부분 몇 주를 살지만, 이 나비는 몇 달을 삽니다.',
+      rosy_maple_moth: '분홍색과 노란색에 털이 복슬복슬합니다. 애벌레는 단풍나무 잎을 먹고, 다 자란 나방은 아무것도 먹지 않습니다.',
+      atlas_moth: '날개를 펴면 약 24센티미터로, 세계에서 가장 큰 나방 가운데 하나입니다. 날개 끝이 뱀 머리처럼 생겼습니다.',
+      white_moth: '깃털 같은 더듬이는 냄새를 맡는 데 씁니다. 수컷은 어둠 속에서도 냄새만으로 암컷을 찾아냅니다.',
+      luna_moth: '긴 꼬리가 날 때 빙글빙글 돕니다. 그래서 박쥐는 꼬리를 노리다가 나방을 놓칩니다.',
+      tiger_moth: '평소에는 주황색 날개를 숨기고 있다가, 건드리면 번쩍 펼쳐 독이 있다고 경고합니다.',
+    } as Record<string, string>,
     howTitle: '이 물고기들을 추가하는 방법',
     step1Html: 'Companions를 열고 어항 아래 트레이 끝에 있는 <strong>+</strong>를 누르세요.',
     step2Html: (pack: string) => `목록에서 <strong>${pack}</strong>${josa(pack, '을', '를')} 찾아 물고기를 누르세요.`,
     step3FreeHtml: '물고기가 퐁당 하고 물속으로 들어옵니다. 이름을 새로 지어 주거나, 처음 이름 그대로 두어도 됩니다.',
     step3PaidHtml:
-      '팩이 잠겨 있다면 <strong>잠금 해제</strong>를 누르고 팩을 한 번 구입하거나, 모든 팩이 열리는 ‘모든 물고기’를 구입하세요. 그러면 물고기가 퐁당 하고 물속으로 들어옵니다. 이름을 새로 지어 주거나, 처음 이름 그대로 두어도 됩니다.',
+      '팩이 잠겨 있다면 <strong>잠금 해제</strong>를 누르고 팩을 한 번 구입하거나, 모든 팩이 열리는 ‘모든 물고기 + 곤충’을 구입하세요. 그러면 물고기가 퐁당 하고 물속으로 들어옵니다. 이름을 새로 지어 주거나, 처음 이름 그대로 두어도 됩니다.',
     after:
       '어항 하나에는 물고기를 다섯 마리까지 넣을 수 있고, 위젯 크기마다 물고기를 따로 두기 때문에 소형, 중형, 대형 어항을 저마다 다르게 채울 수 있습니다.',
-    namesTitle: '다른 언어의 이름',
-    namesIntro: (languages: number) =>
-      `Companions는 ${languages}개 언어로 번역되어 있습니다. 앱에서는 이 물고기들을 다음과 같은 이름으로 부릅니다.`,
-    languageHeader: '언어',
+    /** The same for a pack of bugs, whose page shows a garden instead of a tank. */
+    garden: {
+      description: (c: { tagline: string; pack: string; count: number; bugs: string; free: boolean }) =>
+        `${c.tagline} Companions 정원 위젯의 ‘${c.pack}’에 담긴 곤충 ${c.count}종은 ${c.bugs}입니다. ${c.free ? '앱과 함께 무료로 제공됩니다.' : '한 번만 구입하면 되는 앱 내 구입 항목이며, ‘모든 물고기 + 곤충’에도 포함되어 있습니다.'}`,
+      howTitle: '이 곤충들을 추가하는 방법',
+      step1Html:
+        'Companions를 열고 어항을 위로 쓸어올리세요. 정원이 나타나면 아래 트레이 끝에 있는 <strong>+</strong>를 누르세요.',
+      step2Html: (pack: string) => `목록에서 <strong>${pack}</strong>${josa(pack, '을', '를')} 찾아 곤충을 누르세요.`,
+      step3FreeHtml: '곤충이 정원으로 내려옵니다. 이름을 새로 지어 주거나, 처음 이름 그대로 두어도 됩니다.',
+      step3PaidHtml:
+        '팩이 잠겨 있다면 <strong>잠금 해제</strong>를 누르고 팩을 한 번 구입하거나, 모든 팩이 열리는 ‘모든 물고기 + 곤충’을 구입하세요. 그러면 곤충이 정원으로 내려옵니다. 이름을 새로 지어 주거나, 처음 이름 그대로 두어도 됩니다.',
+      after:
+        '정원 하나에는 곤충을 다섯 마리까지 넣을 수 있고, 위젯 크기마다 곤충을 따로 둡니다. 나비와 나방은 심어 둔 것이면 무엇이든 내려앉으니, 꽃을 몇 송이 심어 주세요.',
+    },
     others: '다른 팩',
+  },
+
+  /** The gardens' own page, at /gardens/. */
+  gardens: {
+    title: '아이폰 나비 정원 위젯',
+    description: (bugs: number) =>
+      `나비와 나방, 꿀벌이 날아다니다 꽃에 내려앉는 작은 정원을 iPhone 홈 화면에 놓아 보세요. 위젯은 무료이고, 모을 수 있는 곤충은 ${bugs}종입니다.`,
+    h1: '홈 화면에 사는 작은 정원.',
+    lead: '나비와 나방, 꿀벌, 그리고 느긋한 애벌레 한 마리가 하루 종일 위젯 속을 돌아다닙니다. 꽃을 몇 송이 심어 두면 내려와 앉습니다.',
+    tankLabel:
+      '나무와 울타리, 해바라기, 장미, 라벤더가 있고 모르포나비, 제왕나비, 달나방, 꿀벌, 애벌레가 저마다 하루를 보내는 정원',
+    lifeTitle: '정원에서는 이런 일이 벌어집니다',
+    life: [
+      {
+        title: '꽃에 내려앉습니다',
+        text: '나비는 이리저리 돌아다니다 장미나 울타리 기둥에 내려앉아 날개를 폈다 접었다 합니다. 꿀벌은 제자리에 떠 있고, 애벌레는 걸어 다닙니다.',
+      },
+      {
+        title: '비가 내리면 꽃이 핍니다',
+        text: '앱 위쪽의 물뿌리개를 누른 다음 정원을 손가락으로 길게 누르세요. 비가 내리고, 꽃이 피고, 곤충들이 꿀을 마시러 날아옵니다.',
+      },
+      {
+        title: '잡초를 뽑을 일이 없습니다',
+        text: '배고픈 곤충도, 죽는 곤충도 없습니다. 한 달을 비워 두어도 곤충들은 두고 간 모습 그대로입니다.',
+      },
+    ],
+    bugsTitle: '곤충을 만나 보세요.',
+    bugsLead:
+      '모든 정원은 모르포나비, 꿀벌, 애벌레와 함께 시작하고, 이 세 마리는 계속 무료입니다. 나머지는 한 번 구입하면 계속 쓰는 팩으로, 또는 ‘모든 물고기 + 곤충’으로 한꺼번에 만날 수 있습니다.',
+    plantTitle: '내 정원은 내 마음대로.',
+    plantLead:
+      '튤립, 장미, 해바라기, 라벤더, 나무, 덤불, 둥지, 울타리, 우편함, 물뿌리개. 완성된 정원에서 시작해도, 빈 정원에서 시작해도 좋습니다. 내 정원처럼 느껴질 때까지 이리저리 옮겨 보세요.',
+    /** A small ready-made garden's description for screen readers. */
+    plantLabel: (style: string) => `${style} 스타일의 완성된 소형 정원`,
+    howTitle: '정원 위젯 추가하는 방법',
+    stepsHtml: [
+      'Companions를 열고 어항을 위로 쓸어올리세요. 거기가 내 정원이고, 처음 세 마리가 이미 살고 있습니다.',
+      '홈 화면으로 돌아가 빈 곳을 길게 누른 다음 <strong>편집</strong>, <strong>위젯 추가</strong>를 차례로 누르세요.',
+      '<strong>Companions</strong>를 검색하고, 어항을 지나 <strong>정원</strong>이 나올 때까지 옆으로 쓸어넘기세요.',
+      '크기를 고르고 <strong>위젯 추가</strong>를 누르세요.',
+    ],
+    after:
+      '정원과 어항은 서로 다른 위젯이라서, 한 홈 화면에 둘 다 놓고 저마다 다른 동물을 넣을 수 있습니다. 정원은 스탠바이, iPad, Mac, Apple Watch에서도 볼 수 있습니다.',
+    questionsTitle: '정원에 관해 자주 묻는 질문',
+    questions: [
+      {
+        q: 'iPhone에서 쓸 수 있는 나비 위젯이 있나요?',
+        a: '네. Companions에는 나비와 나방, 꿀벌이 하루 종일 홈 화면에서 날아다니는 무료 정원 위젯이 있습니다. 크기는 소형, 중형, 대형이 있고, iOS 27에서는 특대형도 있습니다.',
+      },
+      {
+        q: '정원 위젯은 무료인가요?',
+        a: '네. 정원과 모든 크기의 정원 위젯, 모든 꽃, 그리고 모르포나비, 꿀벌, 애벌레까지 곤충 세 종이 무료 앱에 들어 있습니다. 나머지 곤충 열다섯 종은 한 번만 구입하면 되는 팩 세 개에 담겨 있습니다.',
+      },
+      {
+        q: '위젯에서 나비가 정말 움직이나요?',
+        a: '네. 앱을 닫아 두어도 하루 종일 움직입니다. iOS가 시곗바늘을 돌리는 것과 같은 방식으로 움직여 주기 때문에 백그라운드에서 실행되는 것은 없습니다. 저전력 모드에서는 움직임이 조금 끊겨 보일 수 있습니다.',
+      },
+      {
+        q: '정원에 꼭 물을 줘야 하나요?',
+        a: '아니요. 물을 주면 꽃이 피고 곤충들이 꿀을 마시러 오지만, 한 번도 주지 않아도 아무 일도 일어나지 않습니다.',
+      },
+      {
+        q: '어항과 정원을 동시에 둘 수 있나요?',
+        a: '네. 같은 앱에 들어 있는 두 가지 위젯이라서, 하나만 두어도 되고 둘 다 두어도 되며 크기도 마음대로 고를 수 있습니다.',
+      },
+    ],
+    allQuestions: '질문과 답변 모두 보기',
   },
 
   styles: {
@@ -394,11 +415,10 @@ const dictionary: Dictionary = {
     /** `styles` is the styles' names, already joined as a list. */
     description: (styles: string) =>
       `Companions 어항 위젯의 모든 물빛 스타일: ${styles}. 스타일마다 어떤 모습인지, 어떤 물고기가 어울리는지, 어항 스타일을 바꾸는 방법까지 알려 드립니다.`,
-    kicker: (count: number) => `스타일 ${count}가지`,
     h1: '같은 유리, 다른 물빛.',
-    lead: '스타일은 물과 바닥의 색을 바꿉니다. 유리와 테두리, 반짝이는 하이라이트는 그대로여서 소형, 중형, 대형 어항이 크기만 다른 같은 어항으로 보입니다. ‘어항 편집’ 페이지에서 어항의 스타일을 바꾸면 그 어항을 보여 주는 모든 위젯이 함께 바뀝니다.',
+    lead: '어항과 정원마다 물빛을 따로 고를 수 있습니다. 아홉 가지 모두 무료이고, 다른 스타일을 고르면 위젯도 바로 바뀝니다.',
+    pickerLabel: '어항 스타일',
     tankLabel: (style: string) => `${style} 어항 스타일, 중형 위젯 크기`,
-    counter: (index: number, count: number) => `스타일 ${index}/${count}`,
     blurbs: {
       minimal:
         '앱이 처음 나왔을 때부터 함께한 파란 어항입니다. 위쪽의 옅은 푸른빛이 가운데로 내려오며 밝은 하늘색으로 자리 잡고, 그 아래로 하얀 안개가 깔립니다. 밝고 깨끗해서 대부분의 물고기가 가장 예뻐 보이는 스타일입니다.',
@@ -420,10 +440,10 @@ const dictionary: Dictionary = {
     stepsHtml: [
       'Companions를 열고 페이지 위쪽의 <strong>⋯</strong> 버튼을 누른 다음 <strong>이 어항 편집</strong>을 누르세요.',
       '‘어항 편집’ 페이지 위쪽의 스타일 메뉴를 열고 원하는 물빛을 고르세요. 손끝에서 바로 어항이 바뀝니다.',
-      '<strong>닫기</strong>를 누르세요. 어항은 자동으로 저장되고, 홈 화면의 위젯도 그에 맞게 바뀝니다.',
+      '페이지 위쪽의 <strong>✓</strong>를 누르면 어항이 저장됩니다. 홈 화면의 위젯도 그에 맞게 바뀝니다.',
     ],
     after:
-      '스타일은 앱 전체가 아니라 어항마다 따로 정해집니다. ‘나의 어항’ 페이지에 ‘벚꽃’ 소형 어항과 ‘다크’ 대형 어항을 나란히 두고, 위젯에 보여 줄 어항을 바꿔 가며 쓸 수 있습니다.',
+      '스타일은 앱 전체가 아니라 어항마다 따로 정해집니다. ‘나의 어항’ 페이지에 ‘벚꽃’ 소형 어항과 ‘다크’ 대형 어항을 나란히 두고, 위젯에 보여 줄 어항을 바꿔 가며 쓸 수 있습니다. 정원에도 같은 스타일이 있습니다.',
   },
 
   whatsNew: {
@@ -431,7 +451,6 @@ const dictionary: Dictionary = {
     /** `date` is the release date, already written out in the reader's language. */
     description: (version: string, date: string) =>
       `Companions 어항 위젯 앱의 업데이트 내역을 버전별로 정리했습니다. 현재 버전은 ${date}에 출시된 ${version}입니다.`,
-    kicker: '새로운 기능',
     h1: '모든 버전을 순서대로.',
     lead: (version: string, date: string) =>
       `현재 버전은 ${date}에 출시된 Companions ${version}입니다. 업데이트는 App Store를 통해 제공됩니다.`,
@@ -439,7 +458,7 @@ const dictionary: Dictionary = {
     heading: (version: string, title: string) => `${version}: ${title}`,
     /** A release's own page title. */
     entryTitle: (version: string, title: string) => `Companions ${version}: ${title}`,
-    versionKicker: (version: string) => `버전 ${version}`,
+    version: (version: string) => `버전 ${version}`,
     all: '모든 버전 보기',
   },
 
@@ -447,7 +466,6 @@ const dictionary: Dictionary = {
     title: '고객 지원 및 문의',
     description: (email: string) =>
       `Companions 어항 위젯을 쓰다가 도움이 필요하다면 자주 쓰이는 해결 방법을 확인하거나, ${email} 주소로 개발자에게 직접 문의해 주세요.`,
-    kicker: '지원',
     h1: '저희가 해결해 드리겠습니다.',
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
@@ -466,7 +484,7 @@ const dictionary: Dictionary = {
     purchasesTitle: '구입 및 환불',
     /** `reportUrl` is Apple's refund page, reportaproblem.apple.com. */
     purchasesHtml: (reportUrl: string) =>
-      `팩과 ‘모든 물고기’는 App Store를 통해 Apple이 판매하므로 환불도 Apple을 통해 진행됩니다. <a href="${reportUrl}" rel="noopener">reportaproblem.apple.com</a>에 접속해 로그인한 다음 해당 구입 항목을 선택하세요. 구입한 팩이 잠긴 것으로 표시된다면 앱의 설정을 열고 <strong>구입 항목 복원</strong>을 누르세요. 이때 팩을 구입한 Apple 계정으로 로그인되어 있는지 확인해 주세요.`,
+      `팩과 ‘모든 물고기 + 곤충’은 App Store를 통해 Apple이 판매하므로 환불도 Apple을 통해 진행됩니다. <a href="${reportUrl}" rel="noopener">reportaproblem.apple.com</a>에 접속해 로그인한 다음 해당 구입 항목을 선택하세요. 구입한 팩이 잠긴 것으로 표시된다면 앱의 설정을 열고 <strong>구입 항목 복원</strong>을 누르세요. 이때 팩을 구입한 Apple 계정으로 로그인되어 있는지 확인해 주세요.`,
     privacyTitle: '개인정보 보호',
     privacyHtml: (privacyUrl: string) =>
       `Companions는 어항을 기기 안에만 보관하며 개인정보를 수집하지 않습니다. 자세한 내용은 <a href="${privacyUrl}">개인정보 처리방침</a>에서 확인할 수 있습니다.`,
@@ -477,32 +495,33 @@ const dictionary: Dictionary = {
   press: {
     title: '프레스 킷',
     description:
-      'iPhone 홈 화면 어항 위젯 Companions를 글로 소개하려는 분들을 위해 기본 정보, 소개 글, 아이콘, 스크린샷을 모았습니다.',
-    kicker: '프레스 킷',
+      'iPhone 홈 화면 어항 위젯이자 정원 위젯인 Companions를 글로 소개하려는 분들을 위해 기본 정보, 소개 글, 아이콘, 스크린샷을 모았습니다.',
     h1: 'Companions를 소개하려는 분들께',
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
       `이 페이지의 내용은 모두 앱을 소개하는 글에 인용하셔도 되고, 이미지도 자유롭게 쓰셔도 됩니다. 그 밖의 문의는 ${email} 주소로 이메일을 보내 주세요.`,
     sentenceTitle: '한 문장으로',
     paragraphTitle: '한 문단으로',
-    paragraph: (c: { species: number; props: number; languages: number; developer: string }) =>
-      `Companions는 홈 화면 위젯 속에 작은 어항을 넣어 두는 무료 iPhone 앱입니다. 손으로 그린 물고기 ${c.species}종 가운데 마음에 드는 물고기를 골라 하나하나 이름을 지어 주면, 휴대폰 잠금을 풀 때마다 저마다의 방식과 속도로 헤엄치는 모습을 볼 수 있습니다. 위젯에서도, 휴대폰을 충전하는 동안 스탠바이에서도, Mac 데스크탑과 Apple Watch에서도 마찬가지입니다. 먹이를 줄 필요도 없고 죽는 일도 없습니다. 먹이 주기는 하고 싶을 때 즐기는 놀이일 뿐입니다. 어항은 아홉 가지 물빛 스타일과 장식 ${c.props}개로 꾸밀 수 있고, 한쪽 구석에 시간, 날짜, 날씨, 걸음 목표, 달을 띄울 수 있습니다. 물고기 여덟 종은 앱에 기본으로 들어 있고, 나머지는 한 번 구입하는 팩으로, 또는 ‘모든 물고기’로 한꺼번에 만날 수 있습니다. Companions에는 계정도, 광고도, 추적도 없으며 ${c.languages}개 언어로 번역되어 있습니다. ${c.developer}${josa(c.developer, '과', '와')} Shea가 대한민국에서 만들고 있습니다.`,
+    paragraph: (c: { species: number; bugs: number; props: number; languages: number; developer: string }) =>
+      `Companions는 홈 화면 위젯 속에 작은 어항을 넣어 두는 무료 iPhone 앱입니다. 손으로 그린 물고기 ${c.species}종 가운데 마음에 드는 물고기를 골라 하나하나 이름을 지어 주면, 휴대폰 잠금을 풀 때마다 저마다의 방식과 속도로 헤엄치는 모습을 볼 수 있습니다. 위젯에서도, 휴대폰을 충전하는 동안 스탠바이에서도, Mac 데스크탑과 Apple Watch에서도 마찬가지입니다. 어항 옆에는 전용 위젯이 따로 있는 정원이 있어, 나비와 나방 등 곤충 ${c.bugs}종이 날아다니다 꽃에 내려앉습니다. 먹이를 줄 필요도 없고 죽는 일도 없습니다. 먹이 주기는 하고 싶을 때 즐기는 놀이일 뿐입니다. 어항과 정원은 아홉 가지 물빛 스타일과 장식 ${c.props}개로 꾸밀 수 있고, 한쪽 구석에 시간, 날짜, 날씨, 걸음 목표, 달, 카운트다운을 띄울 수 있습니다. 물고기 여덟 종과 곤충 세 종은 앱에 기본으로 들어 있고, 나머지는 한 번 구입하는 팩으로, 또는 ‘모든 물고기 + 곤충’으로 한꺼번에 만날 수 있습니다. Companions에는 계정도, 광고도, 추적도 없으며 ${c.languages}개 언어로 번역되어 있습니다. ${c.developer}${josa(c.developer, '과', '와')} Shea가 대한민국에서 만들고 있습니다.`,
     factsTitle: '기본 정보',
     facts: {
       name: '이름',
       what: '소개',
-      whatValue: 'iPhone 앱이자 홈 화면 위젯. 물고기를 채워 넣고 하루 종일 바라보는 움직이는 어항',
+      whatValue: '홈 화면 위젯 두 가지가 있는 iPhone 앱. 물고기를 채워 넣고 하루 종일 바라보는 움직이는 어항, 그리고 나비와 나방, 꿀벌이 사는 정원',
       price: '가격',
-      priceValue: '무료. 물고기 팩은 일회성 앱 내 구입이며, ‘모든 물고기’는 평생 구입 또는 월간 구독으로 전체를 잠금 해제',
+      priceValue: '무료. 물고기 팩과 곤충 팩은 일회성 앱 내 구입이며, ‘모든 물고기 + 곤충’은 평생 구입 또는 월간 구독으로 전체를 잠금 해제',
       platforms: '플랫폼',
       platformsValue: (os: string) => `iPhone 및 iPad(${os} 이상), Apple Watch 앱, Mac(iPhone 위젯을 Mac에서 사용)`,
       fish: '물고기',
       fishValue: (species: number, packs: number) => `${packs}개 팩에 ${species}종, 그중 8종은 앱에 기본 포함`,
+      bugs: '곤충',
+      bugsValue: (bugs: number, packs: number) => `${packs}개 팩에 ${bugs}종, 그중 3종은 앱에 기본 포함`,
       styles: '어항 스타일',
       props: '장식',
-      propsValue: (count: number) => `바닥에 배치하는 장식 ${count}개`,
+      propsValue: (count: number) => `어항이나 정원에 배치하는 장식 ${count}개`,
       complications: '컴플리케이션',
-      complicationsValue: '어항 한쪽 구석에 띄우는 시간, 날짜, 날씨, 걸음 목표, 달의 위상',
+      complicationsValue: '어항이나 정원 한쪽 구석에 띄우는 시간, 날짜, 날씨, 걸음 목표, 달의 위상, 날수 세기, 카운트다운, 시계',
       languages: '언어',
       firstReleased: '최초 출시',
       currentVersion: '현재 버전',
@@ -518,14 +537,12 @@ const dictionary: Dictionary = {
     screenshotsTitle: '스크린샷',
     screenshotsText: 'App Store 스크린샷을 순서대로 모았습니다. 클릭하면 원본 크기 파일이 열립니다.',
     screenshotAlt: (index: number) => `Companions App Store 스크린샷 ${index}`,
-    downloadTitle: '다운로드',
   },
 
   privacy: {
     title: '개인정보 처리방침',
     description:
       'Companions는 어떠한 개인정보도 수집하거나 판매, 공유하지 않습니다. 어항은 기기 안에만 남으며, 외부로 보내는 것은 언제든지 끌 수 있는 익명 사용 통계뿐입니다.',
-    kicker: '개인정보 처리방침',
     h1: '내 어항 속 일은 나만 압니다.',
     /** `date` is already written out in the reader's language. */
     meta: (date: string) => `최종 업데이트: ${date}. 앱의 설정에서 볼 수 있는 처리방침과 같은 내용입니다.`,

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Companions website redesign</title>
+<meta name="claude:search" content="Three working redesigns of the Companions website, an aquarium and garden widget app for iPhone. Each has a home page and a blog article, at computer and phone width: Make a tank, Open water and Tiny. Made to compare and choose a direction for the whole site.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="art/icon.webp">
+<style>
+:root { color-scheme: only light; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; display: flex; flex-direction: column; background: #eceef1; color: #0b1220; font: 15px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px 28px; padding: 0 20px; height: 54px; background: #fff; border-bottom: 1px solid #dadde2; }
+h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[role="group"] { display: flex; gap: 22px; }
+button { font: inherit; color: #646d7a; background: none; border: 0; padding: 0; height: 54px; cursor: pointer; white-space: nowrap; border-block: 3px solid transparent; }
+button:hover { color: #0b1220; }
+button[aria-pressed="true"] { color: #0b1220; font-weight: 650; border-bottom-color: #0b1220; }
+button::after { content: attr(data-t); display: block; height: 0; overflow: hidden; font-weight: 650; visibility: hidden; }
+:focus-visible { outline: 3px solid #0a8de3; outline-offset: -3px; }
+main { flex: 1; min-height: 0; display: grid; place-items: center; }
+iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+body.is-phone iframe { width: 390px; height: min(100% - 32px, 760px); border-radius: 34px; box-shadow: 0 0 0 1px #cfd3d9, 0 12px 40px rgb(11 18 32 / .14); }
+@media (max-width: 760px) {
+  header { height: auto; flex-wrap: wrap; justify-content: space-between; padding: 0 16px; row-gap: 0; }
+  button { height: 42px; }
+  [role="group"] { gap: 16px; }
+  [data-of="width"] { display: none; }
+  body.is-phone iframe { width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<h1>Companions website redesign: three directions</h1>
+<header>
+  <div role="group" aria-label="Direction" data-of="idea"><button data-v="1" data-t="1. Make a tank">1. Make a tank</button><button data-v="2" data-t="2. Open water">2. Open water</button><button data-v="3" data-t="3. Tiny">3. Tiny</button></div>
+  <div role="group" aria-label="Page" data-of="page"><button data-v="home" data-t="Home page">Home page</button><button data-v="article" data-t="Article">Article</button></div>
+  <div role="group" aria-label="Width" data-of="width"><button data-v="computer" data-t="Computer">Computer</button><button data-v="phone" data-t="Phone">Phone</button></div>
+</header>
+<main><iframe title="The design"></iframe></main>
+<script>
+const HOMES = { 1: '1-make-a-tank.html', 2: '2-open-water.html', 3: '3-tiny.html' };
+const NAMES = { 1: 'make-a-tank', 2: 'open-water', 3: 'tiny' };
+const now = { idea: '2', page: 'home', width: 'computer' };
+let frame = document.querySelector('iframe');
+const file = () => (now.page === 'home' ? HOMES[now.idea] : now.idea + '-article.html');
+function paint() {
+  for (const b of document.querySelectorAll('button')) b.setAttribute('aria-pressed', now[b.parentElement.dataset.of] === b.dataset.v);
+  document.body.classList.toggle('is-phone', now.width === 'phone');
+  const name = NAMES[now.idea] + (now.page === 'article' ? '-article' : '');
+  if (location.hash !== '#' + name && (location.hash || name !== 'open-water')) location.hash = name;
+}
+/* A fresh frame for each view, so that Back goes from view to view. */
+function open() {
+  const f = file(), key = f + now.width;
+  if (frame.dataset.key !== key) {
+    const next = frame.cloneNode();
+    next.dataset.key = key; next.src = f;
+    frame.replaceWith(next); frame = next;
+  }
+  paint();
+}
+document.querySelector('header').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; now[b.parentElement.dataset.of] = b.dataset.v; open(); });
+/* Following a link inside a design keeps these buttons in step. */
+addEventListener('message', (e) => {
+  const f = e.data && e.data.sketch;
+  if (typeof f !== 'string' || !/^[123]-/.test(f) || e.source !== frame.contentWindow) return;
+  now.idea = f[0]; now.page = f.includes('article') ? 'article' : 'home'; frame.dataset.key = f + now.width; paint();
+});
+/* Each view has an address: #open-water, #tiny-article and so on. */
+function read() {
+  const [, name, article] = location.hash.match(/^#(make-a-tank|open-water|tiny)(-article)?$/) || [];
+  now.idea = Object.keys(NAMES).find((k) => NAMES[k] === name) || '2';
+  now.page = article ? 'article' : 'home';
+}
+addEventListener('hashchange', () => { read(); open(); });
+read();
+open();
+</script>
+</body>
+</html>

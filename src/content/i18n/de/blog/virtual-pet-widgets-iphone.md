@@ -17,11 +17,11 @@ Beides ist schön. Es hilft nur zu wissen, worauf du dich einlässt.
 
 ## 1. Companions: Fische, die nie sterben können
 
-Companions steckt ein kleines Aquarium in ein Widget für den Home-Bildschirm, und die Fische darin schwimmen wirklich, den ganzen Tag, bei geschlossener App. Du wählst sie aus 58 handgezeichneten Arten, vom Neonsalmler bis zu Axolotl, Frosch und Blauwal, gibst jedem einen Namen und richtest ihr Aquarium mit Stilen und Deko ein.
+Companions steckt ein kleines Aquarium in ein Widget für den Home-Bildschirm, und die Fische darin schwimmen wirklich, den ganzen Tag, bei geschlossener App. Du wählst sie aus 68 handgezeichneten Arten, vom Neonsalmler bis zu Axolotl, Frosch und Blauwal, gibst jedem einen Namen und richtest ihr Aquarium mit Stilen und Deko ein.
 
 Companions gehört eindeutig zur zweiten Sorte. Die Fische bekommen keinen Hunger, werden nicht krank und sterben nie; bist du einen Monat weg, schwimmen sie genau da, wo du sie verlassen hast. Füttern gibt es als kleines Spiel, wenn dir danach ist: Streu mit zwei Fingern eine Prise Flocken ins Wasser, und sie jagen hinterher. An manchen Morgen sagt ein Fisch Hallo, wenn sich die App öffnet.
 
-Das Widget ist kostenlos in Klein, Mittel und Groß, mit acht Fischen, allen Aquarium-Stilen und allen Deko-Teilen. Dasselbe Aquarium begleitet dich in den StandBy, auf die Apple Watch und auf deinen Mac, und fürs iPad gibt es eine eigene App. Kein Konto, keine Werbung, kein Tracking und keine Wochengebühr, damit ein Haustier am Leben bleibt. Genau wegen des letzten Punkts gibt es die App überhaupt.
+Das Widget ist in jeder Größe kostenlos, mit acht Fischen, allen Aquarium-Stilen und allen Deko-Teilen. Hältst du lieber Schmetterlinge, liegt unter dem Aquarium [ein Garten](/de/gardens/) mit eigenem Widget. Dasselbe Aquarium begleitet dich in den StandBy, auf die Apple Watch und auf deinen Mac, und fürs iPad gibt es eine eigene App. Kein Konto, keine Werbung, kein Tracking und keine Wochengebühr, damit ein Haustier am Leben bleibt. Genau wegen des letzten Punkts gibt es die App überhaupt.
 
 ## 2. Pixel Pals: Haustiere in der Dynamic Island
 

@@ -45,11 +45,14 @@ Zieh ein Widget auf ein anderes derselben Größe, und aus beiden wird ein **Sma
 
 ## Welche Größe passt zu einem Aquarium?
 
-Companions gibt es in Klein, Mittel und Groß, und jede Größe ist ein eigenes Aquarium mit fünf eigenen Fischen. Du kannst also mehrere verwenden:
+Companions gibt es in allen Größen, und jede ist ein eigenes Aquarium mit eigenen Fischen. Du kannst also mehrere verwenden:
 
 - **Klein** für ein kleines Aquarium in einer Ecke und nachts für StandBy.
 - **Mittel** für ein breites Riff oder einen Teich, durch den Koi gleiten.
 - **Groß** für Wale und Haie oder ein ganzes Riff mit jeder Menge Deko.
+- **Extragroß**, unter iOS 27, für eine ganze Seite Wasser, mit sieben statt fünf Fischen.
+
+Das [Garten-Widget](/de/gardens/), mit Schmetterlingen statt Fischen, gibt es in denselben Größen.
 
 Wisch in der App auf der Hauptseite seitwärts, dann siehst du jede Größe genau so, wie sie auf deinem Home-Bildschirm aussehen wird. Die Schritte findest du unter [So fügst du ein Aquarium-Widget hinzu](/de/blog/add-the-widget/).
 

@@ -11,5 +11,6 @@ Otros detalles están ahí solo porque sí:
 - **Toca el vidrio** y sube una nube de burbujas desde debajo de tu dedo.
 - Los peces sueltan alguna burbujita mientras nadan.
 - Algunas mañanas y algunas tardes, un pez te saluda con una pequeña burbuja de pensamiento al abrir la app. Tócala para reventarla.
+- Abajo, en el jardín, el tenedor y el cuchillo se convierten en una [regadera](/es/help/water-the-garden/).
 
 Nada de esto suma puntos, y nada de esto es una obligación.

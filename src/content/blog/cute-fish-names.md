@@ -2,6 +2,7 @@
 title: "Cute fish names: 150 ideas for every kind of fish"
 description: "Punny, sweet and silly fish names sorted by species and personality: goldfish, betta, clownfish, koi, sharks, axolotls and more. Plus names for pairs and groups."
 published: 2026-11-09
+updated: 2026-12-25
 category: fish
 order: 2
 tank: { style: blossom, size: medium, fish: [goldfish, betta, puffer, angel_fish] }
@@ -76,7 +77,7 @@ Or name it after a person you love. A fish called after a grandmother, a best fr
 
 Every fish in Companions starts out named after its species. Tap it in the tray under the tank to rename it. Names show in the tray, and VoiceOver reads them when it describes the widget, so your Home Screen can be home to Gill Murray and Fin Diesel. Two fish of the same species are told apart only by their names, which is half the fun. Names stay on your device and never leave it.
 
-Need fish to name first? Eight come free, and [all 58 are here](/blog/all-the-fish/).
+Need fish to name first? Eight come free, and [all 68 are here](/blog/all-the-fish/).
 
 ## Questions people ask
 

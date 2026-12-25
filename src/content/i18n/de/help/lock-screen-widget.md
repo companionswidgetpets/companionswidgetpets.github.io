@@ -1,8 +1,8 @@
 ---
 question: "Kann ich das Aquarium-Widget zum Sperrbildschirm hinzufügen?"
-summary: "Noch nicht. Companions bietet farbige Widgets für den Home-Bildschirm in drei Größen; der Sperrbildschirm nimmt nur kleine, einfarbige Widgets, die den Fischen nicht gerecht würden. Im StandBy siehst du das Aquarium, während dein iPhone lädt."
+summary: "Noch nicht. Companions bietet farbige Widgets für den Home-Bildschirm; der Sperrbildschirm nimmt nur kleine, einfarbige Widgets, die den Fischen nicht gerecht würden. Im StandBy siehst du das Aquarium, während dein iPhone lädt."
 ---
-Companions bietet die drei Widgets für den Home-Bildschirm: klein, mittel und groß, in voller Farbe. Der Sperrbildschirm nutzt eine andere Art von Widget, klein und in nur einer Farbe gezeichnet. Ein Aquarium wäre dort also eher ein grauer Umriss von Fischen als die Fische selbst. Deshalb haben wir uns entschieden, vorerst keins zu bauen.
+Companions bietet Widgets für den Home-Bildschirm, in jeder Größe und in voller Farbe. Der Sperrbildschirm nutzt eine andere Art von Widget, klein und in nur einer Farbe gezeichnet. Ein Aquarium wäre dort also eher ein grauer Umriss von Fischen als die Fische selbst. Deshalb haben wir uns entschieden, vorerst keins zu bauen.
 
 Nah dran sind zwei andere Orte:
 

@@ -10,9 +10,9 @@ O primeiro app da lista, o Companions, é feito por nós. Os outros entraram por
 
 ### Companions
 
-O Companions mantém um pequeno aquário num widget da Tela de Início, e os peixes nadam o dia todo com o app fechado. São 58 espécies desenhadas à mão para escolher, fiéis aos bichos de verdade: o peixe-palhaço, o cirurgião-patela e o ídolo-mourisco do recife, kois e bagres do lago, axolotes e rãs, quatro tubarões e uma raia-manta, baleias, um polvo e um cavalo-marinho. A estrela-do-mar avança aos pouquinhos pelo fundo, o camarão anda por ele em passinhos apressados, e as grandes baleias são desenhadas uma vez e meia maiores que todo o resto.
+O Companions mantém um pequeno aquário num widget da Tela de Início, e os peixes nadam o dia todo com o app fechado. São 68 espécies desenhadas à mão para escolher, fiéis aos bichos de verdade: o peixe-palhaço, o cirurgião-patela e o ídolo-mourisco do recife, kois e bagres do lago, axolotes e rãs, quatro tubarões e uma raia-manta, baleias, um polvo e um cavalo-marinho, e até [um plesiossauro e um megalodonte](/pt/packs/dinosaur/). A estrela-do-mar avança aos pouquinhos pelo fundo, o camarão e os caranguejos andam por ele em passinhos apressados, e as grandes baleias são desenhadas uma vez e meia maiores que todo o resto.
 
-Você dá um nome a cada peixe, escolhe a água entre oito estilos e decora o fundo com corais, samambaias e conchas. Não é preciso alimentar nem limpar nada, e ninguém morre, o que faz dele o único aquário que nunca dá preocupação. O widget é grátis em todos os tamanhos, com oito peixes, e acompanha você no modo Em Espera, no Apple Watch e no Mac, e ainda tem um app para iPad.
+Você dá um nome a cada peixe, escolhe a água entre nove estilos e decora o fundo com corais, samambaias e conchas. Não é preciso alimentar nem limpar nada, e ninguém morre, o que faz dele o único aquário que nunca dá preocupação. O widget é grátis em todos os tamanhos, com oito peixes, e acompanha você no modo Em Espera, no Apple Watch e no Mac, e ainda tem um app para iPad.
 
 ## Que peixe é esse?
 
@@ -67,7 +67,7 @@ Sim. O Monterey Bay Aquarium e o Georgia Aquarium transmitem as exposições nos
 
 ### Existe widget de aquário para iPhone?
 
-Sim: o Companions coloca na sua Tela de Início um pequeno aquário onde os peixes nadam o dia todo, grátis nos tamanhos pequeno, médio e grande. Comparamos o Companions com os outros em [Os melhores widgets de aquário para iPhone](/pt/blog/best-aquarium-widget-apps-iphone/).
+Sim: o Companions coloca na sua Tela de Início um pequeno aquário onde os peixes nadam o dia todo, grátis em todos os tamanhos. Comparamos o Companions com os outros em [Os melhores widgets de aquário para iPhone](/pt/blog/best-aquarium-widget-apps-iphone/).
 
 ### Por que olhar um aquário acalma tanto?
 

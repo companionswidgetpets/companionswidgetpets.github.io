@@ -1,25 +1,28 @@
 ---
-title: "Uhr, Wetter, Schritte und Mondphase im Aquarium-Widget"
-description: "Uhrzeit, Datum, Wetter, Schrittziel oder der Mond von heute Nacht in einer Ecke deines Aquarium-Widgets: die fünf Komplikationen, wie du sie einrichtest und was sie brauchen."
+title: "Uhr, Wetter und Countdown in deinem Aquarium-Widget"
+description: "Uhrzeit, Wetter, Schritte, ein Countdown oder der Mond von heute Nacht in einer Ecke deines Aquarium-Widgets: alle acht Komplikationen und wie du sie einrichtest."
 ---
-Den Begriff haben wir uns bei den Zifferblättern von Uhren ausgeliehen: Eine Komplikation ist etwas Kleines, Nützliches in einer Ecke des Glases, weiße Schrift oder ein Symbol über dem Wasser, mit einem weichen Schatten, damit es in jedem Stil gut lesbar ist. Jedes Aquarium hat eine, in der Ecke deiner Wahl, und sie erscheint überall, wo das Aquarium zu sehen ist: auf den Seiten der App, im Widget und in einem Aquarium, das du teilst. Komplikationen gibt es mit **Alle Fische**, auf Lebenszeit oder im Monatsabo.
+Den Begriff haben wir uns bei den Zifferblättern von Uhren ausgeliehen: Eine Komplikation ist etwas Kleines, Nützliches in einer Ecke des Glases, weiße Schrift oder ein Symbol über dem Wasser, mit einem weichen Schatten, damit es in jedem Stil gut lesbar ist. Jedes Aquarium hat eine, in der Ecke deiner Wahl, und jeder [Garten](/de/gardens/) auch. Sie erscheint überall, wo das Aquarium zu sehen ist: auf den Seiten der App, im Widget und in einem Aquarium, das du teilst. Komplikationen gibt es mit **Alle Fische + Insekten**, auf Lebenszeit oder im Monatsabo.
 
-## Die fünf Komplikationen
+## Die acht Komplikationen
 
 - **Uhrzeit** zeigt die Uhrzeit im Format deines Geräts, mit 12 oder 24 Stunden.
 - **Datum** zeigt Wochentag, Tag und Monat, in der Reihenfolge deiner Region.
 - **Wetter** zeigt Wetterlage und Temperatur an deinem Ort, unter einem Wettersymbol. Lange Bezeichnungen brechen auf zwei Zeilen um.
 - **Schrittziel** zeigt deine heutigen Schritte aus Health, mit einem Balken, der sich bis zu dem Ziel füllt, das du festgelegt hast.
 - **Mondphase** zeichnet den Mond von heute Nacht, so beleuchtet, wie er wirklich ist, und nennt seine Phase: Neumond, zunehmende Sichel, erstes Viertel und so weiter durch den Monat. Er wird richtig herum für deine Erdhalbkugel gezeichnet.
+- **Tagezähler** zählt die Tage seit einem Datum deiner Wahl, mit eigenem Titel: Tage zusammen, Tage seit dem Umzug, Tage seit dem Einzug der Katze.
+- **Countdown** zählt die Tage bis zu einem Datum: ein Geburtstag, der Urlaub, Weihnachten.
+- **Uhr** zeichnet ein kleines Zifferblatt mit Stunden- und Minutenzeiger.
 
 ## So richtest du eine Komplikation ein
 
 <ol class="steps">
-<li>Öffne das Aquarium: <strong>⋯ › Dieses Aquarium bearbeiten</strong> oder über „Meine Aquarien“.</li>
-<li>Tippe unter den Aktionen auf <strong>Komplikationen</strong>.</li>
-<li>Wähle eine Art aus. Die Vorschau erscheint im Aquarium oben im Fenster.</li>
-<li>Wähle eine Ecke: oben links, oben rechts, unten links oder unten rechts. Nimm eine, in der Fische und Deko nicht im Weg sind.</li>
-<li>Schließ das Fenster und tippe dann auf der Seite „Aquarium bearbeiten“ auf <strong>Schließen</strong>. Das Aquarium wird automatisch gesichert.</li>
+<li>Tippe auf <strong>⋯</strong> und dann auf <strong>Dieses Aquarium bearbeiten</strong>.</li>
+<li>Tippe unten auf der Seite auf <strong>Komplikation</strong>.</li>
+<li>Wisch durch die Auswahl. Jede wird dir in einer Ecke deines eigenen Aquariums gezeigt. Tippe auf die, die dir gefällt.</li>
+<li>Wähle unter <strong>Einstellungen</strong> ihre <strong>Position</strong>. Nimm eine Ecke, in der keine Deko im Weg ist. Tagezähler und Countdown fragen außerdem nach einem Titel und einem Datum.</li>
+<li>Tippe im Fenster auf das <strong>✓</strong> und dann auf das <strong>✓</strong> der Seite „Aquarium bearbeiten“, um das Aquarium zu sichern.</li>
 </ol>
 
 Um eine Komplikation wieder zu entfernen, wähle **Keine**.
@@ -41,5 +44,5 @@ Bleibt die Ecke leer, sieh dir [Warum wird in meinem Aquarium kein Wetter angeze
 ## Wo Komplikationen fehlen
 
 - Die **Apple Watch** lässt die Komplikation weg, denn die Uhr zeigt die Zeit ja selbst an.
-- Ein Aquarium, das du mit jemandem **teilst**, der „Alle Fische“ nicht hat, kommt ohne seine Komplikation an, mit einem Hinweis darauf.
+- Ein Aquarium, das du mit jemandem **teilst**, der „Alle Fische + Insekten“ nicht hat, kommt ohne seine Komplikation an, mit einem Hinweis darauf. Datum und Titel eines Tagezählers oder Countdowns werden grundsätzlich nie geteilt.
 - Jedes Aquarium hat nur eine Komplikation. Willst du Uhrzeit und Datum zusammen, nimm zwei Aquarien in zwei Widgets.

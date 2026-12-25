@@ -3,7 +3,7 @@
 import { Image } from 'astro:assets';
 import icon from '../assets/icon/app-icon.png';
 import Badge from './Badge.astro';
-import { species } from '../lib/site';
+import { fishSpecies } from '../lib/site';
 import { useLocale } from '../i18n/index.ts';
 
 const { t } = useLocale(Astro.url);
@@ -14,7 +14,7 @@ const { t } = useLocale(Astro.url);
   <div class="blog-cta__text">
     <p class="card__kicker">{t.app.name}</p>
     <p class="blog-cta__title">{t.app.tagline}</p>
-    <p>{t.blog.cta(species.length)}</p>
+    <p>{t.blog.cta(fishSpecies.length)}</p>
     <Badge />
   </div>
 </aside>

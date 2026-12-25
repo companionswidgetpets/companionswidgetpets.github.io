@@ -10,7 +10,7 @@ Die erste App auf der Liste, Companions, machen wir selbst. Die übrigen sind Ap
 
 ### 1. Companions: Fische auf dem Home-Bildschirm
 
-Das schnellste Mittel gegen einen langweiligen Home-Bildschirm ist etwas Lebendiges darauf. Companions steckt ein kleines Aquarium in ein Widget, und die Fische schwimmen wirklich, den ganzen Tag, bei geschlossener App. Du wählst sie aus 58 handgezeichneten Arten (darunter ein Geist, ein Roboter und ein winziges U-Boot, falls dir Fische zu vernünftig sind), gibst ihnen Namen und dekorierst das Aquarium. An manchen Morgen sagt einer von ihnen Hallo. Das Widget ist in jeder Größe kostenlos.
+Das schnellste Mittel gegen einen langweiligen Home-Bildschirm ist etwas Lebendiges darauf. Companions steckt ein kleines Aquarium in ein Widget, und die Fische schwimmen wirklich, den ganzen Tag, bei geschlossener App. Du wählst sie aus 68 handgezeichneten Arten (darunter ein Geist, ein Roboter und ein winziges U-Boot, falls dir Fische zu vernünftig sind), gibst ihnen Namen und dekorierst das Aquarium. An manchen Morgen sagt einer von ihnen Hallo. Oder du nimmst stattdessen Schmetterlinge, im [Garten](/de/gardens/) unter dem Aquarium. Beide Widgets sind in jeder Größe kostenlos.
 
 ### 2. Pixel Pals: ein Haustier in der Dynamic Island
 

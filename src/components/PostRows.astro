@@ -1,0 +1,98 @@
+---
+/** Blog posts in a list, each beside one of the animals from its own water. */
+import { Image } from 'astro:assets';
+import { drawn, fishMeta } from '../lib/pictures';
+import { speciesById } from '../lib/site';
+import type { Localized } from '../lib/content';
+import { useLocale } from '../i18n/index.ts';
+
+interface Props {
+  posts: Localized<'blog'>[];
+  /** The heading level of the titles, to fit the page's outline. */
+  level?: 'h2' | 'h3';
+}
+const { posts, level: Heading = 'h3' } = Astro.props;
+const { l } = useLocale(Astro.url);
+
+// No two neighbours look alike: a post shows the first of its animals that hasn't just been.
+const shown: string[] = [];
+const faces = posts.map(({ data }) => {
+  const face = data.tank.fish.find((id) => !shown.slice(-6).includes(id)) ?? data.tank.fish[0];
+  shown.push(face);
+  return face;
+});
+---
+
+<ul class="rows posts">
+  {
+    posts.map((post, i) => (
+      <li>
+        <a href={l(`/blog/${post.id}/`)}>
+          <Image src={fishMeta(faces[i])} alt="" {...drawn(72, 56)} format="webp" loading="lazy" style={`--s:${speciesById(faces[i]).tankScale}`} />
+          <div>
+            <Heading>{post.data.title}</Heading>
+            <p>{post.data.description}</p>
+          </div>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .posts > li > a {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 22px;
+    align-items: center;
+    padding: 20px 0;
+  }
+  .posts > li:first-child {
+    border-top: 0;
+  }
+  .posts > li:first-child > a {
+    padding-top: 4px;
+  }
+  .posts a:hover {
+    text-decoration: none;
+  }
+  .posts a:hover :is(h2, h3) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .posts img {
+    width: calc(60px * min(var(--s), 1.2));
+    height: calc(60px * min(var(--s), 1.2));
+    margin: auto;
+    transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .posts a:is(:hover, :focus-visible) img {
+    transform: translateY(-4px) rotate(-8deg) scale(1.1);
+  }
+  .posts :is(h2, h3) {
+    font-family: var(--font-body);
+    font-size: 1.1875rem;
+    font-weight: 650;
+    font-stretch: 100%;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  .posts p {
+    margin-top: 3px;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  @media (max-width: 700px) {
+    .posts > li > a {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .posts img {
+      width: calc(48px * min(var(--s), 1.15));
+      height: calc(48px * min(var(--s), 1.15));
+      margin: 2px auto 0;
+    }
+  }
+</style>

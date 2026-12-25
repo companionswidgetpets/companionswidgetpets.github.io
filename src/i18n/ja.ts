@@ -16,31 +16,29 @@ const dictionary: Dictionary = {
   app: {
     name: 'Companions - Widget Pets',
     tagline: 'ホーム画面に、小さな水槽を。',
-    subtitle: 'ウィジェットの中で、魚たちが一日じゅう泳いでいます。',
     oneLiner:
-      'Companionsは、ホーム画面のウィジェットに魚が泳ぐ小さな水槽を置ける、無料のiPhoneアプリです。好きな魚を選んで名前をつければ、iPhoneを見るたびに泳ぐ姿を眺められます。',
+      'Companionsは、ホーム画面のウィジェットに、魚が泳ぐ小さな水槽や、蝶とミツバチの庭を置ける、無料のiPhoneアプリです。好きな魚や虫を選んで名前をつければ、iPhoneを見るたびにその姿を眺められます。',
     madeIn: '韓国',
   },
 
   og: {
-    titleHtml: 'ホーム画面に、小さな水槽を。',
     text: 'ウィジェットの中で、魚たちが一日じゅう泳いでいます。',
-    facts: 'App Storeで無料 · iPhone、iPad、Mac、Apple Watch対応',
     imageAlt: (appName: string, tagline: string) => `${appName}：${tagline}`,
   },
 
   ld: {
     jobTitle: '個人アプリ開発者',
-    alternateNames: ['Companions 水槽ウィジェット', 'Companions アクアリウムウィジェット', 'Companions 魚ウィジェット'],
+    alternateNames: ['Companions 水槽ウィジェット', 'Companions アクアリウムウィジェット', 'Companions 魚ウィジェット', 'Companions ガーデンウィジェット', 'Companions 蝶ウィジェット'],
     offer:
-      '無料でダウンロードでき、基本の魚と淡水魚パックが付いています。ほかの魚は、買い切りのパックか「すべての魚」のロック解除で増やせます。',
-    features: (c: { species: number; packs: number; props: number }) => [
-      'ホーム画面に置ける、魚が泳ぐ水槽ウィジェット（小・中・大）',
+      '無料でダウンロードでき、基本の魚と淡水魚パック、ガーデンの虫3種類が付いています。ほかの魚と虫は、買い切りのパックか「すべての魚 + 虫」のロック解除で増やせます。',
+    features: (c: { species: number; packs: number; bugs: number; bugPacks: number; props: number }) => [
+      'ホーム画面に置ける、魚が泳ぐ水槽ウィジェット（小・中・大。iOS 27では特大も）',
       `全${c.species}種類の魚（${c.packs}パック）、1つの水槽に5匹まで`,
-      `9種類の水槽スタイルと、自由に並べられる${c.props}種類の飾り`,
-      '時刻、日付、天気、歩数目標、月の満ち欠けを水槽の隅に表示するコンプリケーション',
+      `全${c.bugs}種類の蝶や蛾などの虫（${c.bugPacks}パック）が動き回るガーデンウィジェット`,
+      `9種類の水のスタイルと、水槽にもガーデンにも並べられる${c.props}種類の飾り`,
+      '時刻、日付、天気、歩数目標、月の満ち欠け、経過日数、カウントダウン、時計を隅に表示するコンプリケーション',
       'スタンバイ、Apple Watch、Mac（iPhoneウィジェット）に対応',
-      '水槽をコードや画像にして友達と共有',
+      '水槽やガーデンをコードや画像にして友達と共有',
       'アカウントなし、広告なし、トラッキングなし',
     ],
   },
@@ -58,28 +56,25 @@ const dictionary: Dictionary = {
     help: 'ヘルプ',
     blog: 'ブログ',
     fish: '魚たち',
+    gardens: 'ガーデン',
     styles: 'スタイル',
     whatsNew: '新機能',
     support: 'サポート',
     press: 'プレスキット',
     download: 'アプリを入手',
-    get: '入手',
   },
 
   footer: {
-    facts: (os: string) => `無料 · ${os}以降 · iPhone、iPad、Mac、Apple Watch対応`,
-    columnSite: 'Companions',
-    columnAbout: 'アプリについて',
-    home: 'ホーム',
+    site: 'Companions',
     help: 'ヘルプとよくある質問',
     blog: 'ブログ',
     packs: '魚とパック',
+    gardens: 'ガーデン',
     styles: '水槽のスタイル',
     whatsNew: '新機能',
     press: 'プレスキット',
     support: 'サポート',
     privacy: 'プライバシーポリシー',
-    email: 'メールでお問い合わせ',
     madeWith: '韓国で♡を込めて作りました',
     legal: (year: number, owner: string) =>
       `© ${year} ${owner}。Apple、Appleのロゴ、iPhone、iPad、Mac、Apple Watch、App Storeは、Apple Inc.の商標です。`,
@@ -96,143 +91,74 @@ const dictionary: Dictionary = {
       const where = { small: '小', medium: '中', large: '大', watch: 'Apple Watch' }[size];
       return `魚が${count}匹いる、「${style}」スタイルの水槽（${where}）`;
     },
-    namedFish: (name: string, species: string) => `${name}（${species}）`,
+    gardenLabel: (size: 'small' | 'medium' | 'large' | 'watch', style: string, count: number) => {
+      const where = { small: '小', medium: '中', large: '大', watch: 'Apple Watch' }[size];
+      return `虫が${count}匹いる、「${style}」スタイルのガーデン（${where}）`;
+    },
   },
 
   hero: {
-    label: 'Companionsの紹介',
     titleHtml: 'ホーム画面に、<br />小さな水槽を。',
-    tankLabel: 'Companionsのウィジェット：シダと海綿のあいだを、クマノミ、ツノダシ、南洋ハギ、竜の落し子が泳いでいます',
-    phoneAlt: '左上にCompanionsの水槽ウィジェットを置いた、iPhoneのホーム画面',
-    scroll: 'スクロール',
+    lead: 'Companionsは、無料のiPhone用水槽ウィジェットです。魚たちは、そこで一日中泳いでいます。',
+    tap: '水をタップすると、エサをあげられます。',
+    fitsTitle: 'これがぜんぶ、ウィジェットの中に。',
+    fitsHtml: (to: { ipad: string; mac: string; standby: string; watch: string }) =>
+      `アクアリウムは小・中・大の3サイズ。iPhoneはもちろん、<a href="${to.ipad}">iPad</a>、<a href="${to.mac}">Mac</a>、<a href="${to.standby}">スタンバイ</a>、<a href="${to.watch}">Apple Watch</a>でも楽しめます。`,
+    phoneAlt: 'Companionsの水槽ウィジェットを置いた、iPhoneのホーム画面',
   },
 
   home: {
-    title: (appName: string) => `${appName}｜iPhoneホーム画面の小さな水槽ウィジェット`,
+    title: (appName: string) => `${appName}｜iPhoneの水槽・ガーデンウィジェット`,
     description: (species: number) =>
-      `iPhoneのホーム画面で魚が泳ぐ、無料のアクアリウムウィジェット「Companions」。${species}種類から選んで名前をつけた魚が、ホーム画面、スタンバイ、Mac、Apple Watchで泳ぎます。エサやりも掃除も、罪悪感もいりません。`,
+      `iPhoneのホーム画面で魚が泳ぐ、無料のアクアリウムウィジェット「Companions」。魚は${species}種類。蝶やミツバチが飛びまわる、ガーデンのウィジェットもあります。`,
 
-    places: {
-      kicker: 'ふと見れば、そこに',
-      title: 'いつも目に入る場所で、暮らしています。',
-      lead: 'ウィジェットを一度追加すれば、iPhoneに目をやるたびに魚たちがそこにいます。同じ魚に、同じ水。アプリを開く必要もありません。',
-      homeScreen: {
-        title: 'ホーム画面',
-        text: '小・中・大の3サイズに、9種類のスタイル。水槽はひとつだけでも、棚いっぱいに集めてもかまいません。サイズごとに違う魚を入れておけます。',
-      },
-      standby: {
-        title: 'スタンバイ',
-        text: '充電中のiPhoneを横向きに立てておけば、時計のとなりで、水槽がひと晩じゅう寄り添ってくれます。',
-        date: '1日(火)',
-      },
-      watch: {
-        title: 'Apple Watch',
-        text: 'Apple Watch用のCompanionsアプリで、iPhoneから同期した水槽（小）を手首で眺められます。時刻はApple Watchがもともと表示しているので、水槽にいるのは魚だけです。',
-      },
-      ipad: {
-        title: 'iPad',
-        text: 'iPad単体で使える、フル機能のCompanionsアプリです。大きな画面で水槽を作って、ホーム画面にウィジェットを追加できます。iPhoneは必要ありません。',
-      },
-      mac: {
-        title: 'Mac',
-        text: '連係機能でiPhoneのウィジェットをMacのデスクトップに置くことも、Macアプリから追加することもできます。ウインドウの合間で、魚たちがそばにいてくれます。',
-      },
+    gardens: {
+      title: '上にスワイプすると、そこは庭。',
+      textHtml: (url: string) =>
+        `<a href="${url}">ガーデンウィジェット</a>もあります。蝶と蛾、ミツバチ、のんびり屋のイモムシが、花から花へ。`,
     },
 
     fish: {
-      kicker: (species: number, packs: number) => `${species}種類・${packs}パック`,
-      title: '魚たちを紹介します。',
-      lead: 'どの水槽にも最初から熱帯魚、イワシ、フグがいて、淡水魚パックも無料で付いてきます。ほかの魚は、一度買えばずっと自分のものになるパックで、または「すべての魚」でまとめてお迎えできます。魚はそれぞれの泳ぎ方、それぞれのペースで泳ぎ、ときどき小さな泡をぷくっと吐きます。',
-      more: '魚とパックをすべて見る',
-    },
-
-    customize: {
-      kicker: '自分好みに',
-      title: '自分だけの水槽を、思いのままに。',
-      lead: '水は9種類、好きなように並べられる飾りは23種類。隅には役立つ表示をひとつ、アプリアイコンもおそろいで。',
-      props: {
-        kicker: (count: number) => `${count}種類の飾り`,
-        title: '水槽の底を飾りつけ',
-        text: 'シダ、サンゴ、貝がら、パイナップルの家、モアイ。好きな場所にドラッグして、大きさを変えたり、反転させたり。失敗しても取り消せます。水槽はいくつでも保存でき、いつでも切り替えられます。',
-      },
-      complications: {
-        kicker: 'コンプリケーション',
-        title: '隅に、役立つ表示をひとつ',
-        text: '時刻、日付、今日の天気、歩数目標、今夜の月のどれかひとつを、水に重ねて白で表示します。「すべての魚」に含まれています。',
-      },
-      icons: {
-        kicker: '6種類のアプリアイコン',
-        title: 'アイコンもおそろいに',
-        names: { minimal: 'ミニマル', twilight: '黄昏', pond: '池', reed: '葦', blossom: '桜', dark: 'ダーク' },
-        text: (names: string) => `${names}の6種類から、ホーム画面に合うものをアプリの「設定」で選べます。`,
-      },
+      title: 'どの魚にしますか？',
+      lead: (species: number) =>
+        `金魚からメガロドンまで、全部で${species}種類。8種類は無料で、ほかの魚は5種類ずつのパックになっています。パックは一度買えば、ずっと自分のものです。`,
+      packsHtml: (list: string) => `パックの一覧：${list}。`,
+      bugsHtml: (count: number, list: string) => `庭の虫は${count}種類：${list}。`,
     },
 
     calm: {
-      kicker: 'お世話いらずのペット',
-      title: 'エサやりも、掃除も、罪悪感もいりません。',
-      lead: 'いつもそこにいてくれる、色あざやかな数匹の仲間たち。それだけです。',
-      cards: [
-        {
-          title: '死んでしまうことはありません',
-          text: '1週間でも、1か月でも、1年でも。久しぶりに開いても、魚たちは最後に見たときのまま泳いでいます。',
-        },
-        {
-          title: 'アカウントも広告もなし',
-          text: '登録は不要で、トラッキングもなし。遊び続けるために、何かを買わなければならないこともありません。水槽はお使いのデバイスの中にとどまります。',
-        },
-        {
-          title: 'エサは、あげたいときだけ',
-          text: 'フォークとナイフのボタンをタップして、水にエサをひとつまみ。魚たちが追いかける姿を眺められます。あげなくても、文句を言う魚はいません。',
-        },
-        {
-          title: 'あいさつしてくれます',
-          text: '朝、アプリを開くと、魚があいさつしてくれることもあります。ガラスをタップすれば、泡がぷくぷくと立ちのぼります。名前は、誰にちなんでつけても自由です。',
-        },
-      ],
+      title: 'お世話は、いりません。',
+      text: '手のかからないバーチャルペットです。エサやりも掃除も必要なく、死んでしまうこともありません。1か月忘れていても、魚たちは前と変わらず、ごきげんに泳いでいます。',
+      freeHtml: (to: { styles: string; prices: string }) =>
+        `広告はなく、アカウントも不要です。どの<a href="${to.styles}">水のスタイル</a>も、どの植物も、どのサイズのウィジェットも、<a href="${to.prices}">無料</a>で付いてきます。`,
     },
 
     questions: {
-      kicker: 'よくある質問',
-      title: '聞かれる前に、お答えします。',
-      readFull: 'くわしい回答を読む',
-      all: 'すべての質問と回答を見る',
+      title: 'よくある質問',
       readMore: '続きを読む',
+      all: 'すべての質問と回答を見る',
     },
 
     blog: {
-      kicker: 'ブログから',
-      title: 'ホーム画面を、もっと楽しく。',
+      title: 'ブログから',
       all: 'ブログを読む',
     },
   },
 
-  sizes: {
-    kicker: '3つのサイズ、9種類の水',
-    title: '水槽はひとつ。ウィジェットは、どのサイズでも。',
-    lead: 'ウィジェットは小・中・大の3サイズ。サイズごとに、それぞれ別の魚を入れておけます。スタイルを選ぶと、すべての水槽がそろって切り替わります。',
-    pickerLabel: '水槽のスタイル',
-    large: '大',
-    medium: '中',
-    small: '小',
-    captionHtml: (style: string) =>
-      `「${style}」スタイルの水槽を、3つのサイズで。スタイルを一度変えれば、ホーム画面のウィジェットもすべて切り替わります。`,
+  shore: {
+    title: '何匹か、連れて帰りませんか？',
+    text: 'Companionsは、水槽と庭を楽しめる、無料のiPhone用ウィジェットです。',
   },
 
   packGrid: {
     comesWithApp: 'アプリに付属',
-    pack: '追加パック',
-  },
-
-  styleRow: {
-    label: (style: string) => `水槽のスタイル「${style}」`,
+    newPack: '新しいパック',
   },
 
   help: {
     title: '水槽ウィジェットのよくある質問・ヘルプ',
     description:
-      '水槽ウィジェット「Companions」のよくある質問と回答。ホーム画面へのウィジェットの追加方法から、魚とパック、水槽のスタイル、コンプリケーション、スタンバイ、Apple Watch、Mac、購入、プライバシーまでお答えします。',
-    kicker: 'ヘルプ',
+      '水槽ウィジェット「Companions」のよくある質問と回答。ホーム画面へのウィジェットの追加方法から、魚とパック、ガーデンと虫、水槽のスタイル、コンプリケーション、スタンバイ、Apple Watch、Mac、購入、プライバシーまでお答えします。',
     h1: 'その疑問、お答えします。',
     leadHtml: (email: string) =>
       `Companionsについてよく聞かれることを、ここにまとめました。知りたいことが見つからないときは、${email}までメールをお送りください。私たちが直接お返事します。`,
@@ -241,6 +167,7 @@ const dictionary: Dictionary = {
       'getting-started': 'はじめに',
       widgets: 'ウィジェット',
       'fish-and-packs': '魚とパック',
+      gardens: 'ガーデンと虫',
       'tanks-and-styles': '水槽・スタイル・飾り',
       complications: 'コンプリケーション',
       'other-devices': 'スタンバイ・Apple Watch・Mac・iPad',
@@ -249,9 +176,6 @@ const dictionary: Dictionary = {
     },
     fullAnswer: 'くわしい回答',
     related: '関連項目',
-    kindQuestion: '質問',
-    kindArticle: '記事',
-    kindPage: 'ページ',
     stuckTitle: 'それでも解決しないときは',
     stuckHtml: (email: string, helpUrl: string) =>
       `お使いのiPhoneの機種とiOSのバージョンを添えて、${email}までメールをお送りください。解決までお手伝いします。<a href="${helpUrl}">すべての質問に戻る</a>`,
@@ -261,7 +185,6 @@ const dictionary: Dictionary = {
     title: 'iPhoneのおすすめウィジェットとおしゃれなホーム画面',
     description:
       'iPhoneのアクアリウムアプリやペット育成アプリ、かわいいウィジェットのおすすめから、おしゃれなホーム画面のアイデア、魚の豆知識、水槽ウィジェット「Companions」の使い方まで。',
-    kicker: 'ブログ',
     h1: 'ホーム画面を、もっと楽しく。',
     lead: '試してみたいウィジェットアプリや育成アプリ、ホーム画面のアイデア、魚の豆知識、手順つきの使い方ガイド。Companionsを作っている2人が書いています。',
     topicsLabel: 'トピック',
@@ -275,8 +198,8 @@ const dictionary: Dictionary = {
         lead: 'ロックを解除するたびにうれしくなる、ホーム画面の色づかいや配置、ウィジェットのアイデア。',
       },
       fish: {
-        name: '魚とアクアリウム',
-        lead: '魚の豆知識、名前のアイデア、テーマのある水槽づくり。',
+        name: '魚と虫',
+        lead: '魚と蝶の豆知識、名前のアイデア、テーマのある水槽づくり。',
       },
       guides: {
         name: 'Companionsの使い方',
@@ -291,25 +214,25 @@ const dictionary: Dictionary = {
     readingTime: (minutes: number) => `${minutes}分で読めます`,
     onThisPage: '目次',
     more: 'あわせて読みたい',
-    cta: (species: number) =>
-      `手描きの${species}種類から魚を選んで名前をつければ、ウィジェットの中で一日じゅう泳いでくれます。無料でも、8種類の魚とすべての水槽スタイル、3つのウィジェットサイズが使えます。`,
     feedTitle: 'Companionsのブログ',
     feed: 'RSSフィード',
   },
 
   packs: {
     title: '魚の種類とパック一覧',
-    description: (species: number, free: number) =>
-      `水槽ウィジェット「Companions」の全${species}種類の魚を、パックごとに紹介します。無料で付いてくる${free}種類、各パックの中身、買い切りのパックと「すべての魚」のしくみがわかります。`,
-    kicker: (species: number, packs: number) => `${species}種類・${packs}パック`,
+    description: (c: { species: number; free: number; bugs: number }) =>
+      `水槽ウィジェット「Companions」の全${c.species}種類の魚と、ガーデンの虫${c.bugs}種類をパックごとに紹介。無料の魚${c.free}種類、各パックの中身、「すべての魚 + 虫」のしくみまで。`,
     h1: '魚もパックも、ぜんぶここに。',
     lead: (free: number) =>
-      `Companionsには、${free}種類の魚が付いてきます。どの水槽にも最初からいる3種類と、淡水魚パックの5種類です。ほかのパックはアプリ内で一度買えば、ずっと使えます。「すべての魚」なら、今後追加されるパックも含めたすべてのパックと、水槽のコンプリケーションがまとめてロック解除されます。`,
-    listName: 'Companionsの魚パック',
+      `アプリには、無料の魚が${free}種類付いてきます。どの水槽にも最初からいる3種類と、淡水魚パックの5種類です。ほかのパックは一度買えばずっと自分のもので、「すべての魚 + 虫」ならまとめて手に入ります。`,
+    bugsTitle: '虫たちも、ここに。',
+    bugsLeadHtml: (url: string) =>
+      `蝶と蛾、ミツバチ、イモムシは、水槽のとなりの<a href="${url}">ガーデン</a>で暮らしています。最初の3種類は、アプリに付いてきます。`,
+    listName: 'Companionsの魚と虫のパック',
     howTitle: 'パックのしくみ',
     howHtml: [
       'パックはApp Storeを通じた買い切りで、お住まいの地域の通貨で購入できます。iPhoneで買ったパックは、同じAppleアカウントのiPadでも使えます。新しいデバイスでは、「設定」の「購入を復元」で元どおりになります。期限はなく、水槽に入れたものが取り上げられることもありません。',
-      '「<strong>すべての魚</strong>」には2つの買い方があります。一度の購入でずっと使える「永久」と、使いたいあいだだけ続ける「月額」プランです。どちらでも、今あるパックと今後追加されるパックのすべて、そしてコンプリケーション（水槽の隅に表示する時刻、日付、天気、歩数、月）が使えるようになります。月額プランが切れても、すでに追加した魚はそのまま泳ぎ続けます。プランを更新するまで、それらのパックから新しい魚を追加できなくなるだけです。',
+      '「<strong>すべての魚 + 虫</strong>」には2つの買い方があります。一度の購入でずっと使える「永久」と、使いたいあいだだけ続ける「月額」プランです。どちらでも、魚のパックも虫のパックも、今後追加されるパックも含めてすべて、そしてコンプリケーション（水槽の隅に表示する時刻、天気、カウントダウンなど）が使えるようになります。月額プランが切れても、すでに追加した生きものはそのまま残ります。プランを更新するまで、それらのパックから新しく追加できなくなるだけです。',
       '価格は、アプリの「設定」に、お住まいの地域の通貨で表示されます。',
     ],
   },
@@ -317,17 +240,14 @@ const dictionary: Dictionary = {
   pack: {
     title: (pack: string, fish: string) => `${pack}：${fish}`,
     description: (c: { tagline: string; pack: string; count: number; fish: string; free: boolean }) =>
-      `${c.tagline}水槽ウィジェット「Companions」の「${c.pack}」には、${c.fish}の${c.count}種類が入っています。${c.free ? 'アプリに無料で付いてきます。' : 'アプリ内課金の買い切りパックで、「すべての魚」にも含まれています。'}`,
-    kickerFree: 'アプリに付属',
-    kickerPaid: '魚の追加パック',
-    tankLabel: (style: string, pack: string, fish: string) => `「${pack}」を入れた「${style}」スタイルの水槽：${fish}`,
-    tankCaption: (pack: string, style: string) => `「${pack}」を「${style}」スタイルの水槽に入れた例。ウィジェットのサイズは中です。`,
+      `${c.tagline}水槽ウィジェット「Companions」の「${c.pack}」には、${c.fish}の${c.count}種類が入っています。${c.free ? 'アプリに無料で付いてきます。' : 'アプリ内課金の買い切りパックで、「すべての魚 + 虫」にも含まれています。'}`,
     fishAlt: (fish: string) => `Companionsの「${fish}」のイラスト`,
-    fishText: (fish: string, swim: 'swimmer' | 'floater' | 'creeper' | 'crawler', scale: number) => {
+    fishText: (fish: string, swim: 'swimmer' | 'floater' | 'creeper' | 'uprightCreeper' | 'crawler', scale: number) => {
       const how = {
         swimmer: `${fish}は水槽の中ほどを、小さく浮き沈みしながら、すいすいと泳ぎます。`,
         floater: `${fish}は、泳ぐというより浮かんでいます。魚がいそうな場所ならどこにでもふわりととどまり、ゆっくりとただよいます。`,
         creeper: `${fish}は水槽の底から離れず、動いているのがほとんどわからないほどゆっくりと這っていきます。進む向きに、少しだけ体を傾けます。`,
+        uprightCreeper: `${fish}は水槽の底から離れず、動いているのがほとんどわからないほどゆっくりと這っていきます。`,
         crawler: `${fish}は水槽の底をちょこちょこと歩き、脚の動きに合わせて小さく上下します。`,
       }[swim];
       const size =
@@ -338,29 +258,132 @@ const dictionary: Dictionary = {
             : '';
       return `${how}${size}`;
     },
+    facts: {
+      rock_goby: '腹びれが吸盤のようになっていて、波が来ても岩にぴたりとくっついていられます。',
+      crab: 'カニの多くが横に歩くのは、脚の関節がその向きに曲がるからです。',
+      cuttlefish: 'コウイカには心臓が3つあり、1秒もかからずに体の色を変えられます。',
+      hermit_crab: '空っぽの貝がらを家にして、体が大きくなると、もっと大きな貝がらに引っ越します。',
+      sea_urchin: 'ウニは、何百本もの細い「管足」を動かして歩きます。',
+      plesiosaur: '恐竜ではなく、海の爬虫類です。4枚のひれで、水の中を「飛ぶ」ように泳ぎました。',
+      mosasaur: '海にすんでいた巨大なトカゲ。いまの動物でいちばん近い親戚は、ヘビとオオトカゲです。',
+      ichthyosaurus: 'イルカのような姿をした爬虫類。学名のイクチオサウルスは、「魚のトカゲ」という意味です。',
+      megalodon: '史上最大のサメ。歯の長さは、最大で18センチもありました。',
+      ammonite: '巻いた殻の中で暮らしていた、イカやタコの親戚。最後のアンモナイトは、恐竜と同じころに姿を消しました。',
+      blue_morpho: '羽には、青い色がほとんどありません。鱗粉にある細かな筋が、光のうち青い部分だけを跳ね返しているのです。',
+      honey_bee: 'ミツバチは、花のある場所をダンスで仲間に教えます。',
+      caterpillar: 'イモムシの仕事はただひとつ、食べること。生まれたときの1000倍の重さにまで育つものもいます。',
+      monarch: '毎年秋になると、カナダやアメリカからメキシコの山まで、最長4,800キロもの旅をします。',
+      cabbage_white: '世界でもっとも広く見られる蝶のひとつ。幼虫は、キャベツが大好物のアオムシです。',
+      tiger_swallowtail: 'このトラフアゲハのメスには、黄色ではなく、ほとんど真っ黒なものもいます。鳥には、とてもまずい別の蝶に見えるのです。',
+      pink_glasswing: '羽のほとんどが透明。熱帯雨林の地面近くを低く飛ぶので、見つけるのはとても大変です。',
+      red_admiral: '人なつっこい蝶で、人の体にとまることもあります。幼虫はイラクサの葉を食べて育ちます。',
+      blue_swallowtail: '和名はオオルリアゲハ。オーストラリアやニューギニアの熱帯雨林にすんでいます。',
+      buckeye: '羽にある大きな目玉模様は、おなかをすかせた鳥を驚かせるためのものと考えられています。',
+      peacock: 'じゃまをされると4つの目玉模様をぱっと見せ、羽をこすり合わせてシューッと音を立てます。',
+      sulphur: 'モンキチョウの仲間は、水たまりに集まって、泥から塩分を吸うのが好きです。',
+      zebra_longwing: '蜜だけでなく花粉も食べます。たいていの蝶の寿命が数週間なのに対して、何か月も生きます。',
+      rosy_maple_moth: 'ピンクと黄色で、とてもふわふわ。幼虫はカエデの葉を食べますが、成虫は何も食べません。',
+      atlas_moth: '世界最大級の蛾で、羽を広げると約24センチ。羽の先は、ヘビの頭のように見えます。',
+      white_moth: '羽根のような触角は、においを感じるためのもの。オスは真っ暗な中でも、においだけでメスを見つけます。',
+      luna_moth: '飛ぶと長い尾がくるくる回ります。コウモリはその尾に気を取られて、体のほうを逃してしまいます。',
+      tiger_moth: 'ふだんはオレンジ色の羽を隠していて、じゃまをされるとぱっと見せます。「毒があるぞ」という警告です。',
+    } as Record<string, string>,
     howTitle: 'この魚たちを追加するには',
     step1Html: 'Companionsを開き、水槽の下にあるトレイのいちばん端の「<strong>+</strong>」をタップします。',
     step2Html: (pack: string) => `一覧から「<strong>${pack}</strong>」を探して、魚をタップします。`,
     step3FreeHtml: '魚がぽちゃんと水に飛び込みます。名前をつけても、もとの名前のままでもかまいません。',
     step3PaidHtml:
-      'パックがロックされている場合は、「<strong>ロック解除</strong>」をタップして、そのパックを買い切りで購入するか、すべてのパックが使える「すべての魚」を購入します。すると、魚がぽちゃんと水に飛び込みます。名前をつけても、もとの名前のままでもかまいません。',
+      'パックがロックされている場合は、「<strong>ロック解除</strong>」をタップして、そのパックを買い切りで購入するか、すべてのパックが使える「すべての魚 + 虫」を購入します。すると、魚がぽちゃんと水に飛び込みます。名前をつけても、もとの名前のままでもかまいません。',
     after: '水槽に入る魚は5匹まで。魚はウィジェットのサイズごとに別々なので、小・中・大の水槽にそれぞれ違う魚を入れられます。',
-    namesTitle: 'ほかの言語での名前',
-    namesIntro: (languages: number) =>
-      `Companionsは${languages}言語に翻訳されています。アプリでは、この魚たちをそれぞれ次の名前で呼んでいます。`,
-    languageHeader: '言語',
+    garden: {
+      description: (c: { tagline: string; pack: string; count: number; bugs: string; free: boolean }) =>
+        `${c.tagline}ガーデンウィジェット「Companions」の「${c.pack}」には、${c.bugs}の${c.count}種類が入っています。${c.free ? 'アプリに無料で付いてきます。' : 'アプリ内課金の買い切りパックで、「すべての魚 + 虫」にも含まれています。'}`,
+      howTitle: 'この虫たちを追加するには',
+      step1Html:
+        'Companionsを開き、水槽を上にスワイプします。そこがガーデンです。下にあるトレイのいちばん端の「<strong>+</strong>」をタップします。',
+      step2Html: (pack: string) => `一覧から「<strong>${pack}</strong>」を探して、虫をタップします。`,
+      step3FreeHtml: '虫がガーデンに舞い降ります。名前をつけても、もとの名前のままでもかまいません。',
+      step3PaidHtml:
+        'パックがロックされている場合は、「<strong>ロック解除</strong>」をタップして、そのパックを買い切りで購入するか、すべてのパックが使える「すべての魚 + 虫」を購入します。すると、虫がガーデンに舞い降ります。名前をつけても、もとの名前のままでもかまいません。',
+      after:
+        'ガーデンに入る虫は5匹まで。虫はウィジェットのサイズごとに別々です。蝶と蛾は、植えたものなら何にでもとまるので、花をいくつか用意してあげてください。',
+    },
     others: 'ほかのパック',
+  },
+
+  gardens: {
+    title: 'iPhoneの蝶と庭のウィジェット「ガーデン」',
+    description: (bugs: number) =>
+      `iPhoneのホーム画面に、小さな庭を。蝶や蛾、ミツバチが飛びまわり、花にとまるウィジェットです。無料で使えて、集められる虫は${bugs}種類。`,
+    h1: 'ホーム画面に、小さな庭を。',
+    lead: '蝶と蛾、ミツバチ、それにのんびり屋のイモムシが1匹。ウィジェットの中で、一日じゅう気ままに過ごしています。花をいくつか植えれば、舞い降りてきてとまります。',
+    tankLabel:
+      '木、フェンス、ヒマワリ、バラ、ラベンダーのあるガーデンで、モルフォ、モナーク、オオミズアオ、ミツバチ、イモムシが思い思いに過ごしています',
+    lifeTitle: 'ガーデンの、いつもの風景',
+    life: [
+      {
+        title: '植えた花にとまります',
+        text: '蝶はあちこちをひらひらと舞い、バラやフェンスの上に降りてきて、羽を開いたり閉じたりしながらひと休み。ミツバチは空中でぶんぶん。イモムシは歩きます。',
+      },
+      {
+        title: '雨が降ると、花が咲きます',
+        text: 'アプリの上部にあるじょうろをタップして、ガーデンを長押ししてみてください。雨が降って花が咲き、虫たちが蜜を吸いに飛んできます。',
+      },
+      {
+        title: '草むしりは、一生いりません',
+        text: 'おなかをすかせる虫も、死んでしまう虫もいません。1か月ほうっておいても、虫たちは最後に見たときのままです。',
+      },
+    ],
+    bugsTitle: '虫たちを紹介します。',
+    bugsLead:
+      'どのガーデンにも、最初からモルフォ、ミツバチ、イモムシがいて、ずっと無料です。ほかの虫は、一度買えばずっと使えるパックで、または「すべての魚 + 虫」でまとめてお迎えできます。',
+    plantTitle: '好きなように植えて。',
+    plantLead:
+      'チューリップ、バラ、ヒマワリ、ラベンダー、木、茂み、鳥の巣、フェンス、郵便受け、じょうろ。既製のガーデンからでも、空っぽのガーデンからでも始められます。自分の庭だと思えるまで、あちこちに動かしてみてください。',
+    plantLabel: (style: string) => `「${style}」スタイルの既製のガーデン（小）`,
+    howTitle: 'ガーデンウィジェットを追加するには',
+    stepsHtml: [
+      'Companionsを開いて、水槽を上にスワイプします。そこがガーデンで、最初の3匹がもう待っています。',
+      'ホーム画面に戻って何もないところを長押しし、「<strong>編集</strong>」、「<strong>ウィジェットを追加</strong>」の順にタップします。',
+      '「<strong>Companions</strong>」を検索し、水槽を通り過ぎて「<strong>ガーデン</strong>」までスワイプします。',
+      'サイズを選んで、「<strong>ウィジェットを追加</strong>」をタップします。',
+    ],
+    after:
+      'ガーデンと水槽は別々のウィジェットなので、それぞれの生きものと一緒に、同じホーム画面に並べられます。ガーデンも、スタンバイ、iPad、Mac、Apple Watchで楽しめます。',
+    questionsTitle: 'ガーデンについてのよくある質問',
+    questions: [
+      {
+        q: 'iPhoneで使える蝶のウィジェットはありますか？',
+        a: 'あります。Companionsの無料のガーデンウィジェットなら、ホーム画面で蝶や蛾、ミツバチが一日じゅう飛びまわります。サイズは小・中・大、iOS 27では特大も選べます。',
+      },
+      {
+        q: 'ガーデンウィジェットは無料ですか？',
+        a: 'はい。ガーデンと、すべてのサイズのウィジェット、すべての花、そしてモルフォ、ミツバチ、イモムシの3種類が、無料のアプリに付いてきます。ほかの15種類は、買い切りの3つのパックに入っています。',
+      },
+      {
+        q: 'ウィジェットの中で、蝶は本当に動きますか？',
+        a: 'はい、アプリを閉じていても、一日じゅう動きます。iOSが時計の針を回すのと同じしくみで動かしているので、バックグラウンドで動くものはありません。低電力モードでは、動きが少しカクカクすることがあります。',
+      },
+      {
+        q: 'ガーデンに水やりは必要ですか？',
+        a: 'いいえ。水をあげると花が咲いて虫たちが蜜を吸いにきますが、一度もあげなくても何も起こりません。',
+      },
+      {
+        q: '水槽とガーデンを両方置けますか？',
+        a: 'はい。同じアプリの2つのウィジェットなので、片方だけでも両方でも、好きなサイズで置けます。',
+      },
+    ],
+    allQuestions: 'すべての質問と回答を見る',
   },
 
   styles: {
     title: '全9種類の水槽スタイル',
     description: (styles: string) =>
       `水槽ウィジェット「Companions」で選べる水のスタイル（${styles}）をすべて紹介。それぞれの見た目や似合う魚、水槽のスタイルの変え方もわかります。`,
-    kicker: (count: number) => `${count}種類のスタイル`,
     h1: 'ガラスは同じ、水はさまざま。',
-    lead: 'スタイルで変わるのは、水と底の色です。ガラスとそのふち、光沢は変わらないので、小・中・大のどの水槽も、大きさが違うだけの同じ水槽に見えます。「水槽を編集」画面で水槽のスタイルを変えると、その水槽を表示しているウィジェットがすべて切り替わります。',
+    lead: '水槽もガーデンも、それぞれ好きな水にできます。9種類すべて無料で、選び直すと、ウィジェットもすぐに変わります。',
+    pickerLabel: '水槽のスタイル',
     tankLabel: (style: string) => `「${style}」スタイルの水槽（ウィジェットのサイズ：中）`,
-    counter: (index: number, count: number) => `${count}種類中${index}番目のスタイル`,
     blurbs: {
       minimal:
         'アプリの配信開始当初からある、青い水槽です。水面近くの淡い青が、中ほどで明るいスカイブルーに落ち着き、底には白いもやがかかっています。明るく、すっきりしていて、たいていの魚がいちばんきれいに見えるスタイルです。',
@@ -382,23 +405,22 @@ const dictionary: Dictionary = {
     stepsHtml: [
       'Companionsを開き、画面上部の「<strong>⋯</strong>」ボタンをタップして、「<strong>この水槽を編集</strong>」を選びます。',
       '「水槽を編集」画面の上部にあるスタイルのメニューを開いて、水を選びます。選んだそばから、水槽が切り替わります。',
-      '「<strong>閉じる</strong>」をタップします。水槽は自動で保存され、ホーム画面のウィジェットも同じ見た目に切り替わります。',
+      '画面上部の「<strong>✓</strong>」をタップすると、水槽が保存されます。ホーム画面のウィジェットも同じ見た目に切り替わります。',
     ],
     after:
-      'スタイルはアプリ全体ではなく、水槽ごとに決まります。「マイ水槽」画面では、「桜」の水槽（小）と「ダーク」の水槽（大）を並べておいて、ウィジェットに表示する水槽を切り替えられます。',
+      'スタイルはアプリ全体ではなく、水槽ごとに決まります。「マイ水槽」画面では、「桜」の水槽（小）と「ダーク」の水槽（大）を並べておいて、ウィジェットに表示する水槽を切り替えられます。ガーデンでも、同じスタイルを選べます。',
   },
 
   whatsNew: {
     title: '新機能とアップデート情報',
     description: (version: string, date: string) =>
       `水槽ウィジェットアプリ「Companions」のリリースノート（アップデート履歴）を、バージョンごとに掲載しています。最新バージョンは${version}（${date}公開）です。`,
-    kicker: '新機能',
     h1: 'これまでのバージョンを、順番に。',
     lead: (version: string, date: string) =>
       `最新バージョンはCompanions ${version}（${date}公開）です。アップデートはApp Storeから届きます。`,
     heading: (version: string, title: string) => `${version}：${title}`,
     entryTitle: (version: string, title: string) => `Companions ${version}：${title}`,
-    versionKicker: (version: string) => `バージョン${version}`,
+    version: (version: string) => `バージョン${version}`,
     all: 'すべてのバージョンを見る',
   },
 
@@ -406,7 +428,6 @@ const dictionary: Dictionary = {
     title: 'サポート・お問い合わせ',
     description: (email: string) =>
       `水槽ウィジェット「Companions」のサポートページです。よくあるトラブルの解決方法と、開発者への連絡先（${email}）をご案内します。`,
-    kicker: 'サポート',
     h1: '一緒に解決しましょう。',
     leadHtml: (email: string) =>
       `Companionsは2人で作っています。どのメールにも、2人のどちらかが直接お返事します。${email}宛てにお送りいただくか、アプリの「設定」にある「メール」ボタンをお使いください。ボタンからなら、必要な情報が自動で入力されます。`,
@@ -422,7 +443,7 @@ const dictionary: Dictionary = {
     ],
     purchasesTitle: '購入と返金',
     purchasesHtml: (reportUrl: string) =>
-      `パックと「すべての魚」は、AppleがApp Storeを通じて販売しているため、返金もAppleが受け付けます。<a href="${reportUrl}" rel="noopener">reportaproblem.apple.com</a>にアクセスしてサインインし、対象の購入を選んでください。購入したパックがロックされたままのときは、アプリの「設定」を開いて「<strong>購入を復元</strong>」をタップしてください。その際、購入したときと同じAppleアカウントでサインインしていることを確認してください。`,
+      `パックと「すべての魚 + 虫」は、AppleがApp Storeを通じて販売しているため、返金もAppleが受け付けます。<a href="${reportUrl}" rel="noopener">reportaproblem.apple.com</a>にアクセスしてサインインし、対象の購入を選んでください。購入したパックがロックされたままのときは、アプリの「設定」を開いて「<strong>購入を復元</strong>」をタップしてください。その際、購入したときと同じAppleアカウントでサインインしていることを確認してください。`,
     privacyTitle: 'プライバシー',
     privacyHtml: (privacyUrl: string) =>
       `Companionsは水槽をお使いのデバイスに保存し、個人情報は一切収集しません。くわしくは<a href="${privacyUrl}">プライバシーポリシー</a>をご覧ください。`,
@@ -433,31 +454,32 @@ const dictionary: Dictionary = {
   press: {
     title: 'プレスキット',
     description:
-      'iPhoneのホーム画面に置けるアクアリウムウィジェット「Companions」のプレスキット。記事を書く方のために、基本情報、紹介文、アイコン、スクリーンショットをまとめました。',
-    kicker: 'プレスキット',
+      'iPhoneのホーム画面に置けるアクアリウムとガーデンのウィジェット「Companions」のプレスキット。記事を書く方のために、基本情報、紹介文、アイコン、スクリーンショットをまとめました。',
     h1: 'Companionsを紹介してくださる方へ',
     leadHtml: (email: string) =>
       `ここにある文章はすべて引用でき、画像もアプリの紹介記事に自由にお使いいただけます。それ以外のご用件は、${email}までメールでご連絡ください。`,
     sentenceTitle: 'ひとことで言うと',
     paragraphTitle: 'もう少しくわしく',
-    paragraph: (c: { species: number; props: number; languages: number; developer: string }) =>
-      `Companionsは、ホーム画面のウィジェットに小さな水槽を置ける無料のiPhoneアプリです。ユーザーは手描きの${c.species}種類から魚を選び、1匹ずつ名前をつけます。魚たちはそれぞれの泳ぎ方、それぞれのペースで泳ぎ、iPhoneのロックを解除するたびに、ウィジェットの中、充電中のスタンバイ、Macのデスクトップ、Apple Watchでその姿を見せてくれます。エサをあげる必要はなく、死んでしまうこともありません。エサやりは、気が向いたときに楽しめる遊びです。水槽の水のスタイルは9種類。${c.props}種類の飾りを自由に並べられ、隅には時刻、日付、天気、歩数目標、月のいずれかを表示できます。8種類の魚は最初からアプリに付いていて、ほかの魚は買い切りのパックで、または「すべての魚」でまとめて手に入ります。Companionsにはアカウントも広告もトラッキングもありません。${c.languages}言語に翻訳されています。韓国で、${c.developer}とSheaが作っています。`,
+    paragraph: (c: { species: number; bugs: number; props: number; languages: number; developer: string }) =>
+      `Companionsは、ホーム画面のウィジェットに小さな水槽を置ける無料のiPhoneアプリです。ユーザーは手描きの${c.species}種類から魚を選び、1匹ずつ名前をつけます。魚たちはそれぞれの泳ぎ方、それぞれのペースで泳ぎ、iPhoneのロックを解除するたびに、ウィジェットの中、充電中のスタンバイ、Macのデスクトップ、Apple Watchでその姿を見せてくれます。水槽のとなりには専用のウィジェットもあるガーデンがあり、${c.bugs}種類の蝶や蛾などの虫が飛びまわっては花にとまります。エサをあげる必要はなく、死んでしまうこともありません。エサやりは、気が向いたときに楽しめる遊びです。水槽とガーデンのスタイルは9種類。${c.props}種類の飾りを自由に並べられ、隅には時刻、日付、天気、歩数目標、月、カウントダウンなどを表示できます。魚8種類と虫3種類は最初からアプリに付いていて、ほかは買い切りのパックで、または「すべての魚 + 虫」でまとめて手に入ります。Companionsにはアカウントも広告もトラッキングもありません。${c.languages}言語に翻訳されています。韓国で、${c.developer}とSheaが作っています。`,
     factsTitle: '基本情報',
     facts: {
       name: 'アプリ名',
       what: '概要',
-      whatValue: 'iPhoneアプリとホーム画面ウィジェット。好きな魚を入れて一日じゅう眺められる、動く水槽',
+      whatValue: 'iPhoneアプリと2つのホーム画面ウィジェット。好きな魚を入れて一日じゅう眺められる動く水槽と、蝶や蛾、ミツバチのガーデン',
       price: '価格',
-      priceValue: '無料。魚の追加パックは買い切りのアプリ内課金。「すべての魚」は、買い切りの永久プランまたは月額プランで、すべてをロック解除',
+      priceValue: '無料。魚と虫の追加パックは買い切りのアプリ内課金。「すべての魚 + 虫」は、買い切りの永久プランまたは月額プランで、すべてをロック解除',
       platforms: '対応デバイス',
       platformsValue: (os: string) => `iPhoneとiPad（${os}以降）、Apple Watchアプリ、Mac（MacのiPhoneウィジェットを利用）`,
       fish: '魚',
       fishValue: (species: number, packs: number) => `${species}種類（${packs}パック）。うち8種類はアプリに付属`,
+      bugs: '虫',
+      bugsValue: (bugs: number, packs: number) => `${bugs}種類（${packs}パック）。うち3種類はアプリに付属`,
       styles: '水槽のスタイル',
       props: '飾り',
-      propsValue: (count: number) => `水槽の底に並べられる${count}種類の飾り`,
+      propsValue: (count: number) => `水槽にもガーデンにも並べられる${count}種類の飾り`,
       complications: 'コンプリケーション',
-      complicationsValue: '時刻、日付、天気、歩数目標、月の満ち欠けを水槽の隅に表示',
+      complicationsValue: '時刻、日付、天気、歩数目標、月の満ち欠け、経過日数、カウントダウン、時計を、水槽やガーデンの隅に表示',
       languages: '対応言語',
       firstReleased: '初回リリース',
       currentVersion: '最新バージョン',
@@ -473,14 +495,12 @@ const dictionary: Dictionary = {
     screenshotsTitle: 'スクリーンショット',
     screenshotsText: 'App Storeに掲載しているスクリーンショットを、順番どおりに並べました。クリックすると、フルサイズのファイルが開きます。',
     screenshotAlt: (index: number) => `CompanionsのApp Storeスクリーンショット（${index}枚目）`,
-    downloadTitle: 'ダウンロード',
   },
 
   privacy: {
     title: 'プライバシーポリシー',
     description:
       'Companionsは、個人情報を一切収集・販売・共有しません。水槽はお使いのデバイスの中にとどまり、外部に送信されるのは匿名の利用統計だけです。これもオフにできます。',
-    kicker: 'プライバシーポリシー',
     h1: '魚のことは、水槽の中だけの話。',
     meta: (date: string) => `最終更新日：${date}。アプリの「設定」に表示されるものと同じポリシーです。`,
 

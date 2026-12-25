@@ -10,9 +10,9 @@ La première app de la liste, Companions, est la nôtre. Les autres, nous les av
 
 ### Companions
 
-Companions garde un petit aquarium dans un widget de votre écran d’accueil, et les poissons y nagent toute la journée, app fermée. Vous avez le choix entre 58 espèces dessinées à la main, fidèles à leurs modèles : le poisson-clown, le chirurgien bleu et l’idole des Maures du récif, les koïs et le silure de l’étang, des axolotls et des grenouilles, quatre requins et une raie manta, des baleines, une pieuvre et un hippocampe. L’étoile de mer progresse lentement sur le fond, la crevette l’arpente à petits pas pressés, et les grandes baleines font une fois et demie la taille de tous les autres.
+Companions garde un petit aquarium dans un widget de votre écran d’accueil, et les poissons y nagent toute la journée, app fermée. Vous avez le choix entre 68 espèces dessinées à la main, fidèles à leurs modèles : le poisson-clown, le chirurgien bleu et l’idole des Maures du récif, les koïs et le silure de l’étang, des axolotls et des grenouilles, quatre requins et une raie manta, des baleines, une pieuvre et un hippocampe, et même [un plésiosaure et un mégalodon](/fr/packs/dinosaur/). L’étoile de mer progresse lentement sur le fond, la crevette et les crabes l’arpentent à petits pas pressés, et les grandes baleines font une fois et demie la taille de tous les autres.
 
-Vous donnez un nom à chaque poisson, vous choisissez leur eau parmi huit styles et vous décorez le fond de coraux, de fougères et de coquillages. Rien à nourrir, rien à nettoyer, et rien ne meurt : c’est le seul aquarium qui ne cause jamais le moindre souci. Le widget est gratuit dans toutes les tailles, avec huit poissons, et il vous suit en mode En veille, sur l’Apple Watch et sur votre Mac, avec en prime une app pour iPad.
+Vous donnez un nom à chaque poisson, vous choisissez leur eau parmi neuf styles et vous décorez le fond de coraux, de fougères et de coquillages. Rien à nourrir, rien à nettoyer, et rien ne meurt : c’est le seul aquarium qui ne cause jamais le moindre souci. Le widget est gratuit dans toutes les tailles, avec huit poissons, et il vous suit en mode En veille, sur l’Apple Watch et sur votre Mac, avec en prime une app pour iPad.
 
 ## Identifier un poisson en photo
 
@@ -67,7 +67,7 @@ Oui. Le Monterey Bay Aquarium et le Georgia Aquarium diffusent tous deux leurs b
 
 ### Existe-t-il un widget aquarium pour iPhone ?
 
-Oui : Companions installe sur votre écran d’accueil un petit aquarium où les poissons nagent toute la journée, gratuit en petit, moyen et grand format. Nous l’avons comparé aux autres dans [les meilleurs widgets aquarium pour iPhone](/fr/blog/best-aquarium-widget-apps-iphone/).
+Oui : Companions installe sur votre écran d’accueil un petit aquarium où les poissons nagent toute la journée, gratuit dans toutes les tailles. Nous l’avons comparé aux autres dans [les meilleurs widgets aquarium pour iPhone](/fr/blog/best-aquarium-widget-apps-iphone/).
 
 ### Pourquoi les aquariums nous apaisent-ils autant ?
 

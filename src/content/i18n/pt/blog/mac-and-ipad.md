@@ -25,6 +25,6 @@ Em **Ajustes do Sistema › Mesa e Dock › Widgets**, há opções para mostrar
 
 ## O Companions no iPad
 
-O Companions também é um app nativo para iPad, com os mesmos três tamanhos de widget, para iPadOS 26 ou posterior. Os aquários têm o mesmo layout do iPhone, então um aquário montado em um aparelho fica igual no outro. Adicione o widget à Tela de Início do iPad do mesmo jeito: mantenha a Tela de Início pressionada, toque em **Editar** e depois em **Adicionar Widget**.
+O Companions também é um app nativo para iPad, com os mesmos aquários, jardins e widgets, para iPadOS 26 ou posterior. Os aquários têm o mesmo layout do iPhone, então um aquário montado em um aparelho fica igual no outro. Adicione o widget à Tela de Início do iPad do mesmo jeito: mantenha a Tela de Início pressionada, toque em **Editar** e depois em **Adicionar Widget**.
 
-Os pacotes e o desbloqueio Todos os Peixes acompanham a sua Conta Apple, então tudo o que você comprou no iPhone também é seu no iPad: toque em **Restaurar Compras**, nos Ajustes do app, se algum pacote aparecer bloqueado. Já os aquários e os peixes ficam guardados em cada dispositivo; para levar o design de um aquário de um aparelho para o outro, use **Compartilhar Este Aquário** em um deles e abra o código no outro.
+Os pacotes e o desbloqueio Todos os Peixes + Insetos acompanham a sua Conta Apple, então tudo o que você comprou no iPhone também é seu no iPad: toque em **Restaurar Compras**, nos Ajustes do app, se algum pacote aparecer bloqueado. Já os aquários e os peixes ficam guardados em cada dispositivo; para levar o design de um aquário de um aparelho para o outro, use **Compartilhar Este Aquário** em um deles e abra o código no outro.

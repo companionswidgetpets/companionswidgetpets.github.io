@@ -2,6 +2,7 @@
 title: "iPhone widgets on your Mac, and an aquarium widget on iPad"
 description: "Put the Companions fish tank among your Mac windows with iPhone widgets on Mac, what to expect from the fish there, and how the iPad app works."
 published: 2026-11-09
+updated: 2026-12-25
 category: guides
 order: 4
 tank: { style: deepOcean, size: medium, fish: [manta, sea_turtle, jellyfish, octopus] }
@@ -30,6 +31,6 @@ On the iPhone's Home Screen the fish swim continuously, because iOS animates the
 
 ## On the iPad
 
-Companions is a native iPad app with the same three widget sizes, for iPadOS 26 or later. Tanks are laid out the same way as on the iPhone, so a tank designed on one looks the same on the other. Add the widget to the iPad's Home Screen the same way: touch and hold the Home Screen, tap **Edit**, then **Add Widget**.
+Companions is a native iPad app with the same tanks, gardens and widgets, for iPadOS 26 or later. Tanks are laid out the same way as on the iPhone, so a tank designed on one looks the same on the other. Add the widget to the iPad's Home Screen the same way: touch and hold the Home Screen, tap **Edit**, then **Add Widget**.
 
-Packs and All Fish follow your Apple Account, so anything bought on the iPhone is yours on the iPad: tap **Restore Purchases** in the app's Settings if a pack shows as locked. Tanks and fish themselves are kept on each device; to carry a tank design across, use **Share this tank** on one and open the code on the other.
+Packs and All Fish + Bugs follow your Apple Account, so anything bought on the iPhone is yours on the iPad: tap **Restore Purchases** in the app's Settings if a pack shows as locked. Tanks and fish themselves are kept on each device; to carry a tank design across, use **Share this tank** on one and open the code on the other.

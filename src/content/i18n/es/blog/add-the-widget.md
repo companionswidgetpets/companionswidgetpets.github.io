@@ -14,7 +14,7 @@ Abre Companions una vez. Una instalación nueva empieza con una pecera pequeña 
 <li>Mantén presionada una zona vacía de la pantalla de inicio hasta que los íconos empiecen a moverse.</li>
 <li>Toca <strong>Editar</strong> en la esquina superior izquierda y luego <strong>Agregar widget</strong>.</li>
 <li>Busca <strong>Companions</strong> o desplázate hasta encontrarlo.</li>
-<li>Desliza hacia los lados para ver los tres tamaños y toca <strong>Agregar widget</strong> debajo del que quieras.</li>
+<li>Desliza hacia los lados para ver los tamaños y toca <strong>Agregar widget</strong> debajo del que quieras.</li>
 <li>Arrástralo adonde quieras y toca <strong>OK</strong>.</li>
 </ol>
 
@@ -25,12 +25,17 @@ El widget muestra exactamente lo mismo que la app para ese tamaño, incluido el 
 - **Pequeño** es un cuadrado del tamaño de cuatro íconos. Es también el tamaño que usan el modo En reposo y el Apple Watch.
 - **Mediano** ocupa el ancho de la pantalla y dos íconos de alto: una pecera ancha, ideal para un cardumen de pececitos.
 - **Grande** ocupa el ancho de la pantalla y cuatro íconos de alto, con espacio para las ballenas y toda una fila de adornos.
+- **Extragrande**, en iOS 27, es una página entera de la pantalla de inicio, con espacio para siete peces en lugar de cinco.
 
 En la app, desliza la página principal hacia los lados para ver cómo se verá cada tamaño. Puedes agregar varios widgets, del mismo tamaño o de tamaños distintos. ¿Prefieres otro tamaño? Mantén presionado el widget en la pantalla de inicio y elige otro.
 
 ## Una pecera distinta en cada tamaño
 
-Cada tamaño de widget es una pecera aparte, con sus propios cinco peces, su propio estilo, sus adornos y su complicación. Desliza hasta la pecera mediana en la app y la bandeja muestra los peces de esa pecera, que empieza vacía; agrega los que mejor le queden a una pecera ancha. La página **Mis peceras** (en el menú **⋯**) guarda un estante de diseños para cada tamaño, y la página **Explorar** tiene dieciocho peceras prediseñadas, seis por tamaño, para empezar.
+Cada tamaño de widget es una pecera aparte, con sus propios cinco peces, su propio estilo, sus adornos y su complicación. Desliza hasta la pecera mediana en la app y la bandeja muestra los peces de esa pecera, que empieza vacía; agrega los que mejor le queden a una pecera ancha. La página **Mis peceras** (en el menú **⋯**) guarda un estante de diseños para cada tamaño, y **Explorar peceras** tiene otras ya hechas para empezar, en todos los tamaños.
+
+## El widget de jardín
+
+Si al agregar un widget sigues deslizando más allá de las peceras, llegas a **Jardín**, en los mismos tamaños y con mariposas en lugar de peces. En [cómo agregar el widget de jardín](/es/help/garden-widget/) tienes los pasos, y en [la página de los jardines](/es/gardens/) verás quién vive ahí.
 
 ## Si el widget no aparece
 

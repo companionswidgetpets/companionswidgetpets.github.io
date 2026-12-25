@@ -14,7 +14,7 @@ Abra o Companions uma vez. Uma instalação nova começa com um aquário pequeno
 <li>Mantenha pressionado um espaço vazio da Tela de Início até os ícones começarem a tremer.</li>
 <li>Toque em <strong>Editar</strong>, no canto superior esquerdo, e depois em <strong>Adicionar Widget</strong>.</li>
 <li>Digite <strong>Companions</strong> na busca ou role a lista até encontrá-lo.</li>
-<li>Deslize para o lado entre os três tamanhos e toque em <strong>Adicionar Widget</strong> embaixo do que você quiser.</li>
+<li>Deslize para o lado entre os tamanhos e toque em <strong>Adicionar Widget</strong> embaixo do que você quiser.</li>
 <li>Arraste o widget para onde quiser e toque em <strong>OK</strong>.</li>
 </ol>
 
@@ -25,12 +25,17 @@ O widget mostra exatamente o que o app mostra naquele tamanho, incluindo o brilh
 - **Pequeno** é um quadrado do tamanho de quatro ícones de app. É também o tamanho que o modo Em Espera e o Apple Watch usam.
 - **Médio** tem a largura da tela e a altura de duas fileiras de ícones: um aquário largo, bom para cardumes de peixinhos.
 - **Grande** tem a largura da tela e a altura de quatro fileiras, com espaço para as baleias e uma boa coleção de enfeites.
+- **Extragrande**, no iOS 27, é uma página inteira da Tela de Início, com espaço para sete peixes em vez de cinco.
 
 No app, deslize a página principal para o lado para ver cada tamanho exatamente como ele vai ficar. Você pode adicionar vários widgets, do mesmo tamanho ou de tamanhos diferentes. Mudou de ideia sobre o tamanho? Mantenha o widget pressionado na Tela de Início e escolha outro.
 
 ## Um aquário diferente em cada tamanho
 
-Cada tamanho de widget é um aquário à parte, com seus próprios cinco peixes, seu próprio estilo, seus enfeites e sua complicação. Deslize até o aquário médio no app e a bandeja mostra os peixes do aquário médio, que começa vazio; adicione o que combinar com um aquário largo. A página **Meus Aquários** (no menu **⋯**) guarda uma prateleira de designs para cada tamanho, e a página **Explorar** tem dezoito aquários prontos, seis por tamanho, para você começar.
+Cada tamanho de widget é um aquário à parte, com seus próprios cinco peixes, seu próprio estilo, seus enfeites e sua complicação. Deslize até o aquário médio no app e a bandeja mostra os peixes do aquário médio, que começa vazio; adicione o que combinar com um aquário largo. A página **Meus Aquários** (no menu **⋯**) guarda uma prateleira de designs para cada tamanho, e **Explorar Aquários** tem aquários prontos para você começar, em todos os tamanhos.
+
+## O widget de jardim
+
+Ao adicionar um widget, continue deslizando depois dos aquários e você chega a **Jardim**, nos mesmos tamanhos, com borboletas no lugar dos peixes. O passo a passo está em [como adicionar o widget de jardim](/pt/help/garden-widget/), e [a página dos jardins](/pt/gardens/) mostra quem mora lá.
 
 ## Se o widget não aparecer
 

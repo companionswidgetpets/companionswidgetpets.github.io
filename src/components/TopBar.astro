@@ -1,12 +1,11 @@
 ---
 /**
- * The frosted-glass pill at the top of every page: the icon and wordmark, the section
- * links and the black Get the app button. Scrolling fades the wordmark and moves
- * the desktop links into the middle of the bar.
+ * The top of every page: the icon and the name, the four places people go and the way to the
+ * App Store, straight on the page's water. It scrolls away with it. On a phone the links are
+ * behind a menu button, which is a plain <details>, so it opens without any script.
  */
 import { Image } from 'astro:assets';
 import icon from '../assets/icon/app-icon.png';
-import getAppIcon from '../assets/icon/get_app.svg';
 import { app } from '../lib/site';
 import { blogLocales } from '../lib/content';
 import { useLocale } from '../i18n/index.ts';
@@ -14,324 +13,179 @@ import { useLocale } from '../i18n/index.ts';
 interface Props {
   /** The page's path without its language folder, to mark the current section. */
   current?: string;
-  /** Whether the bar narrows with the hero's scroll animation (home page only). */
-  hero?: boolean;
 }
-const { current = '/', hero = false } = Astro.props;
+const { current = '/' } = Astro.props;
 const { locale, t, l } = useLocale(Astro.url);
 // The blog is linked only in the languages it has posts in.
 const hasBlog = (await blogLocales()).includes(locale.code);
-const nav = [
-  { path: '/styles/', label: t.nav.styles },
+const links = [
   { path: '/packs/', label: t.nav.fish },
-  { path: '/whats-new/', label: t.nav.whatsNew },
-  { path: '/help/', label: t.nav.help },
+  { path: '/gardens/', label: t.nav.gardens },
   ...(hasBlog ? [{ path: '/blog/', label: t.nav.blog }] : []),
+  { path: '/help/', label: t.nav.help },
 ];
-const isCurrent = (path: string) => (path === '/' ? current === '/' : current.startsWith(path));
+// Behind the menu button there is room for the rest.
+const more = [
+  { path: '/styles/', label: t.nav.styles },
+  { path: '/whats-new/', label: t.nav.whatsNew },
+  { path: '/support/', label: t.nav.support },
+];
+const here = (path: string) => (current.startsWith(path) ? 'page' : undefined);
 ---
 
-<header class={`topbar ${hero ? 'topbar--hero' : ''}`} data-topbar>
-  <div class="topbar__pill">
-    <a class="topbar__brand" href={l('/')} aria-label={t.nav.homeLabel}>
-      <Image src={icon} alt="" width={88} height={88} densities={[1, 2]} format="webp" class="topbar__icon" loading="eager" />
-      <span class="topbar__wordmark">{app.shortName}</span>
-    </a>
-    <nav class="topbar__nav" aria-label={t.nav.site}>
-      <ul>
-        {
-          nav.map((item) => (
-            <li>
-              <a href={l(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-    <div class="topbar__actions">
-      <a class="topbar__cta" href={app.appStoreUrl} rel="noopener">
-        <span class="topbar__cta-long">{t.nav.download}</span>
-        <span class="topbar__cta-short">{t.nav.get}</span>
-        <img src={getAppIcon.src} width="12" height="18" alt="" aria-hidden="true" />
-      </a>
-      <button class="topbar__menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
-        <span class="visually-hidden">{t.nav.menu}</span>
-        <span class="topbar__burger" aria-hidden="true"><i></i><i></i></span>
-      </button>
-    </div>
-  </div>
-  <nav class="topbar__sheet" id="site-menu" aria-label={t.nav.site} data-menu hidden>
-    <ul>
-      {
-        nav.map((item) => (
-          <li>
-            <a href={l(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))
-      }
-      <li><a href={l('/support/')}>{t.nav.support}</a></li>
-      <li><a href={l('/press/')}>{t.nav.press}</a></li>
-    </ul>
+<header class="topbar">
+  <a class="topbar__home" href={l('/')} aria-label={t.nav.homeLabel}>
+    <Image src={icon} alt="" width={32} height={32} densities={[1, 2, 3]} format="webp" loading="eager" />
+    <span>{app.shortName}</span>
+  </a>
+  <nav class="topbar__links" aria-label={t.nav.site}>
+    {links.map(({ path, label }) => <a href={l(path)} aria-current={here(path)}>{label}</a>)}
   </nav>
+  <a class="topbar__get" href={app.appStoreUrl} rel="noopener">{t.nav.download}</a>
+  <details class="topbar__menu" data-menu>
+    <summary aria-label={t.nav.menu}><i></i><i></i></summary>
+    <nav aria-label={t.nav.menu}>
+      {[...links, ...more].map(({ path, label }) => <a href={l(path)} aria-current={here(path)}>{label}</a>)}
+    </nav>
+  </details>
 </header>
 
-<style is:global>
+<style>
   .topbar {
-    --tp: 0;
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 50;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 16px var(--gutter) 0;
-    pointer-events: none;
-  }
-  @media (min-width: 768px) {
-    .topbar {
-      padding-top: 22px;
-    }
-  }
-  .topbar__pill {
-    pointer-events: auto;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 9;
     display: flex;
     align-items: center;
-    gap: 16px;
-    width: 100%;
-    max-width: calc(1400px - var(--tp) * 140px);
-    min-height: var(--topbar-h);
-    padding: 7px 16px;
-    border-radius: 999px;
-    background: var(--glass);
-    -webkit-backdrop-filter: blur(22px) saturate(1.7);
-    backdrop-filter: blur(22px) saturate(1.7);
-    border: 1px solid var(--glass-line);
-    box-shadow: var(--glass-shadow);
-    transition: box-shadow 0.25s ease, background-color 0.25s ease;
-  }
-  .topbar--scrolled .topbar__pill {
-    background: var(--glass-strong);
-  }
-  .topbar__brand {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--ink);
-    text-decoration: none;
-    min-width: 0;
-  }
-  .topbar__brand:hover {
-    text-decoration: none;
-  }
-  .topbar__icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    flex: none;
-    box-shadow: 0 1px 3px rgba(11, 18, 32, 0.15);
-  }
-  .topbar__wordmark {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-stretch: 150%;
-    font-size: clamp(1.1rem, 1.5vw, 1.8rem);
-    letter-spacing: 0.02em;
+    gap: 28px;
+    height: 72px;
+    padding: 0 var(--side);
+    font-size: 1rem;
     white-space: nowrap;
-    transition: opacity 0.25s ease, transform 0.35s ease;
+    color: var(--ink);
   }
-  .topbar--scrolled .topbar__wordmark {
-    opacity: 0;
-    transform: translateX(-8px);
-    pointer-events: none;
+  .topbar a {
+    color: inherit;
   }
-  .topbar__nav {
-    margin-left: auto;
-    display: none;
-  }
-  .topbar__nav ul {
-    list-style: none;
+  .topbar__home {
     display: flex;
-    gap: 4px;
-    margin: 0;
-    padding: 0;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    font-family: var(--font-title);
+    font-weight: 750;
+    font-stretch: 130%;
+    font-size: 1.0625rem;
   }
-  .topbar__nav a {
-    display: inline-block;
-    padding: 8px 14px;
-    border-radius: 999px;
-    color: var(--ink-2);
-    font-weight: 600;
-    font-size: 0.975rem;
+  .topbar__home:hover,
+  .topbar__get:hover {
     text-decoration: none;
   }
-  .topbar__nav a:hover,
-  .topbar__nav a[aria-current="page"] {
-    color: var(--ink);
-    background: rgba(127, 127, 127, 0.12);
+  .topbar__home img {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
   }
-  .topbar__actions {
-    margin-left: auto;
+  .topbar__links {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    gap: 28px;
   }
-  .topbar__cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-    gap: 6px;
-    min-height: 32px;
-    padding: 5px 14px;
-    border: 0;
-    border-radius: 999px;
-    background: #000;
+  .topbar__links a[aria-current] {
+    font-weight: 650;
+  }
+  .topbar .topbar__get {
+    padding: 9px 16px;
+    border-radius: 12px;
+    background: var(--ink);
     color: #fff;
-    font-family: var(--font-body);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    line-height: 22px;
-    white-space: nowrap;
-    text-decoration: none;
+    font-weight: 600;
   }
-  .topbar__cta:hover {
-    text-decoration: none;
-  }
-  .topbar__cta img {
-    width: 12px;
-    height: 18px;
-    flex: none;
-  }
-  .topbar__cta-short {
+  .topbar__menu {
     display: none;
   }
-  .topbar__menu-toggle {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
+
+  /* On the deep waters everything turns over. */
+  :global(.deep) .topbar {
+    color: #fff;
+  }
+  :global(.deep) .topbar .topbar__get {
+    background: #fff;
     color: var(--ink);
   }
-  .topbar__burger {
-    width: 20px;
-    display: grid;
-    gap: 6px;
+  :global(.deep) .topbar > :focus-visible {
+    outline-color: #fff;
   }
-  .topbar__burger i {
-    display: block;
-    height: 2px;
-    border-radius: 2px;
-    background: currentColor;
-    transition: transform 0.2s ease;
-  }
-  .topbar--open .topbar__burger i:first-child {
-    transform: translateY(4px) rotate(45deg);
-  }
-  .topbar--open .topbar__burger i:last-child {
-    transform: translateY(-4px) rotate(-45deg);
-  }
-  .topbar__sheet {
-    pointer-events: auto;
-    width: 100%;
-    max-width: 1400px;
-    margin-top: 10px;
-    padding: 10px;
-    border-radius: 28px;
-    background: var(--glass-strong);
-    -webkit-backdrop-filter: blur(22px) saturate(1.7);
-    backdrop-filter: blur(22px) saturate(1.7);
-    border: 1px solid var(--glass-line);
-    box-shadow: var(--glass-shadow);
-  }
-  .topbar__sheet[hidden] {
-    display: none;
-  }
-  .topbar__sheet ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .topbar__sheet a {
-    display: block;
-    padding: 14px 16px;
-    border-radius: 18px;
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-stretch: 118%;
-    font-size: 1.05rem;
-    text-decoration: none;
-  }
-  .topbar__sheet a:hover,
-  .topbar__sheet a[aria-current="page"] {
-    background: rgba(127, 127, 127, 0.12);
-  }
-  @media (max-width: 539px) {
-    .topbar__wordmark {
-      font-size: 0.9rem;
+
+  @media (max-width: 700px) {
+    .topbar {
+      gap: 12px;
+      height: 58px;
     }
-    .topbar__brand {
-      gap: 10px;
-    }
-    .topbar__cta {
-      padding-inline: 12px;
-    }
-    .topbar__cta-long {
+    .topbar__links {
       display: none;
     }
-    .topbar__cta-short {
-      display: inline;
+    .topbar .topbar__get {
+      padding: 7px 13px;
+      font-size: 0.9375rem;
     }
-  }
-  /* On the narrowest phones the icon alone is the home link. */
-  @media (max-width: 379px) {
-    .topbar__wordmark {
-      display: none;
-    }
-  }
-  @media (min-width: 1000px) {
-    .topbar__brand {
-      flex: 1 1 0;
-      min-width: 36px;
-    }
-    .topbar__wordmark {
-      position: absolute;
-      left: 48px;
-    }
-    .topbar__nav {
+    .topbar__menu {
       display: block;
-      flex: none;
-      margin-left: 0;
+      position: relative;
     }
-    .topbar__actions {
-      flex: 0 1 0;
-      min-width: max-content;
-      margin-left: 0;
-      justify-content: flex-end;
-      transition: flex-grow 0.35s ease;
+    .topbar__menu summary {
+      display: grid;
+      gap: 6px;
+      padding: 14px 4px;
+      cursor: pointer;
+      list-style: none;
     }
-    /* Equal side columns put the links at the bar's actual centre. */
-    .topbar--scrolled .topbar__actions {
-      flex-grow: 1;
-    }
-    .topbar__menu-toggle,
-    .topbar__sheet {
+    .topbar__menu summary::-webkit-details-marker {
       display: none;
     }
+    .topbar__menu i {
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: transform 0.2s;
+    }
+    .topbar__menu[open] i:first-child {
+      transform: translateY(4px) rotate(45deg);
+    }
+    .topbar__menu[open] i:last-child {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+    .topbar__menu nav {
+      position: absolute;
+      right: -4px;
+      top: 46px;
+      z-index: 20;
+      min-width: 200px;
+      padding: 8px 0;
+      border-radius: 18px;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 10px 40px rgb(11 18 32 / 0.2);
+    }
+    .topbar__menu nav a {
+      display: block;
+      padding: 11px 22px;
+      font-size: 1.125rem;
+    }
+    .topbar__menu nav a[aria-current] {
+      font-weight: 650;
+    }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .topbar__wordmark,
-    .topbar__actions {
-      transition: none;
+  @media (max-width: 380px) {
+    .topbar__home {
+      gap: 8px;
+      font-size: 0.9375rem;
+    }
+  }
+  /* The narrowest have room for the icon alone. */
+  @media (max-width: 345px) {
+    .topbar__home span {
+      display: none;
     }
   }
 </style>

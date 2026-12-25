@@ -21,6 +21,8 @@ En la muñeca hay dos cosas distintas:
 
 En Companions, en el iPhone, abre **⋯ › Configuración › Apple Watch**. La página dibuja tu reloj con la pecera en la pantalla, tal como se verá. Desliza por las peceras pequeñas de tu estante para ver cada una, y toca **Guardar y usar pecera** para que la que estás mirando pase a ser la pecera pequeña en uso, tanto en el reloj como en la pantalla de inicio.
 
+Tus jardines pequeños también están ahí, así que el reloj puede mostrar [mariposas en lugar de peces](/es/gardens/).
+
 ## Cómo se sincroniza
 
 El iPhone le envía la pecera al reloj por la conexión que ya tienen los dos, cada vez que la pecera cambia y el reloj está a su alcance. Para que el cambio llegue, los dos tienen que estar encendidos y cerca, o en la misma red Wi-Fi; si no, el reloj conserva la última pecera que recibió y se pone al día cuando vuelven a estar juntos.

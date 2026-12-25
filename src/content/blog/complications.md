@@ -1,30 +1,34 @@
 ---
-title: "Clock, weather, steps and Moon phase in your fish tank widget"
-description: "Put the time, the date, the weather, your step goal or tonight's Moon in a corner of your aquarium widget: the five complications, how to set them up and what they need."
+title: "Clock, weather and countdown in your fish tank widget"
+description: "Put the time, the weather, your steps, a countdown or tonight's Moon in a corner of your aquarium widget: all eight complications and how to set them up."
 published: 2026-11-09
+updated: 2026-12-25
 category: guides
 order: 6
 tank: { style: pumpkin, size: medium, fish: [clownfish, moorish_idol, regal_tang], complication: time }
 related: ["design-a-tank", "best-widget-apps-iphone", "iphone-widget-not-updating"]
 ---
-Borrowed from watch faces, a complication is a small, useful thing in a corner of the glass: white text or a glyph over the water, with a soft shadow so it reads on any style. A tank has one, in the corner you choose, and it shows wherever the tank does: on the app's pages, in the widget, and in a tank you share. Complications come with **All Fish**, lifetime or monthly.
+Borrowed from watch faces, a complication is a small, useful thing in a corner of the glass: white text or a glyph over the water, with a soft shadow so it reads on any style. A tank has one, in the corner you choose, and so does a [garden](/gardens/). It shows wherever the tank does: on the app's pages, in the widget, and in a tank you share. Complications come with **All Fish + Bugs**, lifetime or monthly.
 
-## The five
+## The eight
 
 - **Time** shows the time of day in your device's own style, twelve- or twenty-four-hour.
 - **Date** shows the weekday, the day and the month, in your region's order.
 - **Weather** shows the conditions and the temperature where you are, under a symbol for the weather. Long condition names wrap onto two lines.
 - **Step Goal** shows today's steps from Health, with a bar filling towards the goal you set.
 - **Moon Phase** draws tonight's Moon, lit as it really is, and names it: new, waxing crescent, first quarter and so on through the month. It is drawn the right way up for your hemisphere.
+- **Day Counter** counts the days since a date you choose, under a title of your own: days together, days since you moved, days since the cat arrived.
+- **Countdown** counts the days until one: a birthday, a holiday, Christmas.
+- **Clock** draws a little clock face, with an hour hand and a minute hand.
 
 ## Setting one up
 
 <ol class="steps">
-<li>Open the tank: <strong>⋯ › Edit this tank</strong>, or from My Tanks.</li>
-<li>Tap <strong>Complications</strong> under the actions.</li>
-<li>Choose a kind. Its preview appears in the tank at the top of the sheet.</li>
-<li>Choose a corner: top left, top right, bottom left or bottom right. Pick one the fish and props don't crowd.</li>
-<li>Close the sheet, then <strong>Close</strong> the Edit Tank page. The tank saves itself.</li>
+<li>Tap <strong>⋯</strong>, then <strong>Edit this tank</strong>.</li>
+<li>Tap <strong>Complication</strong> at the bottom of the page.</li>
+<li>Swipe through them. Each is shown in a corner of your own tank. Tap the one you like.</li>
+<li>Under <strong>Settings</strong>, choose its <strong>Position</strong>. Pick a corner the props don't crowd. A day counter or a countdown also asks for a title and a date.</li>
+<li>Tap the <strong>✓</strong> on the sheet, then the <strong>✓</strong> on the Edit Tank page to keep the tank.</li>
 </ol>
 
 To take a complication off, choose **None**.
@@ -46,5 +50,5 @@ If the corner stays empty, see [why is the weather complication empty?](/help/we
 ## Where complications don't go
 
 - The **Apple Watch** leaves the complication off; the watch has a clock of its own.
-- A tank **shared** with someone who doesn't have All Fish arrives without its complication, with a note saying so.
+- A tank **shared** with someone who doesn't have All Fish + Bugs arrives without its complication, with a note saying so. The date and title of a day counter or a countdown are never shared at all.
 - Each tank has one complication. For the time and the date together, use two tanks in two widgets.

@@ -10,7 +10,7 @@ O primeiro app da lista, o Companions, é feito por nós. Os outros, feitos por 
 
 ### 1. Companions: peixes na sua Tela de Início
 
-O jeito mais rápido de curar uma Tela de Início sem graça é colocar algo vivo nela. O Companions põe um pequeno aquário em um widget, e os peixes nadam de verdade, o dia todo, com o app fechado. Você escolhe os peixes entre 58 espécies desenhadas à mão (incluindo um fantasma, um robô e um submarino pequenininho, para os dias em que peixe parece certinho demais), dá um nome a cada um e decora o aquário. Em algumas manhãs, um deles vem dar oi. O widget é grátis em todos os tamanhos.
+O jeito mais rápido de curar uma Tela de Início sem graça é colocar algo vivo nela. O Companions põe um pequeno aquário em um widget, e os peixes nadam de verdade, o dia todo, com o app fechado. Você escolhe os peixes entre 68 espécies desenhadas à mão (incluindo um fantasma, um robô e um submarino pequenininho, para os dias em que peixe parece certinho demais), dá um nome a cada um e decora o aquário. Em algumas manhãs, um deles vem dar oi. Ou tenha borboletas no lugar deles, no [jardim](/pt/gardens/) embaixo do aquário. Os dois widgets são grátis em todos os tamanhos.
 
 ### 2. Pixel Pals: um pet na Dynamic Island
 

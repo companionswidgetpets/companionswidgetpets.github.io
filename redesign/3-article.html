@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tiny: an article</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="art/icon.webp">
+<link rel="stylesheet" href="base.css">
+<style>
+body { --side: clamp(20px, 5.4vw, 84px); font-size: 20px; }
+h1, h2, .big { font-family: var(--title); font-weight: 750; font-stretch: 150%; letter-spacing: -.012em; }
+h1 { font-size: clamp(42px, 7.7vw, 124px); line-height: 1.06; text-wrap: initial; }
+h1 br { display: none; }
+h2, .big { font-size: clamp(30px, 4.3vw, 66px); line-height: 1.16; text-wrap: initial; }
+.wrap { padding-inline: var(--side); max-width: 1640px; margin-inline: auto; }
+
+.nav { display: flex; align-items: center; gap: 30px; height: 84px; padding: 0 var(--side); max-width: 1640px; margin-inline: auto; font-size: 17px; }
+.nav a { color: var(--ink); }
+.nav__home { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 750 18px var(--title); font-stretch: 130%; }
+.nav__home:hover { text-decoration: none; }
+.nav__home img { border-radius: 8px; }
+.nav__links { display: flex; gap: 30px; }
+.nav__get { font-weight: 650; }
+.nav__menu { display: none; }
+
+.top { padding-top: clamp(20px, 5svh, 64px); padding-bottom: clamp(90px, 14vw, 210px); }
+.top h1 > span { display: block; }
+.word { display: inline-block; vertical-align: -.17em; width: 1.98em; cursor: pointer; }
+.under { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 44px; margin-top: clamp(28px, 4.4svh, 52px); }
+.under p { max-width: 24em; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.42; text-wrap: pretty; }
+
+.true { padding-bottom: clamp(100px, 14vw, 220px); }
+.true h2 { max-width: 16em; }
+.sizes { display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(28px, 4.4vw, 76px); margin-top: clamp(40px, 5vw, 76px); }
+.sizes figure { width: var(--w); }
+.sizes .tank { cursor: pointer; }
+.sizes figcaption { margin-top: 14px; font-size: 18px; color: var(--ink-2); }
+
+.names { padding-bottom: clamp(100px, 13vw, 200px); }
+.names .big, .names h2 { display: inline; font-size: clamp(25px, 3.2vw, 50px); line-height: 1.32; text-wrap: initial; }
+.names .big { color: #85909e; }
+.names .big span { white-space: nowrap; }
+.names .big a { color: var(--ink); }
+.names .big a:hover { text-decoration: none; color: var(--link); }
+.names .big a img { display: inline-block; width: 1.16em; height: 1.16em; margin: -.3em -.1em -.26em; vertical-align: baseline; transition: transform .4s cubic-bezier(.3, 1.7, .5, 1); }
+.names .big a:hover img { transform: translateY(-.1em) rotate(-10deg) scale(1.25); }
+.names__note { margin-top: 34px; font: 400 clamp(19px, 1.5vw, 23px)/1.5 var(--text); max-width: 34em; color: var(--ink-2); }
+
+.plain { padding-bottom: clamp(100px, 14vw, 220px); }
+.plain p { max-width: 21em; }
+.plain a { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .14em; color: inherit; }
+
+.asks { padding-bottom: clamp(90px, 11vw, 170px); }
+.asks li, .asks details { border-top: 2px solid var(--ink); }
+.asks summary, .asks li a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: .52em 0 .56em; cursor: pointer; list-style: none; color: var(--ink); font: 750 clamp(20px, 2.1vw, 32px)/1.25 var(--title); font-stretch: 125%; }
+.asks li a:hover { text-decoration: none; color: var(--link); }
+.asks summary::-webkit-details-marker { display: none; }
+.asks summary::after { content: "+"; font-stretch: 100%; font-weight: 500; transition: rotate .25s; }
+.asks details[open] summary::after { rotate: 45deg; }
+.asks details p { max-width: 38em; padding: 0 60px 26px 0; color: var(--ink-2); }
+.asks h2 + * { margin-top: 28px; }
+.asks .more { display: block; border-top: 2px solid var(--ink); padding-top: 18px; }
+
+.end { padding-bottom: clamp(80px, 10vw, 150px); }
+.end .under { margin-top: 34px; }
+.foot { display: grid; gap: 16px; padding: 34px var(--side) 44px; max-width: 1640px; margin-inline: auto; font-size: 16px; color: var(--ink-2); }
+.foot a { color: var(--ink-2); }
+.foot__made { display: flex; align-items: center; color: var(--ink); }
+.foot__made img { border-radius: 50%; } .foot__made img + img { margin-left: -10px; box-shadow: 0 0 0 2px #fff; } .foot__made span { margin-left: 12px; }
+.foot__links, .foot__lang { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot__legal { font-size: 13px; }
+
+@media (max-width: 700px) {
+  body { font-size: 18px; }
+  h1, h2, .big { font-stretch: 125%; }
+  h1 { font-size: clamp(38px, 12vw, 60px); }
+  h1 br { display: inline; }
+  h2, .big { font-size: clamp(27px, 7.7vw, 36px); }
+  .names .big, .names h2 { font-size: clamp(22px, 6.1vw, 30px); line-height: 1.36; }
+  .nav { height: 62px; gap: 16px; font-size: 16px; }
+  .nav__links { display: none; }
+  .nav__menu { display: block; position: relative; }
+  .nav__menu summary { display: grid; gap: 6px; padding: 14px 4px; list-style: none; cursor: pointer; } .nav__menu summary::-webkit-details-marker { display: none; }
+  .nav__menu i { width: 22px; height: 2px; border-radius: 2px; background: var(--ink); }
+  .nav__menu nav { position: absolute; right: -4px; top: 46px; z-index: 20; width: 190px; padding: 8px 0; background: #fff; border-radius: 18px; box-shadow: 0 10px 40px rgb(11 18 32 / .2); }
+  .nav__menu nav a { display: block; padding: 11px 20px; font-size: 18px; }
+  .top { padding-top: 14px; }
+  .sizes { gap: 34px 26px; }
+}
+
+.meta { text-wrap: balance; }
+.prose { max-width: 680px; margin-inline: auto; font-size: 19px; line-height: 1.62; }
+.prose > * + * { margin-top: 1.05em; }
+.prose h2 { font-size: clamp(25px, 2.2vw, 32px); line-height: 1.2; margin-top: 1.9em; text-align: left; }
+.prose h3 { font: 650 20px/1.4 var(--text); margin-top: 1.6em; }
+.prose h2 + *, .prose h3 + * { margin-top: .6em; }
+.prose a { text-decoration: underline; text-decoration-color: rgb(8 115 196 / .35); text-underline-offset: .18em; }
+.prose a:hover { text-decoration-color: currentColor; }
+.prose ul { list-style: none; } .prose li { position: relative; padding-left: 1.3em; } .prose li + li { margin-top: .4em; }
+.prose li::before { content: ""; position: absolute; left: .15em; top: .66em; width: .42em; height: .42em; border-radius: 50%; background: var(--spot, #7acc87); }
+.scroll { overflow-x: auto; margin-inline: calc(-1 * max(0px, min(90px, (100vw - 800px) / 2))); }
+.prose table { border-collapse: collapse; width: 100%; font-size: 17px; line-height: 1.4; }
+.prose th { text-align: left; font-weight: 650; padding: 0 18px 10px 0; }
+.prose td { vertical-align: top; padding: 13px 18px 13px 0; border-top: 1px solid var(--line); }
+.prose td:first-child { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) { .prose { font-size: 18px; } .prose table { min-width: 560px; font-size: 16px; } }
+
+.top { padding-bottom: 0; }
+.top h1 { font-size: clamp(34px, 5.6vw, 88px); max-width: 15em; }
+.top .under { align-items: flex-start; }
+.top .under p { max-width: 27em; }
+.meta { font-size: 17px; color: var(--ink-2); }
+.article { padding-top: clamp(40px, 5vw, 80px); padding-bottom: clamp(80px, 9vw, 140px); }
+.prose { margin-left: 0; max-width: 720px; font-size: 20px; }
+.prose h2 { font-size: clamp(27px, 2.9vw, 44px); }
+.scroll { margin-inline: 0; }
+.prose td, .prose tr:first-child td { border-top: 2px solid var(--ink); }
+@media (min-width: 1200px) { .prose { margin-left: calc((100vw - 2 * var(--side)) * .25); } }
+</style>
+</head>
+<body id="top">
+<header class="nav">
+  <a class="nav__home" href="3-tiny.html"><img src="art/icon.webp" width="32" height="32" alt="">Companions</a>
+  <nav class="nav__links" aria-label="Site"><a href="/packs/">Fish</a><a href="/gardens/">Gardens</a><a href="/blog/">Blog</a><a href="/help/">Help</a></nav>
+  <a class="nav__get" href="https://apps.apple.com/app/companions-widget-pets/id6811950512" target="_blank" rel="noopener">Get the app</a>
+  <details class="nav__menu"><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Menu"><a href="/packs/">Fish</a><a href="/gardens/">Gardens</a><a href="/blog/">Blog</a><a href="/help/">Help</a></nav></details>
+</header>
+<main>
+<article>
+<header class="top wrap">
+  <h1>The best garden, <i class="tank tank--medium word" id="t-title"></i> flower and butterfly widgets for iPhone</h1>
+  <div class="under"><p>Garden widgets for iPhone compared: butterflies that fly about all day, a flower box that follows the seasons, a new flower each morning and a plant to water.</p></div>
+  <p class="meta" style="margin-top:22px">By Tiaan, 25 December 2026. A 4 minute read.</p>
+</header>
+<div class="article wrap"><div class="prose">
+<p>A garden widget puts something growing on your iPhone Home Screen: a box of flowers, a houseplant, or a whole garden with butterflies in it. There are only a handful, and no two work the same way. One moves all day, one follows the seasons, one brings a new flower every morning, and one tells you when it is thirsty.</p>
+<p>We make the one with the butterflies, Companions, so read this knowing that. Everything we say about the others comes from their own App Store listings as they stood on 25 December 2026.</p>
+<h2 id="the-quick-comparison">The quick comparison</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>What you see</th>
+<th>Where it goes</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Companions</td>
+<td>A garden with butterflies, moths and bees flying about</td>
+<td>Home Screen, in every size</td>
+<td>Free, with more bugs to buy</td>
+</tr>
+<tr>
+<td>Bloembox</td>
+<td>A flower box from above, in season</td>
+<td>Home Screen, small and medium</td>
+<td>Free, with themed boxes to buy</td>
+</tr>
+<tr>
+<td>WidgetGarden</td>
+<td>A miniature garden that changes with the time of day</td>
+<td>Home Screen, small and large</td>
+<td>Free, with a monthly plan</td>
+</tr>
+<tr>
+<td>Flora</td>
+<td>A new flower every morning, with its name</td>
+<td>Home Screen and Lock Screen</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>NanoPlant</td>
+<td>A houseplant that looks real</td>
+<td>Home Screen or Lock Screen</td>
+<td>Free, with one purchase for everything</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-companions-a-garden-with-butterflies-in-it">1. Companions: a garden with butterflies in it</h2>
+<p>Most garden widgets are a picture of a garden. This one has somebody living in it.</p>
+<p>Companions began as an aquarium widget, and since December 2026 there is a garden under the tank: swipe up and you are in it. Butterflies wander about, come down on a rose or a fence post, and sit there opening and closing their wings. The honey bee hovers. The caterpillar walks along the ground and climbs things. It all happens on the Home Screen too, with the app closed, because iOS moves them the way it sweeps the hands of a clock. <a href="/blog/how-the-widget-animates/">How the widget moves</a> explains the trick.</p>
+<p>What you get for free:</p>
+<ul>
+<li>the garden widget in small, medium and large, and in extra large on iOS 27</li>
+<li>three bugs: a blue morpho, a honey bee and a caterpillar</li>
+<li>every flower, tree and fence, in every colour of garden</li>
+<li>ready-made gardens to start from, or an empty one to plant yourself</li>
+</ul>
+<p>There are 18 bugs in all. The other fifteen come in three packs, <a href="/gardens/">two of butterflies and one of moths</a>, each bought once. Nothing needs looking after. There is a watering can, and a flower grows wherever you use it, but that is a game and not a chore.</p>
+<p>What it doesn’t do: there is no Lock Screen widget, and it needs iOS 26 or later.</p>
+<h2 id="2-bloembox-a-flower-box-that-follows-the-seasons">2. Bloembox: a flower box that follows the seasons</h2>
+<p>Bloembox: Flower Widget is a flower box seen from above. What grows in it changes with the season and the time of day. All four seasons and four planters are free, in small and medium, and its listing promises no account, no ads and no tracking. Themed boxes, such as a butterfly meadow, are sold one at a time or all together. A lovely choice if you want flowers and no fuss.</p>
+<h2 id="3-widgetgarden-a-small-garden-by-the-hour">3. WidgetGarden: a small garden by the hour</h2>
+<p>WidgetGarden shows a miniature garden as a picture that changes through the day, from morning to noon, evening and night. There are Japanese gardens, moss, a tea house, cherry blossom and an English garden, in small and large. It is free to download, with a monthly plan. Pick it for a quiet Home Screen that keeps time with the day.</p>
+<h2 id="4-flora-a-new-flower-every-morning">4. Flora: a new flower every morning</h2>
+<p>Flora – Flower of The Day is more almanac than garden. Each morning brings a photo of a different flower, with its name, its Latin name and a fact about it, on the Home Screen or the Lock Screen. It is free. Pick it if you’d like to know what you are looking at on your next walk.</p>
+<h2 id="5-nanoplant-a-houseplant-that-needs-you">5. NanoPlant: a houseplant that needs you</h2>
+<p>NanoPlant is a single, very real-looking houseplant in a widget, on the Home Screen or the Lock Screen. You water it by hand, and it lets you know when it is thirsty. It is for iPhone only, free to download, and one purchase opens every pot and every view. If you like to be needed a little, this is the one.</p>
+<h2 id="if-you-want-a-garden-game-instead">If you want a garden game instead</h2>
+<p>Window Garden and My Little Terrarium are both gentle games about growing plants. They are apps you open and play rather than widgets first, so look there if you want something to do and not only something to look at.</p>
+<h2 id="how-to-add-a-garden-widget">How to add a garden widget</h2>
+<p>Open the app once. Then touch and hold an empty part of your Home Screen, tap <strong>Edit</strong>, then <strong>Add Widget</strong>, find the app and choose a size. In Companions, swipe past the fish tanks until you reach <strong>Garden</strong>. The <a href="/help/garden-widget/">step-by-step guide</a> has the details.</p>
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="is-there-a-butterfly-widget-for-iphone">Is there a butterfly widget for iPhone?</h3>
+<p>Yes. Companions has a garden widget where butterflies and moths fly about on your Home Screen all day and land on the flowers you plant. It is free, with a blue morpho, a honey bee and a caterpillar to start with.</p>
+<h3 id="is-there-a-free-flower-widget-for-iphone">Is there a free flower widget for iPhone?</h3>
+<p>Yes, several. Bloembox’s four seasons are free, Flora shows a new flower every day at no cost, and Companions comes with all of its flowers and three bugs.</p>
+<h3 id="do-garden-widgets-move">Do garden widgets move?</h3>
+<p>Most are pictures that change with the hour, the day or the season. In Companions the butterflies, the moths and the bee are always on the move, even with the app closed.</p>
+<h3 id="do-i-have-to-water-a-garden-widget">Do I have to water a garden widget?</h3>
+<p>Only in NanoPlant, where watering is the whole idea. In Companions you can water the garden for fun, and nothing happens if you never do.</p>
+</div></div>
+</article>
+<section class="asks wrap"><h2>Keep reading</h2><ul><li><a href="/blog/butterfly-or-moth/">Butterfly or moth? How to tell the difference</a></li><li><a href="/blog/best-aquarium-widget-apps-iphone/">The best aquarium widget apps for iPhone in 2026</a></li><li><a href="/blog/cutest-widget-apps-iphone/">The cutest widget apps for your iPhone (2026)</a></li><li><a href="/blog/aesthetic-iphone-home-screen-ideas/">8 aesthetic iPhone Home Screen ideas (with a tank to match)</a></li></ul><a class="more" href="/blog/">All posts</a></section>
+<section class="end wrap"><h2>Put a garden on your phone.</h2><div class="under"><a class="badge " href="https://apps.apple.com/app/companions-widget-pets/id6811950512" target="_blank" rel="noopener" aria-label="Download Companions on the App Store"><img src="art/badge.webp" width="184" height="52" alt="Download on the App Store"></a><p>Companions is free for iPhone, iPad, Mac and Apple&nbsp;Watch.</p></div></section>
+</main>
+<footer class="foot">
+  <p class="foot__made"><img src="art/tiaan.webp" width="44" height="44" alt=""><img src="art/shea.webp" width="44" height="44" alt=""><span>Made by Tiaan and Shea in South Korea.</span></p>
+  <nav class="foot__links" aria-label="Footer"><a href="/packs/">Fish and packs</a><a href="/gardens/">Gardens</a><a href="/styles/">Tank styles</a><a href="/blog/">Blog</a><a href="/help/">Help</a><a href="/whats-new/">What's new</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+  <nav class="foot__lang" aria-label="Language"><span aria-current="true">English</span><a href="/de/">Deutsch</a><a href="/es/">Español</a><a href="/fr/">Français</a><a href="/pt/">Português</a><a href="/ru/">Русский</a><a href="/ja/">日本語</a><a href="/ko/">한국어</a><a href="/zh-hans/">简体中文</a><a href="/zh-hant/">繁體中文</a></nav>
+  <p class="foot__legal">© 2026 Companions. Apple, the Apple logo, iPhone, iPad, Mac, Apple Watch and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="sketch.js"></script>
+<script>
+new Scene(document.querySelector('#t-title'), { size: 'medium', habitat: 'garden', style: 'pond', fish: ["monarch","blue_morpho","luna_moth","honey_bee"], props: DATA.gardens.medium.pond, tap: 'petals' });
+</script>
+</body>
+</html>

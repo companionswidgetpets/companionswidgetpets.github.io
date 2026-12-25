@@ -12,6 +12,8 @@
    "ko": "기본 물고기",
    "pt": "Peixes Básicos",
    "ru": "Базовые рыбки",
+   "th": "ปลาเริ่มต้น",
+   "vi": "Cá cơ bản",
    "zh-Hans": "基础鱼种",
    "zh-Hant": "基本魚種"
   },
@@ -26,14 +28,59 @@
    "ko": "모든 어항에 처음부터 들어 있는 물고기입니다.",
    "pt": "Os peixes com que todo aquário começa.",
    "ru": "Рыбки, с которых начинается каждый аквариум.",
+   "th": "ปลาชุดแรกของทุกตู้",
+   "vi": "Những chú cá đầu tiên của mọi bể cá.",
    "zh-Hans": "每个鱼缸一开始就有的鱼。",
    "zh-Hant": "每個魚缸一開始就有的魚。"
   },
+  "habitat": "tank",
   "comesWithApp": true,
   "species": [
    "tang",
    "sardine",
    "puffer"
+  ]
+ },
+ {
+  "id": "stockBugs",
+  "names": {
+   "en": "Stock Bugs",
+   "ar": "الحشرات الأساسية",
+   "de": "Standardinsekten",
+   "es": "Insectos básicos",
+   "fr": "Insectes de base",
+   "it": "Insetti di base",
+   "ja": "基本の虫",
+   "ko": "기본 곤충",
+   "pt": "Insetos Básicos",
+   "ru": "Базовые букашки",
+   "th": "แมลงเริ่มต้น",
+   "vi": "Côn trùng cơ bản",
+   "zh-Hans": "基础昆虫",
+   "zh-Hant": "基本昆蟲"
+  },
+  "taglines": {
+   "en": "The bugs every garden starts with.",
+   "ar": "الحشرات التي تبدأ بها كل حديقة.",
+   "de": "Die Insekten, mit denen jeder Garten beginnt.",
+   "es": "Los insectos con los que empieza todo jardín.",
+   "fr": "Les insectes par lesquels chaque jardin commence.",
+   "it": "Gli insetti con cui inizia ogni giardino.",
+   "ja": "どのガーデンにも最初からいる虫です。",
+   "ko": "모든 정원에 처음부터 들어 있는 곤충입니다.",
+   "pt": "Os insetos com que todo jardim começa.",
+   "ru": "Букашки, с которых начинается каждый сад.",
+   "th": "แมลงชุดแรกของทุกสวน",
+   "vi": "Những côn trùng đầu tiên của mọi khu vườn.",
+   "zh-Hans": "每个花园一开始就有的昆虫。",
+   "zh-Hant": "每個花園一開始就有的昆蟲。"
+  },
+  "habitat": "garden",
+  "comesWithApp": true,
+  "species": [
+   "blue_morpho",
+   "honey_bee",
+   "caterpillar"
   ]
  },
  {
@@ -49,6 +96,8 @@
    "ko": "민물 팩",
    "pt": "Pacote Água Doce",
    "ru": "Пресноводные рыбки",
+   "th": "แพ็คปลาน้ำจืด",
+   "vi": "Gói cá nước ngọt",
    "zh-Hans": "淡水套装",
    "zh-Hant": "淡水魚套組"
   },
@@ -63,9 +112,12 @@
    "ko": "강과 호수, 개울에 사는 작고 화사한 물고기들을 모았습니다.",
    "pt": "Uma coleção dos peixinhos coloridos que vivem em rios, lagos e riachos.",
    "ru": "Подборка маленьких ярких рыбок, которые живут в реках, озёрах и ручьях.",
+   "th": "รวมปลาตัวเล็กสีสันสดใสที่อาศัยอยู่ในแม่น้ำ ทะเลสาบ และลำธาร",
+   "vi": "Bộ sưu tập những chú cá nhỏ rực rỡ sống ở sông, hồ và suối.",
    "zh-Hans": "汇集了河流、湖泊和溪流中色彩鲜艳的小鱼。",
    "zh-Hant": "收錄生活在河川、湖泊與溪流中、色彩鮮豔的小魚。"
   },
+  "habitat": "tank",
   "comesWithApp": true,
   "species": [
    "neon",
@@ -88,6 +140,8 @@
    "ko": "산호초 팩",
    "pt": "Pacote Marinho",
    "ru": "Обитатели рифа",
+   "th": "แพ็คแนวปะการัง",
+   "vi": "Gói rạn san hô",
    "zh-Hans": "珊瑚礁套装",
    "zh-Hant": "珊瑚礁套組"
   },
@@ -102,9 +156,12 @@
    "ko": "지구의 웅장한 산호초에 사는 가장 아름다운 물고기들을 모았습니다.",
    "pt": "Uma coleção com alguns dos peixes mais bonitos dos majestosos recifes do planeta.",
    "ru": "Подборка самых красивых рыбок с величественных рифов планеты.",
+   "th": "รวมปลาที่สวยงามที่สุดบางส่วน จากแนวปะการังอันกว้างใหญ่ทั่วโลก",
+   "vi": "Bộ sưu tập những loài cá đẹp nhất từ các rạn san hô hùng vĩ của Trái Đất.",
    "zh-Hans": "汇集了地球上壮丽珊瑚礁中最美的几种鱼。",
    "zh-Hant": "收錄地球壯麗珊瑚礁中最美麗的幾種魚。"
   },
+  "habitat": "tank",
   "comesWithApp": false,
   "species": [
    "clownfish",
@@ -127,6 +184,8 @@
    "ko": "연못 팩",
    "pt": "Pacote do Lago",
    "ru": "Садовый пруд",
+   "th": "แพ็คบ่อปลา",
+   "vi": "Gói ao cá",
    "zh-Hans": "池塘套装",
    "zh-Hant": "池塘套組"
   },
@@ -141,9 +200,12 @@
    "ko": "정원 연못과 산속 개울에 사는 온순하고 튼튼한 생물들을 모았습니다.",
    "pt": "Uma coleção das criaturas calmas e resistentes que vivem em lagos de jardim e riachos de montanha.",
    "ru": "Подборка спокойных и выносливых обитателей садовых прудов и горных ручьёв.",
+   "th": "รวมสัตว์น้ำนิสัยอ่อนโยนแต่แข็งแรงและทนทาน จากบ่อน้ำในสวนและลำธารบนภูเขา",
+   "vi": "Bộ sưu tập những sinh vật hiền lành, dẻo dai sống trong ao vườn và suối núi.",
    "zh-Hans": "汇集了庭院池塘和山间溪流中温和而强健的几种生物。",
    "zh-Hant": "收錄生活在庭園池塘與山間溪流中、溫和而強健的生物。"
   },
+  "habitat": "tank",
   "comesWithApp": false,
   "species": [
    "spotted_koi",
@@ -166,6 +228,8 @@
    "ko": "바다 생물 팩",
    "pt": "Pacote Criaturas Marinhas",
    "ru": "Морские жители",
+   "th": "แพ็คสัตว์ทะเล",
+   "vi": "Gói sinh vật biển",
    "zh-Hans": "海洋生物套装",
    "zh-Hant": "海洋生物套組"
   },
@@ -180,9 +244,12 @@
    "ko": "넓은 바다를 떠다니고 헤엄쳐 다니는 신기한 생물들을 모았습니다.",
    "pt": "Uma coleção das curiosas criaturas que flutuam e deslizam pelo mar aberto.",
    "ru": "Подборка удивительных созданий, которые парят и проносятся в открытом море.",
+   "th": "รวมสัตว์ทะเลหน้าตาแปลกๆ ที่ล่องลอยและพุ่งฉิวอยู่กลางทะเลกว้าง",
+   "vi": "Bộ sưu tập những sinh vật kỳ thú trôi lững lờ và lao vút giữa đại dương.",
    "zh-Hans": "汇集了在大海中漂游穿梭的几种奇妙生物。",
    "zh-Hant": "收錄在大海中漂游穿梭的奇妙生物。"
   },
+  "habitat": "tank",
   "comesWithApp": false,
   "species": [
    "sea_turtle",
@@ -205,6 +272,8 @@
    "ko": "연못 생물 팩",
    "pt": "Pacote Criaturas do Lago",
    "ru": "Обитатели пруда",
+   "th": "แพ็คสัตว์ในบึง",
+   "vi": "Gói sinh vật ao hồ",
    "zh-Hans": "池塘生物套装",
    "zh-Hant": "池塘生物套組"
   },
@@ -219,9 +288,12 @@
    "ko": "수련 잎 사이에서 폴짝 뛰고 꼬물거리는 작은 생물들을 모았습니다.",
    "pt": "Uma coleção das pequenas criaturas que pulam e serpenteiam entre as ninfeias.",
    "ru": "Подборка маленьких созданий, которые прыгают и извиваются среди кувшинок.",
+   "th": "รวมสัตว์ตัวน้อยที่กระโดดไปมา ดุ๊กดิ๊ก และแอบซุ่มอยู่ท่ามกลางใบบัว",
+   "vi": "Bộ sưu tập những sinh vật nhỏ nhảy nhót, ngọ nguậy và ẩn mình giữa những lá súng.",
    "zh-Hans": "汇集了在睡莲叶间蹦跳、扭动、潜伏的小生物。",
    "zh-Hant": "收錄在睡蓮葉間跳躍、蠕動、潛伏的小生物。"
   },
+  "habitat": "tank",
   "comesWithApp": false,
   "species": [
    "minnow",
@@ -244,6 +316,8 @@
    "ko": "상어 팩",
    "pt": "Pacote Tubarões",
    "ru": "Акулы",
+   "th": "แพ็คฉลาม",
+   "vi": "Gói cá mập",
    "zh-Hans": "鲨鱼套装",
    "zh-Hant": "鯊魚套組"
   },
@@ -258,9 +332,12 @@
    "ko": "드넓은 바다를 누비는 날렵한 사냥꾼과 온순한 거인들을 모았습니다.",
    "pt": "Uma coleção dos caçadores elegantes e gigantes gentis que reinam no oceano aberto.",
    "ru": "Подборка стремительных охотников и кротких гигантов, которые правят открытым океаном.",
+   "th": "รวมนักล่าแสนปราดเปรียวและยักษ์ใหญ่แสนใจดี เจ้าแห่งท้องทะเลกว้าง",
+   "vi": "Bộ sưu tập những thợ săn uyển chuyển và những gã khổng lồ hiền lành của biển cả.",
    "zh-Hans": "汇集了称霸大洋的矫健猎手与温和巨兽。",
    "zh-Hant": "收錄稱霸大洋的矯健獵手與溫柔巨獸。"
   },
+  "habitat": "tank",
   "comesWithApp": false,
   "species": [
    "great_white",
@@ -283,6 +360,8 @@
    "ko": "고래 팩",
    "pt": "Pacote Baleias",
    "ru": "Киты и дельфины",
+   "th": "แพ็ควาฬ",
+   "vi": "Gói cá voi",
    "zh-Hans": "鲸鱼套装",
    "zh-Hant": "鯨魚套組"
   },
@@ -297,9 +376,12 @@
    "ko": "노래하고 뛰어오르고 장난치며 바다에서 바다로 여행하는 고래와 돌고래들을 모았습니다.",
    "pt": "Uma coleção das baleias e dos golfinhos que cantam, saltam e brincam de um oceano a outro.",
    "ru": "Подборка китов и дельфинов, которые поют, прыгают и играют, странствуя по океанским глубинам.",
+   "th": "รวมวาฬและโลมาที่ร้องเพลง กระโดด และเล่นสนุกไปทั่วท้องทะเลลึก",
+   "vi": "Bộ sưu tập những chú cá voi và cá heo ca hát, nhảy vọt, nô đùa khắp biển sâu.",
    "zh-Hans": "汇集了在大洋间歌唱、跳跃、嬉戏的鲸鱼与海豚。",
    "zh-Hant": "收錄在深海中一路歌唱、跳躍、嬉戲的鯨魚與海豚。"
   },
+  "habitat": "tank",
   "comesWithApp": false,
   "species": [
    "dolphin",
@@ -322,6 +404,8 @@
    "ko": "산호초 팩 2",
    "pt": "Pacote Marinho 2",
    "ru": "Обитатели рифа 2",
+   "th": "แพ็คแนวปะการัง 2",
+   "vi": "Gói rạn san hô 2",
    "zh-Hans": "珊瑚礁套装 2",
    "zh-Hant": "珊瑚礁套組 2"
   },
@@ -336,9 +420,12 @@
    "ko": "산호초의 산호 정원을 활기차게 누비는 화려하고 당찬 생물들을 더 모았습니다.",
    "pt": "Uma coleção de outras criaturas ousadas e coloridas que se agitam pelo recife.",
    "ru": "Ещё одна подборка ярких и смелых созданий, которые снуют по рифу.",
+   "th": "รวมสัตว์สีสันสดใสใจกล้าอีกชุด ที่ว่ายขวักไขว่อยู่ตามแนวปะการัง",
+   "vi": "Thêm một bộ sưu tập sinh vật rực rỡ, bạo dạn tung tăng quanh rạn san hô.",
    "zh-Hans": "汇集了更多在珊瑚礁的珊瑚园里穿梭忙碌、色彩艳丽的生物。",
    "zh-Hant": "收錄更多在珊瑚礁花園裡穿梭忙碌、色彩鮮豔的生物。"
   },
+  "habitat": "tank",
   "comesWithApp": false,
   "species": [
    "angelfish",
@@ -361,6 +448,8 @@
    "ko": "민물 팩 2",
    "pt": "Pacote Água Doce 2",
    "ru": "Пресноводные рыбки 2",
+   "th": "แพ็คปลาน้ำจืด 2",
+   "vi": "Gói cá nước ngọt 2",
    "zh-Hans": "淡水套装 2",
    "zh-Hant": "淡水魚套組 2"
   },
@@ -375,9 +464,12 @@
    "ko": "따뜻한 열대의 강에서 무리 지어 헤엄치고 종종걸음 치는 온순한 작은 생물들을 더 모았습니다.",
    "pt": "Uma coleção de outras pequenas criaturas pacíficas dos rios tropicais.",
    "ru": "Ещё одна подборка мирных маленьких созданий из тёплых тропических рек.",
+   "th": "รวมสัตว์ตัวน้อยรักสงบอีกชุด จากแม่น้ำเขตร้อนอันอบอุ่น",
+   "vi": "Thêm một bộ sưu tập sinh vật nhỏ hiền hòa của các dòng sông nhiệt đới ấm áp.",
    "zh-Hans": "汇集了更多在温暖的热带河流中成群游动、四处爬行的温和小生物。",
    "zh-Hant": "收錄更多在溫暖的熱帶河流中成群游動、四處爬行的溫和小生物。"
   },
+  "habitat": "tank",
   "comesWithApp": false,
   "species": [
    "discus",
@@ -400,6 +492,8 @@
    "ko": "먼바다 팩",
    "pt": "Pacote Alto-Mar",
    "ru": "Рыбы открытого океана",
+   "th": "แพ็คทะเลเปิด",
+   "vi": "Gói biển khơi",
    "zh-Hans": "远洋套装",
    "zh-Hant": "遠洋套組"
   },
@@ -414,9 +508,12 @@
    "ko": "해안에서 멀리 떨어진 드넓은 바다를 누비는 크고 빠른 물고기들을 모았습니다.",
    "pt": "Uma coleção dos peixes grandes e velozes que percorrem o oceano aberto, longe de qualquer costa.",
    "ru": "Подборка больших и быстрых рыб, которые бороздят открытый океан вдали от берегов.",
+   "th": "รวมปลาตัวใหญ่ว่ายเร็ว ที่ท่องไปในทะเลกว้าง ไกลจากชายฝั่ง",
+   "vi": "Bộ sưu tập những loài cá lớn, bơi nhanh, rong ruổi giữa biển khơi xa bờ.",
    "zh-Hans": "汇集了远离海岸、在大洋中疾速巡游的大鱼。",
    "zh-Hant": "收錄遠離海岸、在大洋中疾速巡游的大魚。"
   },
+  "habitat": "tank",
   "comesWithApp": false,
   "species": [
    "tuna",
@@ -439,6 +536,8 @@
    "ko": "스페셜 팩",
    "pt": "Pacote Especial",
    "ru": "Диковинки",
+   "th": "แพ็คพิเศษ",
+   "vi": "Gói đặc biệt",
    "zh-Hans": "特别套装",
    "zh-Hant": "特別套組"
   },
@@ -453,9 +552,12 @@
    "ko": "어항에 있을 리 없지만 그래서 더 재미있는, 엉뚱하고 유쾌한 것들을 모았습니다.",
    "pt": "Uma coleção de coisas estranhas e engraçadas fora de lugar no aquário.",
    "ru": "Подборка странных и забавных штук, которым не место в аквариуме.",
+   "th": "รวมของแปลกสุดเพี้ยน ที่ไม่ควรมาอยู่ในตู้ปลาเลย",
+   "vi": "Bộ sưu tập những thứ kỳ quặc, ngộ nghĩnh vốn chẳng thuộc về bể cá.",
    "zh-Hans": "汇集了本不该出现在鱼缸里、却因此格外有趣的古怪玩意儿。",
    "zh-Hant": "收錄本不該出現在魚缸裡、卻因此格外有趣的古怪玩意兒。"
   },
+  "habitat": "tank",
   "comesWithApp": false,
   "species": [
    "ghost",
@@ -463,6 +565,226 @@
    "robot",
    "balloon",
    "submarine"
+  ]
+ },
+ {
+  "id": "tidePool",
+  "names": {
+   "en": "Tide Pool Pack",
+   "ar": "حزمة برك المد والجزر",
+   "de": "Gezeitentümpel-Paket",
+   "es": "Pack de pozas de marea",
+   "fr": "Pack Marée basse",
+   "it": "Pack Pozze di marea",
+   "ja": "磯の生きものパック",
+   "ko": "갯바위 팩",
+   "pt": "Pacote Poças de Maré",
+   "ru": "Приливные лужи",
+   "th": "แพ็คแอ่งน้ำทะเล",
+   "vi": "Gói vũng triều",
+   "zh-Hans": "潮池套装",
+   "zh-Hant": "潮池套組"
+  },
+  "taglines": {
+   "en": "A collection of the little creatures that scuttle and hide in rock pools at low tide.",
+   "ar": "مجموعة من الكائنات الصغيرة التي تدبّ وتختبئ في برك الصخور عند الجزر.",
+   "de": "Eine Sammlung der kleinen Tiere, die sich bei Ebbe in Felstümpeln verstecken.",
+   "es": "Una colección de las pequeñas criaturas que se esconden en las pozas de marea.",
+   "fr": "Une collection des petites créatures qui se cachent dans les flaques à marée basse.",
+   "it": "Una collezione delle piccole creature che si nascondono nelle pozze di marea.",
+   "ja": "潮が引いた磯だまりで、ちょこちょこ動いたり隠れたりする小さな生きものを集めました。",
+   "ko": "썰물 때 바위 웅덩이에서 종종걸음 치거나 숨어 지내는 작은 생물들을 모았습니다.",
+   "pt": "Uma coleção das pequenas criaturas que se escondem nas poças da maré baixa.",
+   "ru": "Подборка маленьких созданий, которые снуют и прячутся в лужах при отливе.",
+   "th": "รวมสัตว์ตัวน้อยที่วิ่งวุ่นและหลบซ่อนตามแอ่งหินยามน้ำลง",
+   "vi": "Bộ sưu tập những sinh vật nhỏ lăng xăng và ẩn nấp trong vũng đá khi triều rút.",
+   "zh-Hans": "汇集了退潮后在潮池里穿梭躲藏的小生物。",
+   "zh-Hant": "收錄退潮後在潮池裡穿梭躲藏的小生物。"
+  },
+  "habitat": "tank",
+  "comesWithApp": false,
+  "species": [
+   "rock_goby",
+   "crab",
+   "cuttlefish",
+   "hermit_crab",
+   "sea_urchin"
+  ]
+ },
+ {
+  "id": "dinosaur",
+  "names": {
+   "en": "Dinosaur Pack",
+   "ar": "حزمة الديناصورات",
+   "de": "Dinosaurier-Paket",
+   "es": "Pack de dinosaurios",
+   "fr": "Pack Dinosaures",
+   "it": "Pack Dinosauri",
+   "ja": "恐竜パック",
+   "ko": "공룡 팩",
+   "pt": "Pacote Dinossauros",
+   "ru": "Динозавры",
+   "th": "แพ็คไดโนเสาร์",
+   "vi": "Gói khủng long",
+   "zh-Hans": "恐龙套装",
+   "zh-Hant": "恐龍套組"
+  },
+  "taglines": {
+   "en": "A collection of the prehistoric giants that ruled the seas millions of years ago.",
+   "ar": "مجموعة من عمالقة ما قبل التاريخ التي سادت البحار قبل ملايين السنين.",
+   "de": "Eine Sammlung urzeitlicher Riesen, die vor Jahrmillionen die Meere beherrschten.",
+   "es": "Una colección de los gigantes prehistóricos que dominaron los mares.",
+   "fr": "Une collection des géants préhistoriques qui régnaient sur les mers d'autrefois.",
+   "it": "Una collezione dei giganti preistorici che dominavano i mari milioni di anni fa.",
+   "ja": "何百万年も前の海を支配していた、太古の巨人たちを集めました。",
+   "ko": "수백만 년 전 바다를 지배했던 선사 시대의 거인들을 모았습니다.",
+   "pt": "Uma coleção dos gigantes pré-históricos que dominavam os mares.",
+   "ru": "Подборка древних гигантов, которые правили морями миллионы лет назад.",
+   "th": "รวมยักษ์ใหญ่ยุคดึกดำบรรพ์ ผู้เคยครองท้องทะเลหลายล้านปีก่อน",
+   "vi": "Bộ sưu tập những gã khổng lồ tiền sử từng thống trị biển cả hàng triệu năm trước.",
+   "zh-Hans": "汇集了数百万年前称霸海洋的史前巨兽。",
+   "zh-Hant": "收錄數百萬年前稱霸海洋的史前巨獸。"
+  },
+  "habitat": "tank",
+  "comesWithApp": false,
+  "species": [
+   "plesiosaur",
+   "mosasaur",
+   "ichthyosaurus",
+   "megalodon",
+   "ammonite"
+  ]
+ },
+ {
+  "id": "butterfly",
+  "names": {
+   "en": "Butterfly Pack",
+   "ar": "حزمة الفراشات",
+   "de": "Schmetterlings-Paket",
+   "es": "Pack de mariposas",
+   "fr": "Pack Papillons",
+   "it": "Pack Farfalle",
+   "ja": "蝶パック",
+   "ko": "나비 팩",
+   "pt": "Pacote Borboletas",
+   "ru": "Бабочки",
+   "th": "แพ็คผีเสื้อ",
+   "vi": "Gói bướm",
+   "zh-Hans": "蝴蝶套装",
+   "zh-Hant": "蝴蝶套組"
+  },
+  "taglines": {
+   "en": "A collection of the bright butterflies that flutter from flower to flower.",
+   "ar": "مجموعة من الفراشات الزاهية التي ترفرف من زهرة إلى زهرة.",
+   "de": "Eine Sammlung der bunten Falter, die von Blüte zu Blüte flattern.",
+   "es": "Una colección de las vistosas mariposas que revolotean de flor en flor.",
+   "fr": "Une collection des papillons éclatants qui voltigent de fleur en fleur.",
+   "it": "Una collezione delle farfalle variopinte che svolazzano di fiore in fiore.",
+   "ja": "花から花へひらひらと舞う、色あざやかな蝶を集めました。",
+   "ko": "꽃에서 꽃으로 팔랑팔랑 날아다니는 화사한 나비들을 모았습니다.",
+   "pt": "Uma coleção das borboletas coloridas que voam de flor em flor.",
+   "ru": "Подборка ярких бабочек, которые порхают с цветка на цветок.",
+   "th": "รวมผีเสื้อสีสันสดใสที่โบยบินจากดอกไม้สู่ดอกไม้",
+   "vi": "Bộ sưu tập những chú bướm rực rỡ dập dờn từ hoa này sang hoa khác.",
+   "zh-Hans": "汇集了在花丛间翩翩飞舞的绚丽蝴蝶。",
+   "zh-Hant": "收錄在花叢間翩翩飛舞的絢麗蝴蝶。"
+  },
+  "habitat": "garden",
+  "comesWithApp": false,
+  "species": [
+   "monarch",
+   "cabbage_white",
+   "tiger_swallowtail",
+   "pink_glasswing",
+   "red_admiral"
+  ]
+ },
+ {
+  "id": "moth",
+  "names": {
+   "en": "Moth Pack",
+   "ar": "حزمة العث",
+   "de": "Nachtfalter-Paket",
+   "es": "Pack de polillas",
+   "fr": "Pack Papillons de nuit",
+   "it": "Pack Falene",
+   "ja": "蛾パック",
+   "ko": "나방 팩",
+   "pt": "Pacote Mariposas",
+   "ru": "Мотыльки",
+   "th": "แพ็คผีเสื้อกลางคืน",
+   "vi": "Gói bướm đêm",
+   "zh-Hans": "飞蛾套装",
+   "zh-Hant": "飛蛾套組"
+  },
+  "taglines": {
+   "en": "A collection of the soft, fuzzy moths that come out to dance in the moonlight.",
+   "ar": "مجموعة من العثّ الناعم ذي الزغب الذي يخرج ليرقص في ضوء القمر.",
+   "de": "Eine Sammlung der weichen, pelzigen Nachtfalter, die im Mondschein tanzen.",
+   "es": "Una colección de las suaves y peludas polillas que bailan a la luz de la luna.",
+   "fr": "Une collection des doux papillons de nuit duveteux qui dansent au clair de lune.",
+   "it": "Una collezione delle morbide falene pelose che escono a danzare al chiaro di luna.",
+   "ja": "月明かりの中をふわりと舞う、ふわふわの蛾を集めました。",
+   "ko": "달빛 아래 춤추러 나오는 보송보송한 나방들을 모았습니다.",
+   "pt": "Uma coleção das mariposas macias e felpudas que saem para dançar ao luar.",
+   "ru": "Подборка мягких пушистых мотыльков, которые вылетают танцевать при луне.",
+   "th": "รวมผีเสื้อกลางคืนขนนุ่มฟูที่ออกมาเริงระบำใต้แสงจันทร์",
+   "vi": "Bộ sưu tập những chú bướm đêm lông tơ mềm mại, ra nhảy múa dưới ánh trăng.",
+   "zh-Hans": "汇集了在月光下翩翩起舞的毛茸茸的飞蛾。",
+   "zh-Hant": "收錄在月光下翩翩起舞的毛茸茸飛蛾。"
+  },
+  "habitat": "garden",
+  "comesWithApp": false,
+  "species": [
+   "rosy_maple_moth",
+   "atlas_moth",
+   "white_moth",
+   "luna_moth",
+   "tiger_moth"
+  ]
+ },
+ {
+  "id": "butterfly2",
+  "names": {
+   "en": "Butterfly Pack II",
+   "ar": "حزمة الفراشات ٢",
+   "de": "Schmetterlings-Paket 2",
+   "es": "Pack de mariposas 2",
+   "fr": "Pack Papillons 2",
+   "it": "Pack Farfalle 2",
+   "ja": "蝶パック2",
+   "ko": "나비 팩 2",
+   "pt": "Pacote Borboletas 2",
+   "ru": "Бабочки 2",
+   "th": "แพ็คผีเสื้อ 2",
+   "vi": "Gói bướm 2",
+   "zh-Hans": "蝴蝶套装 2",
+   "zh-Hant": "蝴蝶套組 2"
+  },
+  "taglines": {
+   "en": "A collection of more of the dazzling butterflies that flit across sunny meadows.",
+   "ar": "مجموعة أخرى من الفراشات الخلّابة التي ترفرف فوق المروج المشمسة.",
+   "de": "Eine Sammlung weiterer prächtiger Falter, die über sonnige Wiesen gaukeln.",
+   "es": "Una colección de otras mariposas vistosas que revolotean por prados soleados.",
+   "fr": "Une collection d'autres papillons superbes qui voltigent sur les prés ensoleillés.",
+   "it": "Una collezione di altre farfalle splendide che volteggiano sui prati assolati.",
+   "ja": "陽だまりの野原をひらひらと舞う、きらびやかな蝶をさらに集めました。",
+   "ko": "햇살 가득한 들판을 팔랑팔랑 누비는 눈부신 나비들을 더 모았습니다.",
+   "pt": "Uma coleção de outras lindas borboletas que voam por campos ensolarados.",
+   "ru": "Ещё одна подборка чудесных бабочек, порхающих над солнечными лугами.",
+   "th": "รวมผีเสื้อแสนงดงามอีกชุด ที่โบยบินเหนือทุ่งหญ้ากลางแดดอุ่น",
+   "vi": "Thêm một bộ sưu tập bướm lộng lẫy dập dờn trên những đồng cỏ ngập nắng.",
+   "zh-Hans": "汇集了更多在阳光草地上翩翩飞舞的华美蝴蝶。",
+   "zh-Hant": "收錄更多在陽光草地上翩翩飛舞的華美蝴蝶。"
+  },
+  "habitat": "garden",
+  "comesWithApp": false,
+  "species": [
+   "blue_swallowtail",
+   "buckeye",
+   "peacock",
+   "sulphur",
+   "zebra_longwing"
   ]
  }
 ]

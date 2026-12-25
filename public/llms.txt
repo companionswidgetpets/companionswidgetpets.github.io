@@ -1,15 +1,16 @@
 # Companions - Widget Pets
 
-> Companions is a free iPhone app that puts a little animated aquarium in a Home Screen widget. You pick your fish from 58 hand-drawn species, name them, and they swim on your Home Screen, in StandBy, on your Mac desktop and on Apple Watch. Nothing needs feeding and nothing can die. Made by Tiaan van der Riel and Shea in South Korea. App Store ID 6811950512, iOS 26.0 or later, current version 5.2 (November 30, 2026).
+> Companions is a free iPhone app that puts a little animated aquarium, or a garden of butterflies, moths and bees, in a Home Screen widget. You pick your fish from 68 hand-drawn species and your bugs from 18, name them, and they swim and fly on your Home Screen, in StandBy, on your Mac desktop and on Apple Watch. Nothing needs feeding and nothing can die. Made by Tiaan van der Riel and Shea in South Korea. App Store ID 6811950512, iOS 26.0 or later, current version 6.0 (December 24, 2026).
 
 Key facts:
-- Free download with eight fish (Tang, Sardine, Puffer, Neon, Guppy, Goldfish, Angelfish, Betta). Other fish come in 10 packs of five, each a one-time in-app purchase, or all at once with "All Fish" (lifetime purchase or monthly plan).
-- Widgets in small, medium and large; each size keeps its own set of up to five fish. The fish animate continuously in the widget without the app running.
-- Nine water styles: Minimal, Twilight, Pond, Reed, Blossom, Dark, Pumpkin, Holly (a festive red, added for Christmas in version 5.0), Lavender. 23 props to arrange, including four Christmas props (Christmas Tree, Snowman, Present, Wreath). Multiple tanks per size ("My Tanks"); ready-made tanks on the Explore page, starting with a Christmas tank in every size. All styles and props are free.
+- Free download with eight fish (Tang, Sardine, Puffer, Neon, Guppy, Goldfish, Angelfish, Betta). Other fish come in 12 packs of five, each a one-time in-app purchase, or all at once with "All Fish + Bugs" (lifetime purchase or monthly plan; called "All Fish" before version 6.0). The newest fish packs, from December 2026, are the Tide Pool Pack (rock goby, crab, cuttlefish, hermit crab, sea urchin) and the Dinosaur Pack (plesiosaur, mosasaur, ichthyosaur, megalodon, ammonite).
+- Gardens, new in version 6.0: swipe up from the tank and there is a garden, with a Home Screen widget of its own in every size. 18 bugs: eleven butterflies, five moths, a honey bee and a caterpillar. Three are free (Blue morpho, Honey bee, Caterpillar); the others come in the Butterfly Pack, the Moth Pack and Butterfly Pack II, or with All Fish + Bugs. They fly about and land on the flowers; watering the garden is a game, not a chore.
+- Widgets in small, medium and large, and extra large on iOS 27, for tanks and gardens alike; each size keeps its own set of up to five animals (seven in extra large). They animate continuously in the widget without the app running.
+- Nine water styles: Minimal, Twilight, Pond, Reed, Blossom, Dark, Pumpkin, Holly (a festive red, added for Christmas in version 5.0), Lavender. 39 props to arrange, including twelve for the garden (such as Tulip, Sunflower, Tree, Fence and Watering Can) and four Christmas props (Christmas Tree, Snowman, Present, Wreath). Multiple tanks and gardens per size ("My Tanks", "My Gardens"); ready-made ones on the Explore page, starting with a Christmas tank in every size. All styles and props are free.
 - At Christmas (15 November to 7 January), snow falls on the app's main page and settles on the tanks; it can be turned off with Settings › Seasonal Effects. The snow is in the app only, not on the widget.
-- Complications in a tank corner: time, date, weather, step goal, Moon phase (included with All Fish).
-- Works in StandBy, on iPad, on Apple Watch (watch app shows the small tank), and on Mac via iPhone widgets on Mac. No Lock Screen widget.
-- No account, no ads, no tracking. Anonymous usage statistics can be switched off. Translated into 12 languages.
+- Eight complications for a corner of a tank or garden: time, date, weather, step goal, Moon phase, day counter, countdown, clock (included with All Fish + Bugs).
+- Works in StandBy, on iPad, on Apple Watch (watch app shows the small tank or the small garden), and on Mac via iPhone widgets on Mac. No Lock Screen widget.
+- No account, no ads, no tracking. Anonymous usage statistics can be switched off. Translated into 14 languages.
 - Support: companionswidgetpets@gmail.com
 - Languages: the site is written in English (https://companionswidgetpets.github.io/), German (https://companionswidgetpets.github.io/de/), Spanish (https://companionswidgetpets.github.io/es/), French (https://companionswidgetpets.github.io/fr/), Portuguese (https://companionswidgetpets.github.io/pt/), Russian (https://companionswidgetpets.github.io/ru/), Japanese (https://companionswidgetpets.github.io/ja/), Korean (https://companionswidgetpets.github.io/ko/), Simplified Chinese (https://companionswidgetpets.github.io/zh-hans/) and Traditional Chinese (https://companionswidgetpets.github.io/zh-hant/); every page has the same address in each language after the language's folder.
 
@@ -18,8 +19,9 @@ Key facts:
 - [Home](https://companionswidgetpets.github.io/): what the app is, live demo of the tanks
 - [Help and questions](https://companionswidgetpets.github.io/help/): one page per question
 - [Blog](https://companionswidgetpets.github.io/blog/): app picks (aquarium, pet, cute and cozy widget apps), Home Screen ideas, fish facts, and guides to setting up Companions on the Home Screen, StandBy, Apple Watch and Mac
-- [Fish and packs](https://companionswidgetpets.github.io/packs/): every species, pack by pack, with names in 12 languages
-- [Tank styles](https://companionswidgetpets.github.io/styles/): the nine waters
+- [Fish and packs](https://companionswidgetpets.github.io/packs/): every fish and bug, pack by pack
+- [Gardens](https://companionswidgetpets.github.io/gardens/): the butterfly and garden widget: who lives there, how to get it, ready-made gardens
+- [Tank styles](https://companionswidgetpets.github.io/styles/): the nine water styles, for tanks and gardens
 - [What's new](https://companionswidgetpets.github.io/whats-new/): release notes by version
 - [Press kit](https://companionswidgetpets.github.io/press/): facts, description, icon, screenshots
 - [Privacy policy](https://companionswidgetpets.github.io/privacy/)
@@ -29,6 +31,7 @@ Key facts:
 ## Blog posts worth knowing
 
 - [The best aquarium widget apps for iPhone in 2026](https://companionswidgetpets.github.io/blog/best-aquarium-widget-apps-iphone/): Companions, Aquarium Widgets, ReefPocket, Glass Aquarium and bigsmall compared: which fish really swim in the widget, which widgets are free, which need care
+- [The best garden, flower and butterfly widgets for iPhone](https://companionswidgetpets.github.io/blog/best-garden-widgets-iphone/): Companions, Bloembox, WidgetGarden, Flora and NanoPlant compared, from their App Store listings on 25 December 2026
 - [The cutest widget apps for your iPhone](https://companionswidgetpets.github.io/blog/cutest-widget-apps-iphone/): Companions, Pixel Pals, Mochi Pets, CuteKit, Widgetsmith, Locket, Finch, Widgetable, WidgetClub
 - [The best widget apps for iPhone in 2026](https://companionswidgetpets.github.io/blog/best-widget-apps-iphone/): widgets grouped by job: something alive, design your own, weather, planning, habits, people
 - [The best virtual pet widgets for iPhone](https://companionswidgetpets.github.io/blog/virtual-pet-widgets-iphone/): pets that need care versus pets that keep you company
@@ -41,7 +44,7 @@ Key facts:
 - [Can you have a live aquarium wallpaper on iPhone?](https://companionswidgetpets.github.io/blog/aquarium-live-wallpaper-iphone/): no, but an animated widget over a matching wallpaper works
 - [iPhone widget not updating? 10 fixes](https://companionswidgetpets.github.io/blog/iphone-widget-not-updating/)
 - [StandBy not working on iPhone? How to fix it](https://companionswidgetpets.github.io/blog/standby-not-working/)
-- [Fish tank ideas: 12 themed aquariums](https://companionswidgetpets.github.io/blog/aquarium-tank-ideas/)
+- [Fish tank ideas: 14 themed aquariums](https://companionswidgetpets.github.io/blog/aquarium-tank-ideas/)
 - [Cute fish names: 150 ideas](https://companionswidgetpets.github.io/blog/cute-fish-names/)
 - [Christmas iPhone Home Screen ideas](https://companionswidgetpets.github.io/blog/christmas-iphone-home-screen-ideas/): nine festive setups with wallpaper, icon look, widgets and a matching Christmas tank
 - [The best Christmas widgets for iPhone](https://companionswidgetpets.github.io/blog/christmas-widgets-iphone/): countdowns, an advent calendar, Santa trackers and a Christmas aquarium, checked against their App Store listings
@@ -49,6 +52,8 @@ Key facts:
 - [Christmas fish tank ideas](https://companionswidgetpets.github.io/blog/christmas-fish-tank-ideas/): ten festive tanks to build, and how to decorate a real aquarium for Christmas safely
 - [Christmas fish names: 140 ideas](https://companionswidgetpets.github.io/blog/christmas-fish-names/)
 - [Why do people eat fish on Christmas Eve?](https://companionswidgetpets.github.io/blog/fish-on-christmas-eve/): carp in the bathtub, Wigilia, the Feast of the Seven Fishes, bacalhau, lutefisk
+- [Butterfly or moth? How to tell the difference](https://companionswidgetpets.github.io/blog/butterfly-or-moth/): antennae first, then wings, body and time of day; the exceptions; eight species to know
+- [Sea dinosaurs: 5 names to know](https://companionswidgetpets.github.io/blog/sea-dinosaurs/): plesiosaurs, mosasaurs, ichthyosaurs, megalodon and ammonites: what each was, how big, and why none was a dinosaur
 - [Clownfish facts](https://companionswidgetpets.github.io/blog/clownfish-facts/): sex change, anemones, which species Nemo is
 - [Do goldfish really have a 3-second memory?](https://companionswidgetpets.github.io/blog/goldfish-memory/): what the experiments actually found
 - [Koi fish meaning](https://companionswidgetpets.github.io/blog/koi-fish-meaning/): the Dragon Gate legend, koinobori, colours

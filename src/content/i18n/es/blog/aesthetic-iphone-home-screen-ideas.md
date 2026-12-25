@@ -104,4 +104,4 @@ Mantén presionada la pantalla de inicio, toca **Editar** y luego **Personalizar
 
 ### ¿Los widgets pueden combinar con mi fondo de pantalla?
 
-Sí. Con los íconos en Transparente, muchos widgets se vuelven de vidrio y dejan ver el fondo de pantalla a través. En Companions, el agua se convierte en vidrio y los peces nadan sobre tu fondo; o, si lo prefieres, elige uno de los ocho estilos de agua para que combine con él.
+Sí. Con los íconos en Transparente, muchos widgets se vuelven de vidrio y dejan ver el fondo de pantalla a través. En Companions, el agua se convierte en vidrio y los peces nadan sobre tu fondo; o, si lo prefieres, elige uno de los nueve estilos de agua para que combine con él.

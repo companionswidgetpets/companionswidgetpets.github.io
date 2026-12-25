@@ -14,6 +14,8 @@
    "ko": "거품",
    "pt": "Bolha",
    "ru": "Пузырь",
+   "th": "ฟองอากาศ",
+   "vi": "Bong bóng",
    "zh-Hans": "气泡",
    "zh-Hant": "泡泡"
   },
@@ -29,7 +31,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": false,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "coral",
@@ -46,6 +49,8 @@
    "ko": "산호",
    "pt": "Coral",
    "ru": "Коралл",
+   "th": "ปะการัง",
+   "vi": "San hô",
    "zh-Hans": "珊瑚",
    "zh-Hant": "珊瑚"
   },
@@ -61,7 +66,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "ferns",
@@ -78,6 +84,8 @@
    "ko": "고사리",
    "pt": "Samambaias",
    "ru": "Папоротник",
+   "th": "เฟิร์น",
+   "vi": "Dương xỉ",
    "zh-Hans": "蕨类",
    "zh-Hant": "蕨類"
   },
@@ -93,7 +101,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "sponge",
@@ -110,6 +119,8 @@
    "ko": "해면",
    "pt": "Esponja",
    "ru": "Губка",
+   "th": "ฟองน้ำ",
+   "vi": "Bọt biển",
    "zh-Hans": "海绵",
    "zh-Hant": "海綿"
   },
@@ -125,7 +136,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "branches",
@@ -142,6 +154,8 @@
    "ko": "나뭇가지",
    "pt": "Galhos",
    "ru": "Ветки",
+   "th": "ขอนไม้",
+   "vi": "Lũa",
    "zh-Hans": "树枝",
    "zh-Hant": "樹枝"
   },
@@ -157,7 +171,8 @@
   ],
   "fitAllowance": 1.1,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "plants",
@@ -174,6 +189,8 @@
    "ko": "수초",
    "pt": "Plantas",
    "ru": "Растения",
+   "th": "ไม้น้ำ",
+   "vi": "Cây thủy sinh",
    "zh-Hans": "水草",
    "zh-Hant": "水草"
   },
@@ -189,7 +206,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "vallisneria",
@@ -206,6 +224,8 @@
    "ko": "발리스네리아",
    "pt": "Valisnéria",
    "ru": "Валлиснерия",
+   "th": "ต้นเทป",
+   "vi": "Hẹ nước",
    "zh-Hans": "苦草",
    "zh-Hant": "苦草"
   },
@@ -221,7 +241,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "rock",
@@ -238,6 +259,8 @@
    "ko": "바위",
    "pt": "Rocha",
    "ru": "Камень",
+   "th": "หิน",
+   "vi": "Đá",
    "zh-Hans": "岩石",
    "zh-Hant": "岩石"
   },
@@ -253,7 +276,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "pebble",
@@ -270,6 +294,8 @@
    "ko": "조약돌",
    "pt": "Seixo",
    "ru": "Камешек",
+   "th": "ก้อนกรวด",
+   "vi": "Sỏi",
    "zh-Hans": "鹅卵石",
    "zh-Hant": "鵝卵石"
   },
@@ -285,7 +311,8 @@
   ],
   "fitAllowance": 0.5,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "murexShell",
@@ -302,6 +329,8 @@
    "ko": "뿔소라",
    "pt": "Múrex",
    "ru": "Мурекс",
+   "th": "หอยหนาม",
+   "vi": "Ốc gai",
    "zh-Hans": "骨螺",
    "zh-Hant": "骨螺"
   },
@@ -317,7 +346,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "scallop",
@@ -334,6 +364,8 @@
    "ko": "가리비",
    "pt": "Vieira",
    "ru": "Гребешок",
+   "th": "หอยเชลล์",
+   "vi": "Sò điệp",
    "zh-Hans": "扇贝",
    "zh-Hant": "扇貝"
   },
@@ -349,7 +381,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "pearl",
@@ -366,6 +399,8 @@
    "ko": "진주",
    "pt": "Pérola",
    "ru": "Жемчужина",
+   "th": "ไข่มุก",
+   "vi": "Ngọc trai",
    "zh-Hans": "珍珠",
    "zh-Hant": "珍珠"
   },
@@ -381,7 +416,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "conch",
@@ -398,6 +434,8 @@
    "ko": "소라",
    "pt": "Concha",
    "ru": "Ракушка",
+   "th": "หอยสังข์",
+   "vi": "Ốc tù và",
    "zh-Hans": "海螺",
    "zh-Hant": "海螺"
   },
@@ -413,7 +451,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "coralReef",
@@ -430,6 +469,8 @@
    "ko": "산호초",
    "pt": "Recife de coral",
    "ru": "Коралловый риф",
+   "th": "แนวปะการัง",
+   "vi": "Rạn san hô",
    "zh-Hans": "珊瑚礁",
    "zh-Hant": "珊瑚礁"
   },
@@ -445,7 +486,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "anemone",
@@ -462,6 +504,8 @@
    "ko": "말미잘",
    "pt": "Anêmona",
    "ru": "Актиния",
+   "th": "ดอกไม้ทะเล",
+   "vi": "Hải quỳ",
    "zh-Hans": "海葵",
    "zh-Hant": "海葵"
   },
@@ -477,7 +521,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "brainCoral",
@@ -494,6 +539,8 @@
    "ko": "뇌산호",
    "pt": "Coral-cérebro",
    "ru": "Коралл-мозговик",
+   "th": "ปะการังสมอง",
+   "vi": "San hô não",
    "zh-Hans": "脑珊瑚",
    "zh-Hant": "腦珊瑚"
   },
@@ -509,7 +556,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "tubeSponge",
@@ -526,6 +574,8 @@
    "ko": "튜브 해면",
    "pt": "Esponja tubular",
    "ru": "Трубчатая губка",
+   "th": "ฟองน้ำท่อ",
+   "vi": "Bọt biển ống",
    "zh-Hans": "管海绵",
    "zh-Hant": "管海綿"
   },
@@ -541,7 +591,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "pineappleHouse",
@@ -558,6 +609,8 @@
    "ko": "파인애플 집",
    "pt": "Casa de abacaxi",
    "ru": "Домик-ананас",
+   "th": "บ้านสับปะรด",
+   "vi": "Nhà quả dứa",
    "zh-Hans": "菠萝屋",
    "zh-Hant": "鳳梨屋"
   },
@@ -573,7 +626,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "moaiHouse",
@@ -590,6 +644,8 @@
    "ko": "모아이 집",
    "pt": "Casa de moai",
    "ru": "Домик-моаи",
+   "th": "บ้านโมอาย",
+   "vi": "Nhà Moai",
    "zh-Hans": "摩艾屋",
    "zh-Hant": "摩艾屋"
   },
@@ -605,7 +661,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
  },
  {
   "id": "rockHouse",
@@ -622,6 +679,8 @@
    "ko": "바위 집",
    "pt": "Casa de pedra",
    "ru": "Каменный домик",
+   "th": "บ้านหิน",
+   "vi": "Nhà đá",
    "zh-Hans": "石头屋",
    "zh-Hant": "石頭屋"
   },
@@ -637,7 +696,568 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": false
+  "isSeasonal": false,
+  "isForGardens": false
+ },
+ {
+  "id": "skull",
+  "raw": "skull",
+  "image": "props/skull.png",
+  "names": {
+   "en": "Skull",
+   "ar": "جمجمة",
+   "de": "Schädel",
+   "es": "Cráneo",
+   "fr": "Crâne",
+   "it": "Cranio",
+   "ja": "頭骨",
+   "ko": "두개골",
+   "pt": "Crânio",
+   "ru": "Череп",
+   "th": "กะโหลก",
+   "vi": "Hộp sọ",
+   "zh-Hans": "头骨",
+   "zh-Hant": "頭骨"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   34,
+   47,
+   233,
+   204
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": false
+ },
+ {
+  "id": "rockPillar",
+  "raw": "rock_pillar",
+  "image": "props/rock_pillar.png",
+  "names": {
+   "en": "Rock Pillar",
+   "ar": "عمود صخري",
+   "de": "Felssäule",
+   "es": "Pilar de roca",
+   "fr": "Pilier rocheux",
+   "it": "Colonna di roccia",
+   "ja": "岩の柱",
+   "ko": "바위 기둥",
+   "pt": "Pilar de pedra",
+   "ru": "Каменный столб",
+   "th": "เสาหิน",
+   "vi": "Cột đá",
+   "zh-Hans": "石柱",
+   "zh-Hant": "石柱"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   80,
+   29,
+   137,
+   239
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": false
+ },
+ {
+  "id": "brownRock",
+  "raw": "brown_rock",
+  "image": "props/brown_rock.png",
+  "names": {
+   "en": "Brown Rock",
+   "ar": "صخرة بنية",
+   "de": "Brauner Stein",
+   "es": "Roca marrón",
+   "fr": "Rocher brun",
+   "it": "Roccia marrone",
+   "ja": "茶色い岩",
+   "ko": "갈색 바위",
+   "pt": "Rocha marrom",
+   "ru": "Бурый камень",
+   "th": "หินสีน้ำตาล",
+   "vi": "Đá nâu",
+   "zh-Hans": "棕色岩石",
+   "zh-Hant": "棕色岩石"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   54,
+   48,
+   190,
+   174
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": false
+ },
+ {
+  "id": "fossil",
+  "raw": "fossil",
+  "image": "props/fossil.png",
+  "names": {
+   "en": "Fossil",
+   "ar": "أحفورة",
+   "de": "Fossil",
+   "es": "Fósil",
+   "fr": "Fossile",
+   "it": "Fossile",
+   "ja": "化石",
+   "ko": "화석",
+   "pt": "Fóssil",
+   "ru": "Окамене­лость",
+   "th": "ฟอสซิล",
+   "vi": "Hóa thạch",
+   "zh-Hans": "化石",
+   "zh-Hant": "化石"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   47,
+   39,
+   209,
+   206
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": false
+ },
+ {
+  "id": "tulip",
+  "raw": "tulip",
+  "image": "props/tulip.png",
+  "names": {
+   "en": "Tulip",
+   "ar": "توليب",
+   "de": "Tulpe",
+   "es": "Tulipán",
+   "fr": "Tulipe",
+   "it": "Tulipano",
+   "ja": "チューリップ",
+   "ko": "튤립",
+   "pt": "Tulipa",
+   "ru": "Тюльпан",
+   "th": "ทิวลิป",
+   "vi": "Hoa tulip",
+   "zh-Hans": "郁金香",
+   "zh-Hant": "鬱金香"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   60,
+   27,
+   174,
+   246
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
+ },
+ {
+  "id": "rose",
+  "raw": "rose",
+  "image": "props/rose.png",
+  "names": {
+   "en": "Rose",
+   "ar": "وردة",
+   "de": "Rose",
+   "es": "Rosa",
+   "fr": "Rose",
+   "it": "Rosa",
+   "ja": "バラ",
+   "ko": "장미",
+   "pt": "Rosa",
+   "ru": "Роза",
+   "th": "กุหลาบ",
+   "vi": "Hoa hồng",
+   "zh-Hans": "玫瑰",
+   "zh-Hant": "玫瑰"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   73,
+   23,
+   150,
+   251
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
+ },
+ {
+  "id": "sunflower",
+  "raw": "sunflower",
+  "image": "props/sunflower.png",
+  "names": {
+   "en": "Sunflower",
+   "ar": "دوار الشمس",
+   "de": "Sonnenblume",
+   "es": "Girasol",
+   "fr": "Tournesol",
+   "it": "Girasole",
+   "ja": "ヒマワリ",
+   "ko": "해바라기",
+   "pt": "Girassol",
+   "ru": "Подсолнух",
+   "th": "ทานตะวัน",
+   "vi": "Hoa hướng dương",
+   "zh-Hans": "向日葵",
+   "zh-Hant": "向日葵"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   65,
+   20,
+   169,
+   259
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
+ },
+ {
+  "id": "lavender",
+  "raw": "lavender",
+  "image": "props/lavender.png",
+  "names": {
+   "en": "Lavender",
+   "ar": "خزامى",
+   "de": "Lavendel",
+   "es": "Lavanda",
+   "fr": "Lavande",
+   "it": "Lavanda",
+   "ja": "ラベンダー",
+   "ko": "라벤더",
+   "pt": "Lavanda",
+   "ru": "Лаванда",
+   "th": "ลาเวนเดอร์",
+   "vi": "Oải hương",
+   "zh-Hans": "薰衣草",
+   "zh-Hant": "薰衣草"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   94,
+   16,
+   113,
+   268
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
+ },
+ {
+  "id": "palm",
+  "raw": "palm",
+  "image": "props/palm.png",
+  "names": {
+   "en": "Palm Tree",
+   "ar": "نخلة",
+   "de": "Palme",
+   "es": "Palmera",
+   "fr": "Palmier",
+   "it": "Palma",
+   "ja": "ヤシの木",
+   "ko": "야자수",
+   "pt": "Palmeira",
+   "ru": "Пальма",
+   "th": "ต้นปาล์ม",
+   "vi": "Cây cọ",
+   "zh-Hans": "棕榈树",
+   "zh-Hant": "棕櫚樹"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   46,
+   35,
+   204,
+   226
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
+ },
+ {
+  "id": "tree",
+  "raw": "tree",
+  "image": "props/tree.png",
+  "names": {
+   "en": "Tree",
+   "ar": "شجرة",
+   "de": "Baum",
+   "es": "Árbol",
+   "fr": "Arbre",
+   "it": "Albero",
+   "ja": "木",
+   "ko": "나무",
+   "pt": "Árvore",
+   "ru": "Дерево",
+   "th": "ต้นไม้",
+   "vi": "Cây xanh",
+   "zh-Hans": "大树",
+   "zh-Hant": "大樹"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   39,
+   25,
+   221,
+   249
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
+ },
+ {
+  "id": "evergreen",
+  "raw": "evergreen",
+  "image": "props/evergreen.png",
+  "names": {
+   "en": "Evergreen",
+   "ar": "شجرة صنوبر",
+   "de": "Tanne",
+   "es": "Abeto",
+   "fr": "Sapin",
+   "it": "Abete",
+   "ja": "モミの木",
+   "ko": "전나무",
+   "pt": "Pinheiro",
+   "ru": "Ель",
+   "th": "ต้นสน",
+   "vi": "Cây thông",
+   "zh-Hans": "杉树",
+   "zh-Hant": "杉樹"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   44,
+   20,
+   212,
+   259
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
+ },
+ {
+  "id": "nest",
+  "raw": "nest",
+  "image": "props/nest.png",
+  "names": {
+   "en": "Nest",
+   "ar": "عش",
+   "de": "Nest",
+   "es": "Nido",
+   "fr": "Nid",
+   "it": "Nido",
+   "ja": "鳥の巣",
+   "ko": "둥지",
+   "pt": "Ninho",
+   "ru": "Гнездо",
+   "th": "รังนก",
+   "vi": "Tổ chim",
+   "zh-Hans": "鸟巢",
+   "zh-Hant": "鳥巢"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   45,
+   46,
+   209,
+   144
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
+ },
+ {
+  "id": "fence",
+  "raw": "fence",
+  "image": "props/fence.png",
+  "names": {
+   "en": "Fence",
+   "ar": "سياج",
+   "de": "Zaun",
+   "es": "Valla",
+   "fr": "Clôture",
+   "it": "Staccionata",
+   "ja": "フェンス",
+   "ko": "울타리",
+   "pt": "Cerca",
+   "ru": "Забор",
+   "th": "รั้ว",
+   "vi": "Hàng rào",
+   "zh-Hans": "栅栏",
+   "zh-Hant": "柵欄"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   24,
+   32,
+   252,
+   199
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
+ },
+ {
+  "id": "postBox",
+  "raw": "post_box",
+  "image": "props/post_box.png",
+  "names": {
+   "en": "Post Box",
+   "ar": "صندوق بريد",
+   "de": "Briefkasten",
+   "es": "Buzón",
+   "fr": "Boîte aux lettres",
+   "it": "Cassetta postale",
+   "ja": "郵便受け",
+   "ko": "우편함",
+   "pt": "Caixa de correio",
+   "ru": "Почтовый ящик",
+   "th": "ตู้จดหมาย",
+   "vi": "Hòm thư",
+   "zh-Hans": "信箱",
+   "zh-Hant": "信箱"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   56,
+   33,
+   174,
+   223
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
+ },
+ {
+  "id": "wateringCan",
+  "raw": "water_can",
+  "image": "props/water_can.png",
+  "names": {
+   "en": "Watering Can",
+   "ar": "إبريق الري",
+   "de": "Gießkanne",
+   "es": "Regadera",
+   "fr": "Arrosoir",
+   "it": "Annaffiatoio",
+   "ja": "じょうろ",
+   "ko": "물뿌리개",
+   "pt": "Regador",
+   "ru": "Лейка",
+   "th": "บัวรดน้ำ",
+   "vi": "Bình tưới",
+   "zh-Hans": "洒水壶",
+   "zh-Hant": "澆水壺"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   29,
+   46,
+   242,
+   182
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
+ },
+ {
+  "id": "bush",
+  "raw": "bush",
+  "image": "props/bush.png",
+  "names": {
+   "en": "Bush",
+   "ar": "شجيرة",
+   "de": "Busch",
+   "es": "Arbusto",
+   "fr": "Buisson",
+   "it": "Cespuglio",
+   "ja": "茂み",
+   "ko": "덤불",
+   "pt": "Arbusto",
+   "ru": "Куст",
+   "th": "พุ่มไม้",
+   "vi": "Bụi cây",
+   "zh-Hans": "灌木",
+   "zh-Hant": "灌木"
+  },
+  "size": [
+   300,
+   300
+  ],
+  "footprint": [
+   19,
+   41,
+   263,
+   123
+  ],
+  "fitAllowance": 1.0,
+  "isDecoration": true,
+  "isSeasonal": false,
+  "isForGardens": true
  },
  {
   "id": "christmasTree",
@@ -654,6 +1274,8 @@
    "ko": "크리스마스 트리",
    "pt": "Árvore de Natal",
    "ru": "Ёлка",
+   "th": "ต้นคริสต์มาส",
+   "vi": "Cây thông Noel",
    "zh-Hans": "圣诞树",
    "zh-Hant": "聖誕樹"
   },
@@ -669,7 +1291,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": true
+  "isSeasonal": true,
+  "isForGardens": false
  },
  {
   "id": "snowman",
@@ -686,6 +1309,8 @@
    "ko": "눈사람",
    "pt": "Boneco de neve",
    "ru": "Снеговик",
+   "th": "ตุ๊กตาหิมะ",
+   "vi": "Người tuyết",
    "zh-Hans": "雪人",
    "zh-Hant": "雪人"
   },
@@ -701,7 +1326,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": true
+  "isSeasonal": true,
+  "isForGardens": false
  },
  {
   "id": "present",
@@ -718,6 +1344,8 @@
    "ko": "선물",
    "pt": "Presente",
    "ru": "Подарок",
+   "th": "กล่องของขวัญ",
+   "vi": "Hộp quà",
    "zh-Hans": "礼物",
    "zh-Hant": "禮物"
   },
@@ -733,7 +1361,8 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": true
+  "isSeasonal": true,
+  "isForGardens": false
  },
  {
   "id": "wreath",
@@ -750,6 +1379,8 @@
    "ko": "리스",
    "pt": "Guirlanda",
    "ru": "Венок",
+   "th": "พวงหรีดคริสต์มาส",
+   "vi": "Vòng hoa Noel",
    "zh-Hans": "圣诞花环",
    "zh-Hant": "聖誕花圈"
   },
@@ -765,6 +1396,7 @@
   ],
   "fitAllowance": 1.0,
   "isDecoration": true,
-  "isSeasonal": true
+  "isSeasonal": true,
+  "isForGardens": false
  }
 ]

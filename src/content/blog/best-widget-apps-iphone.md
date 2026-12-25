@@ -2,6 +2,7 @@
 title: "The best widget apps for iPhone in 2026"
 description: "Widgets worth a place on your Home Screen: an aquarium that really swims, widgets you design yourself, weather with personality, friends' photos and habit trackers."
 published: 2026-11-09
+updated: 2026-12-25
 category: app-picks
 order: 3
 tank: { style: deepOcean, size: medium, fish: [jellyfish, manta, sea_turtle], complication: time }
@@ -15,9 +16,9 @@ We make Companions, the first on the list. The others are apps we admire; facts 
 
 ### Companions: an aquarium that really swims
 
-Most widgets are still pictures that iOS swaps every so often. The Companions widget is a fish tank where the fish swim continuously, turning, gliding and letting out the odd bubble, with the app closed and without draining your battery. You choose the fish from 58 hand-drawn species, give them names and decorate their tank.
+Most widgets are still pictures that iOS swaps every so often. The Companions widget is a fish tank where the fish swim continuously, turning, gliding and letting out the odd bubble, with the app closed and without draining your battery. You choose the fish from 68 hand-drawn species, give them names and decorate their tank. Swipe up in the app and there is [a garden](/gardens/) too, with butterflies, and a widget of its own.
 
-It is also useful: with All Fish, a corner of the tank can show the time, the date, the weather, your step goal or the Moon phase, so one widget does two jobs. The widget is free in small, medium and large, with eight fish, and it works in StandBy, on Apple Watch, iPad and the Mac. [How the fish swim](/blog/how-the-widget-animates/) explains the trick.
+It is also useful: with All Fish + Bugs, a corner of the tank can show the time, the date, the weather, your step goal, a countdown or the Moon phase, so one widget does two jobs. The widget is free in every size, with eight fish, and it works in StandBy, on Apple Watch, iPad and the Mac. [How the fish swim](/blog/how-the-widget-animates/) explains the trick.
 
 ### Pixel Pals: a pet that wanders
 
