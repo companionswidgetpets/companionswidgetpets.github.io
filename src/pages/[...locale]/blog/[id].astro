@@ -8,7 +8,7 @@ import Tank from '../../../components/Tank.astro';
 import { absolute, app, isoDate } from '../../../lib/site';
 import { entryPaths, getBlog, sortPosts } from '../../../lib/content';
 import { closingQuestions, readingMinutes } from '../../../lib/blog';
-import { fitWords } from '../../../lib/fit';
+import { dotted, fitWords } from '../../../lib/fit';
 import { readyMadeProps } from '../../../lib/tanks';
 import { useLocale } from '../../../i18n/index.ts';
 
@@ -86,7 +86,7 @@ const byline = [
   b.readingTime(minutes),
   // Guides follow the app, so they say which version they describe.
   guide && `Companions ${app.version}`,
-].filter(Boolean);
+].filter((part) => typeof part === 'string');
 ---
 
 <Base title={item.data.title} description={item.data.description} type="article" jsonLd={faqLd ? [postLd, faqLd, crumbs] : [postLd, crumbs]} published={published} modified={modified} locales={locales} water={scene}>
@@ -96,12 +96,12 @@ const byline = [
       <nav class="up" aria-label={t.common.breadcrumb}><a href={l('/blog/')}>{t.nav.blog}</a></nav>
       <h1 style={fitWords(item.data.title)}>{item.data.title}</h1>
       <p class="lead">{item.data.description}</p>
-      <p class="meta">{byline.join(' · ')}</p>
+      <p class="meta">{dotted(byline)}</p>
       {
         guide && (
           <div class={`widget widget--${tank.size}`}>
             <Tank
-              id={item.id}
+              id={`widget-${item.id}`}
               habitat={tank.habitat}
               size={tank.size}
               style={tank.style}

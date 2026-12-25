@@ -1,7 +1,7 @@
 ---
 /** Blog posts in a list, each beside one of the animals from its own water. */
 import { Image } from 'astro:assets';
-import { fishMeta } from '../lib/pictures';
+import { drawn, fishMeta } from '../lib/pictures';
 import { speciesById } from '../lib/site';
 import type { Localized } from '../lib/content';
 import { useLocale } from '../i18n/index.ts';
@@ -28,7 +28,7 @@ const faces = posts.map(({ data }) => {
     posts.map((post, i) => (
       <li>
         <a href={l(`/blog/${post.id}/`)}>
-          <Image src={fishMeta(faces[i])} alt="" width={84} height={84} densities={[1, 2]} format="webp" loading="lazy" style={`--s:${speciesById(faces[i]).tankScale}`} />
+          <Image src={fishMeta(faces[i])} alt="" {...drawn(72, 56)} format="webp" loading="lazy" style={`--s:${speciesById(faces[i]).tankScale}`} />
           <div>
             <Heading>{post.data.title}</Heading>
             <p>{post.data.description}</p>

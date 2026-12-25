@@ -4,7 +4,7 @@
  * it when pointed at, and a link to where it is described on its pack's page.
  */
 import { Image } from 'astro:assets';
-import { fishMeta } from '../lib/pictures';
+import { drawn, fishMeta } from '../lib/pictures';
 import { speciesById, type Pack } from '../lib/site';
 import { useLocale } from '../i18n/index.ts';
 
@@ -25,7 +25,7 @@ const { l, name } = useLocale(Astro.url);
         return (
           <li>
             <a href={`${l(`/packs/${pack.id}/`)}#${id}`} style={`--s:${animal.tankScale}`}>
-              <Image src={fishMeta(id)} alt="" width={100} height={100} densities={[1, 2]} format="webp" loading="lazy" />
+              <Image src={fishMeta(id)} alt="" {...drawn(66 * animal.tankScale, 46 * animal.tankScale)} format="webp" loading="lazy" />
               <span>{name(animal)}</span>
             </a>
           </li>

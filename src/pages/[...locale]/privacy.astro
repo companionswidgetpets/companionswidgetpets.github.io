@@ -1,7 +1,12 @@
 ---
+/** The app's own policy, word for word, and a section about this website. */
 import Base from '../../layouts/Base.astro';
+import Opening from '../../components/Opening.astro';
+import Shore from '../../components/Shore.astro';
 import { absolute, app } from '../../lib/site';
 import { useLocale, localePaths } from '../../i18n/index.ts';
+import { fitWords, whole } from '../../lib/fit';
+import { scenes } from '../../lib/scenes';
 import { typeset } from '../../lib/typeset';
 
 export function getStaticPaths() {
@@ -32,17 +37,14 @@ const crumbs = {
 const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
 ---
 
-<Base title={p.title} description={p.description} jsonLd={[crumbs]}>
-  <section class="page-head">
-    <div class="container container--narrow">
-      <span class="kicker">{p.kicker}</span>
-      <h1>{p.h1}</h1>
-      <p class="meta">{p.meta(date(lastUpdated))}</p>
-    </div>
-  </section>
+<Base title={p.title} description={p.description} jsonLd={[crumbs]} water={scenes.privacy}>
+  <Opening {...scenes.privacy} low>
+    <h1 style={fitWords(p.h1)}>{p.h1}</h1>
+    <p class="lead">{p.meta(whole(date(lastUpdated)))}</p>
+  </Opening>
 
-  <section class="section--tight">
-    <div class="container container--narrow prose">
+  <div class="part part--first">
+    <div class="prose">
       {
         p.sections.map((section) => (
           <>
@@ -58,7 +60,7 @@ const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
           <>
             <Fragment set:html={p.website.countedHtml(github, google)} />
             <p
-              class="note statistics"
+              class="statistics"
               data-statistics-setting
               data-on={p.website.on}
               data-off={p.website.off}
@@ -67,7 +69,7 @@ const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
               hidden
             >
               <span set:html={p.website.statisticsHtml(`<strong data-statistics-state>${p.website.off}</strong>`)} />
-              <button class="btn btn--small" type="button">{p.website.turnOn}</button>
+              <button class="btn" type="button">{p.website.turnOn}</button>
             </p>
             <p class="meta">{p.website.updated(date(websiteUpdated))}</p>
           </>
@@ -82,7 +84,9 @@ const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
       <h2>{p.contact.title}</h2>
       <Fragment set:html={app_(p.contact.html(email))} />
     </div>
-  </section>
+  </div>
+
+  <Shore />
 </Base>
 
 <style>
@@ -94,11 +98,10 @@ const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
     align-items: center;
     justify-content: space-between;
     gap: 12px 20px;
+    padding: 14px 0;
+    border-block: 1px solid var(--line);
   }
   .statistics[hidden] {
     display: none;
-  }
-  .statistics .btn {
-    color: var(--ink);
   }
 </style>

@@ -146,8 +146,8 @@ function ask() {
   bar.innerHTML = `
     <p class="consent__text">${WORDS.html}</p>
     <div class="consent__answers">
-      <button class="btn btn--small" type="button" data-answer="off"></button>
-      <button class="btn btn--small" type="button" data-answer="on"></button>
+      <button class="btn" type="button" data-answer="off"></button>
+      <button class="btn" type="button" data-answer="on"></button>
     </div>`;
   bar.querySelector('[data-answer="off"]').textContent = WORDS.no;
   bar.querySelector('[data-answer="on"]').textContent = WORDS.allow;
@@ -184,9 +184,8 @@ function showSetting() {
 
 /* ---------- Clicks ---------- */
 
-/** What a visitor would call the thing they pressed: its accessible name, a card's heading,
-    the words showing on it (innerText leaves out the ones CSS hides, as on the top bar's
-    Download button), or its picture's description. */
+/** What a visitor would call the thing they pressed: its accessible name, its heading, the
+    words on it (innerText leaves out any that CSS hides), or its picture's description. */
 function label(el) {
   const text =
     el.getAttribute('aria-label') ||
@@ -198,11 +197,11 @@ function label(el) {
   return text.replace(/\s+/g, ' ').trim().slice(0, 100);
 }
 
-/** The part of the page it is in: the top bar, the hero, the footer, a home page section by
-    its id ("fish", "questions"…), or just the page. */
+/** The part of the page it is in: the top bar, the water a page opens in ("hero"), the footer,
+    a section by its id ("fish", "questions", "shore"…), or just the page. */
 function area(el) {
   if (el.closest('.topbar')) return 'top bar';
-  if (el.closest('.hero')) return 'hero';
+  if (el.closest('.dive, .opening')) return 'hero';
   if (el.closest('footer')) return 'footer';
   return el.closest('section[id]')?.id || 'page';
 }

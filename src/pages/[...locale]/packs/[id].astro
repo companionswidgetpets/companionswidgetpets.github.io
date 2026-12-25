@@ -5,7 +5,7 @@ import Base from '../../../layouts/Base.astro';
 import Opening from '../../../components/Opening.astro';
 import Shore from '../../../components/Shore.astro';
 import { absolute, isNewPack, packs, speciesById } from '../../../lib/site';
-import { fishMeta } from '../../../lib/pictures';
+import { drawn, fishMeta } from '../../../lib/pictures';
 import { fitWords } from '../../../lib/fit';
 import { packScene } from '../../../lib/scenes';
 import { useLocale, localeCodes, localeParam } from '../../../i18n/index.ts';
@@ -52,7 +52,7 @@ const crumbs = {
       {
         fish.map((s) => (
           <li id={s.id}>
-            <Image src={fishMeta(s.id)} alt={p.fishAlt(name(s))} width={156} height={156} densities={[1, 1.6]} format="webp" loading="lazy" style={`--s:${s.tankScale}`} />
+            <Image src={fishMeta(s.id)} alt={p.fishAlt(name(s))} {...drawn(118 * Math.min(s.tankScale, 1.25), 82 * Math.min(s.tankScale, 1.2))} format="webp" loading="lazy" style={`--s:${s.tankScale}`} />
             <div>
               <h2>{name(s)}</h2>
               {!isGarden && <p>{p.fishText(name(s), s.swimStyle as Parameters<typeof p.fishText>[1], s.tankScale)}</p>}
@@ -89,18 +89,18 @@ const crumbs = {
 </Base>
 
 <style>
+  /* Five in a row, or three and two; the three every tank starts with keep the same size. */
   .five {
+    --row: 5;
+    --between: clamp(20px, 2.6vw, 36px);
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 48px clamp(20px, 2.6vw, 36px);
+    gap: 48px var(--between);
     text-align: center;
   }
   .five li {
-    flex: 0 1 218px;
-    min-width: 190px;
-    /* So that a fish followed from another page isn't against the edge of the window. */
-    scroll-margin-top: 40px;
+    flex: 0 0 calc((100% - (var(--row) - 1) * var(--between)) / var(--row) - 0.1px);
   }
   .five img {
     width: calc(118px * min(var(--s), 1.25));
@@ -121,6 +121,11 @@ const crumbs = {
   }
   .five p + p {
     margin-top: 0.6em;
+  }
+  @media (max-width: 1180px) {
+    .five {
+      --row: 3;
+    }
   }
   @media (max-width: 700px) {
     .five {

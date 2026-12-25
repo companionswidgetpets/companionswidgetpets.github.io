@@ -24,7 +24,7 @@ const help = defineCollection({
     ]),
     /** Lower comes first within its category. */
     order: z.number().default(100),
-    /** Shown on the home page. Keep to about eight. */
+    /** Listed on the support page. Keep to about nine. (The home page names its own six.) */
     featured: z.boolean().default(false),
     updated: z.coerce.date(),
     /** Ids of related help entries or blog paths such as "/blog/add-the-widget/". */
@@ -45,10 +45,11 @@ const blog = defineCollection({
     category: z.enum(blogCategories),
     /** Lower comes first within its topic. */
     order: z.number().default(100),
-    /** Shown on the home page. Keep to three. */
+    /** Shown first on the home page, which makes the list up to six. Keep to three. */
     featured: z.boolean().default(false),
-    /** The live tank at the top of the post, which is also the card's picture. With `habitat`
-        set to `garden` it's a garden, and `fish` names its bugs. */
+    /** The live tank at the top of the post. The page opens in its water, and in lists the post
+        is shown beside one of its fish. With `habitat` set to `garden` it's a garden, and
+        `fish` names its bugs. */
     tank: z.object({
       habitat: z.enum(['tank', 'garden']).default('tank'),
       style: z.string(),

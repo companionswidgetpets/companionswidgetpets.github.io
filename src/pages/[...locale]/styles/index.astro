@@ -34,7 +34,7 @@ const crumbs = {
   <Opening {...scenes.styles}>
     <h1 style={fitWords(s.h1)}>{s.h1}</h1>
     <p class="lead">{s.lead}</p>
-    <div class="drops" role="group" aria-label={s.pickerLabel} data-drops hidden>
+    <div class="drops" role="group" aria-label={s.pickerLabel} data-drops>
       {
         styles.map((x) => {
           const { vars, deep, surface } = waterOf(x.id);
@@ -117,8 +117,10 @@ const crumbs = {
     gap: 14px;
     margin-top: 26px;
   }
-  .drops[hidden] {
-    display: none;
+  @media (scripting: none) {
+    .drops {
+      display: none;
+    }
   }
   .drops button {
     width: 34px;
@@ -140,9 +142,6 @@ const crumbs = {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(40px, 4.6vw, 64px) clamp(24px, 3.2vw, 44px);
-  }
-  .waters li {
-    scroll-margin-top: 32px;
   }
   .waters h2 {
     margin: 18px 0 6px;
@@ -173,7 +172,6 @@ const crumbs = {
   const drops = document.querySelector<HTMLElement>('[data-drops]')!;
   const buttons = [...drops.querySelectorAll('button')];
   const bar = document.querySelector('meta[name="theme-color"]')!;
-  drops.hidden = false;
   drops.addEventListener('click', (e) => {
     const picked = (e.target as Element).closest('button');
     if (!picked) return;

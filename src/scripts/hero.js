@@ -6,12 +6,14 @@
  * trimmed to the widget's shape on the way; at the end the live widget takes its place. The
  * tank in it is planted with the sea's own plants in the same places, so nothing jumps.
  */
-import { Scene, calm } from './tank.js';
+import { Scene } from './tank.js';
 
 const $ = (q) => document.querySelector(q);
 const dive = $('[data-dive]'), view = $('.dive__view'), sea = $('.sea'), phone = $('.phone');
 const words = $('.sea__words'), fits = $('.fits__words'), mist = $('.fits__mist');
 const reef = JSON.parse(dive.dataset.reef);
+/* When the sea and the phone just follow each other; the same condition as in Hero.astro. */
+const still = matchMedia('(prefers-reduced-motion: reduce), (min-height: 2400px)');
 
 /* As big as the widget's fish are when the widget is as big as the window. */
 const unit = (w, h) => Math.max(1.45, Math.min(w / 480, h / 345));
@@ -52,8 +54,8 @@ function layout() {
   const ratio = tank.offsetWidth / tank.offsetHeight, w = Math.min(W, H * ratio), h = w / ratio;
   const crop = { x: (W - w) / 2, y: H - h, w, h };
   plant(crop, tanks.get(tank));
-  for (const el of [sea, phone, words, fits, mist, ...tanks.keys()]) el.style.transform = el.style.clipPath = el.style.opacity = el.style.visibility = el.style.translate = '';
-  if (calm.matches) {
+  for (const el of [sea, phone, words, fits, mist, ...tanks.keys()]) el.style.transform = el.style.clipPath = el.style.opacity = el.style.visibility = el.style.pointerEvents = el.style.translate = '';
+  if (still.matches) {
     shot = null;
     return;
   }
@@ -93,7 +95,7 @@ function move() {
   tank.style.visibility = over ? '' : 'hidden';
   const arrived = ease((p - 0.66) / 0.24);
   mist.style.opacity = fits.style.opacity = arrived;
-  fits.style.visibility = arrived ? '' : 'hidden';
+  fits.style.pointerEvents = arrived ? '' : 'none';
   fits.style.translate = `0 ${(1 - arrived) * 26}px`;
 }
 
@@ -110,8 +112,13 @@ addEventListener(
   },
   { passive: true }
 );
+/* The phone's words are there for a screen reader from the start, and someone going from link
+   to link with the keyboard is taken to them. */
+fits.addEventListener('focusin', () => {
+  if (shot && fits.style.opacity < 1) scrollTo(0, dive.offsetTop + dive.offsetHeight - shot.H);
+});
 new ResizeObserver(layout).observe(view);
-calm.addEventListener('change', layout);
+still.addEventListener('change', layout);
 
 /* Nobody reads instructions: the first pinch of food falls on its own. */
 setTimeout(() => {

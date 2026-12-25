@@ -61,6 +61,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
+  /* So that a heading, a fish or a release followed from a link isn't against the edge of
+     the window. */
+  scroll-padding-top: 32px;
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -81,6 +84,8 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  /* An address or a link too long for a small phone breaks rather than sticks out. */
+  overflow-wrap: break-word;
   overflow-x: clip;
 }
 
@@ -507,10 +512,10 @@ html:lang(ja) {
   /* Punctuation never starts a line, and small kana never do either. */
   line-break: strict;
 }
-/* Japanese has no spaces, so a browser may break a heading in the middle of a word; where it
-   can, it is asked to break between phrases instead. */
-html:lang(ja) :is(h1, h2, h3, .title, .lead, summary) {
-  word-break: auto-phrase;
+/* Japanese has no spaces, so a browser would break a heading in the middle of a word. These
+   break only between phrases, which are marked when the page is built (lib/phrases.ts). */
+html:lang(ja) :is(h1, h2, h3, .title, .lead, .meta, summary) {
+  word-break: keep-all;
 }
 html:lang(ko) {
   --font-body: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic",
@@ -518,6 +523,11 @@ html:lang(ko) {
   /* Korean breaks lines between words, never inside one. */
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+/* Chinese has none either: a heading breaks after its punctuation, and inside a phrase only
+   where one is too long for its line. */
+html:lang(zh) :is(h1, h2, .title, .meta) {
+  word-break: keep-all;
 }
 html:lang(zh-Hans) {
   --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei",
@@ -548,6 +558,13 @@ html:lang(ru) {
 }
 @media (max-width: 700px) {
   :is(html:lang(de), html:lang(ru)) h2 {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+  }
+}
+@media (max-width: 1100px) {
+  :is(html:lang(de), html:lang(ru)) .two > h2 {
     -webkit-hyphens: auto;
     hyphens: auto;
     hyphenate-limit-chars: 12 5 5;

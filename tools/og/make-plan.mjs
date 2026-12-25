@@ -3,9 +3,9 @@
  * Writes tools/og/plan.json: one social preview card per language, for tools/shots.mjs
  * to draw from tools/og/template.html (`npm run og` runs both).
  *
- * The cards' words are the `og` entries of src/i18n/<language>.ts. English is drawn to
- * public/og/default.png, every other language to public/og/<language>.png, which is where
- * Base.astro points each page's og:image.
+ * The cards say what the home page opens with (`hero.titleHtml` in src/i18n/<language>.ts) and
+ * `og.text`. English is drawn to public/og/default.png, every other language to
+ * public/og/<language>.png, which is where Base.astro points each page's og:image.
  */
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -21,10 +21,7 @@ const { locales, defaultLocale } = await import(pathToFileURL(join(root, 'src/i1
 const shots = [];
 for (const locale of locales) {
   const { default: t } = await import(pathToFileURL(join(root, `src/i18n/${locale.code}.ts`)).href);
-  // Chinese, Japanese and Korean have no spaces to break a headline at, so their card takes
-  // the hero's headline, which carries the line break its writer chose.
-  const cjk = /^(ja|ko|zh)/.test(locale.lang);
-  const words = { lang: locale.lang, title: cjk ? t.hero.titleHtml : t.og.titleHtml, text: t.og.text, facts: t.og.facts };
+  const words = { lang: locale.lang, title: t.hero.titleHtml, text: t.og.text };
   shots.push({
     url: pathToFileURL(join(here, 'template.html')).href,
     out: `public/og/${locale.code === defaultLocale ? 'default' : locale.code}.png`,

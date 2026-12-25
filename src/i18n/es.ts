@@ -11,16 +11,13 @@ const dictionary: Dictionary = {
   app: {
     name: 'Companions - Widget Pets',
     tagline: 'Un pequeño acuario en tu pantalla de inicio.',
-    subtitle: 'Tus peces nadan por tu widget todo el día.',
     oneLiner:
       'Companions es una app gratuita para iPhone que pone un pequeño acuario animado, o un jardín con mariposas y abejas, en un widget de la pantalla de inicio: elige tus peces e insectos, ponles nombre y míralos cada vez que uses el teléfono.',
     madeIn: 'Corea del Sur',
   },
 
   og: {
-    titleHtml: 'Un pequeño acuario en tu pantalla de&nbsp;inicio.',
     text: 'Tus peces nadan por tu widget todo el día.',
-    facts: 'Gratis en el App Store · iPhone, iPad, Mac y Apple Watch',
     imageAlt: (appName: string, tagline: string) => `${appName}: ${tagline}`,
   },
 
@@ -60,14 +57,10 @@ const dictionary: Dictionary = {
     support: 'Soporte',
     press: 'Kit de prensa',
     download: 'Descargar',
-    get: 'Obtener',
   },
 
   footer: {
-    facts: (os: string) => `Gratis · ${os} o posterior · iPhone, iPad, Mac y Apple Watch`,
-    columnSite: 'Companions',
-    columnAbout: 'Acerca de',
-    home: 'Inicio',
+    site: 'Companions',
     help: 'Ayuda y preguntas frecuentes',
     blog: 'Blog',
     packs: 'Peces y packs',
@@ -77,7 +70,6 @@ const dictionary: Dictionary = {
     press: 'Kit de prensa',
     support: 'Soporte',
     privacy: 'Política de privacidad',
-    email: 'Escríbenos',
     madeWith: 'Desarrollado con ♡ en Corea del Sur',
     legal: (year: number, owner: string) =>
       `© ${year} ${owner}. Apple, el logotipo de Apple, iPhone, iPad, Mac, Apple Watch y App Store son marcas comerciales de Apple Inc.`,
@@ -108,16 +100,16 @@ const dictionary: Dictionary = {
       }[size];
       return count === 0 ? `${garden} de estilo ${style}, sin insectos` : `${garden} de estilo ${style} con ${n(count, 'insecto', 'insectos')}`;
     },
-    namedFish: (name: string, species: string) => `${name} (${species})`,
   },
 
   hero: {
-    label: 'Presentación',
     titleHtml: 'Un pequeño acuario<br />en tu pantalla de&nbsp;inicio.',
-    tankLabel:
-      'El widget de Companions: un pez payaso, un ídolo moro, un cirujano azul y un caballito de mar nadando entre helechos y una esponja',
-    phoneAlt: 'La pantalla de inicio de un iPhone con el widget de acuario de Companions en la esquina superior izquierda',
-    scroll: 'Desplázate',
+    lead: 'Companions es un widget de acuario gratis para iPhone. Tus peces nadan ahí todo el día.',
+    tap: 'Toca el agua para darles de comer.',
+    fitsTitle: 'Y todo cabe en un widget.',
+    fitsHtml: (to: { ipad: string; mac: string; standby: string; watch: string }) =>
+      `Una pecera pequeña, mediana o grande, en tu iPhone, tu <a href="${to.ipad}">iPad</a> y tu <a href="${to.mac}">Mac</a>, en el modo <a href="${to.standby}">En reposo</a> y en el <a href="${to.watch}">Apple Watch</a>.`,
+    phoneAlt: 'La pantalla de inicio de un iPhone con el widget de acuario de Companions',
   },
 
   home: {
@@ -126,140 +118,52 @@ const dictionary: Dictionary = {
       `Companions es un widget de acuario gratis para iPhone. Elige entre ${n(species, 'pez', 'peces')} y míralos nadar todo el día en tu pantalla de inicio, o ten un jardín con mariposas.`,
 
     gardens: {
-      kicker: 'Nuevo: jardines',
       title: 'Desliza hacia arriba: hay un jardín.',
-      lead: 'Ahora hay un jardín debajo de tu pecera, con mariposas, polillas, una abeja y una oruga sin ninguna prisa. Vuelan de aquí para allá, se posan en tus flores y tienen su propio widget para la pantalla de inicio.',
-      tap: 'Vamos, tócalo.',
-      more: 'Ver los jardines',
-    },
-
-    places: {
-      kicker: 'Siempre a la vista',
-      title: 'Vive donde miras.',
-      lead: 'Agrega el widget una vez y tus peces estarán ahí cada vez que mires el teléfono. Los mismos peces, la misma agua, sin tener que abrir la app.',
-      homeScreen: {
-        title: 'Pantalla de inicio',
-        text: 'Pequeño, mediano o grande, y extragrande en iOS 27. Ten una pecera, un jardín o los dos, con animales distintos en cada tamaño.',
-      },
-      standby: {
-        title: 'Modo En reposo',
-        text: 'Pon tu iPhone de lado mientras se carga y la pecera te hará compañía toda la noche, junto al reloj.',
-        date: 'mar 1',
-      },
-      watch: {
-        title: 'Apple Watch',
-        text: 'La app de Companions para el Apple Watch muestra tu pecera o tu jardín pequeño en la muñeca, sincronizado desde el iPhone. Como el reloj ya da la hora, ahí no aparecen las complicaciones.',
-      },
-      ipad: {
-        title: 'iPad',
-        text: 'Una app de Companions completa e independiente para iPad. Crea tu acuario en la pantalla grande y agrega widgets a tu pantalla de inicio, sin necesidad de un iPhone.',
-      },
-      mac: {
-        title: 'Mac',
-        text: 'Lleva los widgets de tu iPhone al escritorio de tu Mac con Continuidad, o agrégalos desde la app para Mac. Tus peces te acompañan entre ventana y ventana.',
-      },
+      textHtml: (url: string) =>
+        `Y también un <a href="${url}">widget de jardín</a>, donde mariposas, polillas, una abeja y una oruga sin ninguna prisa van de flor en flor.`,
     },
 
     fish: {
-      kicker: (species: number, packs: number) => `${n(species, 'especie', 'especies')} en ${n(packs, 'pack', 'packs')}`,
-      title: 'Conoce a los peces.',
-      lead: 'Toda pecera empieza con un Tropical, una Sardina y un Globo, y el Pack de agua dulce viene gratis. Recién llegados: el Pack de pozas de marea, con un cangrejo y una sepia, y el Pack de dinosaurios, con un megalodón y un plesiosaurio. Compra un pack una vez y es tuyo para siempre, o llévatelo todo con Todos los peces + insectos.',
-      more: 'Ver los peces y los packs',
-      bugs: {
-        kicker: 'Para el jardín',
-        title: 'Y luego están los insectos',
-      },
-    },
-
-    customize: {
-      kicker: 'Hazla tuya',
-      title: 'Tu pecera, a tu manera.',
-      lead: (props: number) =>
-        `Nueve aguas distintas, ${n(props, 'adorno', 'adornos')} para colocar como quieras, algo útil en una esquina y un ícono de la app a juego.`,
-      props: {
-        kicker: (count: number) => n(count, 'adorno', 'adornos'),
-        title: 'Decora el fondo',
-        text: 'Helechos, corales, una casa piña, un fósil de amonita, y girasoles y árboles para el jardín. Arrástralos donde mejor queden, cambia su tamaño, voltéalos y deshaz lo que no te convenza. Guarda tantas peceras y jardines como quieras y pasa de uno a otro.',
-      },
-      complications: {
-        kicker: 'Complicaciones',
-        title: 'Algo útil en una esquina',
-        text: 'La hora, la fecha, el clima, tus pasos, la Luna de esta noche o una cuenta atrás hasta el día que elijas, en blanco sobre el agua. Vienen incluidas con Todos los peces + insectos.',
-      },
-      icons: {
-        kicker: 'Seis íconos',
-        title: 'Un ícono a juego',
-        names: { minimal: 'Minimalista', twilight: 'Crepúsculo', pond: 'Estanque', reed: 'Junco', blossom: 'Flor', dark: 'Oscuro' },
-        text: (names: string) => `${names}: elige en Configuración el que mejor combine con tu pantalla de inicio.`,
-      },
+      title: 'Elige tus peces.',
+      lead: (species: number) =>
+        `Hay ${species}, desde un pez dorado hasta un megalodón. Ocho son gratis, y los demás vienen en packs de cinco que compras una vez y son tuyos para siempre.`,
+      packsHtml: (list: string) => `Los packs: ${list}.`,
+      bugsHtml: (count: number, list: string) => `Y ${count} insectos para el jardín: ${list}.`,
     },
 
     calm: {
-      kicker: 'La mascota más fácil',
-      title: 'Sin darles de comer. Sin limpiar. Sin culpa.',
-      lead: 'Solo unos cuantos compañeros llenos de color que siempre están ahí.',
-      cards: [
-        {
-          title: 'Aquí nada se muere',
-          text: 'Olvídate de ellos una semana, un mes, un año. Tus peces seguirán exactamente como los dejaste, nadando.',
-        },
-        {
-          title: 'Sin cuenta ni anuncios',
-          text: 'No tienes que registrarte, nada te rastrea y no hay que pagar para seguir jugando. Tu pecera se queda en tu dispositivo.',
-        },
-        {
-          title: 'Dales de comer si quieres',
-          text: 'Toca el tenedor y el cuchillo, echa una pizca de comida al agua y mira cómo la persiguen. Si no lo haces, no pasa nada.',
-        },
-        {
-          title: 'Te saludan',
-          text: 'Algunas mañanas, un pez te saluda cuando abres la app. Toca el vidrio y sube una nube de burbujas. Ponles el nombre de quien quieras.',
-        },
-      ],
+      title: 'Fáciles de cuidar.',
+      text: 'Mascotas virtuales sin obligaciones: no hay que darles de comer ni limpiar nada, y aquí nunca se muere nadie. Si te olvidas de tus peces un mes entero, los encontrarás tan contentos como los dejaste.',
+      freeHtml: (to: { styles: string; prices: string }) =>
+        `La app no tiene anuncios ni te pide crear una cuenta. Todas las <a href="${to.styles}">aguas</a>, todas las plantas y todos los tamaños del widget vienen incluidos, <a href="${to.prices}">gratis</a>.`,
     },
 
     questions: {
-      kicker: 'Preguntas y respuestas',
-      title: 'Por si te lo preguntabas.',
-      readFull: 'Leer la respuesta completa',
-      all: 'Todas las preguntas y respuestas',
+      title: 'Preguntas frecuentes',
       readMore: 'Leer más',
+      all: 'Todas las preguntas y respuestas',
     },
 
     blog: {
-      kicker: 'Del blog',
-      title: 'Ideas para alegrar tu pantalla de inicio.',
+      title: 'Del blog',
       all: 'Ir al blog',
     },
   },
 
-  sizes: {
-    kicker: 'Nueve aguas',
-    title: 'Una pecera, del tamaño que quieras.',
-    lead: 'El widget viene en tamaño pequeño, mediano y grande, y extragrande en iOS 27, y cada tamaño tiene sus propios peces. Elige un estilo y todas las peceras cambian a juego.',
-    pickerLabel: 'Estilo de pecera',
-    large: 'Grande',
-    medium: 'Mediano',
-    small: 'Pequeño',
-    captionHtml: (style: string) =>
-      `El estilo ${style} en los tres tamaños. Cámbialo una vez y todos los widgets de tu pantalla de inicio cambian con él.`,
+  shore: {
+    title: 'Llévate unos cuantos a casa.',
+    text: 'Companions es un widget gratis de acuario y jardín para iPhone.',
   },
 
   packGrid: {
     comesWithApp: 'Viene con la app',
-    pack: 'Pack',
     newPack: 'Pack nuevo',
-  },
-
-  styleRow: {
-    label: (style: string) => `El estilo de pecera ${style}`,
   },
 
   help: {
     title: 'Ayuda y preguntas frecuentes',
     description:
       'Respuestas a las dudas más comunes sobre el widget de acuario Companions: cómo agregarlo a la pantalla de inicio, peces y packs, jardines e insectos, estilos de pecera, complicaciones, modo En reposo, Apple Watch, Mac, compras y privacidad.',
-    kicker: 'Ayuda',
     h1: 'Tus dudas, resueltas.',
     leadHtml: (email: string) =>
       `Todo lo que la gente pregunta sobre Companions, en un solo lugar. ¿No encuentras tu pregunta? Escribe a ${email} y te responderá una persona.`,
@@ -277,9 +181,6 @@ const dictionary: Dictionary = {
     },
     fullAnswer: 'Respuesta completa',
     related: 'Relacionado',
-    kindQuestion: 'Pregunta',
-    kindArticle: 'Artículo',
-    kindPage: 'Página',
     stuckTitle: '¿Sigues sin solución?',
     stuckHtml: (email: string, helpUrl: string) =>
       `Escribe a ${email} con el modelo de tu iPhone y la versión de iOS, y lo resolvemos. <a href="${helpUrl}">Volver a todas las preguntas</a>.`,
@@ -289,7 +190,6 @@ const dictionary: Dictionary = {
     title: 'Blog: widgets para iPhone, apps recomendadas y guías',
     description:
       'Ideas para personalizar tu pantalla de inicio, las mejores apps de widgets y mascotas virtuales para iPhone, datos curiosos de peces y guías de Companions.',
-    kicker: 'Blog',
     h1: 'Ideas para alegrar tu pantalla de inicio.',
     lead: 'Apps de widgets y de mascotas que vale la pena probar, ideas para tu pantalla de inicio, datos curiosos de peces y guías paso a paso. Lo escribimos las dos personas que hacemos Companions.',
     topicsLabel: 'Temas',
@@ -319,8 +219,6 @@ const dictionary: Dictionary = {
     readingTime: (minutes: number) => `${minutes} min de lectura`,
     onThisPage: 'En esta página',
     more: 'Sigue leyendo',
-    cta: (species: number) =>
-      `Elige tus peces entre ${n(species, 'especie dibujada', 'especies dibujadas')} a mano, ponles nombre y míralos nadar en tu widget todo el día. También hay un jardín para mariposas y abejas. Gratis, con ocho peces, tres insectos, todos los estilos y todos los tamaños de widget.`,
     feedTitle: 'El blog de Companions',
     feed: 'Feed RSS',
   },
@@ -329,14 +227,12 @@ const dictionary: Dictionary = {
     title: 'Peces y packs: la lista completa',
     description: (c: { species: number; free: number; bugs: number }) =>
       `Los ${c.species} peces del widget de acuario Companions y los ${c.bugs} insectos de su jardín: los ${c.free} peces gratis, qué trae cada pack y cómo funciona Todos los peces + insectos.`,
-    kicker: (c: { species: number; bugs: number; packs: number }) =>
-      `${n(c.species, 'pez', 'peces')} · ${n(c.bugs, 'insecto', 'insectos')} · ${n(c.packs, 'pack', 'packs')}`,
     h1: 'Cada pez, cada pack.',
     lead: (free: number) =>
-      `Companions viene con ${n(free, 'pez', 'peces')}: los tres con los que empieza toda pecera y los cinco del Pack de agua dulce. Los demás packs se compran una sola vez, dentro de la app, y son tuyos para siempre. Con Todos los peces + insectos desbloqueas todos los packs a la vez, incluidos los que están por llegar, y con ellos las complicaciones.`,
+      `La app viene con ${n(free, 'pez', 'peces')} gratis: los tres con los que empieza toda pecera y los cinco del Pack de agua dulce. Los demás packs los compras una vez y son tuyos, o te los llevas todos juntos con Todos los peces + insectos.`,
     bugsTitle: 'Y los insectos.',
-    bugsLead:
-      'En el jardín, al lado de tus peceras, viven mariposas, polillas, una abeja y una oruga. Los tres primeros insectos vienen con la app.',
+    bugsLeadHtml: (url: string) =>
+      `En <a href="${url}">el jardín</a>, al lado de tus peceras, viven mariposas, polillas, una abeja y una oruga. Los tres primeros insectos vienen con la app.`,
     listName: 'Packs de peces e insectos de Companions',
     howTitle: 'Cómo funcionan los packs',
     howHtml: [
@@ -351,10 +247,6 @@ const dictionary: Dictionary = {
     /** "el Pack de arrecife", but "el pack Peces básicos" for a name that does not start with "Pack". */
     description: (c: { tagline: string; pack: string; count: number; fish: string; free: boolean }) =>
       `${c.tagline} En el widget de acuario Companions, ${/^pack\b/i.test(c.pack) ? 'el' : 'el pack'} ${c.pack} incluye ${n(c.count, 'pez', 'peces')}: ${c.fish}. ${c.free ? 'Viene gratis con la app.' : 'Es una compra única dentro de la app, o parte de Todos los peces + insectos.'}`,
-    kickerFree: 'Viene con la app',
-    kickerPaid: 'Pack de peces',
-    tankLabel: (style: string, pack: string, fish: string) => `${pack} en una pecera de estilo ${style}: ${fish}`,
-    tankCaption: (pack: string, style: string) => `${pack} en una pecera de estilo ${style}, en tamaño de widget mediano.`,
     fishAlt: (fish: string) => `${fish}, tal como se ve en Companions`,
     fishText: (fish: string, swim: 'swimmer' | 'floater' | 'creeper' | 'uprightCreeper' | 'crawler', scale: number) => {
       const how = {
@@ -414,9 +306,6 @@ const dictionary: Dictionary = {
     garden: {
       description: (c: { tagline: string; pack: string; count: number; bugs: string; free: boolean }) =>
         `${c.tagline} En el widget de jardín de Companions, ${/^pack\b/i.test(c.pack) ? 'el' : 'el pack'} ${c.pack} incluye ${n(c.count, 'insecto', 'insectos')}: ${c.bugs}. ${c.free ? 'Viene gratis con la app.' : 'Es una compra única dentro de la app, o parte de Todos los peces + insectos.'}`,
-      kickerPaid: 'Pack de insectos',
-      tankLabel: (style: string, pack: string, bugs: string) => `${pack} en un jardín de estilo ${style}: ${bugs}`,
-      tankCaption: (pack: string, style: string) => `${pack} en un jardín de estilo ${style}, en tamaño de widget mediano.`,
       howTitle: 'Cómo agregar estos insectos',
       step1Html:
         'Abre Companions y desliza hacia arriba sobre tu pecera. Ya estás en el jardín: toca el <strong>+</strong> al final de la bandeja que hay debajo.',
@@ -427,10 +316,6 @@ const dictionary: Dictionary = {
       after:
         'Un jardín admite cinco insectos, y cada tamaño de widget tiene los suyos. Las mariposas y las polillas se posan en lo que plantes, así que ponles unas cuantas flores.',
     },
-    namesTitle: 'Nombres en otros idiomas',
-    namesIntro: (languages: number) =>
-      `Companions está disponible en ${n(languages, 'idioma', 'idiomas')}. Así llama la app a estos peces en cada uno:`,
-    languageHeader: 'Idioma',
     others: 'Otros packs',
   },
 
@@ -438,7 +323,6 @@ const dictionary: Dictionary = {
     title: 'Widget de mariposas y jardín para iPhone',
     description: (bugs: number) =>
       `Un pequeño jardín en la pantalla de inicio de tu iPhone, donde mariposas, polillas y abejas vuelan y se posan en las flores. Widget gratis, con ${n(bugs, 'insecto', 'insectos')}.`,
-    kicker: 'Jardines',
     h1: 'Un jardín en tu pantalla de inicio.',
     lead: 'Mariposas, polillas, una abeja y una oruga sin ninguna prisa, a su aire en tu widget todo el día. Planta unas flores y bajarán a posarse en ellas.',
     tankLabel:
@@ -504,11 +388,10 @@ const dictionary: Dictionary = {
     title: 'Los nueve estilos de pecera',
     description: (styles: string) =>
       `Todos los estilos del widget de acuario Companions: ${styles}. Cómo se ve cada uno, con qué peces luce más y cómo cambiar el estilo de una pecera.`,
-    kicker: (count: number) => n(count, 'estilo', 'estilos'),
     h1: 'El mismo vidrio, otra agua.',
-    lead: 'Un estilo cambia el color del agua y del fondo; el vidrio, su borde y sus reflejos no cambian, así que las peceras pequeña, mediana y grande se ven como una misma pecera en distintos tamaños. Cambia el estilo de una pecera en la página Editar pecera y todos los widgets que la muestran cambian con ella.',
+    lead: 'Cada pecera y cada jardín puede tener su propia agua. Las nueve son gratis, y tu widget cambia en cuanto eliges otra.',
+    pickerLabel: 'Estilo de pecera',
     tankLabel: (style: string) => `El estilo de pecera ${style}, en tamaño de widget mediano`,
-    counter: (index: number, count: number) => `Estilo ${index} de ${count}`,
     blurbs: {
       minimal:
         'La pecera azul con la que se estrenó la app: arriba, un celeste más claro; por el medio, un azul cielo intenso; abajo, una bruma blanca. Luminosa, limpia y la que mejor les sienta a la mayoría de los peces.',
@@ -540,13 +423,12 @@ const dictionary: Dictionary = {
     title: 'Novedades',
     description: (version: string, date: string) =>
       `Las novedades del widget de acuario Companions, versión por versión. La versión actual es la ${version}, publicada el ${date}.`,
-    kicker: 'Novedades',
     h1: 'Todas las versiones, en orden.',
     lead: (version: string, date: string) =>
       `La versión actual es Companions ${version}, publicada el ${date}. Las actualizaciones llegan a través del App Store.`,
     heading: (version: string, title: string) => `${version}: ${title}`,
     entryTitle: (version: string, title: string) => `Companions ${version}: ${title}`,
-    versionKicker: (version: string) => `Versión ${version}`,
+    version: (version: string) => `Versión ${version}`,
     all: 'Todas las versiones',
   },
 
@@ -554,7 +436,6 @@ const dictionary: Dictionary = {
     title: 'Soporte y contacto',
     description: (email: string) =>
       `Ayuda con el widget de acuario Companions: soluciones a los problemas más comunes y cómo escribirle al desarrollador a ${email}.`,
-    kicker: 'Soporte',
     h1: 'Lo resolvemos.',
     leadHtml: (email: string) =>
       `Detrás de Companions hay dos personas, y uno de los dos responde personalmente cada correo. Escribe a ${email} o usa el botón Correo electrónico de la Configuración de la app, que completa los datos por ti.`,
@@ -582,7 +463,6 @@ const dictionary: Dictionary = {
     title: 'Kit de prensa',
     description:
       'Datos, descripción, ícono y capturas de pantalla de Companions, el widget de acuario y jardín para la pantalla de inicio del iPhone, para quien escriba sobre la app.',
-    kicker: 'Kit de prensa',
     h1: '¿Vas a escribir sobre Companions?',
     leadHtml: (email: string) =>
       `Puedes citar todo lo que hay aquí y usar libremente las imágenes en artículos sobre la app. Para cualquier otra cosa, escribe a ${email}.`,
@@ -627,14 +507,12 @@ const dictionary: Dictionary = {
     screenshotsTitle: 'Capturas de pantalla',
     screenshotsText: 'Las capturas del App Store, en orden. Haz clic en una para abrir el archivo a tamaño completo.',
     screenshotAlt: (index: number) => `Captura ${index} de Companions en el App Store`,
-    downloadTitle: 'Descargar',
   },
 
   privacy: {
     title: 'Política de privacidad',
     description:
       'Companions no recopila, vende ni comparte ninguna información personal. Tu pecera se queda en tu dispositivo; lo único que se envía son estadísticas de uso anónimas, que puedes desactivar.',
-    kicker: 'Política de privacidad',
     h1: 'Tus peces son cosa tuya.',
     meta: (date: string) => `Última actualización: ${date}. Es la misma política que aparece en la app, en Configuración.`,
 

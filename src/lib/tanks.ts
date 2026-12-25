@@ -24,13 +24,6 @@ export function gardenProps(size: Size, styleId: string) {
 export const readyMadeProps = (habitat: string, size: Size, styleId: string) =>
   habitat === 'garden' ? gardenProps(size, styleId) : premadeProps(size, styleId);
 
-/** The garden on the home page and at the top of the gardens page. `gardens.tankLabel` in
- *  src/i18n names what is in it, so change the two together. */
-export const showGarden = {
-  style: 'pond',
-  bugs: ['blue_morpho', 'monarch', 'luna_moth', 'honey_bee', 'caterpillar'],
-};
-
 /** The four small ready-made gardens in a row on the gardens page. */
 export const readyGardens = [
   { style: 'blossom', bugs: ['peacock', 'sulphur', 'honey_bee'] },
@@ -38,21 +31,6 @@ export const readyGardens = [
   { style: 'minimal', bugs: ['red_admiral', 'zebra_longwing', 'cabbage_white'] },
   { style: 'dark', bugs: ['luna_moth', 'rosy_maple_moth', 'atlas_moth'] },
 ];
-
-/** The hero's widget: the tank a fresh install starts with, with the reef fish from the
- *  design mockup swimming in it. */
-export const heroTank = {
-  id: 'hero',
-  size: 'small' as const,
-  style: 'minimal',
-  fish: [
-    { species: 'clownfish', seed: 'hero-clownfish' },
-    { species: 'moorish_idol', seed: 'hero-idol' },
-    { species: 'regal_tang', seed: 'hero-tang' },
-    { species: 'seahorse', seed: 'hero-seahorse' },
-  ],
-  props: premadeProps('small', 'minimal'),
-};
 
 /** Fish for the three-sizes demo, a different set per size as the app keeps them. */
 export const demoFish = {

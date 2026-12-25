@@ -46,7 +46,7 @@ const config = {
 ---
 
 <header class:list={['opening', { 'opening--low': low }]} data-tank={JSON.stringify(config)}>
-  <Bed bed={bed ?? bedOf(style, habitat)} eager />
+  <Bed bed={bed ?? bedOf(style, habitat)} tall={low ? [0.6, 0.7] : [1, 1]} eager />
   <div class="stage"></div>
   <div class="opening__words">
     <slot />

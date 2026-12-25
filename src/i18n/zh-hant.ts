@@ -8,16 +8,13 @@ const dictionary: Dictionary = {
   app: {
     name: 'Companions - Widget Pets',
     tagline: '住在你主畫面上的小小魚缸。',
-    subtitle: '你的魚就在小工具裡，整天游來游去。',
     oneLiner:
       'Companions 是一款免費的 iPhone App，把一個會動的小魚缸，或是一座有蝴蝶和蜜蜂的花園，放進主畫面小工具：挑好你的魚和昆蟲、幫牠們取名字，每次拿起手機都能看到牠們。',
     madeIn: '韓國',
   },
 
   og: {
-    titleHtml: '小小的魚缸，就住在你的主畫面上。',
     text: '你的魚就在小工具裡，整天游來游去。',
-    facts: 'App Store 免費下載 · iPhone、iPad、Mac 和 Apple Watch',
     imageAlt: (appName: string, tagline: string) => `${appName}：${tagline}`,
   },
 
@@ -56,14 +53,10 @@ const dictionary: Dictionary = {
     support: '支援',
     press: '媒體資料',
     download: '下載 App',
-    get: '下載',
   },
 
   footer: {
-    facts: (os: string) => `免費 · 需要 ${os} 或以上版本 · iPhone、iPad、Mac 和 Apple Watch`,
-    columnSite: 'Companions',
-    columnAbout: '關於',
-    home: '首頁',
+    site: 'Companions',
     help: '說明與常見問題',
     blog: '部落格',
     packs: '魚種與套組',
@@ -73,7 +66,6 @@ const dictionary: Dictionary = {
     press: '媒體資料',
     support: '支援',
     privacy: '隱私權政策',
-    email: '寫信給我們',
     madeWith: '在韓國用 ♡ 打造',
     legal: (year: number, owner: string) =>
       `© ${year} ${owner}。Apple、Apple 標誌、iPhone、iPad、Mac、Apple Watch 和 App Store 是 Apple Inc. 的商標。`,
@@ -94,15 +86,16 @@ const dictionary: Dictionary = {
       const where = { small: '小型', medium: '中型', large: '大型', watch: 'Apple Watch 上的' }[size];
       return `${where}「${style}」花園，裡面有 ${count} 隻昆蟲`;
     },
-    namedFish: (name: string, species: string) => `名叫「${name}」的${species}`,
   },
 
   hero: {
-    label: '簡介',
     titleHtml: '小小的魚缸，<br />就住在你的主畫面上。',
-    tankLabel: 'Companions 小工具：小丑魚、神像魚、藍倒吊和海馬，在蕨類與海綿之間游來游去',
-    phoneAlt: 'iPhone 主畫面，左上角是 Companions 魚缸小工具',
-    scroll: '往下滑',
+    lead: 'Companions 是一款免費的 iPhone 魚缸小工具，你的魚一整天都在裡面游。',
+    tap: '點一下水面，就能餵魚。',
+    fitsTitle: '這一切，都裝在一個小工具裡。',
+    fitsHtml: (to: { ipad: string; mac: string; standby: string; watch: string }) =>
+      `水族箱有小型、中型、大型三種尺寸，iPhone、<a href="${to.ipad}">iPad</a> 和 <a href="${to.mac}">Mac</a> 都能用，<a href="${to.standby}">待機模式</a>和 <a href="${to.watch}">Apple Watch</a> 上也看得到。`,
+    phoneAlt: '放著 Companions 魚缸小工具的 iPhone 主畫面',
   },
 
   home: {
@@ -111,140 +104,52 @@ const dictionary: Dictionary = {
       `Companions 是免費的 iPhone 魚缸小工具：從 ${species} 種魚裡挑幾隻，看牠們整天在主畫面上游來游去；也可以養一座有蝴蝶和蜜蜂的花園。`,
 
     gardens: {
-      kicker: '新登場：花園',
       title: '往上滑，就是花園。',
-      lead: '你的魚缸底下，現在多了一座花園，住著蝴蝶、飛蛾、一隻蜜蜂和一隻慢吞吞的毛毛蟲。牠們飛來飛去，停在你種的花上，還有自己的主畫面小工具。',
-      tap: '點一下試試看。',
-      more: '逛逛花園',
-    },
-
-    places: {
-      kicker: '隨時看得到',
-      title: '住在你最常看的地方。',
-      lead: '小工具只要加一次，之後每次瞄一眼手機，你的魚都在那裡。同樣的魚、同樣的水，不必打開 App。',
-      homeScreen: {
-        title: '主畫面',
-        text: '小型、中型、大型都有，iOS 27 上還有特大型。可以放魚缸，可以放花園，也可以兩個都要，而且每種尺寸裡都能住著不同的小動物。',
-      },
-      standby: {
-        title: '待機模式',
-        text: '充電時把 iPhone 橫向擺好，魚缸就會待在時鐘旁邊，陪你一整晚。',
-        date: '1 週二',
-      },
-      watch: {
-        title: 'Apple Watch',
-        text: 'Companions 的 Apple Watch App 會同步 iPhone 上的小型魚缸或小型花園，把它帶到你的手腕上。手錶有自己的時鐘，所以這裡不會顯示複雜功能。',
-      },
-      ipad: {
-        title: 'iPad',
-        text: 'iPad 版是完整、獨立的 Companions App。在大螢幕上打造你的魚缸，再把小工具加到主畫面，完全不需要 iPhone。',
-      },
-      mac: {
-        title: 'Mac',
-        text: '透過接續互通把 iPhone 小工具帶到 Mac 桌面，或直接從 Mac App 加入。在一個個視窗之間，你的魚一直陪著你。',
-      },
+      textHtml: (url: string) =>
+        `還有專屬的<a href="${url}">花園小工具</a>，蝴蝶、飛蛾、一隻蜜蜂和一隻慢吞吞的毛毛蟲，在花間來來去去。`,
     },
 
     fish: {
-      kicker: (species: number, packs: number) => `${species} 種魚，${packs} 個套組`,
-      title: '來認識這些魚。',
-      lead: '每個魚缸一開始就有熱帶魚、沙丁魚和河豚，淡水魚套組也免費送你。最近還多了兩個新套組：潮池套組有螃蟹和花枝，恐龍套組有巨齒鯊和蛇頸龍。套組買一次就永久擁有，也可以用「全部魚種 + 昆蟲」一次全部解鎖。',
-      more: '所有魚種和套組',
-      bugs: {
-        kicker: '住在花園裡',
-        title: '還有這些昆蟲',
-      },
-    },
-
-    customize: {
-      kicker: '專屬於你',
-      title: '你的魚缸，你作主。',
-      lead: (props: number) =>
-        `九種水色，${props} 種裝飾隨你擺，角落放點實用資訊，再配上一個相襯的 App 圖像。`,
-      props: {
-        kicker: (count: number) => `${count} 種裝飾`,
-        title: '布置缸底',
-        text: '蕨類、珊瑚、鳳梨屋、菊石化石，還有給花園用的向日葵和大樹。拖到你想放的位置，調整大小、翻轉、還原都可以。魚缸和花園想存幾個就存幾個，隨時切換。',
-      },
-      complications: {
-        kicker: '複雜功能',
-        title: '角落的實用小資訊',
-        text: '時間、日期、天氣、你的步數、今晚的月亮，或是離某一天還有幾天，以白色呈現在水中。解鎖「全部魚種 + 昆蟲」即可使用。',
-      },
-      icons: {
-        kicker: '六款 App 圖像',
-        title: '連圖像都能搭',
-        names: { minimal: '極簡', twilight: '暮色', pond: '池塘', reed: '蘆葦', blossom: '櫻花', dark: '深色' },
-        text: (names: string) => `${names}：到「設定」挑一款最適合你主畫面的。`,
-      },
+      title: '挑幾隻你喜歡的魚。',
+      lead: (species: number) =>
+        `從金魚到巨齒鯊，總共 ${species} 種。其中八種免費，其他的每五種一個套組，買一次就永久擁有。`,
+      packsHtml: (list: string) => `全部套組：${list}。`,
+      bugsHtml: (count: number, list: string) => `還有花園裡的 ${count} 種昆蟲：${list}。`,
     },
 
     calm: {
-      kicker: '最好養的寵物',
-      title: '不用餵食，不用換水，零罪惡感。',
-      lead: '就是幾隻色彩繽紛、一直都在的小夥伴。',
-      cards: [
-        {
-          title: '牠們永遠不會死',
-          text: '離開一週、一個月，甚至一年都沒關係。回來時，你的魚還是和你離開時一模一樣，悠游自在。',
-        },
-        {
-          title: '免帳號，無廣告',
-          text: '不用註冊，不會追蹤你，也不必花錢才能繼續玩。你的魚缸只留在你的裝置上。',
-        },
-        {
-          title: '想餵就餵',
-          text: '點一下刀叉，撒一小撮飼料到水裡，看牠們追著飼料游。不想餵也沒關係，誰都不會介意。',
-        },
-        {
-          title: '牠們會打招呼',
-          text: '有些早上，打開 App 時會有魚跟你打招呼。點一下玻璃，就會冒出一串泡泡。想用誰的名字幫牠們取名都可以。',
-        },
-      ],
+      title: '養起來很輕鬆。',
+      text: '這些電子寵物不用餵食，不用清理，也永遠不會死。就算你把牠們忘了一個月，牠們還是和從前一樣快活。',
+      freeHtml: (to: { styles: string; prices: string }) =>
+        `App 沒有廣告，也不用註冊帳號。每一種<a href="${to.styles}">水色</a>、每一種植物、每一種小工具尺寸，全部<a href="${to.prices}">免費</a>。`,
     },
 
     questions: {
-      kicker: '常見問題',
-      title: '你大概想問這些。',
-      readFull: '看完整回答',
-      all: '所有問題與解答',
+      title: '常見問題',
       readMore: '了解更多',
+      all: '所有問題與解答',
     },
 
     blog: {
-      kicker: '部落格精選',
-      title: '讓主畫面更好玩的小點子。',
+      title: '部落格精選',
       all: '逛逛部落格',
     },
   },
 
-  sizes: {
-    kicker: '九種水色',
-    title: '同一個魚缸，大小隨你選。',
-    lead: '小工具有小型、中型、大型三種尺寸，iOS 27 上還有特大型，每種尺寸都有自己的一組魚。選一種樣式，所有魚缸都會跟著換。',
-    pickerLabel: '魚缸樣式',
-    large: '大型',
-    medium: '中型',
-    small: '小型',
-    captionHtml: (style: string) =>
-      `這是${style}魚缸的三種尺寸。樣式只要換一次，主畫面上的每個小工具都會跟著變。`,
+  shore: {
+    title: '帶幾隻回家吧。',
+    text: 'Companions 是一款免費的 iPhone 魚缸與花園小工具。',
   },
 
   packGrid: {
     comesWithApp: 'App 內建',
-    pack: '套組',
     newPack: '新套組',
-  },
-
-  styleRow: {
-    label: (style: string) => `「${style}」魚缸樣式`,
   },
 
   help: {
     title: '說明與常見問題',
     description:
       'Companions 魚缸小工具常見問題：如何把小工具加到主畫面、魚種與套組、花園與昆蟲、魚缸樣式、複雜功能、待機模式、Apple Watch、Mac、購買與隱私。',
-    kicker: '說明',
     h1: '常見問題，一次解答。',
     leadHtml: (email: string) =>
       `大家常問的 Companions 問題，全都整理在這裡。找不到你想問的嗎？寫信到 ${email}，會有真人回覆你。`,
@@ -262,9 +167,6 @@ const dictionary: Dictionary = {
     },
     fullAnswer: '完整解答',
     related: '相關內容',
-    kindQuestion: '問題',
-    kindArticle: '文章',
-    kindPage: '頁面',
     stuckTitle: '還是搞不定？',
     stuckHtml: (email: string, helpUrl: string) =>
       `寫信到 ${email}，附上你的 iPhone 機型和 iOS 版本，我們會幫你解決。<a href="${helpUrl}">回到所有問題</a>。`,
@@ -274,7 +176,6 @@ const dictionary: Dictionary = {
     title: '部落格：iPhone 小工具推薦、桌面美化靈感與教學',
     description:
       'iPhone 魚缸、電子寵物和可愛小工具 App 推薦，主畫面美化靈感、魚類小知識，還有一步步帶你上手的 Companions 魚缸小工具教學。',
-    kicker: '部落格',
     h1: '讓主畫面更好玩的小點子。',
     lead: '值得一試的小工具和電子寵物 App、主畫面美化靈感、魚類小知識，還有一步步的教學。全都出自打造 Companions 的兩個人之手。',
     topicsLabel: '主題',
@@ -304,8 +205,6 @@ const dictionary: Dictionary = {
     readingTime: (minutes: number) => `閱讀約 ${minutes} 分鐘`,
     onThisPage: '本文目錄',
     more: '延伸閱讀',
-    cta: (species: number) =>
-      `從 ${species} 種手繪的魚裡挑出你的魚、幫牠們取名字，就能看牠們整天在小工具裡游來游去。另外還有一座花園，養著蝴蝶和蜜蜂。免費下載就有八種魚、三種昆蟲，以及所有樣式和所有小工具尺寸。`,
     feedTitle: 'Companions 部落格',
     feed: 'RSS 訂閱',
   },
@@ -314,12 +213,12 @@ const dictionary: Dictionary = {
     title: '所有魚種與套組一覽',
     description: (c: { species: number; free: number; bugs: number }) =>
       `Companions 魚缸小工具的 ${c.species} 種魚，加上花園裡的 ${c.bugs} 種昆蟲：哪 ${c.free} 種魚免費、每個套組有什麼，以及「全部魚種 + 昆蟲」怎麼買。`,
-    kicker: (c: { species: number; bugs: number; packs: number }) => `${c.species} 種魚 · ${c.bugs} 種昆蟲 · ${c.packs} 個套組`,
     h1: '每一種魚，每一個套組。',
     lead: (free: number) =>
-      `Companions 免費附贈 ${free} 種魚：每個魚缸一開始就有的三種，加上淡水魚套組的五種。其他套組在 App 內買一次就永久擁有。「全部魚種 + 昆蟲」會一次解鎖所有套組，包括日後推出的新套組，複雜功能也一併解鎖。`,
+      `App 內建 ${free} 種免費的魚：每個魚缸一開始就有的三種，加上淡水魚套組的五種。其他套組買一次就永久擁有，也可以用「全部魚種 + 昆蟲」一次全部解鎖。`,
     bugsTitle: '還有昆蟲們。',
-    bugsLead: '蝴蝶、飛蛾、一隻蜜蜂和一隻毛毛蟲住在花園裡，就在魚缸旁邊。最前面的三種是 App 內建的。',
+    bugsLeadHtml: (url: string) =>
+      `蝴蝶、飛蛾、一隻蜜蜂和一隻毛毛蟲住在<a href="${url}">花園</a>裡，就在魚缸旁邊。最前面的三種是 App 內建的。`,
     listName: 'Companions 魚種和昆蟲套組',
     howTitle: '套組如何運作',
     howHtml: [
@@ -333,10 +232,6 @@ const dictionary: Dictionary = {
     title: (pack: string, fish: string) => `${pack}：${fish}`,
     description: (c: { tagline: string; pack: string; count: number; fish: string; free: boolean }) =>
       `${c.tagline}Companions 魚缸小工具的「${c.pack}」共有 ${c.count} 種魚：${c.fish}。${c.free ? '隨 App 免費附贈。' : '可在 App 內單次購買，也包含在「全部魚種 + 昆蟲」中。'}`,
-    kickerFree: 'App 內建',
-    kickerPaid: '魚種套組',
-    tankLabel: (style: string, pack: string, fish: string) => `「${style}」魚缸裡的${pack}：${fish}`,
-    tankCaption: (pack: string, style: string) => `${pack}，放在中型小工具的「${style}」魚缸裡。`,
     fishAlt: (fish: string) => `Companions 中的${fish}插圖`,
     fishText: (fish: string, swim: 'swimmer' | 'floater' | 'creeper' | 'uprightCreeper' | 'crawler', scale: number) => {
       const how = {
@@ -394,9 +289,6 @@ const dictionary: Dictionary = {
     garden: {
       description: (c: { tagline: string; pack: string; count: number; bugs: string; free: boolean }) =>
         `${c.tagline}Companions 花園小工具的「${c.pack}」共有 ${c.count} 種昆蟲：${c.bugs}。${c.free ? '隨 App 免費附贈。' : '可在 App 內單次購買，也包含在「全部魚種 + 昆蟲」中。'}`,
-      kickerPaid: '昆蟲套組',
-      tankLabel: (style: string, pack: string, bugs: string) => `「${style}」花園裡的${pack}：${bugs}`,
-      tankCaption: (pack: string, style: string) => `${pack}，放在中型小工具的「${style}」花園裡。`,
       howTitle: '如何加入這些昆蟲',
       step1Html: '打開 Companions，在魚缸上往上滑，就會來到花園。點一下花園下方托盤尾端的 <strong>+</strong>。',
       step2Html: (pack: string) => `在列表中找到<strong>${pack}</strong>，點一下其中一隻昆蟲。`,
@@ -405,9 +297,6 @@ const dictionary: Dictionary = {
         '如果套組還沒解鎖，點一下<strong>解鎖</strong>，單次購買這個套組，或購買「全部魚種 + 昆蟲」解鎖所有套組。接著牠就會從上面落進花園裡。幫牠取個名字，或保留原本的名字。',
       after: '一座花園可以住五隻昆蟲，每種小工具尺寸各養各的。你種了什麼，蝴蝶和飛蛾就停在什麼上面，所以幫牠們種幾朵花吧。',
     },
-    namesTitle: '其他語言的名稱',
-    namesIntro: (languages: number) => `Companions 已翻譯成 ${languages} 種語言。以下是 App 中這些魚在各語言的名稱：`,
-    languageHeader: '語言',
     others: '其他套組',
   },
 
@@ -415,7 +304,6 @@ const dictionary: Dictionary = {
     title: 'iPhone 蝴蝶花園小工具',
     description: (bugs: number) =>
       `iPhone 主畫面上的一座小花園：蝴蝶、飛蛾和蜜蜂飛來飛去，停在花上休息。小工具免費，共有 ${bugs} 種昆蟲等你收集。`,
-    kicker: '花園',
     h1: '主畫面上的一座花園。',
     lead: '蝴蝶、飛蛾、一隻蜜蜂，還有一隻慢吞吞的毛毛蟲，整天在你的小工具裡忙來忙去。種幾朵花，牠們就會飛下來坐坐。',
     tankLabel: '一座花園，裡面有大樹、柵欄、向日葵、玫瑰和薰衣草，藍閃蝶、帝王斑蝶、月蛾、蜜蜂和毛毛蟲各忙各的',
@@ -480,11 +368,10 @@ const dictionary: Dictionary = {
     title: '九種魚缸樣式一覽',
     description: (styles: string) =>
       `Companions 魚缸小工具的所有水色：${styles}。看看每種樣式長什麼樣子、適合哪些魚，以及如何更換魚缸樣式。`,
-    kicker: (count: number) => `${count} 種樣式`,
     h1: '一樣的玻璃，不一樣的水。',
-    lead: '樣式決定水和缸底的顏色；玻璃、缸緣和反光都不會變，所以小型、中型、大型魚缸看起來就是同一個魚缸，只是變大了。在「編輯魚缸」頁面更換魚缸的樣式，所有顯示這個魚缸的小工具都會跟著改變。',
+    lead: '每個魚缸、每座花園都可以有自己的水色。九種全部免費，換一種，小工具馬上跟著變。',
+    pickerLabel: '魚缸樣式',
     tankLabel: (style: string) => `「${style}」魚缸樣式，中型小工具`,
-    counter: (index: number, count: number) => `第 ${index} 種樣式，共 ${count} 種`,
     blurbs: {
       minimal:
         'App 推出時就有的藍色魚缸：上層是較淺的蔚藍，到中段轉為明亮的天藍，底下是一片白色薄霧。明亮、乾淨，大多數的魚放在這裡都最好看。',
@@ -516,13 +403,12 @@ const dictionary: Dictionary = {
     title: '新功能與更新紀錄',
     description: (version: string, date: string) =>
       `Companions 魚缸小工具 App 的更新紀錄，逐一列出每個版本的新功能。目前最新版本為 ${version}，於 ${date}推出。`,
-    kicker: '新功能',
     h1: '每個版本，依序排好。',
     lead: (version: string, date: string) =>
       `目前最新版本是 Companions ${version}，於 ${date}推出。更新會透過 App Store 提供。`,
     heading: (version: string, title: string) => `${version}：${title}`,
     entryTitle: (version: string, title: string) => `Companions ${version}：${title}`,
-    versionKicker: (version: string) => `版本 ${version}`,
+    version: (version: string) => `版本 ${version}`,
     all: '所有版本',
   },
 
@@ -530,7 +416,6 @@ const dictionary: Dictionary = {
     title: '客服支援',
     description: (email: string) =>
       `Companions 魚缸小工具的客服支援：常見問題的解決方法，以及如何透過 ${email} 聯絡開發者。`,
-    kicker: '支援',
     h1: '有問題，我們幫你搞定。',
     leadHtml: (email: string) =>
       `Companions 由兩個人打造，每一封信都由我們其中一人親自回覆。寫信到 ${email}，或使用 App「設定」中的「電子郵件」按鈕，它會自動幫你填好相關資訊。`,
@@ -557,7 +442,6 @@ const dictionary: Dictionary = {
     title: '媒體資料',
     description:
       'Companions 是 iPhone 主畫面上的魚缸和花園小工具。這裡有基本資料、介紹文字、App 圖像和螢幕截圖，歡迎撰寫報導或介紹時使用。',
-    kicker: '媒體資料',
     h1: '要介紹 Companions 嗎？',
     leadHtml: (email: string) =>
       `這裡的所有內容都可以引用，圖片也可以在報導或介紹本 App 時自由使用。其他需求請寫信到 ${email}。`,
@@ -599,14 +483,12 @@ const dictionary: Dictionary = {
     screenshotsTitle: '螢幕截圖',
     screenshotsText: 'App Store 上的螢幕截圖，依序排列。點一下即可開啟原尺寸檔案。',
     screenshotAlt: (index: number) => `Companions 的 App Store 螢幕截圖（第 ${index} 張）`,
-    downloadTitle: '下載',
   },
 
   privacy: {
     title: '隱私權政策',
     description:
       'Companions 不會收集、販售或分享任何個人資料。你的魚缸只留在你的裝置上；唯一會送出的只有匿名使用統計，而且你可以把它關閉。',
-    kicker: '隱私權政策',
     h1: '你的魚，只屬於你。',
     meta: (date: string) => `最後更新：${date}。這份政策和 App「設定」中顯示的內容相同。`,
 

@@ -55,11 +55,9 @@ const drawn = 'min(430px, 82vw, 62vh)';
 <style>
   .phone {
     --pw: min(430px, 82vw, 62svh);
-    position: absolute;
-    left: 50%;
-    top: clamp(236px, 33svh, 320px);
+    position: relative;
     width: var(--pw);
-    margin-left: calc(var(--pw) / -2);
+    margin: 0 auto;
     aspect-ratio: 450 / 920;
     container-type: inline-size;
     transform-origin: 0 0;

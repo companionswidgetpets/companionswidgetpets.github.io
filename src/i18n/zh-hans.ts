@@ -8,16 +8,13 @@ const dictionary: Dictionary = {
   app: {
     name: 'Companions - Widget Pets',
     tagline: '一个小小的鱼缸，住在你的主屏幕上。',
-    subtitle: '你的鱼儿就在小组件里游来游去，从早游到晚。',
     oneLiner:
       'Companions 是一款免费的 iPhone App，把一个会动的小鱼缸，或者一座有蝴蝶和蜜蜂的花园，放进主屏幕小组件：挑选你喜欢的鱼和昆虫，给它们起名字，每次看手机都能看到它们。',
     madeIn: '韩国',
   },
 
   og: {
-    titleHtml: '一个小小的鱼缸，住在你的主屏幕上。',
     text: '你的鱼儿就在小组件里游来游去，从早游到晚。',
-    facts: 'App Store 免费下载 · iPhone、iPad、Mac 和 Apple Watch',
     imageAlt: (appName: string, tagline: string) => `${appName}：${tagline}`,
   },
 
@@ -56,14 +53,10 @@ const dictionary: Dictionary = {
     support: '支持',
     press: '媒体资料',
     download: '下载 App',
-    get: '下载',
   },
 
   footer: {
-    facts: (os: string) => `免费 · 需要 ${os} 或更高版本 · iPhone、iPad、Mac 和 Apple Watch`,
-    columnSite: 'Companions',
-    columnAbout: '关于',
-    home: '首页',
+    site: 'Companions',
     help: '帮助与常见问题',
     blog: '博客',
     packs: '鱼和套装',
@@ -73,7 +66,6 @@ const dictionary: Dictionary = {
     press: '媒体资料',
     support: '支持',
     privacy: '隐私政策',
-    email: '给我们发邮件',
     madeWith: '在韩国用 ♡ 打造',
     legal: (year: number, owner: string) =>
       `© ${year} ${owner}。Apple、Apple 标志、iPhone、iPad、Mac、Apple Watch 和 App Store 是 Apple Inc. 的商标。`,
@@ -98,15 +90,16 @@ const dictionary: Dictionary = {
       const garden = { small: '小号花园', medium: '中号花园', large: '大号花园' }[size];
       return `“${style}”样式的${garden}，${bugs}`;
     },
-    namedFish: (name: string, species: string) => `${name}（${species}）`,
   },
 
   hero: {
-    label: '简介',
     titleHtml: '一个小小的鱼缸，<br />住在你的主屏幕上。',
-    tankLabel: 'Companions 小组件：小丑鱼、镰鱼、蓝唐王鱼和海马在蕨类和海绵之间游来游去',
-    phoneAlt: 'iPhone 主屏幕，左上角是 Companions 鱼缸小组件',
-    scroll: '向下滚动',
+    lead: 'Companions 是一款免费的 iPhone 鱼缸小组件，你的鱼一整天都在里面游。',
+    tap: '点一下水面，就能喂鱼。',
+    fitsTitle: '这一切，都装在一个小组件里。',
+    fitsHtml: (to: { ipad: string; mac: string; standby: string; watch: string }) =>
+      `水族箱有小、中、大三种尺寸，iPhone、<a href="${to.ipad}">iPad</a> 和 <a href="${to.mac}">Mac</a> 都能用，<a href="${to.standby}">待机显示</a>和 <a href="${to.watch}">Apple Watch</a> 上也看得到。`,
+    phoneAlt: '放着 Companions 鱼缸小组件的 iPhone 主屏幕',
   },
 
   home: {
@@ -115,140 +108,52 @@ const dictionary: Dictionary = {
       `Companions 是一款免费的 iPhone 鱼缸小组件：从 ${species} 种鱼里挑几条，看它们整天在主屏幕上游来游去；也可以养一座有蝴蝶和蜜蜂的花园。`,
 
     gardens: {
-      kicker: '新增：花园',
       title: '向上轻扫，就是花园。',
-      lead: '现在，你的鱼缸下面有了一座花园，住着蝴蝶、飞蛾、一只蜜蜂和一条慢吞吞的毛毛虫。它们飞来飞去，停在你种的花上，还有自己的主屏幕小组件。',
-      tap: '点一下试试。',
-      more: '去花园看看',
-    },
-
-    places: {
-      kicker: '随时可见',
-      title: '你看向哪里，它就在哪里。',
-      lead: '小组件只要添加一次，以后每次瞄一眼手机，你的鱼都在。同样的鱼，同一缸水，不用打开 App。',
-      homeScreen: {
-        title: '主屏幕',
-        text: '小、中、大三种尺寸，iOS 27 上还有特大号。可以养一缸鱼，可以种一座花园，也可以两样都要，每种尺寸里还能住着不同的小动物。',
-      },
-      standby: {
-        title: '待机显示',
-        text: '充电时把 iPhone 横放，鱼缸就待在时钟旁边，陪你度过一整夜。',
-        date: '1日周二',
-      },
-      watch: {
-        title: 'Apple Watch',
-        text: 'Companions 的手表 App 把你的小号鱼缸或小号花园搬到手腕上，内容从 iPhone 同步。手表本身就会显示时间，所以这里不显示复杂功能。',
-      },
-      ipad: {
-        title: 'iPad',
-        text: 'iPad 上的 Companions 是一个完整、独立的 App。在大屏幕上布置你的鱼缸，再把小组件添加到主屏幕，全程不需要 iPhone。',
-      },
-      mac: {
-        title: 'Mac',
-        text: '通过“连续互通”把 iPhone 小组件带到 Mac 桌面，或者直接从 Mac 版 App 添加。鱼儿就在窗口之间陪着你。',
-      },
+      textHtml: (url: string) =>
+        `还有专门的<a href="${url}">花园小组件</a>，蝴蝶、飞蛾、一只蜜蜂和一条慢吞吞的毛毛虫在花间来来去去。`,
     },
 
     fish: {
-      kicker: (species: number, packs: number) => `${species} 种鱼，${packs} 个套装`,
-      title: '来认识一下鱼儿们。',
-      lead: '每个鱼缸一开始就有热带鱼、沙丁鱼和河豚，淡水套装也免费送你。刚刚加入的还有两个新套装：潮池套装里有螃蟹和墨鱼，恐龙套装里有巨齿鲨和蛇颈龙。套装买一次就永久拥有，也可以用“全部鱼类 + 昆虫”一次全部解锁。',
-      more: '查看所有鱼和套装',
-      bugs: {
-        kicker: '住在花园里',
-        title: '还有这些昆虫',
-      },
-    },
-
-    customize: {
-      kicker: '随心布置',
-      title: '你的鱼缸，你说了算。',
-      lead: (props: number) =>
-        `九种水色，${props} 个装饰随你摆，角落里还能放点实用的信息，再配上一个相称的 App 图标。`,
-      props: {
-        kicker: (count: number) => `${count} 个装饰`,
-        title: '布置缸底',
-        text: '蕨类、珊瑚、菠萝屋、菊石化石，还有给花园准备的向日葵和大树。拖到想放的地方，还能缩放、翻转、撤销。鱼缸和花园想存多少个都行，随时切换。',
-      },
-      complications: {
-        kicker: '复杂功能',
-        title: '角落里放点有用的',
-        text: '时间、日期、天气、你的步数、今晚的月亮，或者离某个日子还有几天，以白色浮在水上。包含在“全部鱼类 + 昆虫”中。',
-      },
-      icons: {
-        kicker: '六款 App 图标',
-        title: '配一个相称的图标',
-        names: { minimal: '极简', twilight: '暮色', pond: '池塘', reed: '芦苇', blossom: '樱花', dark: '深色' },
-        text: (names: string) => `${names}：在“设置”里挑一个和你的主屏幕最搭的。`,
-      },
+      title: '挑几条你喜欢的鱼。',
+      lead: (species: number) =>
+        `从金鱼到巨齿鲨，一共 ${species} 种。其中八种免费，其他的每五种一个套装，买一次就永久拥有。`,
+      packsHtml: (list: string) => `全部套装：${list}。`,
+      bugsHtml: (count: number, list: string) => `还有花园里的 ${count} 种昆虫：${list}。`,
     },
 
     calm: {
-      kicker: '最省心的宠物',
-      title: '不用喂食，不用换水，没有负担。',
-      lead: '就是几个色彩鲜亮的小伙伴，一直陪着你。',
-      cards: [
-        {
-          title: '永远养不死',
-          text: '离开一个星期、一个月，甚至一年，你的鱼都还是你离开时的样子，照常游着。',
-        },
-        {
-          title: '不用注册，没有广告',
-          text: '不用注册账号，不会跟踪你，也不用花钱才能接着玩。你的鱼缸只保存在你自己的设备上。',
-        },
-        {
-          title: '想喂就喂',
-          text: '轻点刀叉图标，捏一撮鱼食撒进水里，看它们追着抢食。不喂也没关系，谁都不会介意。',
-        },
-        {
-          title: '它们会打招呼',
-          text: '有些早上打开 App，会有一条鱼向你问好。轻点鱼缸玻璃，就会冒出一串泡泡。想用谁的名字给它们起名都行。',
-        },
-      ],
+      title: '养起来很省心。',
+      text: '这些电子宠物不用喂食，不用清洁，也永远养不死。就算你把它们忘了一个月，它们还是和从前一样快活。',
+      freeHtml: (to: { styles: string; prices: string }) =>
+        `App 没有广告，也不用注册账号。每一种<a href="${to.styles}">水色</a>、每一种植物、每一种小组件尺寸，全都<a href="${to.prices}">免费</a>。`,
     },
 
     questions: {
-      kicker: '常见问题',
-      title: '问之前，先看看这里。',
-      readFull: '查看完整回答',
-      all: '全部问题与解答',
+      title: '常见问题',
       readMore: '了解更多',
+      all: '全部问题与解答',
     },
 
     blog: {
-      kicker: '博客',
-      title: '让主屏幕更有趣的小点子。',
+      title: '博客精选',
       all: '去博客看看',
     },
   },
 
-  sizes: {
-    kicker: '九种水色',
-    title: '一个鱼缸，尺寸随你挑。',
-    lead: '小组件有小、中、大三种尺寸，iOS 27 上还有特大号，每种尺寸各养各的鱼。选一种样式，每个鱼缸都会跟着变。',
-    pickerLabel: '鱼缸样式',
-    large: '大',
-    medium: '中',
-    small: '小',
-    captionHtml: (style: string) =>
-      `“${style}”样式的鱼缸，大、中、小三种尺寸。样式只需改一次，主屏幕上的所有小组件都会跟着换。`,
+  shore: {
+    title: '带几条回家吧。',
+    text: 'Companions 是一款免费的 iPhone 鱼缸和花园小组件。',
   },
 
   packGrid: {
     comesWithApp: 'App 自带',
-    pack: '套装',
     newPack: '新套装',
-  },
-
-  styleRow: {
-    label: (style: string) => `“${style}”鱼缸样式`,
   },
 
   help: {
     title: '鱼缸小组件帮助与常见问题',
     description:
       'Companions 鱼缸小组件常见问题解答：怎么把小组件添加到 iPhone 主屏幕，鱼和套装、花园和昆虫、鱼缸样式、复杂功能、待机显示、Apple Watch、Mac，以及购买与隐私。',
-    kicker: '帮助',
     h1: '有问必答。',
     leadHtml: (email: string) =>
       `关于 Companions，大家常问的问题都整理在这里了。没找到你的问题？发邮件到 ${email}，会有真人回复你。`,
@@ -266,9 +171,6 @@ const dictionary: Dictionary = {
     },
     fullAnswer: '完整回答',
     related: '相关内容',
-    kindQuestion: '问题',
-    kindArticle: '文章',
-    kindPage: '页面',
     stuckTitle: '还是没解决？',
     stuckHtml: (email: string, helpUrl: string) =>
       `发邮件到 ${email}，附上你的 iPhone 型号和 iOS 版本，我们来帮你解决。<a href="${helpUrl}">返回全部问题</a>。`,
@@ -278,7 +180,6 @@ const dictionary: Dictionary = {
     title: 'iPhone 小组件推荐、桌面美化灵感与使用教程',
     description:
       'iPhone 鱼缸小组件、电子宠物和可爱小组件 App 推荐，主屏幕配色与布局灵感，有趣的鱼类小知识，还有 Companions 的手把手使用教程。',
-    kicker: '博客',
     h1: '让主屏幕更有趣的小点子。',
     lead: '值得一试的小组件和电子宠物 App、主屏幕美化灵感、鱼类小知识，还有手把手的使用教程。写这些的，就是做 Companions 的我们俩。',
     topicsLabel: '话题',
@@ -308,8 +209,6 @@ const dictionary: Dictionary = {
     readingTime: (minutes: number) => `阅读约 ${minutes} 分钟`,
     onThisPage: '本文目录',
     more: '延伸阅读',
-    cta: (species: number) =>
-      `从 ${species} 种手绘的鱼中挑选，给它们起个名字，它们就会整天在你的小组件里游来游去。另外还有一座花园，养着蝴蝶和蜜蜂。App 免费，自带八种鱼、三种昆虫，以及全部样式和所有小组件尺寸。`,
     feedTitle: 'Companions 博客',
     feed: 'RSS 订阅',
   },
@@ -318,12 +217,12 @@ const dictionary: Dictionary = {
     title: '所有鱼种和套装一览',
     description: (c: { species: number; free: number; bugs: number }) =>
       `Companions 鱼缸小组件的全部 ${c.species} 种鱼，加上花园里的 ${c.bugs} 种昆虫：哪 ${c.free} 种鱼免费、每个套装里有什么，以及“全部鱼类 + 昆虫”怎么买。`,
-    kicker: (c: { species: number; bugs: number; packs: number }) => `${c.species} 种鱼 · ${c.bugs} 种昆虫 · ${c.packs} 个套装`,
     h1: '每一种鱼，每一个套装。',
     lead: (free: number) =>
-      `Companions 自带 ${free} 种鱼：每个鱼缸一开始就有的三种，加上淡水套装里的五种。其他套装在 App 内一次购买，永久拥有。“全部鱼类 + 昆虫”会一次解锁所有套装，包括今后推出的新套装，复杂功能也一并解锁。`,
+      `App 自带 ${free} 种免费的鱼：每个鱼缸一开始就有的三种，加上淡水套装里的五种。其他套装买一次就永久拥有，也可以用“全部鱼类 + 昆虫”一次全部解锁。`,
     bugsTitle: '还有昆虫们。',
-    bugsLead: '蝴蝶、飞蛾、一只蜜蜂和一条毛毛虫住在花园里，就在鱼缸旁边。最先登场的三种是 App 自带的。',
+    bugsLeadHtml: (url: string) =>
+      `蝴蝶、飞蛾、一只蜜蜂和一条毛毛虫住在<a href="${url}">花园</a>里，就在鱼缸旁边。最先登场的三种是 App 自带的。`,
     listName: 'Companions 中的鱼类和昆虫套装',
     howTitle: '套装怎么买、怎么用',
     howHtml: [
@@ -337,10 +236,6 @@ const dictionary: Dictionary = {
     title: (pack: string, fish: string) => `${pack}：${fish}`,
     description: (c: { tagline: string; pack: string; count: number; fish: string; free: boolean }) =>
       `${c.tagline}Companions 鱼缸小组件的“${c.pack}”共有 ${c.count} 种鱼：${c.fish}。${c.free ? '随 App 免费附送。' : '可在 App 内一次性购买，也包含在“全部鱼类 + 昆虫”中。'}`,
-    kickerFree: 'App 自带',
-    kickerPaid: '鱼类套装',
-    tankLabel: (style: string, pack: string, fish: string) => `“${style}”样式的鱼缸，养着“${pack}”的鱼：${fish}`,
-    tankCaption: (pack: string, style: string) => `“${style}”样式鱼缸中的“${pack}”，中号小组件尺寸。`,
     fishAlt: (fish: string) => `Companions 中的${fish}插画`,
     fishText: (fish: string, swim: 'swimmer' | 'floater' | 'creeper' | 'uprightCreeper' | 'crawler', scale: number) => {
       const how = {
@@ -398,9 +293,6 @@ const dictionary: Dictionary = {
     garden: {
       description: (c: { tagline: string; pack: string; count: number; bugs: string; free: boolean }) =>
         `${c.tagline}Companions 花园小组件的“${c.pack}”共有 ${c.count} 种昆虫：${c.bugs}。${c.free ? '随 App 免费附送。' : '可在 App 内一次性购买，也包含在“全部鱼类 + 昆虫”中。'}`,
-      kickerPaid: '昆虫套装',
-      tankLabel: (style: string, pack: string, bugs: string) => `“${style}”样式的花园，住着“${pack}”的昆虫：${bugs}`,
-      tankCaption: (pack: string, style: string) => `“${style}”样式花园中的“${pack}”，中号小组件尺寸。`,
       howTitle: '怎么添加这些昆虫',
       step1Html: '打开 Companions，在鱼缸上向上轻扫，就来到了花园。轻点花园下方托盘末尾的 <strong>+</strong>。',
       step2Html: (pack: string) => `在列表中找到“<strong>${pack}</strong>”，然后轻点一只昆虫。`,
@@ -409,9 +301,6 @@ const dictionary: Dictionary = {
         '如果套装还没解锁，轻点“<strong>解锁</strong>”，一次性买下这个套装，或者购买“全部鱼类 + 昆虫”解锁所有套装。然后它会从上面落进花园里。给它起个名字，或者就用它自带的名字。',
       after: '一座花园能住五只昆虫，每种小组件尺寸各养各的。你种了什么，蝴蝶和飞蛾就停在什么上，所以给它们种几朵花吧。',
     },
-    namesTitle: '其他语言里的名字',
-    namesIntro: (languages: number) => `Companions 支持 ${languages} 种语言。App 中这些鱼在各语言里的名字如下：`,
-    languageHeader: '语言',
     others: '其他套装',
   },
 
@@ -419,7 +308,6 @@ const dictionary: Dictionary = {
     title: 'iPhone 蝴蝶花园小组件',
     description: (bugs: number) =>
       `iPhone 主屏幕上的一座小花园：蝴蝶、飞蛾和蜜蜂飞来飞去，停在花上歇脚。小组件免费，共有 ${bugs} 种昆虫等你收集。`,
-    kicker: '花园',
     h1: '主屏幕上的一座花园。',
     lead: '蝴蝶、飞蛾、一只蜜蜂，还有一条慢吞吞的毛毛虫，整天在你的小组件里忙活。种上几朵花，它们就会飞下来歇一歇。',
     tankLabel: '一座花园，里面有大树、栅栏、向日葵、玫瑰和薰衣草，蓝闪蝶、帝王蝶、月蛾、蜜蜂和毛毛虫各忙各的',
@@ -484,11 +372,10 @@ const dictionary: Dictionary = {
     title: '九种鱼缸样式一览',
     description: (styles: string) =>
       `Companions 鱼缸小组件的所有水色：${styles}。每种样式是什么样子、适合哪些鱼，以及怎么更换鱼缸样式。`,
-    kicker: (count: number) => `${count} 种样式`,
     h1: '同样的玻璃，不一样的水。',
-    lead: '样式决定水和缸底的颜色；玻璃、缸沿和高光始终不变，所以小号、中号和大号鱼缸看起来就是同一个鱼缸，只是大小不同。在“编辑鱼缸”页面更换样式后，所有显示这个鱼缸的小组件都会跟着变。',
+    lead: '每个鱼缸、每座花园都可以有自己的水色。九种全部免费，换一种，小组件马上跟着变。',
+    pickerLabel: '鱼缸样式',
     tankLabel: (style: string) => `“${style}”鱼缸样式，中号小组件尺寸`,
-    counter: (index: number, count: number) => `第 ${index} 种样式，共 ${count} 种`,
     blurbs: {
       minimal:
         'App 刚上线时就有的那缸蓝：顶部是浅一些的蔚蓝，到中段沉成明亮的天蓝，底下是一层白雾。明亮、干净，大多数鱼在这里最好看。',
@@ -520,13 +407,12 @@ const dictionary: Dictionary = {
     title: '更新日志',
     description: (version: string, date: string) =>
       `Companions 鱼缸小组件 App 各个版本的更新说明。当前版本为 ${version}，发布于 ${date}。`,
-    kicker: '更新日志',
     h1: '所有版本，按时间排列。',
     lead: (version: string, date: string) =>
       `当前版本是 Companions ${version}，发布于 ${date}。更新通过 App Store 推送。`,
     heading: (version: string, title: string) => `${version}：${title}`,
     entryTitle: (version: string, title: string) => `Companions ${version}：${title}`,
-    versionKicker: (version: string) => `版本 ${version}`,
+    version: (version: string) => `版本 ${version}`,
     all: '全部版本',
   },
 
@@ -534,7 +420,6 @@ const dictionary: Dictionary = {
     title: '支持与联系',
     description: (email: string) =>
       `Companions 鱼缸小组件的支持页面：常见问题的解决办法，以及怎样通过 ${email} 联系开发者。`,
-    kicker: '支持',
     h1: '有问题，交给我们。',
     leadHtml: (email: string) =>
       `Companions 由两个人制作，每封邮件都由我们其中一人亲自回复。写信到 ${email}，或者在 App 的“设置”中使用“电子邮件”按钮，它会自动帮你填好相关信息。`,
@@ -562,7 +447,6 @@ const dictionary: Dictionary = {
     title: '媒体资料',
     description:
       'iPhone 主屏幕鱼缸和花园小组件 Companions 的媒体资料：基本信息、介绍文字、图标和截屏，供撰写报道时使用。',
-    kicker: '媒体资料',
     h1: '想写写 Companions？',
     leadHtml: (email: string) =>
       `这里的所有内容都可以引用，图片也可以在报道这款 App 时自由使用。其他事宜，请发邮件到 ${email}。`,
@@ -605,14 +489,12 @@ const dictionary: Dictionary = {
     screenshotsTitle: '截屏',
     screenshotsText: 'App Store 上的截屏，按原顺序排列。点击任意一张可查看原尺寸文件。',
     screenshotAlt: (index: number) => `Companions 的 App Store 截屏，第 ${index} 张`,
-    downloadTitle: '下载',
   },
 
   privacy: {
     title: '隐私政策',
     description:
       'Companions 不会收集、出售或共享任何个人信息。你的鱼缸只保存在你的设备上；唯一会发送出去的是匿名使用统计数据，而且你可以把它关闭。',
-    kicker: '隐私政策',
     h1: '你的鱼，是你的私事。',
     meta: (date: string) => `最后更新：${date}。本政策与 App 内“设置”中显示的政策相同。`,
 

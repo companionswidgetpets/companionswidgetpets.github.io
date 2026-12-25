@@ -614,11 +614,13 @@ export class Scene {
   }
 
   /* Each picture is offered at a few widths, and the browser is told how wide it is drawn
-     (`sizes`) so it fetches the smallest that is sharp. `w` is in units. */
+     (`sizes`) so it fetches the smallest that is sharp, and none for an animal that this
+     window hides. `w` is in units. */
   addPicture(img, picture, w) {
     const p = { img, w, px: 0 };
     this.pictures.push(p);
     this.sizePicture(p); // before the sources, so the browser never picks for the whole window
+    img.loading = 'lazy';
     img.decoding = 'async';
     img.srcset = picture.srcset;
     img.src = picture.image;

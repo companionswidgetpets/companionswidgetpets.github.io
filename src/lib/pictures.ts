@@ -7,15 +7,7 @@ import type { ImageMetadata } from 'astro';
 const fishFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/fish/*.png', { eager: true });
 const propFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/props/*.png', { eager: true });
 
-const iconFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/app-icons/*.png', { eager: true });
 const shotFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/screenshots/*.png', { eager: true });
-
-/** One of the app's alternative icons (src/assets/app-icons/<id>.png). */
-export function appIconMeta(id: string): ImageMetadata {
-  const file = iconFiles[`../assets/app-icons/${id}.png`];
-  if (!file) throw new Error(`No picture for app icon "${id}" in src/assets/app-icons`);
-  return file.default;
-}
 
 /** The App Store screenshots, in file-name order. */
 export const screenshots: ImageMetadata[] = Object.keys(shotFiles)
@@ -34,17 +26,16 @@ export function propMeta(id: string): ImageMetadata {
   return file.default;
 }
 
-/** How wide a picture is drawn under a media condition (none: everywhere else). */
-export interface DrawnSize {
-  media?: string;
-  width: string;
-}
-
-/** A `sizes` attribute for a picture drawn at `scale` times the given widths. */
-export function sizesAttr(sizes: DrawnSize[], scale = 1): string {
-  return sizes
-    .map(({ media, width }) => `${media ? `${media} ` : ''}${scale === 1 ? width : `calc(${width} * ${scale.toFixed(4)})`}`)
-    .join(', ');
+/** An <Image>'s size, for a square picture drawn so many pixels wide on a wide window and so
+ *  many on a phone: the browser fetches the smallest one that is sharp there. */
+export function drawn(wide: number, phone = wide, most = 256) {
+  const [w, p] = [Math.round(wide), Math.round(phone)];
+  return {
+    width: w,
+    height: w,
+    widths: [64, 96, 128, 160, 192, 256, 300].filter((width) => width <= most),
+    sizes: w === p ? `${w}px` : `(max-width: 700px) ${p}px, ${w}px`,
+  };
 }
 
 /** A picture the tank script draws: a fallback URL and the same picture at smaller widths. */

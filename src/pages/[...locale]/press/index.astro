@@ -1,9 +1,13 @@
 ---
+/** For anyone writing about the app: words to quote, facts and pictures. */
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
-import Badge from '../../../components/Badge.astro';
+import Opening from '../../../components/Opening.astro';
+import Shore from '../../../components/Shore.astro';
 import { absolute, app, fishSpecies, fishPacks, bugSpecies, bugPacks, styles, props as allProps } from '../../../lib/site';
+import { fitWords } from '../../../lib/fit';
 import { screenshots } from '../../../lib/pictures';
+import { scenes } from '../../../lib/scenes';
 import sync from '../../../data/sync.json';
 import { useLocale, localePaths } from '../../../i18n/index.ts';
 import icon from '../../../assets/icon/app-icon.png';
@@ -43,17 +47,14 @@ const crumbs = {
 const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
 ---
 
-<Base title={p.title} description={p.description} jsonLd={[crumbs]}>
-  <section class="page-head">
-    <div class="container container--narrow">
-      <span class="kicker">{p.kicker}</span>
-      <h1>{p.h1}</h1>
-      <p class="lead" set:html={p.leadHtml(email)} />
-    </div>
-  </section>
+<Base title={p.title} description={p.description} jsonLd={[crumbs]} water={scenes.press}>
+  <Opening {...scenes.press} low>
+    <h1 style={fitWords(p.h1)}>{p.h1}</h1>
+    <p class="lead" set:html={p.leadHtml(email)} />
+  </Opening>
 
-  <section class="section--tight">
-    <div class="container container--narrow prose">
+  <div class="part part--first">
+    <div class="prose">
       <h2>{p.sentenceTitle}</h2>
       <p>{t.app.oneLiner}</p>
 
@@ -61,44 +62,81 @@ const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
       <p>{p.paragraph({ species: fishSpecies.length, bugs: bugSpecies.length, props: decorations, languages: sync.languages.length, developer: app.developer })}</p>
 
       <h2>{p.factsTitle}</h2>
-      <table>
-        <tbody>
-          {facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
-        </tbody>
-      </table>
+      <dl class="facts">
+        {
+          facts.map(([k, v]) => (
+            <div>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))
+        }
+      </dl>
 
       <h2>{p.iconTitle}</h2>
       <p>{p.iconText}</p>
-      <p class="press-icon">
-        <a href={icon.src} download="companions-icon-1024.png"><Image src={icon} alt={p.iconAlt} width={256} height={256} densities={[1, 2]} format="png" /></a>
+      <p>
+        <a class="icon" href={icon.src} download="companions-icon-1024.png"><Image src={icon} alt={p.iconAlt} width={160} height={160} densities={[1, 2]} format="webp" loading="lazy" /></a>
       </p>
+    </div>
+  </div>
 
-      <h2>{p.screenshotsTitle}</h2>
-      <p>{p.screenshotsText}</p>
-      <div class="press-shots">
-        {screenshots.map((shot, i) => <a href={shot.src}><Image src={shot} alt={p.screenshotAlt(i + 1)} width={300} height={Math.round((300 * shot.height) / shot.width)} densities={[1, 2]} format="webp" loading="lazy" /></a>)}
-      </div>
-
-      <h2>{p.downloadTitle}</h2>
-      <p><Badge /></p>
+  <section class="part">
+    <h2>{p.screenshotsTitle}</h2>
+    <p class="say">{p.screenshotsText}</p>
+    <div class="shots">
+      {
+        screenshots.map((shot, i) => (
+          <a href={shot.src}>
+            <Image src={shot} alt={p.screenshotAlt(i + 1)} width={280} height={Math.round((280 * shot.height) / shot.width)} densities={[1, 2]} format="webp" loading="lazy" />
+          </a>
+        ))
+      }
     </div>
   </section>
+
+  <Shore />
 </Base>
 
 <style>
-  .press-icon img {
+  .facts div {
+    display: grid;
+    grid-template-columns: 11em minmax(0, 1fr);
+    gap: 2px 20px;
+    padding: 13px 0;
+    border-top: 1px solid var(--line);
+  }
+  .facts dt {
+    font-weight: 650;
+  }
+  .facts dd {
+    overflow-wrap: anywhere;
+  }
+  .icon {
+    display: inline-block;
+  }
+  .icon img {
     width: 160px;
     height: 160px;
     border-radius: 36px;
-    box-shadow: 0 10px 30px rgba(11, 18, 32, 0.15);
   }
-  .press-shots {
+  .say {
+    margin-top: 10px;
+    color: var(--ink-2);
+  }
+  .shots {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    gap: 14px;
+    gap: clamp(14px, 1.8vw, 24px);
+    margin-top: 28px;
   }
-  .press-shots img {
-    border-radius: 18px;
-    border: 1px solid var(--line);
+  .shots img {
+    width: 100%;
+    border-radius: 20px;
+  }
+  @media (max-width: 700px) {
+    .facts div {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

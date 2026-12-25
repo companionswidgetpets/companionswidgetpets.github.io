@@ -46,9 +46,8 @@ export const fishSpecies = species.filter((s) => s.habitat === 'tank');
 export const bugSpecies = species.filter((s) => s.habitat === 'garden');
 export const fishPacks = packs.filter((p) => p.habitat === 'tank');
 export const bugPacks = packs.filter((p) => p.habitat === 'garden');
-/** The fish that come with the app, and the bugs that do. */
+/** The fish that come with the app. */
 export const freeFish = fishSpecies.filter((s) => packById(s.pack).comesWithApp);
-export const freeBugs = bugSpecies.filter((s) => packById(s.pack).comesWithApp);
 /** The packs that have only just come out, named in app.json, for a "New pack" label. */
 export const isNewPack = (pack: Pack) => (app.newPacks as string[]).includes(pack.id);
 

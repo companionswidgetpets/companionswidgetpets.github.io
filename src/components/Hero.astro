@@ -2,8 +2,9 @@
 /**
  * The home page's opening. The window is full of sea, with the headline in it and fish that
  * can be fed; scrolling pulls back until all of it is the widget on an iPhone's Home Screen.
- * scripts/hero.js does the pulling back. Without it, or for a visitor who has asked for less
- * movement, the sea and the phone simply follow each other.
+ * scripts/hero.js does the pulling back. Without it, for a visitor who has asked for less
+ * movement, or in a window as tall as a search engine's, the sea and the phone simply follow
+ * each other.
  *
  * The words come first and stay clear: everyone swims below them, but for one pale whale
  * behind the headline.
@@ -87,8 +88,8 @@ const reef = {
 
 <style is:global>
   .dive {
-    /* One window's worth; the cap is for something measuring the page in an endless one. */
-    --view: min(100lvh, 2400px);
+    /* One window's worth, and then the way to scroll while pulling back. */
+    --view: 100lvh;
     height: calc(var(--view) + 190svh);
   }
   .dive__view {
@@ -133,7 +134,7 @@ const reef = {
     z-index: 4;
     left: 0;
     right: 0;
-    top: 15.5svh;
+    top: min(15.5svh, 240px);
     padding: 0 var(--side);
     text-align: center;
     pointer-events: none;
@@ -160,13 +161,12 @@ const reef = {
     inset: 0;
     z-index: 2;
   }
+  /* The phone comes under the words, however many lines a language needs for them. */
   .fits__words {
-    position: absolute;
+    position: relative;
     z-index: 1;
-    left: 0;
-    right: 0;
-    top: clamp(76px, 11svh, 120px);
-    padding: 0 var(--side);
+    min-height: clamp(236px, 33svh, 320px);
+    padding: clamp(76px, 11svh, 120px) var(--side) 28px;
     text-align: center;
   }
   .fits__words h2 {
@@ -196,7 +196,7 @@ const reef = {
 
   @media (max-width: 700px) {
     .sea__words {
-      top: 11svh;
+      top: min(11svh, 120px);
     }
     .sea__words h1 {
       font-size: min(clamp(2.125rem, 10.2vw, 2.875rem), calc((100vw - 2 * var(--side)) / var(--word)));
@@ -211,8 +211,9 @@ const reef = {
     }
   }
 
-  /* No pulling back: the sea, and then the phone. */
-  @media (prefers-reduced-motion: reduce), (scripting: none) {
+  /* No pulling back: the sea, and then the phone. A search engine lays the page out in a window
+     thousands of pixels tall, where nothing would ever scroll. */
+  @media (prefers-reduced-motion: reduce), (scripting: none), (min-height: 2400px) {
     .dive,
     .dive__view {
       height: auto;
@@ -224,7 +225,7 @@ const reef = {
     .sea,
     .fits {
       position: relative;
-      height: min(100svh, 2400px);
+      height: min(100svh, 1100px);
       overflow: hidden;
     }
   }

@@ -26,7 +26,6 @@ const en = {
     /** The app's name on the App Store. */
     name: 'Companions - Widget Pets',
     tagline: 'A tiny aquarium on your Home Screen.',
-    subtitle: 'Your fish swim around right on your widget, all day long.',
     oneLiner:
       'Companions is a free iPhone app that puts a little animated aquarium, or a garden of butterflies and bees, in a Home Screen widget: pick your fish and bugs, name them, and watch them every time you look at your phone.',
     madeIn: 'South Korea',
@@ -34,9 +33,7 @@ const en = {
 
   /** The link preview card (public/og/<language>.png, drawn by `npm run og`). */
   og: {
-    titleHtml: 'A tiny aquarium on your Home&nbsp;Screen.',
     text: 'Your fish swim around right on your widget, all day long.',
-    facts: 'Free on the App Store · iPhone, iPad, Mac and Apple Watch',
     imageAlt: (appName: string, tagline: string) => `${appName}: ${tagline}`,
   },
 
@@ -116,7 +113,6 @@ const en = {
     gardenLabel: (size: 'small' | 'medium' | 'large' | 'watch', style: string, count: number) =>
       `A ${size} ${style} garden with ${count} ${count === 1 ? 'bug' : 'bugs'}`,
     /** A fish that has been given a name: "Bubbles, a Clownfish". */
-    namedFish: (name: string, species: string) => `${name}, a ${species}`,
   },
 
   /** The home page's opening: the sea, and the phone it turns into. */
@@ -129,7 +125,7 @@ const en = {
     /** Over the phone, once the sea has become the widget on it. */
     fitsTitle: 'All of it fits in a widget.',
     fitsHtml: (to: { ipad: string; mac: string; standby: string; watch: string }) =>
-      `Small, medium or large, on your iPhone, <a href="${to.ipad}">iPad</a> and <a href="${to.mac}">Mac</a>, in <a href="${to.standby}">StandBy</a> and on <a href="${to.watch}">Apple Watch</a>.`,
+      `A small, medium or large fish tank, on your iPhone, <a href="${to.ipad}">iPad</a> and <a href="${to.mac}">Mac</a>, in <a href="${to.standby}">StandBy</a> and on <a href="${to.watch}">Apple Watch</a>.`,
     phoneAlt: 'An iPhone Home Screen with the Companions aquarium widget',
   },
 
@@ -140,9 +136,9 @@ const en = {
 
     gardens: {
       title: 'Swipe up for a garden.',
-      /** Follows the title: "it" is the garden. `url` is the gardens' page. */
+      /** `url` is the gardens' page; the link says what people search for. */
       textHtml: (url: string) =>
-        `It has a <a href="${url}">widget of its own</a>, where butterflies, moths, a bee and one slow caterpillar go from flower to flower.`,
+        `There's a <a href="${url}">garden widget</a> too, where butterflies, moths, a bee and one slow caterpillar go from flower to flower.`,
     },
 
     fish: {
@@ -156,7 +152,7 @@ const en = {
 
     calm: {
       title: 'Easy to look after.',
-      text: "Nothing needs feeding or cleaning, and nothing ever dies. If you forget about your fish for a month they'll be exactly as happy as you left them.",
+      text: "They're virtual pets without the chores: nothing needs feeding or cleaning, and nothing ever dies. If you forget about your fish for a month they'll be exactly as happy as you left them.",
       freeHtml: (to: { styles: string; prices: string }) =>
         `The app has no ads and no account to make. Every <a href="${to.styles}">water</a>, every plant and every widget size comes with it, <a href="${to.prices}">free</a>.`,
     },
@@ -566,7 +562,6 @@ const en = {
     screenshotsTitle: 'Screenshots',
     screenshotsText: 'The App Store screenshots, in order. Click one for the full-size file.',
     screenshotAlt: (index: number) => `Companions App Store screenshot ${index}`,
-    downloadTitle: 'Download',
   },
 
   privacy: {

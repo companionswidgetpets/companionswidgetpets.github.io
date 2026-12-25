@@ -6,7 +6,7 @@ import Opening from '../../../components/Opening.astro';
 import Shore from '../../../components/Shore.astro';
 import { absolute, app, isoDate, packs } from '../../../lib/site';
 import { entryPaths, getHelp, getBlog } from '../../../lib/content';
-import { fitWords } from '../../../lib/fit';
+import { dotted, fitWords } from '../../../lib/fit';
 import { helpScenes } from '../../../lib/scenes';
 import { useLocale } from '../../../i18n/index.ts';
 
@@ -70,7 +70,7 @@ const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
       <nav class="up" aria-label={t.common.breadcrumb}><a href={l('/help/')}>{t.nav.help}</a></nav>
       <h1 style={fitWords(item.data.question)}>{item.data.question}</h1>
       <p class="lead">{item.data.summary}</p>
-      <p class="meta">{t.common.updated(date(item.data.updated))} · Companions {app.version}</p>
+      <p class="meta">{dotted([t.common.updated(date(item.data.updated)), `Companions ${app.version}`])}</p>
     </Opening>
     <div class="part part--first article">
       <div class="prose">

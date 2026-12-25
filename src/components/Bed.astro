@@ -2,15 +2,18 @@
 /** The plants along the foot of a page's opening, or of the home page's garden (lib/beds.ts). */
 import { Image } from 'astro:assets';
 import { beds, type Bed } from '../lib/beds';
-import { propMeta } from '../lib/pictures';
+import { drawn, propMeta } from '../lib/pictures';
 import { props as allProps } from '../lib/site';
 
 interface Props {
   bed: Bed;
   /** On screen as the page opens. */
   eager?: boolean;
+  /** The opening's own --tall on a wide window and on a phone, so the pictures are no larger
+      than they are drawn. */
+  tall?: [wide: number, phone: number];
 }
-const { bed, eager = false } = Astro.props;
+const { bed, eager = false, tall = [1, 1] } = Astro.props;
 const picture = (id: string) => propMeta(allProps.find((p) => p.id === id)!.raw);
 ---
 
@@ -21,11 +24,9 @@ const picture = (id: string) => propMeta(allProps.find((p) => p.id === id)!.raw)
         class:list={['plant', { 'plant--phone': phone, 'plant--flipped': flipped }]}
         src={picture(prop)}
         alt=""
-        width={150}
-        height={150}
-        densities={[1, 2]}
+        {...drawn(height * tall[0], (phone?.[1] ?? height) * tall[1], 300)}
         format="webp"
-        loading={eager ? 'eager' : 'lazy'}
+        loading={eager && phone ? 'eager' : 'lazy'}
         style={`--x:${x};--h:${height};--s:${sink}${phone ? `;--px:${phone[0]};--ph:${phone[1]}` : ''}`}
       />
     ))

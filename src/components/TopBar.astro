@@ -36,7 +36,7 @@ const here = (path: string) => (current.startsWith(path) ? 'page' : undefined);
 <header class="topbar">
   <a class="topbar__home" href={l('/')} aria-label={t.nav.homeLabel}>
     <Image src={icon} alt="" width={32} height={32} densities={[1, 2, 3]} format="webp" loading="eager" />
-    {app.shortName}
+    <span>{app.shortName}</span>
   </a>
   <nav class="topbar__links" aria-label={t.nav.site}>
     {links.map(({ path, label }) => <a href={l(path)} aria-current={here(path)}>{label}</a>)}
@@ -180,6 +180,12 @@ const here = (path: string) => (current.startsWith(path) ? 'page' : undefined);
     .topbar__home {
       gap: 8px;
       font-size: 0.9375rem;
+    }
+  }
+  /* The narrowest have room for the icon alone. */
+  @media (max-width: 345px) {
+    .topbar__home span {
+      display: none;
     }
   }
 </style>

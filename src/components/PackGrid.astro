@@ -3,7 +3,7 @@
     link to the pack's page. */
 import { Image } from 'astro:assets';
 import { isNewPack, speciesById, type Pack } from '../lib/site';
-import { fishMeta } from '../lib/pictures';
+import { drawn, fishMeta } from '../lib/pictures';
 import { useLocale } from '../i18n/index.ts';
 
 interface Props {
@@ -21,9 +21,10 @@ const { t, l, name, list } = useLocale(Astro.url);
       <li>
         <a href={l(`/packs/${pack.id}/`)}>
           <div class="packs__crowd">
-            {pack.species.map((id) => (
-              <Image src={fishMeta(id)} alt="" width={132} height={132} densities={[1, 2]} format="webp" loading="lazy" style={`--s:${speciesById(id).tankScale}`} />
-            ))}
+            {pack.species.map((id) => {
+              const s = speciesById(id).tankScale;
+              return <Image src={fishMeta(id)} alt="" {...drawn(84 * s, 64 * s)} format="webp" loading="lazy" style={`--s:${s}`} />;
+            })}
           </div>
           <Heading>{name(pack)}</Heading>
           <p>{list(pack.species.map((id) => name(speciesById(id))))}</p>
@@ -56,14 +57,18 @@ const { t, l, name, list } = useLocale(Astro.url);
     justify-content: center;
     align-items: center;
     height: 124px;
+    container-type: inline-size;
   }
-  /* Bigger ones overlap their neighbours a little, as in a real crowd. */
+  /* Five to a row in whatever room there is. Bigger ones overlap their neighbours a little, as
+     in a real crowd. */
   .packs__crowd img {
+    --room: min(92px, 19cqw);
+    --drawn: calc(var(--room) * 0.92 * var(--s));
     flex: none;
-    width: calc(84px * var(--s));
-    height: calc(84px * var(--s));
+    width: var(--drawn);
+    height: var(--drawn);
     max-width: none;
-    margin-inline: calc((92px - 84px * var(--s)) / 2);
+    margin-inline: calc((var(--room) - var(--drawn)) / 2);
     transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
   .packs a:is(:hover, :focus-visible) img {
@@ -93,11 +98,6 @@ const { t, l, name, list } = useLocale(Astro.url);
     }
     .packs__crowd {
       height: 100px;
-    }
-    .packs__crowd img {
-      width: calc(62px * var(--s));
-      height: calc(62px * var(--s));
-      margin-inline: calc((66px - 62px * var(--s)) / 2);
     }
     .packs :is(h2, h3) {
       font-stretch: 125%;

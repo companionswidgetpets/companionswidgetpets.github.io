@@ -13,7 +13,6 @@ const dictionary: Dictionary = {
     /** The app's name on the App Store. */
     name: 'Companions - Widget Pets',
     tagline: 'Dein kleines Aquarium auf dem Home-Bildschirm.',
-    subtitle: 'Deine Fische ziehen den ganzen Tag ihre Runden, direkt in deinem Widget.',
     oneLiner:
       'Companions ist eine kostenlose iPhone-App, die ein kleines animiertes Aquarium oder einen Garten voller Schmetterlinge und Bienen als Widget auf deinen Home-Bildschirm bringt: Such dir Fische und Insekten aus, gib ihnen Namen und sieh ihnen zu, wann immer du aufs Handy schaust.',
     madeIn: 'Südkorea',
@@ -21,9 +20,7 @@ const dictionary: Dictionary = {
 
   /** The link preview card (public/og/<language>.png, drawn by `npm run og`). */
   og: {
-    titleHtml: 'Dein kleines Aquarium auf dem Home-Bildschirm.',
     text: 'Deine Fische ziehen den ganzen Tag ihre Runden, direkt in deinem Widget.',
-    facts: 'Kostenlos im App Store · iPhone, iPad, Mac und Apple Watch',
     imageAlt: (appName: string, tagline: string) => `${appName}: ${tagline}`,
   },
 
@@ -67,14 +64,10 @@ const dictionary: Dictionary = {
     press: 'Pressekit',
     /** The App Store button in the top bar, and its one-word form on small phones. */
     download: 'App laden',
-    get: 'Laden',
   },
 
   footer: {
-    facts: (os: string) => `Kostenlos · ${os} oder neuer · iPhone, iPad, Mac und Apple Watch`,
-    columnSite: 'Companions',
-    columnAbout: 'Über uns',
-    home: 'Startseite',
+    site: 'Companions',
     help: 'Hilfe und FAQ',
     blog: 'Blog',
     packs: 'Fische und Pakete',
@@ -84,7 +77,6 @@ const dictionary: Dictionary = {
     press: 'Pressekit',
     support: 'Support',
     privacy: 'Datenschutzrichtlinie',
-    email: 'Schreib uns',
     /** The line under the two faces, as at the foot of the app's Settings page. */
     madeWith: 'Mit ♡ in Südkorea entwickelt',
     /** Apple's own German trademark wording ("das Apple Logo", "Marken der Apple Inc."). */
@@ -122,17 +114,16 @@ const dictionary: Dictionary = {
     },
     /** A fish that has been given a name: "Blubb (Clown)". The species name cannot take
         an article, so it stands in brackets. */
-    namedFish: (name: string, species: string) => `${name} (${species})`,
   },
 
   hero: {
-    label: 'Einführung',
-    /** The headline, in two lines. */
     titleHtml: 'Dein kleines Aquarium<br />auf dem Home-Bildschirm.',
-    tankLabel:
-      'Das Companions-Widget: Ein Clownfisch, ein Halfterfisch, ein Doktorfisch und ein Seepferdchen schwimmen zwischen Farnen und einem Schwamm',
-    phoneAlt: 'Der Home-Bildschirm eines iPhone, oben links das Aquarium-Widget von Companions',
-    scroll: 'Scrollen',
+    lead: 'Companions ist ein kostenloses Aquarium-Widget fürs iPhone. Deine Fische schwimmen darin den ganzen Tag.',
+    tap: 'Tippe ins Wasser, um sie zu füttern.',
+    fitsTitle: 'Und alles passt in ein Widget.',
+    fitsHtml: (to: { ipad: string; mac: string; standby: string; watch: string }) =>
+      `In Klein, Mittel oder Groß, auf iPhone, <a href="${to.ipad}">iPad</a> und <a href="${to.mac}">Mac</a>, in <a href="${to.standby}">StandBy</a> und auf der <a href="${to.watch}">Apple Watch</a>.`,
+    phoneAlt: 'Der Home-Bildschirm eines iPhone mit dem Aquarium-Widget von Companions',
   },
 
   home: {
@@ -141,151 +132,52 @@ const dictionary: Dictionary = {
       `Companions ist ein kostenloses Aquarium-Widget fürs iPhone: Wähle aus ${count(species, 'Fisch', 'Fischen')} und sieh ihnen den ganzen Tag beim Schwimmen zu. Oder hol dir den Garten mit Schmetterlingen und Bienen.`,
 
     gardens: {
-      kicker: 'Neu: Gärten',
       title: 'Einmal nach oben wischen, und du stehst im Garten.',
-      lead: 'Unter deinem Aquarium liegt jetzt ein Garten, mit Schmetterlingen, Nachtfaltern, einer Biene und einer gemächlichen Raupe. Sie flattern umher, landen auf deinen Blumen und haben ein eigenes Widget für den Home-Bildschirm.',
-      /** Under the live garden, which answers a tap with a burst of petals. */
-      tap: 'Na los, tipp ihn an.',
-      more: 'Zu den Gärten',
-    },
-
-    places: {
-      kicker: 'Immer im Blick',
-      title: 'Genau da, wo du hinschaust.',
-      lead: 'Füge das Widget einmal hinzu, und deine Fische sind da, sooft du aufs Handy schaust. Dieselben Fische, dasselbe Wasser – ohne dass du die App öffnen musst.',
-      homeScreen: {
-        title: 'Home-Bildschirm',
-        text: 'Klein, mittel oder groß, unter iOS 27 auch extragroß. Ein Aquarium, ein Garten oder beides – mit anderen Tieren in jeder Größe.',
-      },
-      standby: {
-        title: 'StandBy',
-        text: 'Stell dein iPhone beim Laden quer auf, und das Aquarium leistet dir die Nacht über Gesellschaft, gleich neben der Uhr.',
-        /** The date under the clock in the little StandBy picture, as iOS writes it. */
-        date: 'Di., 1.',
-      },
-      watch: {
-        title: 'Apple Watch',
-        text: 'Die Companions-App für die Apple Watch zeigt dein kleines Aquarium oder deinen kleinen Garten am Handgelenk, synchronisiert mit deinem iPhone. Die Uhrzeit zeigt die Uhr ja schon selbst an, deshalb bleiben Komplikationen dort weg.',
-      },
-      ipad: {
-        title: 'iPad',
-        text: 'Eine vollwertige, eigenständige Companions-App fürs iPad. Richte dein Aquarium auf dem großen Bildschirm ein und füge Widgets zum Home-Bildschirm hinzu – ganz ohne iPhone.',
-      },
-      mac: {
-        title: 'Mac',
-        text: 'Dank der Integration (Continuity) holst du deine iPhone-Widgets auf den Schreibtisch deines Mac – oder du fügst sie über die Mac-App hinzu. So leisten dir deine Fische zwischen den Fenstern Gesellschaft.',
-      },
+      textHtml: (url: string) =>
+        `Dazu gibt es ein <a href="${url}">Garten-Widget</a>, in dem Schmetterlinge, Nachtfalter, eine Biene und eine gemächliche Raupe von Blüte zu Blüte ziehen.`,
     },
 
     fish: {
-      kicker: (species: number, packs: number) =>
-        `${count(species, 'Art', 'Arten')} in ${count(packs, 'Paket', 'Paketen')}`,
-      title: 'Lern die Fische kennen.',
-      lead: 'Jedes Aquarium beginnt mit einem Zierfisch, einer Sardine und einem Kugelfisch, und das Süßwasser-Paket gibt es kostenlos dazu. Ganz neu: das Gezeitentümpel-Paket, unter anderem mit Krabbe und Sepia, und das Dinosaurier-Paket mit Megalodon und Plesiosaurier. Ein Paket kaufst du einmal und behältst es, oder du holst dir alles auf einen Schlag mit „Alle Fische + Insekten“.',
-      more: 'Jeder Fisch, jedes Paket',
-      /** The last card among the fish packs, which leads to the gardens. */
-      bugs: {
-        kicker: 'Für den Garten',
-        title: 'Und dann noch die Insekten',
-      },
-    },
-
-    customize: {
-      kicker: 'Ganz deins',
-      title: 'Dein Aquarium, deine Regeln.',
-      lead: (props: number) =>
-        `Neun Farben fürs Wasser, ${count(props, 'Deko-Teil', 'Deko-Teile')} zum freien Anordnen, etwas Nützliches in der Ecke und ein App-Symbol, das dazu passt.`,
-      props: {
-        kicker: (props: number) => count(props, 'Deko-Teil', 'Deko-Teile'),
-        title: 'Gestalte den Boden',
-        text: 'Farne, Korallen, ein Ananashaus, ein versteinerter Ammonit und für den Garten Sonnenblumen und Bäume. Zieh sie dorthin, wo du sie haben willst, ändere ihre Größe, spiegle sie – und mach rückgängig, was nicht passt. Sichere so viele Aquarien und Gärten, wie du magst, und wechsle zwischen ihnen hin und her.',
-      },
-      complications: {
-        kicker: 'Komplikationen',
-        title: 'Etwas Nützliches in der Ecke',
-        text: 'Die Uhrzeit, das Datum, das Wetter, deine Schritte, der Mond von heute Nacht oder ein Countdown bis zu einem Tag deiner Wahl – in Weiß über dem Wasser. In „Alle Fische + Insekten“ enthalten.',
-      },
-      icons: {
-        kicker: 'Sechs App-Symbole',
-        title: 'Das passende Symbol dazu',
-        /** The six app icons, by the names the app gives them in Settings. */
-        names: { minimal: 'Minimal', twilight: 'Dämmerung', pond: 'Teich', reed: 'Schilf', blossom: 'Blüte', dark: 'Dunkel' },
-        text: (names: string) =>
-          `${names}: Such dir in den Einstellungen das Symbol aus, das zu deinem Home-Bildschirm passt.`,
-      },
+      title: 'Such dir deine Fische aus.',
+      lead: (species: number) =>
+        `Es gibt ${species}, vom Goldfisch bis zum Megalodon. Acht sind kostenlos, die übrigen gibt es in Fünferpaketen, die du einmal kaufst und behältst.`,
+      packsHtml: (list: string) => `Die Pakete: ${list}.`,
+      bugsHtml: (count: number, list: string) => `Und ${count} Insekten für den Garten: ${list}.`,
     },
 
     calm: {
-      kicker: 'Das pflegeleichte Haustier',
-      title: 'Kein Füttern. Kein Putzen. Kein schlechtes Gewissen.',
-      lead: 'Nur ein paar bunte Gefährten, die immer da sind.',
-      cards: [
-        {
-          title: 'Hier stirbt niemand',
-          text: 'Bleib eine Woche weg, einen Monat, ein Jahr. Deine Fische schwimmen genau so weiter, wie du sie verlassen hast.',
-        },
-        {
-          title: 'Kein Konto, keine Werbung',
-          text: 'Keine Anmeldung, kein Tracking, kein Kaufzwang zum Weiterspielen. Dein Aquarium bleibt auf deinem Gerät.',
-        },
-        {
-          title: 'Füttern darfst du trotzdem',
-          text: 'Tippe auf Messer und Gabel, streu eine Prise Futter ins Wasser und sieh zu, wie sie hinterherjagen. Lässt du es bleiben, ist auch keiner beleidigt.',
-        },
-        {
-          title: 'Sie sagen Hallo',
-          text: 'An manchen Morgen begrüßt dich ein Fisch, wenn du die App öffnest. Tippe ans Glas, und eine kleine Wolke aus Bläschen steigt auf. Benennen kannst du sie nach jedem, den du magst.',
-        },
-      ],
+      title: 'Herrlich pflegeleicht.',
+      text: 'Virtuelle Haustiere ohne Pflichten: Hier muss niemand gefüttert und nichts geputzt werden, und gestorben wird auch nicht. Selbst wenn du deine Fische einen Monat lang vergisst, sind sie hinterher noch genauso vergnügt wie vorher.',
+      freeHtml: (to: { styles: string; prices: string }) =>
+        `Die App hat keine Werbung und braucht kein Konto. Jedes <a href="${to.styles}">Wasser</a>, jede Pflanze und jede Widget-Größe ist dabei, <a href="${to.prices}">kostenlos</a>.`,
     },
 
     questions: {
-      kicker: 'Fragen und Antworten',
-      title: 'Bevor du fragst.',
-      readFull: 'Ganze Antwort lesen',
-      all: 'Alle Fragen und Antworten',
-      /** The link after each answer in the structured data search engines read. */
+      title: 'Häufige Fragen',
       readMore: 'Weiterlesen',
+      all: 'Alle Fragen und Antworten',
     },
 
     blog: {
-      kicker: 'Aus dem Blog',
-      title: 'Ideen für einen schöneren Home-Bildschirm.',
+      title: 'Aus dem Blog',
       all: 'Zum Blog',
     },
   },
 
-  /** The three widget sizes with the style picker, on the home page. */
-  sizes: {
-    kicker: 'Neun Stile',
-    title: 'Ein Aquarium. Jede Widget-Größe.',
-    lead: 'Das Widget gibt es in Klein, Mittel und Groß, unter iOS 27 auch in Extragroß, und jede Größe hat ihre eigenen Fische. Wähle einen Stil, und alle Aquarien ziehen mit.',
-    pickerLabel: 'Aquarium-Stil',
-    large: 'Groß',
-    medium: 'Mittel',
-    small: 'Klein',
-    /** `style` is the chosen style's name, already in bold; the page swaps it as the
-        visitor picks another, so the name stands on its own after "Der Stil". */
-    captionHtml: (style: string) =>
-      `Der Stil ${style} in allen drei Größen. Ändere ihn einmal, und jedes Widget auf deinem Home-Bildschirm zieht mit.`,
+  shore: {
+    title: 'Nimm ein paar mit nach Hause.',
+    text: 'Companions ist ein kostenloses Aquarium- und Garten-Widget fürs iPhone.',
   },
 
   packGrid: {
     comesWithApp: 'In der App enthalten',
-    pack: 'Paket',
-    /** A pack that has just been added (`newPacks` in src/data/app.json). */
     newPack: 'Neues Paket',
-  },
-
-  styleRow: {
-    label: (style: string) => `Aquarium-Stil „${style}“`,
   },
 
   help: {
     title: 'Hilfe und häufige Fragen zum Aquarium-Widget',
     description:
       'Antworten auf häufige Fragen zum Aquarium-Widget Companions: Widget zum Home-Bildschirm hinzufügen, Fische und Pakete, Gärten und Insekten, Aquarium-Stile, Komplikationen, StandBy, Apple Watch, Mac, Käufe und Datenschutz.',
-    kicker: 'Hilfe',
     h1: 'Fragen? Antworten.',
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
@@ -304,10 +196,6 @@ const dictionary: Dictionary = {
     },
     fullAnswer: 'Ausführliche Antwort',
     related: 'Passend dazu',
-    /** What kind of page a related link leads to. */
-    kindQuestion: 'Frage',
-    kindArticle: 'Artikel',
-    kindPage: 'Seite',
     stuckTitle: 'Kommst du nicht weiter?',
     /** `email` is the support address, already a link; `helpUrl` is the help index. */
     stuckHtml: (email: string, helpUrl: string) =>
@@ -318,7 +206,6 @@ const dictionary: Dictionary = {
     title: 'Blog: Widget-Ideen, App-Tipps und Anleitungen fürs iPhone',
     description:
       'Die besten Aquarium- und Haustier-Apps fürs iPhone, süße Widgets, Ideen für einen schönen Home-Bildschirm, Fischwissen und Anleitungen zum Aquarium-Widget Companions.',
-    kicker: 'Blog',
     h1: 'Ideen für einen schöneren Home-Bildschirm.',
     lead: 'Widget- und Haustier-Apps, die sich lohnen, Ideen für den Home-Bildschirm, Fischwissen und Schritt-für-Schritt-Anleitungen – von den beiden, die Companions machen.',
     topicsLabel: 'Themen',
@@ -348,8 +235,6 @@ const dictionary: Dictionary = {
     readingTime: (minutes: number) => `${minutes} Min. Lesezeit`,
     onThisPage: 'Auf dieser Seite',
     more: 'Weiterlesen',
-    cta: (species: number) =>
-      `Such dir deine Fische unter ${count(species, 'handgezeichneten Art', 'handgezeichneten Arten')} aus, gib ihnen Namen und sieh ihnen den ganzen Tag im Widget beim Schwimmen zu. Einen Garten für Schmetterlinge und Bienen gibt es auch. Kostenlos, mit acht Fischen, drei Insekten, allen Stilen und allen Widget-Größen.`,
     feedTitle: 'Der Companions-Blog',
     feed: 'RSS-Feed',
   },
@@ -358,14 +243,12 @@ const dictionary: Dictionary = {
     title: 'Alle Fische und Fischpakete im Überblick',
     description: (c: { species: number; free: number; bugs: number }) =>
       `Alle ${count(c.species, 'Fisch', 'Fische')} im Aquarium-Widget Companions und ${count(c.bugs, 'Insekt', 'Insekten')} im Garten: welche ${c.free} Fische gratis sind, was in jedem Paket steckt und was „Alle Fische + Insekten“ bietet.`,
-    kicker: (c: { species: number; bugs: number; packs: number }) =>
-      `${count(c.species, 'Fisch', 'Fische')} · ${count(c.bugs, 'Insekt', 'Insekten')} · ${count(c.packs, 'Paket', 'Pakete')}`,
     h1: 'Jeder Fisch, jedes Paket.',
     lead: (free: number) =>
-      `Companions bringt ${count(free, 'Fisch', 'Fische')} mit: die drei, mit denen jedes Aquarium beginnt, und die fünf aus dem Süßwasser-Paket. Die übrigen Pakete kaufst du einmal in der App und behältst sie für immer. „Alle Fische + Insekten“ schaltet alle Pakete auf einmal frei, auch die, die noch kommen, und dazu die Komplikationen.`,
+      `In der App sind ${count(free, 'Fisch', 'Fische')} kostenlos dabei: die drei, mit denen jedes Aquarium beginnt, und die fünf aus dem Süßwasser-Paket. Die übrigen Pakete kaufst du einmal und behältst sie, oder du holst dir alle zusammen mit „Alle Fische + Insekten“.`,
     bugsTitle: 'Und die Insekten.',
-    bugsLead:
-      'Schmetterlinge, Nachtfalter, eine Biene und eine Raupe leben im Garten, gleich neben deinen Aquarien. Die ersten drei sind in der App enthalten.',
+    bugsLeadHtml: (url: string) =>
+      `Schmetterlinge, Nachtfalter, eine Biene und eine Raupe leben <a href="${url}">im Garten</a>, gleich neben deinen Aquarien. Die ersten drei sind in der App enthalten.`,
     /** The name of the list of packs, for search engines. */
     listName: 'Fisch- und Insektenpakete in Companions',
     howTitle: 'So funktionieren die Pakete',
@@ -382,10 +265,6 @@ const dictionary: Dictionary = {
     title: (pack: string, fish: string) => `${pack}: ${fish}`,
     description: (c: { tagline: string; pack: string; count: number; fish: string; free: boolean }) =>
       `${c.tagline} ${c.pack} im Aquarium-Widget Companions: ${count(c.count, 'Fisch', 'Fische')} (${c.fish}). ${c.free ? 'Kostenlos in der App enthalten.' : 'Erhältlich als einmaliger In-App-Kauf oder mit „Alle Fische + Insekten“.'}`,
-    kickerFree: 'In der App enthalten',
-    kickerPaid: 'Fischpaket',
-    tankLabel: (style: string, pack: string, fish: string) => `Ein Aquarium im Stil „${style}“ – ${pack}: ${fish}`,
-    tankCaption: (pack: string, style: string) => `${pack} in einem Aquarium im Stil „${style}“, mittlere Widget-Größe.`,
     fishAlt: (fish: string) => `${fish}, wie in Companions gezeichnet`,
     /**
      * A line about one fish: how it moves (`swim`) and, when `scale` is not 1, how big it
@@ -454,9 +333,6 @@ const dictionary: Dictionary = {
     garden: {
       description: (c: { tagline: string; pack: string; count: number; bugs: string; free: boolean }) =>
         `${c.tagline} ${c.pack} im Garten-Widget Companions: ${count(c.count, 'Insekt', 'Insekten')} (${c.bugs}). ${c.free ? 'Kostenlos in der App enthalten.' : 'Erhältlich als einmaliger In-App-Kauf oder mit „Alle Fische + Insekten“.'}`,
-      kickerPaid: 'Insektenpaket',
-      tankLabel: (style: string, pack: string, bugs: string) => `Ein Garten im Stil „${style}“ – ${pack}: ${bugs}`,
-      tankCaption: (pack: string, style: string) => `${pack} in einem Garten im Stil „${style}“, mittlere Widget-Größe.`,
       howTitle: 'So fügst du diese Insekten hinzu',
       step1Html:
         'Öffne Companions und wisch auf deinem Aquarium nach oben. Schon bist du im Garten: Tippe auf das <strong>+</strong> am Ende der Leiste darunter.',
@@ -468,10 +344,6 @@ const dictionary: Dictionary = {
       after:
         'In einen Garten passen fünf Insekten, und jede Widget-Größe hat ihre eigenen. Schmetterlinge und Nachtfalter landen auf allem, was du pflanzt, also gönn ihnen ein paar Blumen.',
     },
-    namesTitle: 'Namen in anderen Sprachen',
-    namesIntro: (languages: number) =>
-      `Companions ist in ${count(languages, 'Sprache', 'Sprachen')} übersetzt. So heißen diese Fische in der App:`,
-    languageHeader: 'Sprache',
     others: 'Weitere Pakete',
   },
 
@@ -480,7 +352,6 @@ const dictionary: Dictionary = {
     title: 'Schmetterlings- und Garten-Widget fürs iPhone',
     description: (bugs: number) =>
       `Ein kleiner Garten für deinen iPhone-Home-Bildschirm, in dem Schmetterlinge und Bienen umherfliegen und auf Blumen landen. Kostenloses Widget, ${count(bugs, 'Insekt', 'Insekten')} zum Sammeln.`,
-    kicker: 'Gärten',
     h1: 'Ein Garten auf deinem Home-Bildschirm.',
     lead: 'Schmetterlinge, Nachtfalter, eine Honigbiene und eine gemächliche Raupe sind den ganzen Tag in deinem Widget unterwegs. Pflanz ein paar Blumen, und sie kommen und setzen sich darauf.',
     tankLabel:
@@ -548,11 +419,10 @@ const dictionary: Dictionary = {
     /** `styles` is the styles' names, already joined as a list. */
     description: (styles: string) =>
       `Alle Stile, in denen es das Aquarium-Widget Companions gibt: ${styles}. Wie jeder aussieht, welche Fische dazu passen und wie du den Stil eines Aquariums änderst.`,
-    kicker: (styles: number) => count(styles, 'Stil', 'Stile'),
     h1: 'Dasselbe Glas, anderes Wasser.',
-    lead: 'Ein Stil färbt das Wasser und den Boden; das Glas, sein Rand und seine Glanzlichter bleiben gleich. So wirken das kleine, das mittlere und das große Aquarium wie ein und dasselbe, nur größer. Ändere den Stil eines Aquariums auf der Seite „Aquarium bearbeiten“, und jedes Widget, das dieses Aquarium zeigt, zieht mit.',
+    lead: 'Jedes Aquarium und jeder Garten kann sein eigenes Wasser haben. Alle neun sind kostenlos, und dein Widget wechselt mit, sobald du ein anderes wählst.',
+    pickerLabel: 'Aquarium-Stil',
     tankLabel: (style: string) => `Aquarium-Stil „${style}“, mittlere Widget-Größe`,
-    counter: (index: number, total: number) => `Stil ${index} von ${total}`,
     blurbs: {
       minimal:
         'Das blaue Aquarium, mit dem die App an den Start ging: oben ein helleres Azur, das zur Mitte hin in ein leuchtendes Himmelblau übergeht, darunter weißer Dunst. Hell, klar – und der Stil, in dem die meisten Fische am besten aussehen.',
@@ -585,7 +455,6 @@ const dictionary: Dictionary = {
     /** `date` is the release date, already written out in the reader's language. */
     description: (version: string, date: string) =>
       `Versionshinweise zur Aquarium-Widget-App Companions, Version für Version. Aktuell ist Version ${version}, erschienen am ${date}.`,
-    kicker: 'Neues',
     h1: 'Alle Versionen, der Reihe nach.',
     lead: (version: string, date: string) =>
       `Die aktuelle Version ist Companions ${version}, erschienen am ${date}. Updates bekommst du über den App Store.`,
@@ -593,7 +462,7 @@ const dictionary: Dictionary = {
     heading: (version: string, title: string) => `${version}: ${title}`,
     /** A release's own page title. */
     entryTitle: (version: string, title: string) => `Companions ${version}: ${title}`,
-    versionKicker: (version: string) => `Version ${version}`,
+    version: (version: string) => `Version ${version}`,
     all: 'Alle Versionen',
   },
 
@@ -601,7 +470,6 @@ const dictionary: Dictionary = {
     title: 'Support und Kontakt',
     description: (email: string) =>
       `Hilfe zum Aquarium-Widget Companions: Lösungen für häufige Probleme und der direkte Draht zum Entwickler unter ${email}.`,
-    kicker: 'Support',
     h1: 'Das kriegen wir hin.',
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
@@ -632,7 +500,6 @@ const dictionary: Dictionary = {
     title: 'Pressekit: Fakten, App-Symbol und Screenshots',
     description:
       'Fakten, Beschreibung, App-Symbol und Screenshots zu Companions, dem Aquarium- und Garten-Widget für den iPhone-Home-Bildschirm – für alle, die darüber schreiben.',
-    kicker: 'Pressekit',
     h1: 'Du schreibst über Companions?',
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
@@ -681,14 +548,12 @@ const dictionary: Dictionary = {
     screenshotsText:
       'Die Screenshots aus dem App Store, der Reihe nach. Klick auf einen, um die Datei in voller Größe zu öffnen.',
     screenshotAlt: (index: number) => `Companions im App Store: Screenshot ${index}`,
-    downloadTitle: 'Download',
   },
 
   privacy: {
     title: 'Datenschutzrichtlinie',
     description:
       'Companions erhebt, verkauft oder teilt keinerlei personenbezogene Daten. Dein Aquarium bleibt auf deinem Gerät; gesendet werden nur anonyme Nutzungsstatistiken, und die kannst du abschalten.',
-    kicker: 'Datenschutzrichtlinie',
     h1: 'Deine Fische gehen nur dich etwas an.',
     /** `date` is already written out in the reader's language. */
     meta: (date: string) =>

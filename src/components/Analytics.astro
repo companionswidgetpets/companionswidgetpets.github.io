@@ -4,10 +4,9 @@
  * src/data/app.json has a googleAnalyticsId, so without one no page carries any of it.
  *
  * All of the behaviour is in scripts/analytics.js, which also makes the bar that asks
- * visitors in Europe before anything is counted. The bar's looks are here: a pane of the
- * same frosted glass as the top bar's menu, floating at the foot of the window. Its words
- * are handed to the script as data, in the page's language, so they stay out of the text
- * search engines read.
+ * visitors in Europe before anything is counted. The bar's looks are here: white, like the
+ * top bar's menu, at the foot of the window. Its words are handed to the script as data, in
+ * the page's language, so they stay out of the text search engines read.
  */
 import { useLocale } from '../i18n/index.ts';
 
@@ -32,19 +31,16 @@ const words = {
     left: 50%;
     bottom: max(16px, env(safe-area-inset-bottom));
     translate: -50% 0;
-    width: min(100% - 2 * var(--gutter), 660px);
+    width: min(100% - 32px, 660px);
     display: flex;
     align-items: center;
     gap: 14px 20px;
     padding: 14px 14px 14px 22px;
-    border-radius: 28px;
-    background: var(--glass-strong);
-    -webkit-backdrop-filter: blur(22px) saturate(1.7);
-    backdrop-filter: blur(22px) saturate(1.7);
-    border: 1px solid var(--glass-line);
-    box-shadow: var(--glass-shadow);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 40px rgb(11 18 32 / 0.2);
     color: var(--ink-2);
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
     line-height: 1.45;
     animation: consent-in 0.4s ease both;
   }
@@ -57,15 +53,11 @@ const words = {
     font-weight: 650;
   }
   .consent__text a {
-    font-weight: 600;
     white-space: nowrap;
   }
   .consent__answers {
     display: flex;
     gap: 8px;
-  }
-  .consent__answers .btn {
-    color: var(--ink);
   }
   @keyframes consent-in {
     from {
@@ -84,7 +76,6 @@ const words = {
       flex-direction: column;
       align-items: stretch;
       padding: 16px 14px 14px;
-      border-radius: 24px;
     }
     .consent__text {
       padding: 0 6px;

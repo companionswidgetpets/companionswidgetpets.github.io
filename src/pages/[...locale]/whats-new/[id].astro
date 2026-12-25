@@ -1,8 +1,13 @@
 ---
+/** One release. */
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import Opening from '../../../components/Opening.astro';
+import Shore from '../../../components/Shore.astro';
 import { absolute, app, isoDate } from '../../../lib/site';
 import { entryPaths } from '../../../lib/content';
+import { fitWords, whole } from '../../../lib/fit';
+import { scenes } from '../../../lib/scenes';
 import { useLocale } from '../../../i18n/index.ts';
 
 export async function getStaticPaths() {
@@ -26,25 +31,25 @@ const ld = {
 };
 ---
 
-<Base title={title} description={item.data.summary} type="article" jsonLd={[ld]} published={day} modified={day} locales={locales}>
+<Base title={title} description={item.data.summary} type="article" jsonLd={[ld]} published={day} modified={day} locales={locales} water={scenes.whatsNew}>
   <article>
-    <header class="page-head">
-      <div class="container container--narrow">
-        <nav class="breadcrumbs" aria-label={t.common.breadcrumb}>
-          <ol>
-            <li><a href={l('/')}>Companions</a></li>
-            <li><a href={l('/whats-new/')}>{t.nav.whatsNew}</a></li>
-          </ol>
-        </nav>
-        <span class="kicker">{w.versionKicker(item.data.version)}</span>
-        <h1>{item.data.title}</h1>
-        <p class="lead">{item.data.summary}</p>
-        <p class="meta"><time datetime={day}>{date(item.data.date)}</time></p>
-      </div>
-    </header>
-    <div class="container container--narrow">
+    <Opening {...scenes.whatsNew} low>
+      <nav class="up" aria-label={t.common.breadcrumb}><a href={l('/whats-new/')}>{t.nav.whatsNew}</a></nav>
+      <h1 style={fitWords(item.data.title)}>{item.data.title}</h1>
+      <p class="lead">{item.data.summary}</p>
+      <p class="meta">{whole(w.version(item.data.version))}&nbsp;· <time datetime={day}>{whole(date(item.data.date))}</time></p>
+    </Opening>
+    <div class="part part--first">
       <div class="prose"><Content /></div>
-      <p style="margin-top:40px"><a href={l('/whats-new/')}>{w.all}</a></p>
+      <p class="column more-releases"><a href={l('/whats-new/')}>{w.all}</a></p>
     </div>
   </article>
+
+  <Shore explain />
 </Base>
+
+<style>
+  .more-releases {
+    margin-top: 40px;
+  }
+</style>

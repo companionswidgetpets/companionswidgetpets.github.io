@@ -71,7 +71,8 @@ const SAMPLES = {
   ],
   'ld.features': [[{ species: 68, packs: 14, bugs: 18, bugPacks: 4, props: 39 }]],
   'packs.description': [[{ species: 68, free: 8, bugs: 18 }]],
-  'packs.kicker': [[{ species: 68, bugs: 18, packs: 18 }]],
+  'hero.fitsHtml': [[{ ipad: SENTINEL(0), mac: SENTINEL(1), standby: SENTINEL(2), watch: SENTINEL(3) }]],
+  'home.calm.freeHtml': [[{ styles: SENTINEL(0), prices: SENTINEL(1) }]],
   'pack.description': [
     [{ tagline: SENTINEL(0), pack: SENTINEL(1), count: 5, fish: SENTINEL(2), free: true }],
     [{ tagline: SENTINEL(0), pack: SENTINEL(1), count: 3, fish: SENTINEL(2), free: false }],

@@ -25,7 +25,6 @@ const dictionary: Dictionary = {
     /** The app's name on the App Store. */
     name: 'Companions - Widget Pets',
     tagline: 'Маленький аквариум на экране «Домой».',
-    subtitle: 'Ваши рыбки плавают прямо в виджете, весь день напролёт.',
     oneLiner:
       'Companions — бесплатное приложение для iPhone: маленький живой аквариум или сад с бабочками и пчёлами в виджете на экране «Домой». Выберите рыбок и букашек, дайте им имена и любуйтесь ими каждый раз, когда смотрите на телефон.',
     madeIn: 'Южная Корея',
@@ -33,9 +32,7 @@ const dictionary: Dictionary = {
 
   /** The link preview card (public/og/<language>.png, drawn by `npm run og`). */
   og: {
-    titleHtml: 'Маленький аквариум на&nbsp;экране&nbsp;«Домой».',
     text: 'Ваши рыбки плавают прямо в виджете, весь день напролёт.',
-    facts: 'Бесплатно в App Store · iPhone, iPad, Mac и Apple Watch',
     imageAlt: (appName: string, tagline: string) => `${appName}: ${tagline}`,
   },
 
@@ -85,14 +82,10 @@ const dictionary: Dictionary = {
     press: 'Для прессы',
     /** The App Store button in the top bar, and its one-word form on small phones. */
     download: 'Скачать',
-    get: 'Скачать',
   },
 
   footer: {
-    facts: (os: string) => `Бесплатно · ${os} или новее · iPhone, iPad, Mac и Apple Watch`,
-    columnSite: 'Companions',
-    columnAbout: 'О нас',
-    home: 'Главная',
+    site: 'Companions',
     help: 'Вопросы и ответы',
     blog: 'Блог',
     packs: 'Рыбки и наборы',
@@ -102,7 +95,6 @@ const dictionary: Dictionary = {
     press: 'Для прессы',
     support: 'Поддержка',
     privacy: 'Политика конфиденциальности',
-    email: 'Написать нам',
     /** The line under the two faces, as at the foot of the app's Settings page. */
     madeWith: 'Разработано с ♡ в Южной Корее',
     legal: (year: number, owner: string) =>
@@ -138,17 +130,16 @@ const dictionary: Dictionary = {
       return `${garden} в стиле «${style}», в нём ${num(count, 'букашка', 'букашки', 'букашек')}`;
     },
     /** A fish that has been given a name: "Bubbles, a Clownfish". */
-    namedFish: (name: string, species: string) => `${name} (${species})`,
   },
 
   hero: {
-    label: 'Введение',
-    /** The headline, in two lines. */
     titleHtml: 'Маленький аквариум<br />на&nbsp;экране&nbsp;«Домой».',
-    tankLabel:
-      'Виджет Companions: рыба-клоун, мавританский идол, королевский хирург и морской конёк плавают среди папоротников и губки',
-    phoneAlt: 'Экран «Домой» на iPhone с виджетом-аквариумом Companions в левом верхнем углу',
-    scroll: 'Листайте',
+    lead: 'Companions — бесплатный виджет-аквариум для iPhone. Ваши рыбки плавают в нём весь день.',
+    tap: 'Нажмите на воду, чтобы покормить рыбок.',
+    fitsTitle: 'И всё это помещается в виджет.',
+    fitsHtml: (to: { ipad: string; mac: string; standby: string; watch: string }) =>
+      `Маленький, средний или большой: на iPhone, <a href="${to.ipad}">iPad</a> и <a href="${to.mac}">Mac</a>, в <a href="${to.standby}">режиме ожидания</a> и на <a href="${to.watch}">Apple Watch</a>.`,
+    phoneAlt: 'Экран «Домой» на iPhone с виджетом-аквариумом Companions',
   },
 
   home: {
@@ -157,150 +148,52 @@ const dictionary: Dictionary = {
       `Companions — бесплатный виджет-аквариум для iPhone. Выберите рыбок из ${species} ${plural(species, 'вида', 'видов', 'видов')} — они весь день плавают на экране «Домой». Или заведите сад с бабочками и пчёлами.`,
 
     gardens: {
-      kicker: 'Новинка: сады',
       title: 'Смахните вверх — а там сад.',
-      lead: 'Теперь под аквариумом есть сад: бабочки, мотыльки, пчела и одна неторопливая гусеница. Они порхают, садятся на ваши цветы, и у них есть собственный виджет на экране «Домой».',
-      /** Under the live garden, which answers a tap with a burst of petals. */
-      tap: 'Нажмите, не стесняйтесь.',
-      more: 'Заглянуть в сады',
-    },
-
-    places: {
-      kicker: 'Всегда на виду',
-      title: 'Живёт там, куда падает взгляд.',
-      lead: 'Добавьте виджет один раз — и рыбки будут перед глазами, стоит только взглянуть на телефон. Те же рыбки, та же вода, и открывать приложение не нужно.',
-      homeScreen: {
-        title: 'Экран «Домой»',
-        text: 'Маленький, средний или большой, а на iOS 27 ещё и огромный. Заведите аквариум, сад или и то и другое, и пусть в каждом размере живут свои обитатели.',
-      },
-      standby: {
-        title: 'Режим ожидания',
-        text: 'Поставьте iPhone на зарядку горизонтально, и аквариум всю ночь будет составлять вам компанию рядом с часами.',
-        /** The date under the clock in the little StandBy picture, as iOS writes it. */
-        date: 'Вт, 1',
-      },
-      watch: {
-        title: 'Apple Watch',
-        text: 'Приложение Companions для часов показывает ваш маленький аквариум или сад прямо на запястье и синхронизирует его с iPhone. Время часы и так показывают, поэтому расширений там нет.',
-      },
-      ipad: {
-        title: 'iPad',
-        text: 'Полноценное самостоятельное приложение Companions для iPad. Обустраивайте аквариум на большом экране и добавляйте виджеты на экран «Домой» — iPhone для этого не нужен.',
-      },
-      mac: {
-        title: 'Mac',
-        text: 'Перенесите виджеты iPhone на рабочий стол Mac с помощью Continuity или добавьте их из приложения для Mac. Рыбки составят вам компанию между окнами.',
-      },
+      textHtml: (url: string) =>
+        `Есть и <a href="${url}">виджет с садом</a>, где бабочки, мотыльки, пчела и одна неторопливая гусеница перебираются с цветка на цветок.`,
     },
 
     fish: {
-      kicker: (species: number, packs: number) =>
-        `${num(species, 'вид', 'вида', 'видов')} в ${packs} ${plural(packs, 'наборе', 'наборах', 'наборах')}`,
-      title: 'Знакомьтесь: рыбки.',
-      lead: 'В каждом аквариуме с самого начала живут Полосатик, Сардина и Рыба-шар, а набор «Пресноводные рыбки» достаётся бесплатно. Только что появились «Приливные лужи» с крабом и каракатицей и «Динозавры» с мегалодоном и плезиозавром. Набор покупается один раз и остаётся с вами навсегда, а можно открыть всё сразу — для этого есть «Все рыбки + букашки».',
-      more: 'Все виды и наборы',
-      /** The last card among the fish packs, which leads to the gardens. */
-      bugs: {
-        kicker: 'Для сада',
-        title: 'А ещё букашки',
-      },
-    },
-
-    customize: {
-      kicker: 'На свой вкус',
-      title: 'Ваш аквариум — ваши правила.',
-      lead: (props: number) =>
-        `Вода девяти оттенков, ${num(props, 'украшение', 'украшения', 'украшений')}, чтобы расставить их как душе угодно, что-нибудь полезное в уголке и значок приложения в тон.`,
-      props: {
-        kicker: (count: number) => num(count, 'украшение', 'украшения', 'украшений'),
-        title: 'Украсьте дно',
-        text: 'Папоротники, кораллы, домик-ананас, окаменелый аммонит, а для сада — подсолнухи и деревья. Перетаскивайте их куда хочется, меняйте размер, отражайте зеркально, а если что — отменяйте. Сохраняйте сколько угодно аквариумов и садов и переключайтесь между ними.',
-      },
-      complications: {
-        kicker: 'Расширения',
-        title: 'Полезное в уголке',
-        text: 'Время, дата, погода, ваши шаги, Луна этой ночью или отсчёт до важного для вас дня — белым поверх воды. Входит во «Все рыбки + букашки».',
-      },
-      icons: {
-        kicker: 'Шесть значков',
-        title: 'Значок в тон',
-        /** The six app icons, by the names the app gives them in Settings. */
-        names: { minimal: 'Минимализм', twilight: 'Сумерки', pond: 'Пруд', reed: 'Камыш', blossom: 'Цветение', dark: 'Тёмный' },
-        text: (names: string) => `${names} — выберите в Настройках тот, что подойдёт к вашему экрану «Домой».`,
-      },
+      title: 'Выберите своих рыбок.',
+      lead: (species: number) =>
+        `Всего их ${species}, от золотой рыбки до мегалодона. Восемь достаются бесплатно, остальные собраны в наборы по пять, и купленный набор остаётся у вас навсегда.`,
+      packsHtml: (list: string) => `Наборы: ${list}.`,
+      bugsHtml: (count: number, list: string) => `И ещё ${num(count, 'букашка', 'букашки', 'букашек')} для сада: ${list}.`,
     },
 
     calm: {
-      kicker: 'Питомцы без хлопот',
-      title: 'Не кормить. Не чистить. Не переживать.',
-      lead: 'Просто несколько ярких друзей, которые всегда рядом.',
-      cards: [
-        {
-          title: 'Никто не умирает',
-          text: 'Уезжайте на неделю, на месяц, на год. Рыбки останутся точно такими, какими вы их оставили, и будут всё так же плавать.',
-        },
-        {
-          title: 'Без учётной записи и рекламы',
-          text: 'Ни регистрации, ни слежки, ни покупок, без которых нельзя играть дальше. Ваш аквариум остаётся на вашем устройстве.',
-        },
-        {
-          title: 'Кормите, если хочется',
-          text: 'Нажмите на вилку с ножом, бросьте в воду щепотку корма и смотрите, как рыбки за ним гоняются. Не хочется — никто не обидится.',
-        },
-        {
-          title: 'Они здороваются',
-          text: 'Иногда по утрам рыбка встречает вас, как только открывается приложение. Нажмите на стекло — и вверх поднимется облачко пузырьков. А называть рыбок можно в честь кого угодно.',
-        },
-      ],
+      title: 'Никаких хлопот.',
+      text: 'Виртуальные питомцы, которые ничего не требуют: никого не нужно кормить, ничего не нужно чистить, и никто никогда не умирает. Забудете о рыбках на месяц — они будут такими же довольными, как прежде.',
+      freeHtml: (to: { styles: string; prices: string }) =>
+        `В приложении нет рекламы, и учётная запись не нужна. Любая <a href="${to.styles}">вода</a>, любое растение и любой размер виджета — <a href="${to.prices}">бесплатно</a>.`,
     },
 
     questions: {
-      kicker: 'Вопросы и ответы',
-      title: 'Отвечаем заранее.',
-      readFull: 'Читать ответ полностью',
-      all: 'Все вопросы и ответы',
-      /** The link after each answer in the structured data search engines read. */
+      title: 'Частые вопросы',
       readMore: 'Подробнее',
+      all: 'Все вопросы и ответы',
     },
 
     blog: {
-      kicker: 'Из блога',
-      title: 'Больше радости на экране «Домой».',
+      title: 'Из блога',
       all: 'Читать блог',
     },
   },
 
-  /** The three widget sizes with the style picker, on the home page. */
-  sizes: {
-    kicker: 'Девять оттенков воды',
-    title: 'Один аквариум. Любой размер виджета.',
-    lead: 'Виджет бывает маленьким, средним и большим, а на iOS 27 ещё и огромным, и у каждого размера свои рыбки. Выберите стиль — и все аквариумы перекрасятся вслед за ним.',
-    pickerLabel: 'Стиль аквариума',
-    large: 'Большой',
-    medium: 'Средний',
-    small: 'Маленький',
-    /** `style` is the chosen style's name, already in bold; the page swaps it as the
-        visitor picks another, so the sentence must read well around any style's name. */
-    captionHtml: (style: string) =>
-      `Аквариум в стиле «${style}» во всех трёх размерах. Смените стиль один раз — и все виджеты на экране «Домой» обновятся вслед за ним.`,
+  shore: {
+    title: 'Заберите парочку домой.',
+    text: 'Companions — бесплатный виджет для iPhone с аквариумом и садом.',
   },
 
   packGrid: {
     comesWithApp: 'Уже в приложении',
-    pack: 'Набор',
-    /** A pack that has just been added (`newPacks` in src/data/app.json). */
     newPack: 'Новый набор',
-  },
-
-  styleRow: {
-    label: (style: string) => `Стиль аквариума «${style}»`,
   },
 
   help: {
     title: 'Помощь: вопросы и ответы',
     description:
       'Ответы на частые вопросы о виджете-аквариуме Companions: добавление виджета на экран «Домой», рыбки и наборы, сады и букашки, стили аквариума, расширения, режим ожидания, Apple Watch, Mac, покупки и конфиденциальность.',
-    kicker: 'Помощь',
     h1: 'Отвечаем на вопросы.',
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
@@ -319,10 +212,6 @@ const dictionary: Dictionary = {
     },
     fullAnswer: 'Полный ответ',
     related: 'По теме',
-    /** What kind of page a related link leads to. */
-    kindQuestion: 'Вопрос',
-    kindArticle: 'Статья',
-    kindPage: 'Страница',
     stuckTitle: 'Не помогло?',
     /** `email` is the support address, already a link; `helpUrl` is the help index. */
     stuckHtml: (email: string, helpUrl: string) =>
@@ -333,7 +222,6 @@ const dictionary: Dictionary = {
     title: 'Блог: виджеты для iPhone и идеи оформления экрана',
     description:
       'Лучшие приложения-аквариумы, виртуальные питомцы и милые виджеты для iPhone, идеи оформления экрана «Домой», факты о рыбках и пошаговые гайды по Companions.',
-    kicker: 'Блог',
     h1: 'Больше радости на экране «Домой».',
     lead: 'Приложения с виджетами и питомцами, которые стоит попробовать, идеи оформления экрана «Домой», факты о рыбках и пошаговые гайды — от двух создателей Companions.',
     topicsLabel: 'Темы',
@@ -363,8 +251,6 @@ const dictionary: Dictionary = {
     readingTime: (minutes: number) => `${num(minutes, 'минута', 'минуты', 'минут')} чтения`,
     onThisPage: 'Содержание',
     more: 'Читайте также',
-    cta: (species: number) =>
-      `Выберите рыбок из ${species} ${plural(species, 'нарисованного вручную вида', 'нарисованных вручную видов', 'нарисованных вручную видов')}, дайте им имена — и они будут плавать в вашем виджете весь день. А для бабочек и пчёл есть сад. Бесплатно: восемь рыбок, три букашки, все стили и все размеры виджета.`,
     feedTitle: 'Блог Companions',
     feed: 'RSS-лента',
   },
@@ -373,14 +259,12 @@ const dictionary: Dictionary = {
     title: 'Все виды рыбок и наборы',
     description: (c: { species: number; free: number; bugs: number }) =>
       `${num(c.species, 'рыбка', 'рыбки', 'рыбок')} виджета-аквариума Companions, набор за набором, и ${num(c.bugs, 'букашка', 'букашки', 'букашек')} из его сада: кто бесплатен (рыбок — ${c.free}), что в каждом наборе и что дают «Все рыбки + букашки».`,
-    kicker: (c: { species: number; bugs: number; packs: number }) =>
-      `${num(c.species, 'рыбка', 'рыбки', 'рыбок')} · ${num(c.bugs, 'букашка', 'букашки', 'букашек')} · ${num(c.packs, 'набор', 'набора', 'наборов')}`,
     h1: 'Каждая рыбка, каждый набор.',
     lead: (free: number) =>
-      `В Companions изначально есть ${num(free, 'рыбка', 'рыбки', 'рыбок')}: три, с которых начинается каждый аквариум, и пять из набора «Пресноводные рыбки». Остальные наборы покупаются один раз прямо в приложении и остаются у вас навсегда. «Все рыбки + букашки» открывают сразу все наборы, включая будущие, а вместе с ними и расширения.`,
+      `В приложении сразу есть ${num(free, 'бесплатная рыбка', 'бесплатные рыбки', 'бесплатных рыбок')}: три, с которых начинается каждый аквариум, и пять из набора «Пресноводные рыбки». Остальные наборы покупаются один раз и остаются у вас, а чтобы открыть всё сразу, есть «Все рыбки + букашки».`,
     bugsTitle: 'И букашки.',
-    bugsLead:
-      'Бабочки, мотыльки, пчела и гусеница живут в саду, по соседству с вашими аквариумами. Первые три букашки уже в приложении.',
+    bugsLeadHtml: (url: string) =>
+      `Бабочки, мотыльки, пчела и гусеница живут <a href="${url}">в саду</a>, по соседству с вашими аквариумами. Первые три букашки уже в приложении.`,
     /** The name of the list of packs, for search engines. */
     listName: 'Наборы рыбок и букашек в Companions',
     howTitle: 'Как устроены наборы',
@@ -397,10 +281,6 @@ const dictionary: Dictionary = {
     title: (pack: string, fish: string) => `Набор «${pack}»: ${fish}`,
     description: (c: { tagline: string; pack: string; count: number; fish: string; free: boolean }) =>
       `${c.tagline} В наборе «${c.pack}» для виджета-аквариума Companions ${num(c.count, 'рыбка', 'рыбки', 'рыбок')}: ${c.fish}. ${c.free ? 'Он достаётся бесплатно вместе с приложением.' : 'Разовая встроенная покупка; также входит во «Все рыбки + букашки».'}`,
-    kickerFree: 'Уже в приложении',
-    kickerPaid: 'Набор рыбок',
-    tankLabel: (style: string, pack: string, fish: string) => `Аквариум в стиле «${style}» с набором «${pack}»: ${fish}`,
-    tankCaption: (pack: string, style: string) => `Набор «${pack}»: аквариум в стиле «${style}», средний размер виджета.`,
     fishAlt: (fish: string) => `${fish} — рисунок из Companions`,
     /**
      * A sentence about one fish: how it moves (`swim`) and, when `scale` is not 1, how big
@@ -467,9 +347,6 @@ const dictionary: Dictionary = {
     garden: {
       description: (c: { tagline: string; pack: string; count: number; bugs: string; free: boolean }) =>
         `${c.tagline} В наборе «${c.pack}» для виджета-сада Companions ${num(c.count, 'букашка', 'букашки', 'букашек')}: ${c.bugs}. ${c.free ? 'Он достаётся бесплатно вместе с приложением.' : 'Разовая встроенная покупка; также входит во «Все рыбки + букашки».'}`,
-      kickerPaid: 'Набор букашек',
-      tankLabel: (style: string, pack: string, bugs: string) => `Сад в стиле «${style}» с набором «${pack}»: ${bugs}`,
-      tankCaption: (pack: string, style: string) => `Набор «${pack}»: сад в стиле «${style}», средний размер виджета.`,
       howTitle: 'Как добавить этих букашек',
       step1Html:
         'Откройте Companions и смахните вверх по аквариуму. Вы в саду: нажмите <strong>+</strong> в конце панели под ним.',
@@ -480,10 +357,6 @@ const dictionary: Dictionary = {
       after:
         'В саду помещается пять букашек, и у каждого размера виджета они свои. Бабочки и мотыльки садятся на всё, что вы посадите, так что не пожалейте для них цветов.',
     },
-    namesTitle: 'Названия на других языках',
-    namesIntro: (languages: number) =>
-      `Приложение Companions переведено на ${num(languages, 'язык', 'языка', 'языков')}. Вот как в нём называются эти рыбки:`,
-    languageHeader: 'Язык',
     others: 'Другие наборы',
   },
 
@@ -492,7 +365,6 @@ const dictionary: Dictionary = {
     title: 'Виджет с бабочками и садом для iPhone',
     description: (bugs: number) =>
       `Маленький сад на экране «Домой» iPhone: бабочки, мотыльки и пчёлы порхают и садятся на цветы. Виджет бесплатный, а собрать можно ${num(bugs, 'букашку', 'букашки', 'букашек')}.`,
-    kicker: 'Сады',
     h1: 'Сад на экране «Домой».',
     lead: 'Бабочки, мотыльки, пчела и одна неторопливая гусеница весь день гуляют в вашем виджете. Посадите пару цветов — и они прилетят на них посидеть.',
     tankLabel:
@@ -560,11 +432,10 @@ const dictionary: Dictionary = {
     /** `styles` is the styles' names, already joined as a list. */
     description: (styles: string) =>
       `Все стили воды в виджете-аквариуме Companions: ${styles}. Как выглядит каждый, каким рыбкам он подходит и как сменить стиль аквариума.`,
-    kicker: (count: number) => num(count, 'стиль', 'стиля', 'стилей'),
     h1: 'Стекло то же, вода другая.',
-    lead: 'Стиль окрашивает воду и дно, а стекло, его край и блики остаются прежними, поэтому маленький, средний и большой аквариумы выглядят как один и тот же аквариум, просто разного размера. Смените стиль в редакторе аквариума — и все виджеты, где показан этот аквариум, обновятся вслед за ним.',
+    lead: 'У каждого аквариума и каждого сада может быть своя вода. Все девять вариантов бесплатны, а виджет меняется, как только вы выберете другой.',
+    pickerLabel: 'Стиль аквариума',
     tankLabel: (style: string) => `Стиль аквариума «${style}», средний размер виджета`,
-    counter: (index: number, count: number) => `Стиль ${index} из ${count}`,
     blurbs: {
       minimal:
         'Голубой аквариум, с которого всё началось: вверху светлая лазурь, ниже — сочный небесно-голубой, а у дна белая дымка. Яркий и чистый, и большинство рыбок смотрятся в нём лучше всего.',
@@ -597,7 +468,6 @@ const dictionary: Dictionary = {
     /** `date` is the release date, already written out in the reader's language. */
     description: (version: string, date: string) =>
       `История версий виджета-аквариума Companions: что нового в каждом обновлении. ${sentence(`Текущая версия — ${version}, вышла ${date}`)}`,
-    kicker: 'Что нового',
     h1: 'Все версии по порядку.',
     lead: (version: string, date: string) =>
       `${sentence(`Текущая версия — Companions ${version}, вышла ${date}`)} Обновления приходят через App Store.`,
@@ -605,7 +475,7 @@ const dictionary: Dictionary = {
     heading: (version: string, title: string) => `${version}: ${title}`,
     /** A release's own page title. */
     entryTitle: (version: string, title: string) => `Companions ${version}: ${title}`,
-    versionKicker: (version: string) => `Версия ${version}`,
+    version: (version: string) => `Версия ${version}`,
     all: 'Все версии',
   },
 
@@ -613,7 +483,6 @@ const dictionary: Dictionary = {
     title: 'Поддержка',
     description: (email: string) =>
       `Помощь с виджетом-аквариумом Companions: решения частых проблем и как написать разработчику на ${email}.`,
-    kicker: 'Поддержка',
     h1: 'Во всём разберёмся.',
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
@@ -644,7 +513,6 @@ const dictionary: Dictionary = {
     title: 'Материалы для прессы',
     description:
       'Факты, описание, значок и снимки экрана Companions — виджета с аквариумом и садом для экрана «Домой» iPhone — для всех, кто пишет о приложении.',
-    kicker: 'Для прессы',
     h1: 'Пишете о Companions?',
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
@@ -689,14 +557,12 @@ const dictionary: Dictionary = {
     screenshotsTitle: 'Снимки экрана',
     screenshotsText: 'Снимки экрана из App Store по порядку. Нажмите на любой, чтобы открыть файл в полном размере.',
     screenshotAlt: (index: number) => `Companions в App Store — снимок экрана ${index}`,
-    downloadTitle: 'Скачать',
   },
 
   privacy: {
     title: 'Политика конфиденциальности',
     description:
       'Companions не собирает, не продаёт и не передаёт персональные данные. Аквариум остаётся на вашем устройстве; отправляется только анонимная статистика использования, и её можно отключить.',
-    kicker: 'Конфиденциальность',
     h1: 'Ваши рыбки — ваше дело.',
     /** `date` is already written out in the reader's language. */
     meta: (date: string) => `${sentence(`Обновлено: ${date}`)} Это та же политика, что и в Настройках приложения.`,
