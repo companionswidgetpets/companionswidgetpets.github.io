@@ -9,6 +9,8 @@ Toca **⋯** en la parte superior de la página principal y elige **Compartir es
 
 Envía cualquiera de los dos. Quien tenga Companions y abra el código recibe tu pecera en su estante de ese tamaño, tal como la decoraste, con sus propios peces nadando dentro. El código no contiene nada sobre ti ni sobre tus peces; los nombres y los peces nunca salen de tu dispositivo. Consulta la [política de privacidad](/es/privacy/).
 
-Si la pecera tiene una complicación (la hora, la fecha, el clima, los pasos o la Luna), quien la recibe necesita Todos los peces para conservarla; si no, recibe la pecera sin la complicación de la esquina, con una nota que se lo explica.
+Si la pecera tiene una complicación, como la hora o el clima, quien la recibe necesita Todos los peces + insectos para conservarla; si no, recibe la pecera sin la complicación de la esquina, con una nota que se lo explica. La fecha y el título de un conteo de días o de una cuenta atrás nunca se comparten.
+
+Los jardines se comparten igual. Desliza hacia arriba hasta tu jardín y el menú ⋯ dirá **Compartir este jardín**.
 
 También puedes guardar el código QR como imagen en Fotos; la primera vez, iOS te pide permiso para agregarla.

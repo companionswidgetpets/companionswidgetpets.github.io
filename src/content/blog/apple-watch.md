@@ -2,6 +2,7 @@
 title: "A fish tank on your Apple Watch: the Companions watch app"
 description: "How to get the Companions watch app, what it shows on your wrist, how to pick its tank from your iPhone, and what is different on the watch."
 published: 2026-11-09
+updated: 2026-12-25
 category: guides
 order: 3
 tank: { style: minimal, size: watch, fish: [clownfish, regal_tang, seahorse] }
@@ -25,6 +26,8 @@ Two things are different on the wrist:
 ## Choose the tank from your iPhone
 
 In Companions on the iPhone, open **⋯ › Settings › Apple Watch**. The page draws your watch with the tank on its screen, as it will look. Swipe through the small tanks on your shelf to preview each one, and tap **Save and use tank** to make the one you're looking at the small tank in use, on the watch and on the Home Screen alike.
+
+Your small gardens are there too, so the watch can show [butterflies instead of fish](/gardens/).
 
 ## How syncing works
 

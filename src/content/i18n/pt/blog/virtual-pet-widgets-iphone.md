@@ -17,11 +17,11 @@ Os dois têm seu encanto. Só é bom saber no que você está se metendo.
 
 ## 1. Companions: peixes que nunca morrem
 
-O Companions coloca um pequeno aquário num widget da Tela de Início, e os peixes nadam de verdade, o dia todo, com o app fechado. Você escolhe os peixes entre 58 espécies desenhadas à mão, de tetras-neon a um axolote, uma rã e uma baleia-azul, dá um nome a cada um e arruma o aquário com estilos de água e enfeites.
+O Companions coloca um pequeno aquário num widget da Tela de Início, e os peixes nadam de verdade, o dia todo, com o app fechado. Você escolhe os peixes entre 68 espécies desenhadas à mão, de tetras-neon a um axolote, uma rã e uma baleia-azul, dá um nome a cada um e arruma o aquário com estilos de água e enfeites.
 
 É um pet de companhia, sem dúvida. Os peixes não sentem fome, não ficam doentes e nunca morrem; suma por um mês e eles vão estar exatamente onde você deixou. Dar comida é uma brincadeira para quando der vontade: solte uma pitada de ração na água e eles correm atrás. Em algumas manhãs, um peixe dá oi quando o app abre.
 
-O widget é grátis nos tamanhos pequeno, médio e grande, com oito peixes, todos os estilos de aquário e todos os enfeites. O mesmo aquário aparece também no modo Em Espera, no Apple Watch e no seu Mac, e ainda existe um app para iPad. Sem conta, sem anúncios, sem rastreamento e sem taxa semanal para manter um pet vivo. Esse último item foi justamente o motivo de termos criado o app.
+O widget é grátis em todos os tamanhos, com oito peixes, todos os estilos de aquário e todos os enfeites. Se você prefere borboletas, há [um jardim](/pt/gardens/) embaixo do aquário, com um widget só dele. O mesmo aquário aparece também no modo Em Espera, no Apple Watch e no seu Mac, e ainda existe um app para iPad. Sem conta, sem anúncios, sem rastreamento e sem taxa semanal para manter um pet vivo. Esse último item foi justamente o motivo de termos criado o app.
 
 ## 2. Pixel Pals: pets na Dynamic Island
 

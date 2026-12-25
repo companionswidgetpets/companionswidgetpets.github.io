@@ -14,7 +14,7 @@ const dictionary: Dictionary = {
     tagline: 'Um pequeno aquário na sua Tela de Início.',
     subtitle: 'Seus peixes nadam no próprio widget, o dia inteiro.',
     oneLiner:
-      'O Companions é um app gratuito para iPhone que coloca um pequeno aquário animado em um widget da Tela de Início: escolha seus peixes, dê um nome a cada um e veja todos eles nadando sempre que olhar o celular.',
+      'O Companions é um app gratuito para iPhone que coloca um pequeno aquário animado, ou um jardim com borboletas e abelhas, em um widget da Tela de Início: escolha seus peixes e insetos, dê um nome a cada um e veja todos eles sempre que olhar o celular.',
     madeIn: 'Coreia do Sul',
   },
 
@@ -27,16 +27,17 @@ const dictionary: Dictionary = {
 
   ld: {
     jobTitle: 'Desenvolvedor independente de apps',
-    alternateNames: ['Companions widget de aquário', 'Companions widget de peixes', 'Companions aquário virtual para iPhone'],
+    alternateNames: ['Companions widget de aquário', 'Companions widget de peixes', 'Companions aquário virtual para iPhone', 'Companions widget de jardim', 'Companions widget de borboletas'],
     offer:
-      'Download gratuito com os peixes iniciais e o Pacote Água Doce; os outros peixes vêm em pacotes de compra única ou com o desbloqueio Todos os Peixes.',
-    features: (c: { species: number; packs: number; props: number }) => [
-      'Widget de aquário animado para a Tela de Início, nos tamanhos pequeno, médio e grande',
+      'Download gratuito com os peixes iniciais, o Pacote Água Doce e três insetos de jardim; os outros peixes e insetos vêm em pacotes de compra única ou com o desbloqueio Todos os Peixes + Insetos.',
+    features: (c: { species: number; packs: number; bugs: number; bugPacks: number; props: number }) => [
+      'Widget de aquário animado para a Tela de Início, nos tamanhos pequeno, médio e grande, e extragrande no iOS 27',
       `${c.species} ${n(c.species, 'espécie de peixe', 'espécies de peixes')} em ${c.packs} ${n(c.packs, 'pacote', 'pacotes')}; cada aquário comporta até cinco peixes`,
-      `Nove estilos de aquário e ${c.props} ${n(c.props, 'enfeite', 'enfeites')} para arrumar`,
-      'Complicações de hora, data, clima, meta de passos e fase da Lua em um canto do aquário',
+      `Widget de jardim animado com ${c.bugs} borboletas, mariposas e outros insetos em ${c.bugPacks} ${n(c.bugPacks, 'pacote', 'pacotes')}`,
+      `Nove estilos de água e ${c.props} ${n(c.props, 'enfeite', 'enfeites')} para arrumar em um aquário ou jardim`,
+      'Complicações de hora, data, clima, meta de passos, fase da Lua, dias decorridos, dias restantes e relógio em um canto',
       'Compatível com o modo Em Espera (StandBy), o Apple Watch e o Mac (widgets do iPhone)',
-      'Compartilhamento de aquários com amigos, por código ou imagem',
+      'Compartilhamento de aquários e jardins com amigos, por código ou imagem',
       'Sem conta, sem publicidade, sem rastreamento',
     ],
   },
@@ -54,6 +55,7 @@ const dictionary: Dictionary = {
     help: 'Ajuda',
     blog: 'Blog',
     fish: 'Peixes',
+    gardens: 'Jardins',
     styles: 'Estilos',
     whatsNew: 'Novidades',
     support: 'Suporte',
@@ -70,6 +72,7 @@ const dictionary: Dictionary = {
     help: 'Ajuda e dúvidas',
     blog: 'Blog',
     packs: 'Peixes e pacotes',
+    gardens: 'Jardins',
     styles: 'Estilos de aquário',
     whatsNew: 'Novidades',
     press: 'Kit de imprensa',
@@ -98,6 +101,16 @@ const dictionary: Dictionary = {
       const fish = count === 0 ? 'sem peixes' : `com ${count} ${n(count, 'peixe', 'peixes')}`;
       return `${tank} no estilo ${style}, ${fish}`;
     },
+    gardenLabel: (size: 'small' | 'medium' | 'large' | 'watch', style: string, count: number) => {
+      const garden = {
+        small: 'Jardim pequeno',
+        medium: 'Jardim médio',
+        large: 'Jardim grande',
+        watch: 'Jardim do Apple Watch',
+      }[size];
+      const bugs = count === 0 ? 'sem insetos' : `com ${count} ${n(count, 'inseto', 'insetos')}`;
+      return `${garden} no estilo ${style}, ${bugs}`;
+    },
     namedFish: (name: string, species: string) => `${name}, da espécie ${species}`,
   },
 
@@ -111,9 +124,17 @@ const dictionary: Dictionary = {
   },
 
   home: {
-    title: (appName: string) => `${appName}: um pequeno aquário na Tela de Início do iPhone`,
+    title: (appName: string) => `${appName}: widgets de aquário e jardim para iPhone`,
     description: (species: number) =>
-      `O Companions é um widget de aquário gratuito para iPhone: escolha entre ${species} ${n(species, 'peixe', 'peixes')}, dê um nome a cada um e veja todos nadando na Tela de Início, no modo Em Espera (StandBy), no Mac e no Apple Watch. Sem ração, sem faxina, sem culpa.`,
+      `O Companions é um widget de aquário grátis para iPhone. Escolha entre ${species} ${n(species, 'peixe', 'peixes')} e veja todos nadando na Tela de Início, ou tenha um jardim com borboletas.`,
+
+    gardens: {
+      kicker: 'Novidade: jardins',
+      title: 'Deslize para cima: tem um jardim.',
+      lead: 'Agora existe um jardim embaixo do seu aquário, com borboletas, mariposas, uma abelha e uma lagarta sem pressa nenhuma. Eles passeiam por ali, pousam nas suas flores e têm um widget próprio para a Tela de Início.',
+      tap: 'Vai, pode tocar.',
+      more: 'Conhecer os jardins',
+    },
 
     places: {
       kicker: 'Sempre à vista',
@@ -121,7 +142,7 @@ const dictionary: Dictionary = {
       lead: 'Adicione o widget uma vez e seus peixes estarão lá sempre que você der uma olhada no celular. Os mesmos peixes, a mesma água, sem precisar abrir o app.',
       homeScreen: {
         title: 'Tela de Início',
-        text: 'Pequeno, médio ou grande, em qualquer um dos nove estilos. Tenha um aquário só ou uma prateleira cheia deles, com peixes diferentes em cada tamanho.',
+        text: 'Pequeno, médio ou grande, e extragrande no iOS 27. Tenha um aquário, um jardim ou os dois, com animais diferentes em cada tamanho.',
       },
       standby: {
         title: 'Modo Em Espera',
@@ -130,7 +151,7 @@ const dictionary: Dictionary = {
       },
       watch: {
         title: 'Apple Watch',
-        text: 'O app do Companions para Apple Watch mostra seu aquário pequeno no pulso, sincronizado com o iPhone. O relógio já mostra a hora por conta própria, então no aquário ficam só os peixes.',
+        text: 'O app do Companions para Apple Watch mostra seu aquário ou jardim pequeno no pulso, sincronizado com o iPhone. O relógio já mostra a hora por conta própria, então as complicações ficam de fora.',
       },
       ipad: {
         title: 'iPad',
@@ -146,23 +167,28 @@ const dictionary: Dictionary = {
       kicker: (species: number, packs: number) =>
         `${species} ${n(species, 'espécie', 'espécies')} em ${packs} ${n(packs, 'pacote', 'pacotes')}`,
       title: 'Conheça os peixes.',
-      lead: 'Todo aquário começa com um Tropical, uma Sardinha e um Baiacu, e o Pacote Água Doce vem de graça. Os outros vêm em pacotes de compra única, que ficam com você para sempre, ou todos juntos, com Todos os Peixes. Cada peixe nada do seu jeito, no seu ritmo, e volta e meia solta uma bolhinha.',
+      lead: 'Todo aquário começa com um Tropical, uma Sardinha e um Baiacu, e o Pacote Água Doce vem de graça. Acabaram de chegar: o Pacote Poças de Maré, com um caranguejo e uma sépia, e o Pacote Dinossauros, com um megalodonte e um plesiossauro. Compre um pacote uma vez e ele é seu para sempre, ou leve tudo com Todos os Peixes + Insetos.',
       more: 'Todos os peixes e pacotes',
+      bugs: {
+        kicker: 'Para o jardim',
+        title: 'E ainda tem os insetos',
+      },
     },
 
     customize: {
       kicker: 'Deixe com a sua cara',
       title: 'Seu aquário, do seu jeito.',
-      lead: 'Nove águas, vinte e três enfeites para arrumar como você quiser, algo útil no canto e um ícone do app para combinar.',
+      lead: (props: number) =>
+        `Nove águas, ${props} ${n(props, 'enfeite', 'enfeites')} para arrumar como você quiser, algo útil no canto e um ícone do app para combinar.`,
       props: {
         kicker: (count: number) => `${count} ${n(count, 'enfeite', 'enfeites')}`,
         title: 'Decore o fundo do aquário',
-        text: 'Samambaias, corais, conchas, uma casa de abacaxi, um moai. Arraste para onde quiser, mude o tamanho, vire, desfaça. Salve aquários à vontade e alterne entre eles.',
+        text: 'Samambaias, corais, uma casa de abacaxi, um fóssil de amonite, e girassóis e árvores para o jardim. Arraste para onde quiser, mude o tamanho, vire, desfaça. Salve aquários e jardins à vontade e alterne entre eles.',
       },
       complications: {
         kicker: 'Complicações',
         title: 'Algo útil no canto',
-        text: 'A hora, a data, o clima de hoje, sua meta de passos ou a Lua desta noite, em branco sobre a água. Incluídas em Todos os Peixes.',
+        text: 'A hora, a data, o clima, seus passos, a Lua desta noite ou quantos dias faltam para uma data sua, em branco sobre a água. Incluídas em Todos os Peixes + Insetos.',
       },
       icons: {
         kicker: 'Seis ícones do app',
@@ -212,9 +238,9 @@ const dictionary: Dictionary = {
   },
 
   sizes: {
-    kicker: 'Três tamanhos, nove águas',
+    kicker: 'Nove águas',
     title: 'Um aquário. Qualquer tamanho de widget.',
-    lead: 'O widget vem nos tamanhos pequeno, médio e grande, e cada tamanho tem seus próprios peixes. Escolha um estilo e todos os aquários mudam com ele.',
+    lead: 'O widget vem nos tamanhos pequeno, médio e grande, e extragrande no iOS 27, e cada tamanho tem seus próprios peixes. Escolha um estilo e todos os aquários mudam com ele.',
     pickerLabel: 'Estilo do aquário',
     large: 'Grande',
     medium: 'Médio',
@@ -226,6 +252,7 @@ const dictionary: Dictionary = {
   packGrid: {
     comesWithApp: 'Já vem com o app',
     pack: 'Pacote',
+    newPack: 'Pacote novo',
   },
 
   styleRow: {
@@ -235,7 +262,7 @@ const dictionary: Dictionary = {
   help: {
     title: 'Ajuda e perguntas frequentes',
     description:
-      'Respostas para as dúvidas mais comuns sobre o Companions, o widget de aquário para iPhone: como adicionar o widget à Tela de Início, peixes e pacotes, estilos, complicações, modo Em Espera, Apple Watch, Mac, compras e privacidade.',
+      'Respostas para as dúvidas mais comuns sobre o Companions, o widget de aquário para iPhone: como adicionar o widget à Tela de Início, peixes e pacotes, jardins e insetos, estilos, complicações, modo Em Espera, Apple Watch, Mac, compras e privacidade.',
     kicker: 'Ajuda',
     h1: 'Tire suas dúvidas.',
     leadHtml: (email: string) =>
@@ -245,6 +272,7 @@ const dictionary: Dictionary = {
       'getting-started': 'Primeiros passos',
       widgets: 'O widget',
       'fish-and-packs': 'Peixes e pacotes',
+      gardens: 'Jardins e insetos',
       'tanks-and-styles': 'Aquários, estilos e enfeites',
       complications: 'Complicações',
       'other-devices': 'Modo Em Espera, Apple Watch, Mac e iPad',
@@ -279,8 +307,8 @@ const dictionary: Dictionary = {
         lead: 'Cores, layouts e widgets para uma Tela de Início que dá gosto ver toda vez que você desbloqueia o iPhone.',
       },
       fish: {
-        name: 'Peixes e aquários',
-        lead: 'Curiosidades sobre peixes, ideias de nomes e aquários temáticos para montar.',
+        name: 'Peixes e insetos',
+        lead: 'Curiosidades sobre peixes e borboletas, ideias de nomes e aquários temáticos para montar.',
       },
       guides: {
         name: 'Guias do Companions',
@@ -296,25 +324,28 @@ const dictionary: Dictionary = {
     onThisPage: 'Nesta página',
     more: 'Leia também',
     cta: (species: number) =>
-      `Escolha seus peixes entre ${species} ${n(species, 'espécie desenhada', 'espécies desenhadas')} à mão, dê um nome a cada um e veja todos nadando no seu widget o dia inteiro. Grátis, com oito peixes, todos os estilos de aquário e os três tamanhos de widget.`,
+      `Escolha seus peixes entre ${species} ${n(species, 'espécie desenhada', 'espécies desenhadas')} à mão, dê um nome a cada um e veja todos nadando no seu widget o dia inteiro. Também tem um jardim para borboletas e abelhas. Grátis, com oito peixes, três insetos, todos os estilos e todos os tamanhos de widget.`,
     feedTitle: 'O blog do Companions',
     feed: 'Feed RSS',
   },
 
   packs: {
     title: 'Todos os peixes e pacotes',
-    description: (species: number, free: number) =>
-      `${n(species, 'O peixe', `Os ${species} peixes`)} do Companions, o widget de aquário, pacote por pacote: ${n(free, 'qual vem de graça', `quais ${free} vêm de graça`)}, o que cada pacote traz e como funcionam os pacotes de compra única e o desbloqueio Todos os Peixes.`,
-    kicker: (species: number, packs: number) =>
-      `${species} ${n(species, 'espécie', 'espécies')} · ${packs} ${n(packs, 'pacote', 'pacotes')}`,
+    description: (c: { species: number; free: number; bugs: number }) =>
+      `Os ${c.species} peixes do widget de aquário Companions e os ${c.bugs} insetos do jardim: os ${c.free} peixes grátis, o que cada pacote traz e como funciona Todos os Peixes + Insetos.`,
+    kicker: (c: { species: number; bugs: number; packs: number }) =>
+      `${c.species} ${n(c.species, 'peixe', 'peixes')} · ${c.bugs} ${n(c.bugs, 'inseto', 'insetos')} · ${c.packs} ${n(c.packs, 'pacote', 'pacotes')}`,
     h1: 'Cada peixe, cada pacote.',
     lead: (free: number) =>
-      `O Companions já vem com ${free} ${n(free, 'peixe', 'peixes')}: os três com que todo aquário começa e os cinco do Pacote Água Doce. Os outros pacotes são comprados uma única vez, dentro do app, e são seus para sempre. Todos os Peixes desbloqueia todos os pacotes de uma vez, incluindo os que ainda vão chegar, e com eles as complicações do aquário.`,
-    listName: 'Pacotes de peixes do Companions',
+      `O Companions já vem com ${free} ${n(free, 'peixe', 'peixes')}: os três com que todo aquário começa e os cinco do Pacote Água Doce. Os outros pacotes são comprados uma única vez, dentro do app, e são seus para sempre. Todos os Peixes + Insetos desbloqueia todos os pacotes de uma vez, incluindo os que ainda vão chegar, e com eles as complicações.`,
+    bugsTitle: 'E os insetos.',
+    bugsLead:
+      'No jardim, ao lado dos seus aquários, moram borboletas, mariposas, uma abelha e uma lagarta. Os três primeiros insetos já vêm com o app.',
+    listName: 'Pacotes de peixes e insetos do Companions',
     howTitle: 'Como funcionam os pacotes',
     howHtml: [
       'Um pacote é uma compra única feita pela App Store, na moeda do seu país. Compre no iPhone e ele também é seu no iPad, com a mesma Conta Apple; em um dispositivo novo, é só tocar em Restaurar Compras, nos Ajustes, para recuperá-lo. Nada expira, e nada que já está em um aquário é tirado de você.',
-      '<strong>Todos os Peixes</strong> vem em duas versões: um desbloqueio vitalício, de compra única, ou um plano mensal, pelo tempo que você quiser. Nos dois casos, ele libera todos os pacotes, os que forem adicionados depois e as complicações (a hora, a data, o clima, os passos e a Lua em um canto do aquário). Se o plano mensal expirar, os peixes que você já adicionou continuam nadando; só não dá para adicionar novos peixes desses pacotes até você renovar.',
+      '<strong>Todos os Peixes + Insetos</strong> vem em duas versões: um desbloqueio vitalício, de compra única, ou um plano mensal, pelo tempo que você quiser. Nos dois casos, ele libera todos os pacotes, de peixes e de insetos, os que forem adicionados depois e as complicações (como a hora, o clima ou os dias que faltam para uma data, em um canto do aquário). Se o plano mensal expirar, os animais que você já adicionou ficam; só não dá para adicionar novos desses pacotes até você renovar.',
       'Os preços aparecem no app, nos Ajustes, na sua moeda.',
     ],
   },
@@ -322,7 +353,7 @@ const dictionary: Dictionary = {
   pack: {
     title: (pack: string, fish: string) => `${pack}: ${fish}`,
     description: (c: { tagline: string; pack: string; count: number; fish: string; free: boolean }) =>
-      `${c.tagline} No Companions, o widget de aquário, “${c.pack}” traz ${c.count} ${n(c.count, 'peixe', 'peixes')}: ${c.fish}. ${c.free ? 'Já vem com o app, de graça.' : 'É uma compra única dentro do app, ou vem com Todos os Peixes.'}`,
+      `${c.tagline} No Companions, o widget de aquário, “${c.pack}” traz ${c.count} ${n(c.count, 'peixe', 'peixes')}: ${c.fish}. ${c.free ? 'Já vem com o app, de graça.' : 'É uma compra única dentro do app, ou vem com Todos os Peixes + Insetos.'}`,
     kickerFree: 'Já vem com o app',
     kickerPaid: 'Pacote de peixes',
     tankLabel: (style: string, pack: string, fish: string) => `${pack} em um aquário no estilo ${style}: ${fish}`,
@@ -332,12 +363,13 @@ const dictionary: Dictionary = {
      * The name cannot take an article (its gender is unknown), so it stands in apposition
      * to "a espécie", and nothing in the sentence agrees with it.
      */
-    fishText: (fish: string, swim: 'swimmer' | 'floater' | 'creeper' | 'crawler', scale: number) => {
+    fishText: (fish: string, swim: 'swimmer' | 'floater' | 'creeper' | 'uprightCreeper' | 'crawler', scale: number) => {
       const how = {
         swimmer: 'nada no meio da água, deslizando ligeiro, num leve sobe e desce',
         floater: 'flutua em vez de nadar: paira em qualquer ponto da água onde um peixe poderia estar e vai à deriva, bem devagar',
         creeper:
           'fica no fundo e avança por ele aos pouquinhos, tão devagar que mal dá para ver que se mexe, inclinando-se de leve para o lado em que vai',
+        uprightCreeper: 'fica no fundo e se arrasta por ele, tão devagar que mal dá para ver que se mexe',
         crawler: 'anda pelo fundo em passinhos apressados, subindo e descendo de leve a cada passo das perninhas',
       }[swim];
       const size =
@@ -348,19 +380,131 @@ const dictionary: Dictionary = {
             : '';
       return `A espécie ${fish} ${how}${size}.`;
     },
+    facts: {
+      rock_goby: 'As nadadeiras da barriga são unidas e formam uma ventosa, então ele consegue se segurar em uma pedra quando vem uma onda.',
+      crab: 'A maioria dos caranguejos anda de lado porque é para esse lado que as pernas dobram.',
+      cuttlefish: 'A sépia tem três corações e consegue mudar de cor em menos de um segundo.',
+      hermit_crab: 'Mora em uma concha vazia e se muda para outra maior conforme cresce.',
+      sea_urchin: 'O ouriço-do-mar se desloca sobre centenas de minúsculos pés tubulares.',
+      plesiosaur: 'Não era um dinossauro, e sim um réptil marinho que “voava” pela água com quatro nadadeiras.',
+      mosasaur: 'Um lagarto marinho gigante. Seus parentes vivos mais próximos são as cobras e os lagartos-monitores.',
+      ichthyosaurus: 'Um réptil com forma de golfinho. O nome significa “lagarto-peixe”.',
+      megalodon: 'O maior tubarão que já existiu, com dentes de até 18 centímetros.',
+      ammonite: 'Parente das lulas e dos polvos, vivia em uma concha em espiral. Os últimos foram extintos junto com os dinossauros.',
+      blue_morpho: 'Quase não existe azul nas asas dela. Ranhuras minúsculas nas escamas refletem só a parte azul da luz.',
+      honey_bee: 'As abelhas dançam para contar umas às outras onde estão as flores.',
+      caterpillar: 'Uma lagarta só tem uma tarefa: comer. Algumas chegam a pesar mil vezes mais do que quando saíram do ovo.',
+      monarch: 'Todo outono, as monarcas voam até 4.800 quilômetros, do Canadá e dos Estados Unidos até as montanhas do México.',
+      cabbage_white: 'Uma das borboletas mais espalhadas pelo mundo. Suas lagartas comem couve, por isso ela também é chamada de borboleta-da-couve.',
+      tiger_swallowtail: 'Algumas fêmeas são quase pretas em vez de amarelas, e os pássaros as confundem com uma borboleta de gosto horrível.',
+      pink_glasswing: 'Suas asas são quase todas transparentes. Ela voa rente ao chão da floresta tropical, onde é muito difícil de ver.',
+      red_admiral: 'É das simpáticas: às vezes pousa nas pessoas. Suas lagartas vivem nas urtigas.',
+      blue_swallowtail: 'Também chamada de borboleta Ulisses. Vive nas florestas tropicais da Austrália e da Nova Guiné.',
+      buckeye: 'Acredita-se que os olhos grandes das asas assustem pássaros famintos.',
+      peacock: 'Quando algo a incomoda, ela mostra de repente seus quatro olhos e esfrega as asas para fazer um chiado.',
+      sulphur: 'Estas borboletas amarelas gostam de se reunir em volta de uma poça e sugar os sais do barro.',
+      zebra_longwing: 'Come pólen além de néctar e vive meses, enquanto a maioria das borboletas vive semanas.',
+      rosy_maple_moth: 'Rosa, amarela e muito felpuda. Suas lagartas comem folhas de bordo, e a mariposa adulta não come nada.',
+      atlas_moth: 'Uma das maiores mariposas do mundo, com cerca de 24 centímetros de envergadura. As pontas das asas parecem cabeças de cobra.',
+      white_moth: 'Essas antenas que parecem plumas servem para sentir cheiros. Um macho encontra uma fêmea no escuro só pelo cheiro.',
+      luna_moth: 'Suas caudas compridas giram durante o voo, então os morcegos atacam as caudas e a mariposa escapa.',
+      tiger_moth: 'Esconde as asas laranja até ser incomodada e então as mostra como aviso: é venenosa.',
+    } as Record<string, string>,
     howTitle: 'Como adicionar esses peixes',
     step1Html: 'Abra o Companions e toque no <strong>+</strong> no fim da bandeja, logo abaixo do aquário.',
     step2Html: (pack: string) => `Encontre <strong>${pack}</strong> na lista e toque em um peixe.`,
     step3FreeHtml: 'Ele cai na água com um tchibum. Dê um nome a ele ou deixe o que veio de fábrica.',
     step3PaidHtml:
-      'Se o pacote estiver bloqueado, toque em <strong>Desbloquear</strong> e compre só esse pacote, uma única vez, ou Todos os Peixes, que libera todos eles. Aí o peixe cai na água com um tchibum. Dê um nome a ele ou deixe o que veio de fábrica.',
+      'Se o pacote estiver bloqueado, toque em <strong>Desbloquear</strong> e compre só esse pacote, uma única vez, ou Todos os Peixes + Insetos, que libera todos eles. Aí o peixe cai na água com um tchibum. Dê um nome a ele ou deixe o que veio de fábrica.',
     after:
       'Um aquário comporta cinco peixes, e cada tamanho de widget tem seu próprio conjunto; assim, os aquários pequeno, médio e grande podem ter peixes diferentes.',
+    garden: {
+      description: (c: { tagline: string; pack: string; count: number; bugs: string; free: boolean }) =>
+        `${c.tagline} No Companions, o widget de jardim, “${c.pack}” traz ${c.count} ${n(c.count, 'inseto', 'insetos')}: ${c.bugs}. ${c.free ? 'Já vem com o app, de graça.' : 'É uma compra única dentro do app, ou vem com Todos os Peixes + Insetos.'}`,
+      kickerPaid: 'Pacote de insetos',
+      tankLabel: (style: string, pack: string, bugs: string) => `${pack} em um jardim no estilo ${style}: ${bugs}`,
+      tankCaption: (pack: string, style: string) => `${pack} em um jardim no estilo ${style}, no tamanho médio do widget.`,
+      howTitle: 'Como adicionar esses insetos',
+      step1Html:
+        'Abra o Companions e deslize para cima no aquário. Pronto, você está no jardim: toque no <strong>+</strong> no fim da bandeja, logo abaixo dele.',
+      step2Html: (pack: string) => `Encontre <strong>${pack}</strong> na lista e toque em um inseto.`,
+      step3FreeHtml: 'Ele desce até o jardim. Dê um nome a ele ou deixe o que veio de fábrica.',
+      step3PaidHtml:
+        'Se o pacote estiver bloqueado, toque em <strong>Desbloquear</strong> e compre só esse pacote, uma única vez, ou Todos os Peixes + Insetos, que libera todos eles. Aí o inseto desce até o jardim. Dê um nome a ele ou deixe o que veio de fábrica.',
+      after:
+        'Um jardim comporta cinco insetos, e cada tamanho de widget tem seu próprio conjunto. As borboletas e as mariposas pousam em tudo o que você planta, então capriche em algumas flores.',
+    },
     namesTitle: 'Nomes em outros idiomas',
     namesIntro: (languages: number) =>
       `O Companions está traduzido para ${languages} ${n(languages, 'idioma', 'idiomas')}. Estes são os nomes que o app usa para esses peixes:`,
     languageHeader: 'Idioma',
     others: 'Outros pacotes',
+  },
+
+  gardens: {
+    title: 'Widget de borboletas e jardim para iPhone',
+    description: (bugs: number) =>
+      `Um pequeno jardim na Tela de Início do iPhone, onde borboletas, mariposas e abelhas voam e pousam nas flores. O widget é grátis, com ${bugs} ${n(bugs, 'inseto', 'insetos')} para colecionar.`,
+    kicker: 'Jardins',
+    h1: 'Um jardim na sua Tela de Início.',
+    lead: 'Borboletas, mariposas, uma abelha e uma lagarta sem pressa nenhuma, passeando pelo seu widget o dia inteiro. Plante algumas flores e elas descem para pousar.',
+    tankLabel:
+      'Um jardim com uma árvore, uma cerca, girassóis, rosas e lavanda, onde uma borboleta morfo, uma monarca, uma mariposa-lua, uma abelha e uma lagarta cuidam da vida',
+    lifeTitle: 'O que acontece por lá',
+    life: [
+      {
+        title: 'Elas pousam nas suas flores',
+        text: 'Uma borboleta passeia pelo ar, desce até uma rosa ou uma estaca da cerca e fica ali, abrindo e fechando as asas. A abelha paira. A lagarta caminha.',
+      },
+      {
+        title: 'Com a chuva, nasce uma flor',
+        text: 'Toque no regador no alto do app e mantenha o dedo no jardim. Chove, nasce uma flor e seus insetos vêm voando para beber.',
+      },
+      {
+        title: 'Sem mato para arrancar',
+        text: 'Aqui ninguém passa fome e nada morre. Suma do jardim por um mês e seus insetos vão estar do jeitinho que você deixou.',
+      },
+    ],
+    bugsTitle: 'Conheça os insetos.',
+    bugsLead:
+      'Todo jardim começa com uma borboleta morfo, uma abelha e uma lagarta, que são suas de graça. Os outros vêm em pacotes de compra única, ou todos juntos, com Todos os Peixes + Insetos.',
+    plantTitle: 'Plante do seu jeito.',
+    plantLead:
+      'Tulipas, rosas, girassóis, lavanda, árvores, um arbusto, um ninho, uma cerca, uma caixa de correio, um regador. Comece com um jardim pronto ou com um vazio, e vá arrastando as coisas até ficar com a sua cara.',
+    plantLabel: (style: string) => `Um pequeno jardim pronto no estilo ${style}`,
+    howTitle: 'Como adicionar o widget de jardim',
+    stepsHtml: [
+      'Abra o Companions e deslize para cima no aquário. Esse é o seu jardim, já com os três primeiros insetos.',
+      'Volte para a Tela de Início, mantenha pressionado um espaço vazio e toque em <strong>Editar</strong> e depois em <strong>Adicionar Widget</strong>.',
+      'Busque <strong>Companions</strong> e passe pelos aquários até chegar a <strong>Jardim</strong>.',
+      'Escolha um tamanho e toque em <strong>Adicionar Widget</strong>.',
+    ],
+    after:
+      'O jardim e o aquário são dois widgets separados, então dá para ter os dois na mesma Tela de Início, cada um com seus próprios animais. O jardim também funciona no modo Em Espera, no iPad, no Mac e no Apple Watch.',
+    questionsTitle: 'Dúvidas sobre os jardins',
+    questions: [
+      {
+        q: 'Existe widget de borboletas para iPhone?',
+        a: 'Sim. O Companions tem um widget de jardim grátis em que borboletas, mariposas e abelhas voam pela sua Tela de Início o dia inteiro. Ele vem nos tamanhos pequeno, médio e grande, e no extragrande no iOS 27.',
+      },
+      {
+        q: 'O widget de jardim é grátis?',
+        a: 'Sim. O jardim, o widget em todos os tamanhos, todas as flores e três insetos vêm com o app gratuito: uma borboleta morfo, uma abelha e uma lagarta. Os outros quinze insetos vêm em três pacotes de compra única.',
+      },
+      {
+        q: 'As borboletas se mexem de verdade no widget?',
+        a: 'Sim, o dia inteiro, com o app fechado. O iOS movimenta as borboletas do mesmo jeito que gira os ponteiros de um relógio, então nada fica rodando em segundo plano. No Modo Pouca Energia, o movimento pode parecer um pouco travado.',
+      },
+      {
+        q: 'Preciso regar o jardim?',
+        a: 'Não. Quando você rega, nasce uma flor e seus insetos vêm beber nela, mas não acontece nada se você nunca regar.',
+      },
+      {
+        q: 'Posso ter um aquário e um jardim ao mesmo tempo?',
+        a: 'Pode. São dois widgets do mesmo app, então você pode ter um deles ou os dois, em qualquer tamanho.',
+      },
+    ],
+    allQuestions: 'Todas as perguntas e respostas',
   },
 
   styles: {
@@ -393,10 +537,10 @@ const dictionary: Dictionary = {
     stepsHtml: [
       'Abra o Companions, toque no botão <strong>⋯</strong> no alto da página e depois em <strong>Editar Este Aquário</strong>.',
       'Abra o menu de estilos no alto da página “Editar aquário” e escolha uma água. O aquário muda na hora, debaixo do seu dedo.',
-      'Toque em <strong>Fechar</strong>. O aquário é salvo automaticamente, e o widget da sua Tela de Início se atualiza para combinar.',
+      'Toque no <strong>✓</strong> no alto da página para salvar o aquário. O widget da sua Tela de Início se atualiza para combinar.',
     ],
     after:
-      'Os estilos pertencem aos aquários, não ao app: na página Meus Aquários, você pode ter lado a lado um aquário pequeno no estilo Flor e um aquário grande no estilo Escuro, e trocar qual deles o seu widget mostra.',
+      'Os estilos pertencem aos aquários, não ao app: na página Meus Aquários, você pode ter lado a lado um aquário pequeno no estilo Flor e um aquário grande no estilo Escuro, e trocar qual deles o seu widget mostra. Os jardins vêm nos mesmos estilos.',
   },
 
   whatsNew: {
@@ -433,7 +577,7 @@ const dictionary: Dictionary = {
     ],
     purchasesTitle: 'Compras e reembolsos',
     purchasesHtml: (reportUrl: string) =>
-      `Os pacotes e o desbloqueio Todos os Peixes são vendidos pela Apple, na App Store, então quem cuida dos reembolsos é a Apple: acesse <a href="${reportUrl}" rel="noopener">reportaproblem.apple.com</a>, inicie a sessão e escolha a compra. Se um pacote que você comprou aparecer como bloqueado, abra os Ajustes do app e toque em <strong>Restaurar Compras</strong>; confira se você iniciou a sessão com a mesma Conta Apple usada na compra.`,
+      `Os pacotes e o desbloqueio Todos os Peixes + Insetos são vendidos pela Apple, na App Store, então quem cuida dos reembolsos é a Apple: acesse <a href="${reportUrl}" rel="noopener">reportaproblem.apple.com</a>, inicie a sessão e escolha a compra. Se um pacote que você comprou aparecer como bloqueado, abra os Ajustes do app e toque em <strong>Restaurar Compras</strong>; confira se você iniciou a sessão com a mesma Conta Apple usada na compra.`,
     privacyTitle: 'Privacidade',
     privacyHtml: (privacyUrl: string) =>
       `O Companions guarda seu aquário no seu dispositivo e não coleta nenhuma informação pessoal. Os detalhes estão na <a href="${privacyUrl}">política de privacidade</a>.`,
@@ -444,36 +588,40 @@ const dictionary: Dictionary = {
   press: {
     title: 'Kit de imprensa',
     description:
-      'Ficha técnica, descrição, ícone e capturas de tela do Companions, o widget de aquário para a Tela de Início do iPhone, para quem for escrever sobre o app.',
+      'Ficha técnica, descrição, ícone e capturas de tela do Companions, o widget de aquário e jardim para a Tela de Início do iPhone, para quem for escrever sobre o app.',
     kicker: 'Kit de imprensa',
     h1: 'Vai escrever sobre o Companions?',
     leadHtml: (email: string) =>
       `Tudo o que está aqui pode ser citado, e as imagens podem ser usadas livremente em matérias sobre o app. Para qualquer outra coisa, escreva para ${email}.`,
     sentenceTitle: 'Em uma frase',
     paragraphTitle: 'Em um parágrafo',
-    paragraph: (c: { species: number; props: number; languages: number; developer: string }) =>
-      `O Companions é um app gratuito para iPhone que mantém um pequeno aquário em um widget da Tela de Início. Você escolhe seus peixes entre ${c.species} ${n(c.species, 'espécie desenhada', 'espécies desenhadas')} à mão e dá um nome a cada um, e eles nadam cada um do seu jeito, no seu ritmo, sempre que você desbloqueia o celular: no widget, no modo Em Espera enquanto o iPhone carrega, na Mesa do Mac e no Apple Watch. Não é preciso alimentar ninguém e nada pode morrer; dar comida é uma brincadeira para quem quiser. Os aquários vêm em nove estilos de água, com ${c.props} ${n(c.props, 'enfeite', 'enfeites')} para arrumar, e podem mostrar em um canto a hora, a data, o clima, sua meta de passos ou a Lua. Oito peixes já vêm com o app; os outros chegam em pacotes comprados uma única vez, ou todos juntos, com Todos os Peixes. O Companions não tem conta, publicidade nem rastreamento, e está traduzido para ${c.languages} ${n(c.languages, 'idioma', 'idiomas')}. É feito por ${c.developer} e Shea, na Coreia do Sul.`,
+    paragraph: (c: { species: number; bugs: number; props: number; languages: number; developer: string }) =>
+      `O Companions é um app gratuito para iPhone que mantém um pequeno aquário em um widget da Tela de Início. Você escolhe seus peixes entre ${c.species} ${n(c.species, 'espécie desenhada', 'espécies desenhadas')} à mão e dá um nome a cada um, e eles nadam cada um do seu jeito, no seu ritmo, sempre que você desbloqueia o celular: no widget, no modo Em Espera enquanto o iPhone carrega, na Mesa do Mac e no Apple Watch. Ao lado do aquário há um jardim, com um widget próprio, onde ${c.bugs} borboletas, mariposas e outros insetos voam e pousam nas flores. Não é preciso alimentar ninguém e nada pode morrer; dar comida é uma brincadeira para quem quiser. Os aquários e os jardins vêm em nove estilos de água, com ${c.props} ${n(c.props, 'enfeite', 'enfeites')} para arrumar, e podem mostrar em um canto a hora, a data, o clima, sua meta de passos, a Lua ou os dias que faltam para uma data. Oito peixes e três insetos já vêm com o app; os outros chegam em pacotes comprados uma única vez, ou todos juntos, com Todos os Peixes + Insetos. O Companions não tem conta, publicidade nem rastreamento, e está traduzido para ${c.languages} ${n(c.languages, 'idioma', 'idiomas')}. É feito por ${c.developer} e Shea, na Coreia do Sul.`,
     factsTitle: 'Ficha técnica',
     facts: {
       name: 'Nome',
       what: 'O que é',
       whatValue:
-        'Um app para iPhone com widget para a Tela de Início: um aquário animado que você enche de peixes e fica olhando o dia todo',
+        'Um app para iPhone com dois widgets para a Tela de Início: um aquário animado que você enche de peixes e fica olhando o dia todo, e um jardim para borboletas, mariposas e abelhas',
       price: 'Preço',
       priceValue:
-        'Grátis. Os pacotes de peixes são compras únicas dentro do app; Todos os Peixes desbloqueia tudo, como compra vitalícia ou plano mensal',
+        'Grátis. Os pacotes de peixes e insetos são compras únicas dentro do app; Todos os Peixes + Insetos desbloqueia tudo, como compra vitalícia ou plano mensal',
       platforms: 'Plataformas',
       platformsValue: (os: string) =>
         `iPhone e iPad (${os} ou posterior), app para Apple Watch, Mac por meio dos widgets do iPhone no Mac`,
       fish: 'Peixes',
       fishValue: (species: number, packs: number) =>
         `${species} ${n(species, 'espécie', 'espécies')} em ${packs} ${n(packs, 'pacote', 'pacotes')}; oito já vêm com o app`,
+      bugs: 'Insetos',
+      bugsValue: (bugs: number, packs: number) =>
+        `${bugs} ${n(bugs, 'espécie', 'espécies')} em ${packs} ${n(packs, 'pacote', 'pacotes')}; três já vêm com o app`,
       styles: 'Estilos de aquário',
       props: 'Enfeites',
       propsValue: (count: number) =>
-        `${count} ${n(count, 'peça de decoração', 'peças de decoração')} para arrumar no fundo do aquário`,
+        `${count} ${n(count, 'peça de decoração', 'peças de decoração')} para arrumar em um aquário ou jardim`,
       complications: 'Complicações',
-      complicationsValue: 'Hora, data, clima, meta de passos e fase da Lua, em um canto do aquário',
+      complicationsValue:
+        'Hora, data, clima, meta de passos, fase da Lua, dias decorridos, dias restantes e relógio, em um canto do aquário ou do jardim',
       languages: 'Idiomas',
       firstReleased: 'Lançamento',
       currentVersion: 'Versão atual',

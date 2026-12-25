@@ -21,6 +21,8 @@ Zwei Dinge sind am Handgelenk anders:
 
 Öffne in Companions auf dem iPhone **⋯ › Einstellungen › Apple Watch**. Die Seite zeigt eine gezeichnete Uhr mit dem Aquarium auf dem Display, genau so, wie es aussehen wird. Wisch durch die kleinen Aquarien in deinem Regal, um jedes in der Vorschau zu sehen, und tippe auf **Aquarium sichern und verwenden**: Dann wird das Aquarium, das du gerade siehst, zum aktiven kleinen Aquarium, auf der Uhr genauso wie auf dem Home-Bildschirm.
 
+Auch deine kleinen Gärten findest du dort. Die Uhr kann also [Schmetterlinge statt Fische](/de/gardens/) zeigen.
+
 ## So funktioniert die Synchronisierung
 
 Das iPhone schickt das Aquarium über die Verbindung, die zwischen beiden Geräten ohnehin besteht, an die Uhr, sobald sich das Aquarium ändert und die Uhr erreichbar ist. Damit die Änderung ankommt, müssen beide Geräte eingeschaltet und in der Nähe oder im selben WLAN sein. Sonst behält die Uhr das zuletzt geschickte Aquarium und holt alles nach, sobald die beiden wieder beisammen sind.

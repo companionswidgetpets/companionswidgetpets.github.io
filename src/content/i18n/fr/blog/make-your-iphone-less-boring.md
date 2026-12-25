@@ -10,7 +10,7 @@ La première app de cette liste, Companions, est la nôtre. Les autres sont des 
 
 ### 1. Companions : des poissons sur votre écran d’accueil
 
-Le moyen le plus rapide de réveiller un écran d’accueil, c’est d’y mettre quelque chose de vivant. Companions installe un petit aquarium dans un widget, et les poissons y nagent vraiment, toute la journée, app fermée. Vous les choisissez parmi 58 espèces dessinées à la main (dont un fantôme, un robot et un minuscule sous-marin, pour les jours où les poissons vous semblent trop sages), vous leur donnez un nom et vous décorez l’aquarium. Certains matins, l’un d’eux vous dit bonjour. Le widget est gratuit dans toutes les tailles.
+Le moyen le plus rapide de réveiller un écran d’accueil, c’est d’y mettre quelque chose de vivant. Companions installe un petit aquarium dans un widget, et les poissons y nagent vraiment, toute la journée, app fermée. Vous les choisissez parmi 68 espèces dessinées à la main (dont un fantôme, un robot et un minuscule sous-marin, pour les jours où les poissons vous semblent trop sages), vous leur donnez un nom et vous décorez l’aquarium. Certains matins, l’un d’eux vous dit bonjour. Ou préférez-leur des papillons, dans [le jardin](/fr/gardens/) sous l’aquarium. Les deux widgets sont gratuits dans toutes les tailles.
 
 ### 2. Pixel Pals : un animal dans la Dynamic Island
 

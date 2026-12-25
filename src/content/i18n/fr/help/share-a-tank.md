@@ -9,6 +9,8 @@ Touchez **⋯** en haut de la page principale et choisissez **Partager cet aquar
 
 Envoyez l’un ou l’autre. Toute personne qui a Companions et ouvre le code retrouve votre aquarium sur son étagère de cette taille, exactement tel que vous l’avez disposé, avec ses propres poissons dedans. Le code ne contient rien sur vous ni sur vos poissons : les noms et les poissons ne quittent jamais votre appareil. Voir la [politique de confidentialité](/fr/privacy/).
 
-Si l’aquarium a une complication (l’heure, la date, la météo, les pas ou la Lune), la personne qui le reçoit a besoin de l’offre Tous les poissons pour la garder ; sinon, elle reçoit l’aquarium sans rien dans le coin, et un message le lui signale.
+Si l’aquarium a une complication, comme l’heure ou la météo, la personne qui le reçoit a besoin de l’offre Tous les poissons + insectes pour la garder ; sinon, elle reçoit l’aquarium sans rien dans le coin, et un message le lui signale. La date et le titre d’un compteur de jours ou d’un décompte ne sont jamais partagés.
+
+Les jardins se partagent de la même façon. Balayez vers le haut jusqu’à votre jardin, et le menu ⋯ affiche **Partager ce jardin**.
 
 Vous pouvez aussi enregistrer le code QR comme image dans Photos ; la première fois, iOS vous demande l’autorisation de l’ajouter.

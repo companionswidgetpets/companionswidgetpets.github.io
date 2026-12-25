@@ -1,9 +1,14 @@
 ---
+/** The blog: every post, under its topic. */
 import Base from '../../../layouts/Base.astro';
-import BlogCard from '../../../components/BlogCard.astro';
+import Opening from '../../../components/Opening.astro';
+import PostRows from '../../../components/PostRows.astro';
+import Shore from '../../../components/Shore.astro';
 import { absolute, app, isoDate } from '../../../lib/site';
 import { blogLocales, getBlog, sortPosts } from '../../../lib/content';
 import { blogCategories } from '../../../lib/blog';
+import { fitWords } from '../../../lib/fit';
+import { scenes } from '../../../lib/scenes';
 import { useLocale, localeParam } from '../../../i18n/index.ts';
 
 // Only the languages with at least one post translated have a blog page.
@@ -47,77 +52,53 @@ const crumbs = {
 };
 ---
 
-<Base title={b.title} description={b.description} jsonLd={[blogLd, crumbs]} locales={await blogLocales()}>
+<Base title={b.title} description={b.description} jsonLd={[blogLd, crumbs]} locales={await blogLocales()} water={scenes.blog}>
   <link slot="head" rel="alternate" type="application/rss+xml" title={b.feedTitle} href={absolute(feed)} />
-  <section class="page-head">
-    <div class="container">
-      <span class="kicker">{b.kicker}</span>
-      <h1>{b.h1}</h1>
-      <p class="lead">{b.lead}</p>
-      {
-        groups.length > 1 && (
-          <nav class="blog-topics" aria-label={b.topicsLabel}>
-            <ul class="chip-row">
-              {groups.map((g) => (
-                <li>
-                  <a class="chip" href={`#${g.key}`}>
-                    {g.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )
-      }
-    </div>
-  </section>
+  <Opening {...scenes.blog}>
+    <h1 style={fitWords(b.h1)}>{b.h1}</h1>
+    <p class="lead">{b.lead}</p>
+  </Opening>
+
+  {
+    groups.length > 1 && (
+      <nav class="part part--first" aria-label={b.topicsLabel}>
+        <ul class="links links--middle">
+          {groups.map((g) => (
+            <li>
+              <a href={`#${g.key}`}>{g.name}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
   {
     groups.map((g) => (
-      <section class="section--tight blog-group" id={g.key}>
-        <div class="container">
-          <div class="blog-group__head">
+      <section class="part" id={g.key}>
+        <div class="two">
+          <div class="two__say">
             <h2>{g.name}</h2>
             <p class="lead">{g.lead}</p>
           </div>
-          <div class="grid grid--3">
-            {g.posts.map((p) => (
-              <BlogCard post={p} />
-            ))}
-          </div>
+          <PostRows posts={g.posts} />
         </div>
       </section>
     ))
   }
-  <p class="container meta blog-feed"><a href={feed}>{b.feed}</a></p>
+  <p class="part meta feed"><a href={feed}>{b.feed}</a></p>
+
+  <Shore explain />
 </Base>
 
 <style>
-  .blog-topics {
-    margin-top: clamp(24px, 3.5vw, 36px);
+  .links--middle {
+    justify-content: center;
   }
-  .blog-topics ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  /* Topics are one list under several headings, so they sit closer than sections do. */
+  .part + .part {
+    padding-top: clamp(56px, 6.4vw, 92px);
   }
-  .blog-group {
-    scroll-margin-top: calc(var(--topbar-h) + 24px);
-  }
-  .blog-group + .blog-group {
-    padding-top: 0;
-  }
-  .blog-group__head {
-    max-width: 760px;
-    margin-bottom: clamp(20px, 3vw, 32px);
-  }
-  .blog-group__head h2 {
-    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
-    margin-bottom: 8px;
-  }
-  .blog-group__head .lead {
-    font-size: 1.02rem;
-  }
-  .blog-feed {
-    padding-bottom: clamp(40px, 6vw, 80px);
+  .part.feed {
+    padding-top: 40px;
   }
 </style>

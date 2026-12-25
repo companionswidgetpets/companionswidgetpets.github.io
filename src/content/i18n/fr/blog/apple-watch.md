@@ -21,6 +21,8 @@ Au poignet, deux choses changent :
 
 Dans Companions, sur l’iPhone, ouvrez **⋯ › Réglages › Apple Watch**. La page dessine votre montre avec l’aquarium à l’écran, tel qu’il apparaîtra. Balayez les petits aquariums de votre étagère pour avoir un aperçu de chacun, puis touchez **Enregistrer et utiliser l’aquarium** pour faire de celui que vous regardez le petit aquarium utilisé, sur la montre comme sur l’écran d’accueil.
 
+Vos petits jardins y sont aussi : la montre peut donc afficher [des papillons à la place des poissons](/fr/gardens/).
+
 ## Comment fonctionne la synchronisation
 
 L’iPhone envoie l’aquarium à la montre par la connexion que les deux appareils partagent déjà, chaque fois que l’aquarium change et que la montre est joignable. Pour que la modification passe, les deux doivent être allumés et proches l’un de l’autre, ou sur le même réseau Wi-Fi ; sinon, la montre garde le dernier aquarium reçu et se met à jour dès qu’ils sont de nouveau réunis.

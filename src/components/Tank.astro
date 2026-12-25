@@ -1,208 +1,125 @@
 ---
 /**
- * A live tank: glass in one of the app's styles, props standing on the bed and fish
- * swimming the way they do in the app (see scripts/tank.js).
- *
- * `look="widget"` draws the glass from the real Home Screen capture, which already has
- * iOS's own highlight and rim over it; `look="app"` (default) paints the app's glass in
- * CSS from the style's palette, so it can be restyled live. `look="standby"` draws no glass
- * and no rim at all, only the props and the fish, as StandBy shows the widget.
+ * A tank or a garden behind glass, exactly as the widget shows it: the app's glass in one of
+ * its nine styles, props standing on the bed and animals going about it the way they do in
+ * the app (see scripts/tank.js). A tap brings bubbles, or petals in a garden.
  */
-import { getImage } from 'astro:assets';
-import { fishPicture, propPicture } from '../lib/pictures';
-import { paletteVars, speciesById, styleById, props as allProps } from '../lib/site';
-import widgetSmall from '../assets/widget/small-minimal.png';
-import widgetMedium from '../assets/widget/medium-minimal.png';
-import widgetLarge from '../assets/widget/large-minimal.png';
-import bubblePng from '../assets/props/bubble.png';
+import { bubble, sceneFish, sceneProps, type Animal, type PlacedProp } from '../lib/scene';
+import { paletteVars, styleById } from '../lib/site';
 import { useLocale } from '../i18n/index.ts';
 
-interface FishEntry {
-  species: string;
-  seed?: string;
-  name?: string;
-}
-interface PlacedProp {
-  prop: string;
-  x: number;
-  y: number;
-  side: number;
-  flipped?: boolean;
-}
 interface Props {
   id: string;
+  habitat?: 'tank' | 'garden';
   size?: 'small' | 'medium' | 'large' | 'watch';
   style?: string;
-  fish?: FishEntry[];
+  fish?: Animal[];
   props?: PlacedProp[];
-  look?: 'app' | 'widget' | 'standby';
-  /** Swim speed notch, -2…2; the app starts at -1. */
-  speed?: number;
-  /** Fish size notch, -2…2; the app starts at -1. */
-  fishSize?: number;
+  /** What the clock in a corner shows, and which corner. */
   complication?: { kind: 'time' | 'date'; corner?: 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight' };
-  bubbles?: boolean;
-  class?: string;
-  /** Accessible description of the whole tank. */
+  /** The tank's description for screen readers; '' for one that is only a picture of another. */
   label?: string;
-  /** How wide the tank is drawn, as a `sizes` attribute, so `look="widget"` fetches its
-      capture no larger than needed. Without it the capture comes at full size. */
-  sizes?: string;
+  /** Left for a page's own script to set going. */
+  byHand?: boolean;
+  class?: string;
 }
-
 const {
   id,
+  habitat = 'tank',
   size = 'small',
   style: styleId = 'minimal',
   fish = [],
   props: placed = [],
-  look = 'app',
-  speed = -1,
-  fishSize = -1,
   complication,
-  bubbles = true,
-  class: className = '',
   label,
-  sizes,
+  byHand = false,
+  class: className = '',
 } = Astro.props;
 
 const { t, name } = useLocale(Astro.url);
 const style = styleById(styleId);
-const design = {
-  small: { w: 190, h: 190 },
-  medium: { w: (190 * 364) / 170, h: 190 },
-  large: { w: (190 * 364) / 170, h: ((190 * 364) / 170) * (382 / 364) },
-  watch: { w: 190, h: (190 * 248) / 208 },
-}[size];
-const corner = size === 'watch' ? (52 * 190) / 208 : 28;
-
-const fishConfig = await Promise.all(
-  fish.map(async (f) => {
-    const s = speciesById(f.species);
-    const picture = await fishPicture(s.id);
-    return {
-      seed: f.seed,
-      name: f.name,
-      // What a screen reader calls this fish, in the page's language.
-      alt: f.name ? t.tank.namedFish(f.name, name(s)) : name(s),
-      species: {
-        id: s.id,
-        name: name(s),
-        image: picture.src,
-        srcset: picture.srcset,
-        tankScale: s.tankScale,
-        swimStyle: s.swimStyle,
-        footing: s.footing,
-      },
-    };
-  })
-);
-const propConfig = await Promise.all(
-  placed.map(async (p) => {
-    const prop = allProps.find((x) => x.id === p.prop);
-    if (!prop) throw new Error(`Unknown prop "${p.prop}"`);
-    const picture = await propPicture(prop.raw);
-    return {
-      x: p.x,
-      y: p.y,
-      side: p.side,
-      flipped: Boolean(p.flipped),
-      prop: { id: prop.id, image: picture.src, srcset: picture.srcset, size: prop.size, footprint: prop.footprint },
-    };
-  })
-);
-const bubble = await getImage({ src: bubblePng, width: 64, format: 'webp' });
-
+const garden = habitat === 'garden';
 const config = {
   id,
+  habitat,
   size,
-  speed,
-  fishSize,
-  fish: fishConfig,
-  props: propConfig,
-  bubble: bubbles ? bubble.src : null,
+  fish: await sceneFish(id, fish, name),
+  props: await sceneProps(placed),
+  tap: garden ? 'petals' : 'bubbles',
+  bubble: garden ? undefined : await bubble(),
 };
-
-const widgetSource = { small: widgetSmall, medium: widgetMedium, large: widgetLarge, watch: widgetSmall }[size];
-const captureWidths = [...[200, 300, 400, 600, 800].filter((w) => w < widgetSource.width), widgetSource.width];
-const widget =
-  look === 'widget'
-    ? await getImage({
-        src: widgetSource,
-        ...(sizes ? { widths: captureWidths } : { width: widgetSource.width }),
-        format: 'webp',
-        quality: 92,
-      })
-    : null;
-
-const inline = `--dw:${design.w.toFixed(3)};--dh:${design.h.toFixed(3)};--r:${corner.toFixed(2)};${paletteVars(style)}`;
-const cornerClass = complication?.corner ?? 'topRight';
+const words = label ?? (garden ? t.tank.gardenLabel : t.tank.label)(size, name(style), fish.length);
 ---
 
-<div class={`tank-frame tank-frame--${size} ${className}`}>
-  <div
-    class={`tank tank--${look}`}
-    data-tank={JSON.stringify(config)}
-    style={inline}
-    role="img"
-    aria-label={label ?? t.tank.label(size, name(style), fish.length)}
-  >
-    {
-      widget ? (
-        <img
-          class="tank__capture"
-          src={widget.src}
-          srcset={sizes ? widget.srcSet.attribute : undefined}
-          sizes={sizes}
-          width={widget.attributes.width}
-          height={widget.attributes.height}
-          alt=""
-        />
-      ) : (
-        look === 'app' && <div class="tank__glass" aria-hidden="true" />
-      )
-    }
-    <div class="tank__scene" aria-hidden="true"></div>
-    {look === 'app' && <div class="tank__rim" aria-hidden="true" />}
-    {complication && <div class={`tank__comp tank__comp--${cornerClass}`} data-kind={complication.kind} aria-hidden="true"></div>}
-  </div>
+<div
+  class={`tank tank--${size} ${className}`}
+  id={id}
+  data-tank={JSON.stringify(config)}
+  data-by-hand={byHand ? '' : undefined}
+  style={paletteVars(style)}
+  role={words ? 'img' : undefined}
+  aria-label={words || undefined}
+  aria-hidden={words ? undefined : 'true'}
+>
+  <div class="tank__glass"></div>
+  <div class="stage"></div>
+  <div class="tank__rim"></div>
+  {complication && <div class={`tank__comp tank__comp--${complication.corner ?? 'topRight'}`} data-kind={complication.kind} />}
 </div>
 
 <style is:global>
-  .tank-frame {
-    container-type: inline-size;
-    width: 100%;
-  }
+  /* One unit of the app's design, off the tank's own width: the small one is 190 across. */
   .tank {
+    --dw: 190;
     --u: calc(100cqw / var(--dw));
     position: relative;
     width: 100%;
-    aspect-ratio: var(--dw) / var(--dh);
-    border-radius: calc(var(--r, 28) * var(--u));
-    overflow: hidden;
+    aspect-ratio: 1;
+    container-type: inline-size;
     isolation: isolate;
-    /* keeps the compositor from re-rastering the glass on every fish move */
-    transform: translateZ(0);
+    cursor: pointer;
+    touch-action: manipulation;
   }
-  @supports (corner-shape: squircle) {
-    .tank {
-      border-radius: calc(var(--r, 28) * 1.357 * var(--u));
-      corner-shape: superellipse(1.54);
-    }
+  a .tank {
+    cursor: inherit;
   }
-  .tank__capture {
+  .tank--medium {
+    --dw: 406.82;
+    aspect-ratio: 364 / 170;
+  }
+  .tank--large {
+    --dw: 406.82;
+    aspect-ratio: 364 / 382;
+  }
+  .tank--watch {
+    aspect-ratio: 208 / 248;
+  }
+  /* The rounding is on the layers, since a container can't size itself by its own width. */
+  .tank > .stage,
+  .tank__glass,
+  .tank__rim {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
+    border-radius: calc(var(--r, 28) * var(--u));
+    overflow: hidden;
+    /* keeps the glass from being painted again on every fish's move */
+    transform: translateZ(0);
+  }
+  .tank--watch > * {
+    --r: 47.5;
+  }
+  @supports (corner-shape: squircle) {
+    .tank:not(.tank--watch) > .stage,
+    .tank:not(.tank--watch) > .tank__glass,
+    .tank:not(.tank--watch) > .tank__rim {
+      --r: 38;
+      corner-shape: superellipse(1.54);
+    }
   }
   /* The app's GlassBackground, layer for layer: water, bloom, haze, inner shadow and glow.
      The haze is GlassPalette.hazeRamp (src/data/glass.json), drawn in towards the foot of
      the glass by the palette's reach (Holly's climbs nine tenths as far). */
   .tank__glass {
-    position: absolute;
-    inset: 0;
     background:
       linear-gradient(
         to bottom,
@@ -210,15 +127,15 @@ const cornerClass = complication?.corner ?? 'topRight';
         rgb(var(--bed) / 0.12) calc(100% - 22% * var(--haze-reach, 1)),
         rgb(var(--bed) / 0.45) calc(100% - 10% * var(--haze-reach, 1)),
         rgb(var(--bed) / 0.85) calc(100% - 3% * var(--haze-reach, 1)),
-        rgb(var(--bed) / 1) 100%
+        rgb(var(--bed)) 100%
       ),
       radial-gradient(calc(130 * var(--u)) at 15% 5%, rgb(255 255 255 / calc(0.28 * var(--hl))), transparent 100%),
-      linear-gradient(to bottom, var(--w0) 0%, var(--w25) 25%, var(--w60) 60%, var(--w100) 100%);
+      linear-gradient(to bottom, var(--w0), var(--w25) 25%, var(--w60) 60%, var(--w100));
     box-shadow:
       inset 0 0 calc(7 * var(--u)) calc(9 * var(--u)) rgb(var(--shadow) / var(--shadow-a)),
       inset 0 0 calc(2.5 * var(--u)) calc(3 * var(--u)) rgb(255 255 255 / calc(0.55 * var(--hl)));
   }
-  /* the shine band across the top: light off the glass face */
+  /* The shine across the top: light off the glass face. */
   .tank__glass::before {
     content: "";
     position: absolute;
@@ -231,60 +148,22 @@ const cornerClass = complication?.corner ?? 'topRight';
     filter: blur(calc(4 * var(--u)));
   }
   .tank__rim {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    corner-shape: inherit;
+    z-index: 3;
     padding: 1.2px;
+    pointer-events: none;
     background: linear-gradient(135deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.35) 55%, rgb(255 255 255 / 0.75));
     -webkit-mask:
       linear-gradient(#000 0 0) content-box,
       linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask:
-      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0) content-box exclude,
       linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-    z-index: 3;
-  }
-  .tank__scene {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-  }
-  .tank__prop {
-    position: absolute;
-    display: block;
-    pointer-events: none;
-    user-select: none;
-  }
-  .tank__fish {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: calc(var(--g) * var(--u));
-    height: calc(var(--g) * var(--u));
-    will-change: transform;
-    pointer-events: none;
-    user-select: none;
-    filter: drop-shadow(0 calc(1 * var(--u)) calc(2 * var(--u)) rgb(0 0 0 / 0.12));
-  }
-  .tank__bubble {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 4px;
-    height: 4px;
-    opacity: 0;
-    pointer-events: none;
-    will-change: transform, opacity;
   }
   .tank__comp {
     position: absolute;
     z-index: 4;
     color: #fff;
-    font-family: var(--font-body);
     font-weight: 600;
     font-size: calc(15 * var(--u));
     line-height: 1.1;

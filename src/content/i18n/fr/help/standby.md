@@ -12,6 +12,6 @@ Oui. Le mode En veille est l’affichage plein écran que présente votre iPhone
 <li>Choisissez <strong>Companions</strong>, puis <strong>Ajouter le widget</strong>, puis <strong>OK</strong>.</li>
 </ol>
 
-L’aquarium affiché est le petit aquarium, avec ses poissons, ses décorations et le style que vous lui avez donné, en grand à côté de l’autre widget. Le style **Sombre** a été pensé pour les tables de chevet : il est aussi noir que l’écran le permet, et l’aquarium se fait discret dans l’obscurité.
+L’aquarium affiché est le petit aquarium, avec ses poissons, ses décorations et le style que vous lui avez donné, en grand à côté de l’autre widget. Le petit jardin fonctionne ici aussi. Le style **Sombre** a été pensé pour les tables de chevet : il est aussi noir que l’écran le permet, et l’aquarium se fait discret dans l’obscurité.
 
 Sur les iPhone dotés de l’écran toujours activé, le mode En veille reste visible toute la nuit et s’assombrit avec la pièce ; sur les autres, il s’affiche quand vous touchez l’écran ou tapotez la table.

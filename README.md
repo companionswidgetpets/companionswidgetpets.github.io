@@ -1,15 +1,15 @@
 # Companions website
 
-The website for **Companions - Widget Pets**, the aquarium Home Screen widget for iPhone:
+The website for **Companions - Widget Pets**, the aquarium and garden Home Screen widgets for iPhone:
 <https://companionswidgetpets.github.io>. A static site built with [Astro](https://astro.build),
 published free by GitHub Pages, written to be read by people, search engines and AI assistants
 alike.
 
 The home page is the design mockup brought to life: the phone stands in the middle with the
 fish really swimming in its widget, and as the page scrolls the phone slides right and shrinks
-while the headline arrives. Every tank on the site is live, drawn by a port of the app's own
-swim pattern, swim areas, prop placement and bubbles (`src/scripts/tank.js`), so the website
-shows what the app shows.
+while the headline arrives. Every tank and garden on the site is live, drawn by a port of the
+app's own swim pattern, swim areas, prop placement, bubbles, bugs and petals
+(`src/scripts/tank.js`), so the website shows what the app shows.
 
 ## Working on it
 
@@ -26,7 +26,7 @@ npm run preview      # serves dist/ the way GitHub Pages will
 
 | Path | What |
 |---|---|
-| `src/pages/[...locale]/` | One file per page or route, each built once per language: `index.astro` (home), `help/`, `blog/` (with `rss.xml.ts`, the feed), `packs/`, `styles/`, `whats-new/`, `press/`, `support.astro`, `privacy.astro`. `src/pages/404.astro` is the one page outside it |
+| `src/pages/[...locale]/` | One file per page or route, each built once per language: `index.astro` (home), `help/`, `blog/` (with `rss.xml.ts`, the feed), `packs/`, `gardens/`, `styles/`, `whats-new/`, `press/`, `support.astro`, `privacy.astro`. `src/pages/404.astro` is the one page outside it |
 | `src/i18n/` | The languages (`locales.ts`) and every word of the pages and components: `en.ts` is the original, with one file of the same shape per language (see "Languages" below) |
 | `src/content/help/*.md` | One question and answer per file, in English; the file name is the URL (`/help/<name>/`) |
 | `src/content/blog/*.md` | Blog posts (`/blog/<name>/`): app picks, Home Screen ideas, fish, guides to the app and troubleshooting. The blog used to be "Guides"; the old `/guides/` addresses redirect (`redirects` in `astro.config.mjs`) |
@@ -40,7 +40,7 @@ npm run preview      # serves dist/ the way GitHub Pages will
 | `src/styles/global.css` | Design tokens (light only, like the app), the title faces, buttons, cards, prose |
 | `src/styles/glass.css` | The water behind the pages, and the glass look of the top bar, buttons and containers |
 | `src/vendor/liquid-glass/` | The Liquid Glass for the Web library, unmodified (see "Liquid glass" below) |
-| `src/data/*.json` | Facts pulled from the app by the sync script, plus `app.json` (hand-kept facts: version, URLs, languages) |
+| `src/data/*.json` | Facts pulled from the app by the sync script, plus `app.json` (hand-kept facts: version, new packs, URLs, languages) |
 | `src/assets/` | Pictures that go through Astro's image pipeline (fish, props, phone, widget capture, icon, screenshots) |
 | `public/` | Served as-is: fonts, `robots.txt`, `llms.txt`, icons, `og/` (the social card in each language) |
 | `tools/` | `sync-from-app.py`, `footprints.swift`, `check-i18n.mjs` (checks the translations), `shots.mjs` (headless screenshots), `og/` (social cards, one per language) |
@@ -55,7 +55,7 @@ question: "How do I …?"              # the page title and H1, as people ask it
 summary: "One or two sentences that answer it."   # meta description, list text, FAQ schema
 category: widgets                     # see content.config.ts for the list
 order: 10                             # position within the category
-featured: false                       # true puts it on the home page (keep to about eight)
+featured: false                       # true puts it on the home page (keep to about nine)
 updated: 2026-11-09
 related: ["another-help-slug", "/blog/some-post/"]
 ---
@@ -87,7 +87,8 @@ related: ["another-post-slug"]        # suggested at the end, before others on t
 The `tank` is the live tank at the top of the post (any style id from `styles.json`, size
 `small`, `medium`, `large` or `watch`, up to five species ids from `species.json`); its card
 shows the same water and fish as a medium tank, among the props of the Explore page's
-ready-made medium tank in that style. The topics' names live in
+ready-made medium tank in that style. Add `habitat: garden` to it, and give it bugs instead of
+fish, to draw a garden. The topics' names live in
 `src/i18n/<language>.ts` under `blog.categories`; adding a topic means adding it there and
 to `blogCategories` in `src/lib/blog.ts`.
 
@@ -158,16 +159,23 @@ python3 tools/sync-from-app.py /path/to/companions
 
 This copies every fish and prop picture and reads the app's source for the species, packs
 (and which are free), styles and palettes, props (with each picture's opaque footprint, so
-props stand where the app stands them) and the Explore page's ready-made tanks, writing
+props stand where the app stands them) and the Explore page's ready-made tanks and gardens, writing
 `src/data/*.json`. Run it after adding a fish, a prop or a style to the app, then build.
-It asserts the counts it expects (58 species, 12 packs, 11 styles, 24 props, and per size a
-Christmas tank and six for any time of year) and fails loudly if the app changes shape.
+It asserts the counts it expects (86 species, of which 18 are bugs, 18 packs, 11 styles, 40
+props, and per size a Christmas tank, six for any time of year and seven gardens) and fails
+loudly if the app changes shape.
 The two glass styles, Clear Glass and Frosted Glass, have no water for the site to draw,
 so `styles.json` lists the nine waters. To sync only what has shipped, point it at a
 checkout of the release tag (`git clone --shared --branch v5.2 ../companions /tmp/app`).
 
 Hand-kept facts live in `src/data/app.json`: bump `version` and `versionDate` with each release
-and add a release note under `src/content/news/`.
+and add a release note under `src/content/news/`. Packs listed in `newPacks` there come first on
+the home page and are marked "New pack"; take them off when they no longer are.
+
+Fish and bugs share the same files. A pack's `habitat` is `tank` or `garden`, and that decides
+where it is shown: fish packs on the home page and `/packs/`, bug packs on `/gardens/` as well.
+A new pack needs a style in `packStyle` (`src/lib/tanks.ts`), and a true line about each animal
+in `pack.facts` (`src/i18n/`), which on a pack of bugs is all an animal's card says.
 
 ### Liquid glass
 
@@ -317,12 +325,12 @@ Who is counted:
 ## Still to do
 
 - Prices are described but not quoted; add them once the words "from $…" are wanted.
-- Only version 4.5 has a release note. Older notes are in App Store Connect and can be pasted
-  into `src/content/news/`.
+- Versions 5.3 to 5.6 and 5.8 have no release note yet, and most older notes are in English and
+  German only. The texts are in App Store Connect and in the app repo's `AppStore/release_notes/`.
 - App Store links carry no campaign token. Add `?pt=<provider>&ct=website&mt=8` to
   `appStoreUrl` in `src/data/app.json` to see the site's installs in App Analytics.
-- The app also speaks Arabic and Italian, which the site does not yet (Arabic needs the
-  layout mirrored right to left).
+- The app also speaks Arabic, Italian, Thai and Vietnamese, which the site does not yet (Arabic
+  needs the layout mirrored right to left).
 - In App Store Connect, each language's Marketing URL, Support URL and Privacy Policy URL can
   point at that language's pages (`/ja/`, `/ja/support/`, `/ja/privacy/`), so someone coming
   from the Japanese App Store lands on the Japanese site.

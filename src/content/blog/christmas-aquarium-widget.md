@@ -2,6 +2,7 @@
 title: "A Christmas fish tank widget for your iPhone"
 description: "Holly-red water, a Christmas tree, a snowman, presents and a wreath, and snow that settles on your tanks: how to put a festive aquarium on your Home Screen."
 published: 2026-11-30
+updated: 2026-12-25
 category: guides
 order: 0
 tank: { style: holly, size: medium, fish: [regal_tang, sea_turtle, gold_koi, angel_fish] }
@@ -16,7 +17,7 @@ Companions dresses up for Christmas. Since version 5.0 there is a festive red wa
 - **A Christmas tank in every size.** The Explore page now opens with a ready-made Christmas tank for the small, medium and large widgets: Holly water with the tree on one side, the snowman on the other, presents under the tree and the wreath hanging above.
 - **Snow in the app.** From 15 November to 7 January, snow drifts down the main page and settles on top of your tank.
 
-Like every water style and every prop, all of it comes with the free app. Nothing here needs a pack or All Fish.
+Like every water style and every prop, all of it comes with the free app. Nothing here needs a pack or All Fish + Bugs.
 
 ## The quickest way: a ready-made Christmas tank
 

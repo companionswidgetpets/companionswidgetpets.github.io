@@ -10,9 +10,9 @@ Die erste App auf der Liste, Companions, machen wir selbst. Die übrigen haben w
 
 ### Companions
 
-Companions hält ein kleines Aquarium in einem Widget auf deinem Home-Bildschirm bereit, und die Fische schwimmen den ganzen Tag, bei geschlossener App. Du hast 58 handgezeichnete Arten zur Auswahl, nah an ihren echten Vorbildern: Clownfisch, Paletten-Doktorfisch und Halfterfisch aus dem Riff, Koi und Wels aus dem Teich, Axolotl und Frösche, vier Haie und ein Mantarochen, Wale, ein Krake und ein Seepferdchen. Der Seestern kriecht über den Boden, die Garnele trippelt flink darüber, und die großen Wale sind anderthalbmal so groß gezeichnet wie alle anderen.
+Companions hält ein kleines Aquarium in einem Widget auf deinem Home-Bildschirm bereit, und die Fische schwimmen den ganzen Tag, bei geschlossener App. Du hast 68 handgezeichnete Arten zur Auswahl, nah an ihren echten Vorbildern: Clownfisch, Paletten-Doktorfisch und Halfterfisch aus dem Riff, Koi und Wels aus dem Teich, Axolotl und Frösche, vier Haie und ein Mantarochen, Wale, ein Krake und ein Seepferdchen und sogar [ein Plesiosaurier und ein Megalodon](/de/packs/dinosaur/). Der Seestern kriecht über den Boden, Garnele und Krebse trippeln flink darüber, und die großen Wale sind anderthalbmal so groß gezeichnet wie alle anderen.
 
-Du gibst jedem Fisch einen Namen, wählst sein Wasser aus acht Stilen und dekorierst den Boden mit Korallen, Farnen und Muscheln. Nichts muss gefüttert oder geputzt werden, und nichts stirbt: das einzige Aquarium, um das du dir nie Sorgen machen musst. Das Widget ist in jeder Größe kostenlos, mit acht Fischen, und es begleitet dich in den StandBy, auf die Apple Watch und auf deinen Mac; dazu gibt es eine eigene App fürs iPad.
+Du gibst jedem Fisch einen Namen, wählst sein Wasser aus neun Stilen und dekorierst den Boden mit Korallen, Farnen und Muscheln. Nichts muss gefüttert oder geputzt werden, und nichts stirbt: das einzige Aquarium, um das du dir nie Sorgen machen musst. Das Widget ist in jeder Größe kostenlos, mit acht Fischen, und es begleitet dich in den StandBy, auf die Apple Watch und auf deinen Mac; dazu gibt es eine eigene App fürs iPad.
 
 ## Welcher Fisch ist das?
 
@@ -67,7 +67,7 @@ Ja. Das Monterey Bay Aquarium und das Georgia Aquarium übertragen Bilder aus ih
 
 ### Gibt es ein Fisch-Widget fürs iPhone?
 
-Ja: Companions bringt ein kleines Aquarium auf deinen Home-Bildschirm, in dem die Fische den ganzen Tag schwimmen, kostenlos in Klein, Mittel und Groß. Den Vergleich mit den anderen findest du in [Die besten Aquarium-Widgets fürs iPhone](/de/blog/best-aquarium-widget-apps-iphone/).
+Ja: Companions bringt ein kleines Aquarium auf deinen Home-Bildschirm, in dem die Fische den ganzen Tag schwimmen, kostenlos in jeder Größe. Den Vergleich mit den anderen findest du in [Die besten Aquarium-Widgets fürs iPhone](/de/blog/best-aquarium-widget-apps-iphone/).
 
 ### Warum wirken Aquarien so beruhigend?
 

@@ -25,6 +25,6 @@ En **Configuración del Sistema › Escritorio y Dock › Widgets** hay opciones
 
 ## En el iPad
 
-Companions es una app nativa para iPad, con los mismos tres tamaños de widget, para iPadOS 26 o posterior. Las peceras tienen la misma disposición que en el iPhone, así que una pecera que diseñas en uno se ve igual en el otro. El widget se agrega a la pantalla de inicio del iPad de la misma manera: mantén presionada la pantalla de inicio, toca **Editar** y luego **Agregar widget**.
+Companions es una app nativa para iPad, con las mismas peceras, los mismos jardines y los mismos widgets, para iPadOS 26 o posterior. Las peceras tienen la misma disposición que en el iPhone, así que una pecera que diseñas en uno se ve igual en el otro. El widget se agrega a la pantalla de inicio del iPad de la misma manera: mantén presionada la pantalla de inicio, toca **Editar** y luego **Agregar widget**.
 
-Los packs y Todos los peces van con tu Cuenta de Apple, así que todo lo que compres en el iPhone también es tuyo en el iPad: toca **Restaurar compra** en la Configuración de la app si algún pack aparece bloqueado. Las peceras y los peces, en cambio, se guardan en cada dispositivo; para pasar el diseño de una pecera de uno a otro, usa **Compartir esta pecera** en uno y abre el código en el otro.
+Los packs y Todos los peces + insectos van con tu Cuenta de Apple, así que todo lo que compres en el iPhone también es tuyo en el iPad: toca **Restaurar compra** en la Configuración de la app si algún pack aparece bloqueado. Las peceras y los peces, en cambio, se guardan en cada dispositivo; para pasar el diseño de una pecera de uno a otro, usa **Compartir esta pecera** en uno y abre el código en el otro.

@@ -2,11 +2,12 @@
 title: "The best aquarium widget apps for iPhone in 2026"
 description: "Fish tank widgets for iPhone compared: which ones really swim on your Home Screen, which are free, and which want feeding and cleaning. Our picks for 2026."
 published: 2026-11-09
+updated: 2026-12-25
 category: app-picks
 order: 1
 featured: true
 tank: { style: pond, size: medium, fish: [clownfish, regal_tang, moorish_idol, seahorse, tang] }
-related: ["virtual-pet-widgets-iphone", "aquarium-tank-ideas", "how-the-widget-animates"]
+related: ["best-garden-widgets-iphone", "virtual-pet-widgets-iphone", "aquarium-tank-ideas"]
 ---
 An aquarium widget puts a small fish tank on your iPhone Home Screen, so there is something alive to look at every time you unlock your phone. There are more of them than ever, and they are surprisingly different: some fish really swim, some are a picture that changes now and then, some are free and some want a weekly subscription before the tank appears at all.
 
@@ -25,7 +26,7 @@ Four questions sort the good ones from the rest.
 
 | App | The widget | Looking after | Best for |
 |---|---|---|---|
-| Companions | Free in small, medium and large, with eight fish | None: nothing to feed, nothing dies | Fish that swim all day, everywhere |
+| Companions | Free in every size, with eight fish | None: nothing to feed, nothing dies | Fish that swim all day, everywhere |
 | Aquarium Widgets | Needs the premium upgrade | Feeding, cleaning, happiness, levels | People who want a care game |
 | ReefPocket | Free, with fish packs to buy | Tap to drop food; fish never die | A free reef with a Lock Screen widget |
 | Glass Aquarium | Free, with a one-time premium | Optional pet mode | Glassy bowls to decorate |
@@ -37,13 +38,15 @@ Companions was built around a single idea: the fish should swim on your Home Scr
 
 What you get for free:
 
-- the widget in all three sizes, and in StandBy
+- the widget in every size, extra large on iOS 27 included, and in StandBy
 - eight fish: the Tang, Sardine and Puffer every tank starts with, and the Freshwater Pack
-- all eight water styles, all nineteen props, My Tanks for keeping a shelf of designs, and eighteen ready-made tanks on the Explore page
+- all nine water colours, all 39 props, My Tanks for keeping a shelf of designs, and ready-made tanks in every size
 
-There are 58 hand-drawn species in all, in twelve packs. The others are one-time purchases, or all together with All Fish, which also adds a clock, the date, the weather, your step goal or the Moon phase in a corner of the tank. Each widget size is its own tank with its own five fish, so a small reef and a large whale tank can share a Home Screen.
+There are 68 hand-drawn species in all, in fourteen packs. The others are one-time purchases, or all together with All Fish + Bugs, which also puts the time, the date, the weather, your step goal, a countdown or the Moon phase in a corner of the tank. Each widget size is its own tank with its own five fish, so a small reef and a large whale tank can share a Home Screen.
 
-There is nothing to look after. Feeding exists because it's fun (pinch some flakes into the water and watch them chase it), but nobody goes hungry if you never do. There is no account, no advertising and no tracking, and the app speaks twelve languages. The same tank shows on Apple Watch and, through iPhone widgets, on a Mac desktop, and there is a full Companions app for iPad too.
+There is nothing to look after. Feeding exists because it's fun (pinch some flakes into the water and watch them chase it), but nobody goes hungry if you never do. There is no account, no advertising and no tracking, and the app speaks fourteen languages. The same tank shows on Apple Watch and, through iPhone widgets, on a Mac desktop, and there is a full Companions app for iPad too.
+
+The bugs in All Fish + Bugs live next door. Swipe up from the tank and there is [a garden](/gardens/), with butterflies, moths and a honey bee, and a widget of its own.
 
 What it doesn't do: Companions lives on the Home Screen, not the Lock Screen, whose widgets are drawn in a single tint that would turn the fish into grey outlines. StandBy shows the tank in full colour instead. It needs iOS 26 or later.
 
@@ -82,7 +85,7 @@ If you want fish that really swim, all day, free in every size, that never need 
 
 ### Is there a free aquarium widget for iPhone?
 
-Yes. Companions puts its tank on your Home Screen for free in small, medium and large, with eight fish, every water style and every prop. ReefPocket's widgets are free too. Some other aquarium apps are free to download but charge for the widget itself, so check before you subscribe.
+Yes. Companions puts its tank on your Home Screen for free in every size, with eight fish, every water colour and every prop. ReefPocket's widgets are free too. Some other aquarium apps are free to download but charge for the widget itself, so check before you subscribe.
 
 ### Do aquarium widgets drain the battery?
 

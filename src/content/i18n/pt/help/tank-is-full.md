@@ -9,4 +9,4 @@ Para adicionar outro peixe:
 - **Abra espaço**: toque em um peixe na bandeja e escolha **Remover do Aquário**. Ele se dissolve na água e o espaço fica livre.
 - **Use outro aquário**: deslize a página principal para o lado até o aquário médio ou grande. Cada tamanho de widget tem seus próprios cinco peixes, então cabem quinze peixes nos três.
 
-O limite é o mesmo para todo aquário, pago ou não; é isso que mantém um widget pequeno fácil de ver.
+O limite é o mesmo para todo aquário, pago ou não; é isso que mantém um widget pequeno fácil de ver. Em um jardim também cabem cinco insetos, e a mensagem é **O jardim está cheio**. No tamanho extragrande, no iOS 27, cabem sete.

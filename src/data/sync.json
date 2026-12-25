@@ -1,6 +1,6 @@
 {
- "date": "2026-11-30",
- "appCommit": "39f222e",
+ "date": "2026-12-25",
+ "appCommit": "8487096",
  "languages": [
   "en",
   "ar",
@@ -12,6 +12,8 @@
   "ko",
   "pt",
   "ru",
+  "th",
+  "vi",
   "zh-Hans",
   "zh-Hant"
  ]

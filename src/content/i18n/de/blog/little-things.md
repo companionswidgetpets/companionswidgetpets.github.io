@@ -12,6 +12,10 @@ Tippe auf der Hauptseite oben am Aquarium auf **Messer und Gabel**. Nimm mit zwe
 
 Tippe irgendwo ans Glas, und unter deinem Finger steigt eine kleine Wolke aus Bläschen auf. Sie schwankt beim Aufsteigen, plattet sich an der Oberfläche ab und zerplatzt mit einem kleinen Ring. Auch beim Schwimmen atmen die Fische ab und zu ein kleines Bläschen aus. Bläschen sind die einzige Deko, die du nicht selbst platzierst: Die macht das Aquarium selbst.
 
+## Unten im Garten
+
+Wisch auf dem Aquarium nach oben, und du bist im [Garten](/de/gardens/), der seine eigenen kleinen Dinge hat. Tippe hinein, und Blütenblätter und Grashalme fliegen auf. Tippe oben auf die **Gießkanne** und dann in den Garten, oder halte den Finger darauf, um es regnen zu lassen: Wo das Wasser hinfällt, wächst eine Blume. Hat ein Insekt daraus getrunken, lässt sie ihre Blütenblätter fallen.
+
 ## Begrüßungen
 
 An manchen Morgen, Nachmittagen und Abenden sagt einer deiner Fische Hallo, wenn sich die App öffnet: ein kurzer Gruß in einer Gedankenblase über der Leiste, ein paar Sekunden lang, dann ist er wieder weg. An manchen Nachmittagen sind es nur Bläschen. Tippe auf die Blase, und sie platzt. Willst du, dass sich ein Fisch auf Knopfdruck meldet? In Testversionen hat der Bereich „Developer“ in den Einstellungen eine Taste **Say hello**. In der veröffentlichten App entscheidet der Zufall, etwa in der Hälfte der Fälle, einmal pro Tageszeit.
@@ -39,7 +43,7 @@ Unter **Einstellungen › App-Symbol** findest du sechs Symbole, die zu deinem A
 
 ## Tempo, Größe und Sprache
 
-Ebenfalls in den Einstellungen: **Schwimmtempo** (fünf Stufen, von einem Viertel langsamer bis zu einem Viertel schneller), **Fischgröße** (fünf Stufen, 75 % bis 125 %), **Temperatur** für die Komplikation „Wetter“ und **Sprache**, womit du die App zwischen ihren zwölf Sprachen umstellst, ohne die Sprache deines iPhone zu ändern.
+Ebenfalls in den Einstellungen: **Schwimmtempo** (fünf Stufen, von einem Viertel langsamer bis zu einem Viertel schneller), **Tiergröße** (fünf Stufen, 75 % bis 125 %) und **Sprache und Bedienungshilfen**: Dort stellst du die App zwischen ihren vierzehn Sprachen um, ohne die Sprache deines iPhone zu ändern, und kannst größeren Text, mehr Kontrast und einen Dunkelmodus ausprobieren.
 
 ## Hinweise beim ersten Start
 

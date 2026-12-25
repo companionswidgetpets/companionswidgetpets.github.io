@@ -1,24 +1,25 @@
 ---
-title: "Fish tank ideas: 12 themed aquariums for your Home Screen"
-description: "From a coral reef straight out of Finding Nemo to a spooky tank for Halloween: 12 themed aquariums to build in the Companions widget, with the fish, water and props for each."
+title: "Fish tank ideas: 14 themed aquariums for your Home Screen"
+description: "From a coral reef straight out of Finding Nemo to a spooky tank for Halloween: 14 themed aquariums to build in the Companions widget, with the fish, water and props for each."
 published: 2026-11-09
+updated: 2026-12-25
 category: fish
 order: 1
 featured: true
 tank: { style: minimal, size: medium, fish: [clownfish, regal_tang, moorish_idol, starfish, puffer] }
 related: ["christmas-fish-tank-ideas", "design-a-tank", "aesthetic-iphone-home-screen-ideas", "cute-fish-names"]
 ---
-A tank looks best with a theme: fish that belong together, water that suits them, and a few props that tell a little story. Here are twelve aquariums to build in the Companions widget, from a reef everyone will recognise to a tank full of things that have no business being in water.
+A tank looks best with a theme: fish that belong together, water that suits them, and a few props that tell a little story. Here are fourteen aquariums to build in the Companions widget, from a reef everyone will recognise to a tank full of things that have no business being in water.
 
 Each one lists its fish (a tank holds five), its water style and its props. Two cost nothing at all.
 
 ## How to build any of these
 
 <ol class="steps">
-<li>Open Companions and swipe to the size you want: small, medium or large. Each size is its own tank, with its own five fish.</li>
+<li>Open Companions and swipe to the size you want. Each size is its own tank, with its own five fish.</li>
 <li>Tap the <strong>+</strong> at the end of the tray under the tank to add each fish.</li>
 <li>Tap <strong>⋯</strong>, then <strong>Edit this tank</strong>. Pick the water from the style menu at the top, then <strong>Add prop</strong> for each prop. Drag, pinch to resize, flip.</li>
-<li>Tap <strong>Close</strong>. The tank saves itself and your widget updates.</li>
+<li>Tap the <strong>✓</strong> at the top of the page to keep the tank. Your widget updates to match.</li>
 </ol>
 
 [Designing a tank](/blog/design-a-tank/) has every detail of the Edit Tank page.
@@ -95,17 +96,31 @@ Everything that hops, wriggles and lurks among the lily pads: the frog and the t
 
 Peaceful little fish from warm tropical rivers in pale lavender water, with the shrimp walking the bed between the pebbles. Freshwater Pack II.
 
+## 13. A rock pool at low tide
+
+**Fish:** Rock goby, Crab, Cuttlefish, Hermit crab, Sea urchin. **Water:** Reed. **Props:** Rock Pillar, Brown Rock, Murex Shell.
+
+Everyone you hoped to find under a stone on a beach holiday. Two crabs scuttle along the bed, the sea urchin is in no hurry at all, and the cuttlefish glides over the lot of them. Tide Pool Pack.
+
+## 14. The prehistoric sea
+
+**Fish:** Megalodon, Plesiosaur, Mosasaur, Ichthyosaur, Ammonite. **Water:** Twilight. **Props:** Skull, Fossil, Rock Pillar.
+
+Five animals nobody has ever kept, in water that is almost black at the bottom. Give them the large widget, because the megalodon and the mosasaur are drawn half again as big as ordinary fish. Strictly speaking none of them was a dinosaur, and our post on [sea dinosaurs](/blog/sea-dinosaurs/) explains why. Dinosaur Pack.
+
 ## Make it yours, and share it
 
-Once a tank looks right, keep it: **My Tanks** keeps as many designs per size as you like, so you can switch from the reef to the spooky tank in October and back again. The **Explore** page in the ⋯ menu has eighteen ready-made tanks to start from.
+Once a tank looks right, keep it: **My Tanks** keeps as many designs per size as you like, so you can switch from the reef to the spooky tank in October and back again. **Explore tanks**, in the ⋯ menu, has ready-made tanks in every size to start from.
 
 To show a friend, tap **⋯**, then **Share this tank**. Companions makes a picture of the tank and a code; a friend who opens the code gets your water and props on their shelf, with their own fish in it.
+
+And if you run out of fish tanks to build, swipe up. Under every tank there is [a garden](/gardens/) to plant, with butterflies in it.
 
 ## Questions people ask
 
 ### How many fish can a tank hold?
 
-Five per tank. Each widget size (small, medium and large) is its own tank with its own five, so you can keep fifteen fish across the three. More in [how many fish can I keep?](/help/how-many-fish/)
+Five per tank, or seven in the extra-large tank on iOS 27. Each widget size is its own tank with its own fish, so you can keep fifteen across the small, medium and large. More in [how many fish can I keep?](/help/how-many-fish/)
 
 ### Which of these tanks are free?
 

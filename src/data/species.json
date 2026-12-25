@@ -18,9 +18,12 @@
    "ko": "열대어",
    "pt": "Tropical",
    "ru": "Полосатик",
+   "th": "ปลาเขตร้อน",
+   "vi": "Cá nhiệt đới",
    "zh-Hans": "热带鱼",
    "zh-Hant": "熱帶魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "sardine",
@@ -41,9 +44,12 @@
    "ko": "정어리",
    "pt": "Sardinha",
    "ru": "Сардина",
+   "th": "ปลาซาร์ดีน",
+   "vi": "Cá mòi",
    "zh-Hans": "沙丁鱼",
    "zh-Hant": "沙丁魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "puffer",
@@ -64,8 +70,107 @@
    "ko": "복어",
    "pt": "Baiacu",
    "ru": "Рыба-шар",
+   "th": "ปลาปักเป้า",
+   "vi": "Cá nóc",
    "zh-Hans": "河豚",
    "zh-Hant": "河豚"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "blue_morpho",
+  "case": "blueMorpho",
+  "pack": "stockBugs",
+  "image": "fish/blue_morpho.png",
+  "tankScale": 0.9,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Blue morpho",
+   "ar": "مورفو",
+   "de": "Morpho",
+   "es": "Morfo",
+   "fr": "Morpho",
+   "it": "Morfo",
+   "ja": "モルフォ",
+   "ko": "모르포나비",
+   "pt": "Morfo",
+   "ru": "Морфо",
+   "th": "มอร์โฟ",
+   "vi": "Morpho",
+   "zh-Hans": "蓝闪蝶",
+   "zh-Hant": "藍閃蝶"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.1
+  }
+ },
+ {
+  "id": "honey_bee",
+  "case": "honeyBee",
+  "pack": "stockBugs",
+  "image": "fish/honey_bee.png",
+  "tankScale": 0.9,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Honey bee",
+   "ar": "نحلة عسل",
+   "de": "Biene",
+   "es": "Abeja",
+   "fr": "Abeille",
+   "it": "Ape",
+   "ja": "ミツバチ",
+   "ko": "꿀벌",
+   "pt": "Abelha",
+   "ru": "Пчела",
+   "th": "ผึ้ง",
+   "vi": "Ong mật",
+   "zh-Hans": "蜜蜂",
+   "zh-Hant": "蜜蜂"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "hoverer",
+   "fromAbove": false,
+   "lie": -12.0,
+   "stand": 0.42
+  }
+ },
+ {
+  "id": "caterpillar",
+  "case": "caterpillar",
+  "pack": "stockBugs",
+  "image": "fish/caterpillar.png",
+  "tankScale": 0.9,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Caterpillar",
+   "ar": "يرقة",
+   "de": "Raupe",
+   "es": "Oruga",
+   "fr": "Chenille",
+   "it": "Bruco",
+   "ja": "イモムシ",
+   "ko": "애벌레",
+   "pt": "Lagarta",
+   "ru": "Гусеница",
+   "th": "หนอนผีเสื้อ",
+   "vi": "Sâu bướm",
+   "zh-Hans": "毛毛虫",
+   "zh-Hant": "毛毛蟲"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "incher",
+   "fromAbove": false,
+   "lie": -45.0,
+   "stand": 0.235
   }
  },
  {
@@ -87,9 +192,12 @@
    "ko": "네온테트라",
    "pt": "Neon",
    "ru": "Неон",
+   "th": "ปลานีออน",
+   "vi": "Cá neon",
    "zh-Hans": "霓虹灯鱼",
    "zh-Hant": "日光燈魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "guppy",
@@ -110,9 +218,12 @@
    "ko": "구피",
    "pt": "Guppy",
    "ru": "Гуппи",
+   "th": "ปลาหางนกยูง",
+   "vi": "Cá bảy màu",
    "zh-Hans": "孔雀鱼",
    "zh-Hant": "孔雀魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "goldfish",
@@ -133,9 +244,12 @@
    "ko": "금붕어",
    "pt": "Kinguio",
    "ru": "Золотая",
+   "th": "ปลาทอง",
+   "vi": "Cá vàng",
    "zh-Hans": "金鱼",
    "zh-Hant": "金魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "angel_fish",
@@ -156,9 +270,12 @@
    "ko": "엔젤피시",
    "pt": "Bandeira",
    "ru": "Скалярия",
+   "th": "ปลาเทวดา",
+   "vi": "Cá thần tiên",
    "zh-Hans": "神仙鱼",
    "zh-Hant": "神仙魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "betta",
@@ -179,9 +296,12 @@
    "ko": "베타",
    "pt": "Betta",
    "ru": "Петушок",
+   "th": "ปลากัด",
+   "vi": "Cá betta",
    "zh-Hans": "斗鱼",
    "zh-Hant": "鬥魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "clownfish",
@@ -202,9 +322,12 @@
    "ko": "흰동가리",
    "pt": "Palhaço",
    "ru": "Клоун",
+   "th": "ปลาการ์ตูน",
+   "vi": "Cá hề",
    "zh-Hans": "小丑鱼",
    "zh-Hant": "小丑魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "moorish_idol",
@@ -225,9 +348,12 @@
    "ko": "깃대돔",
    "pt": "Ídolo",
    "ru": "Идол",
+   "th": "ปลาโนรีเทวรูป",
+   "vi": "Cá thù lù",
    "zh-Hans": "镰鱼",
    "zh-Hant": "神像魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "regal_tang",
@@ -248,9 +374,12 @@
    "ko": "블루탱",
    "pt": "Cirurgião",
    "ru": "Хирург",
+   "th": "ปลาขี้ตังเบ็ดฟ้า",
+   "vi": "Cá đuôi gai",
    "zh-Hans": "蓝唐王鱼",
    "zh-Hant": "藍倒吊"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "parrot_fish",
@@ -271,9 +400,12 @@
    "ko": "파랑비늘돔",
    "pt": "Papagaio",
    "ru": "Попугай",
+   "th": "ปลานกแก้ว",
+   "vi": "Cá vẹt",
    "zh-Hans": "鹦嘴鱼",
    "zh-Hant": "鸚哥魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "lion_fish",
@@ -294,9 +426,12 @@
    "ko": "쏠배감펭",
    "pt": "Leão",
    "ru": "Крылатка",
+   "th": "ปลาสิงโต",
+   "vi": "Cá mao tiên",
    "zh-Hans": "狮子鱼",
    "zh-Hant": "獅子魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "spotted_koi",
@@ -317,9 +452,12 @@
    "ko": "비단잉어",
    "pt": "Koi",
    "ru": "Кои",
+   "th": "ปลาคาร์ป",
+   "vi": "Cá koi",
    "zh-Hans": "锦鲤",
    "zh-Hant": "錦鯉"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "gold_koi",
@@ -340,9 +478,12 @@
    "ko": "황금잉어",
    "pt": "Koi ouro",
    "ru": "Золотой кои",
+   "th": "ปลาคาร์ปทอง",
+   "vi": "Cá koi vàng",
    "zh-Hans": "黄金锦鲤",
    "zh-Hant": "黃金錦鯉"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "catfish",
@@ -363,9 +504,12 @@
    "ko": "메기",
    "pt": "Bagre",
    "ru": "Сом",
+   "th": "ปลากดหางแดง",
+   "vi": "Cá trê",
    "zh-Hans": "鲶鱼",
    "zh-Hant": "鯰魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "trout",
@@ -386,9 +530,12 @@
    "ko": "송어",
    "pt": "Truta",
    "ru": "Форель",
+   "th": "ปลาเทราต์",
+   "vi": "Cá hồi vân",
    "zh-Hans": "鳟鱼",
    "zh-Hant": "鱒魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "terrapin",
@@ -409,9 +556,12 @@
    "ko": "거북이",
    "pt": "Cágado",
    "ru": "Черепашка",
+   "th": "เต่าน้ำจืด",
+   "vi": "Rùa",
    "zh-Hans": "乌龟",
    "zh-Hant": "烏龜"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "sea_turtle",
@@ -432,9 +582,12 @@
    "ko": "바다거북",
    "pt": "Tartaruga",
    "ru": "Черепаха",
+   "th": "เต่าทะเล",
+   "vi": "Rùa biển",
    "zh-Hans": "海龟",
    "zh-Hant": "海龜"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "seahorse",
@@ -455,9 +608,12 @@
    "ko": "해마",
    "pt": "Hipocampo",
    "ru": "Конёк",
+   "th": "ม้าน้ำ",
+   "vi": "Cá ngựa",
    "zh-Hans": "海马",
    "zh-Hant": "海馬"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "squid",
@@ -478,9 +634,12 @@
    "ko": "오징어",
    "pt": "Lula",
    "ru": "Кальмар",
+   "th": "ปลาหมึก",
+   "vi": "Mực",
    "zh-Hans": "鱿鱼",
    "zh-Hant": "魷魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "jellyfish",
@@ -501,9 +660,12 @@
    "ko": "해파리",
    "pt": "Água-viva",
    "ru": "Медуза",
+   "th": "แมงกะพรุน",
+   "vi": "Sứa",
    "zh-Hans": "水母",
    "zh-Hant": "水母"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "octopus",
@@ -524,9 +686,12 @@
    "ko": "문어",
    "pt": "Polvo",
    "ru": "Осьминог",
+   "th": "ปลาหมึกยักษ์",
+   "vi": "Bạch tuộc",
    "zh-Hans": "章鱼",
    "zh-Hant": "章魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "minnow",
@@ -547,9 +712,12 @@
    "ko": "피라미",
    "pt": "Lambari",
    "ru": "Пескарь",
+   "th": "ปลาซิว",
+   "vi": "Cá lòng tong",
    "zh-Hans": "鲦鱼",
    "zh-Hant": "溪哥"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "axolotl",
@@ -570,9 +738,12 @@
    "ko": "우파루파",
    "pt": "Axolote",
    "ru": "Аксолотль",
+   "th": "แอกโซลอเติล",
+   "vi": "Kỳ giông",
    "zh-Hans": "六角恐龙",
    "zh-Hant": "六角恐龍"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "frog",
@@ -593,9 +764,12 @@
    "ko": "개구리",
    "pt": "Rã",
    "ru": "Лягушка",
+   "th": "กบ",
+   "vi": "Ếch",
    "zh-Hans": "青蛙",
    "zh-Hant": "青蛙"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "toad",
@@ -616,9 +790,12 @@
    "ko": "두꺼비",
    "pt": "Sapo",
    "ru": "Жаба",
+   "th": "คางคก",
+   "vi": "Cóc",
    "zh-Hans": "蟾蜍",
    "zh-Hant": "蟾蜍"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "tadpole",
@@ -639,9 +816,12 @@
    "ko": "올챙이",
    "pt": "Girino",
    "ru": "Головастик",
+   "th": "ลูกอ๊อด",
+   "vi": "Nòng nọc",
    "zh-Hans": "蝌蚪",
    "zh-Hant": "蝌蚪"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "angelfish",
@@ -662,9 +842,12 @@
    "ko": "황제엔젤",
    "pt": "Anjo",
    "ru": "Ангел",
+   "th": "ปลาสินสมุทร",
+   "vi": "Cá hoàng đế",
    "zh-Hans": "皇帝神仙鱼",
    "zh-Hant": "皇后神仙"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "yellow_butterfly",
@@ -685,9 +868,12 @@
    "ko": "나비고기",
    "pt": "Borboleta",
    "ru": "Бабочка",
+   "th": "ปลาผีเสื้อ",
+   "vi": "Cá bướm",
    "zh-Hans": "蝴蝶鱼",
    "zh-Hant": "蝴蝶魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "triggerfish",
@@ -708,9 +894,12 @@
    "ko": "쥐치복",
    "pt": "Cangulo",
    "ru": "Спинорог",
+   "th": "ปลาวัว",
+   "vi": "Cá bò",
    "zh-Hans": "炮弹鱼",
    "zh-Hant": "砲彈魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "dartfish",
@@ -731,9 +920,12 @@
    "ko": "다트피시",
    "pt": "Dardo",
    "ru": "Бычок",
+   "th": "ปลาบู่ไฟ",
+   "vi": "Cá bống lửa",
    "zh-Hans": "雷达鱼",
    "zh-Hant": "雷達魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "starfish",
@@ -742,7 +934,7 @@
   "image": "fish/starfish.png",
   "tankScale": 1.0,
   "swimStyle": "creeper",
-  "footing": -0.05,
+  "footing": 0.05,
   "names": {
    "en": "Starfish",
    "ar": "نجم البحر",
@@ -754,9 +946,12 @@
    "ko": "불가사리",
    "pt": "Estrela",
    "ru": "Звезда",
+   "th": "ปลาดาว",
+   "vi": "Sao biển",
    "zh-Hans": "海星",
    "zh-Hant": "海星"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "discus",
@@ -777,9 +972,12 @@
    "ko": "디스커스",
    "pt": "Disco",
    "ru": "Дискус",
+   "th": "ปลาปอมปาดัวร์",
+   "vi": "Cá đĩa",
    "zh-Hans": "七彩神仙鱼",
    "zh-Hant": "七彩神仙"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "zebra_danio",
@@ -800,9 +998,12 @@
    "ko": "제브라피시",
    "pt": "Paulistinha",
    "ru": "Данио",
+   "th": "ปลาม้าลาย",
+   "vi": "Cá sọc ngựa",
    "zh-Hans": "斑马鱼",
    "zh-Hant": "斑馬魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "rummynose",
@@ -823,9 +1024,12 @@
    "ko": "러미노즈",
    "pt": "Rodóstomo",
    "ru": "Родостомус",
+   "th": "ปลารัมมี่โนส",
+   "vi": "Cá mũi đỏ",
    "zh-Hans": "红鼻剪刀鱼",
    "zh-Hant": "紅鼻剪刀"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "pearl_gourami",
@@ -846,9 +1050,12 @@
    "ko": "구라미",
    "pt": "Gurami",
    "ru": "Гурами",
+   "th": "ปลากระดี่มุก",
+   "vi": "Cá sặc",
    "zh-Hans": "珍珠马甲",
    "zh-Hant": "珍珠馬甲"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "ghost_shrimp",
@@ -869,9 +1076,12 @@
    "ko": "새우",
    "pt": "Camarão",
    "ru": "Креветка",
+   "th": "กุ้งฝอย",
+   "vi": "Tôm",
    "zh-Hans": "玻璃虾",
    "zh-Hant": "玻璃蝦"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "great_white",
@@ -892,9 +1102,12 @@
    "ko": "백상아리",
    "pt": "Branco",
    "ru": "Белая",
+   "th": "ฉลามขาว",
+   "vi": "Cá mập trắng",
    "zh-Hans": "大白鲨",
    "zh-Hant": "大白鯊"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "manta",
@@ -915,9 +1128,12 @@
    "ko": "만타가오리",
    "pt": "Manta",
    "ru": "Манта",
+   "th": "กระเบนราหู",
+   "vi": "Cá đuối",
    "zh-Hans": "蝠鲼",
    "zh-Hant": "鬼蝠魟"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "hammerhead",
@@ -938,9 +1154,12 @@
    "ko": "귀상어",
    "pt": "Martelo",
    "ru": "Молот",
+   "th": "ฉลามหัวค้อน",
+   "vi": "Cá mập búa",
    "zh-Hans": "锤头鲨",
    "zh-Hant": "雙髻鯊"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "whale_shark",
@@ -961,9 +1180,12 @@
    "ko": "고래상어",
    "pt": "Baleia",
    "ru": "Китовая",
+   "th": "ฉลามวาฬ",
+   "vi": "Cá mập voi",
    "zh-Hans": "鲸鲨",
    "zh-Hant": "鯨鯊"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "thresher",
@@ -984,9 +1206,12 @@
    "ko": "환도상어",
    "pt": "Raposa",
    "ru": "Лисица",
+   "th": "ฉลามหางยาว",
+   "vi": "Cá mập cáo",
    "zh-Hans": "长尾鲨",
    "zh-Hant": "長尾鯊"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "dolphin",
@@ -1007,9 +1232,12 @@
    "ko": "돌고래",
    "pt": "Golfinho",
    "ru": "Дельфин",
+   "th": "โลมา",
+   "vi": "Cá heo",
    "zh-Hans": "海豚",
    "zh-Hant": "海豚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "orca",
@@ -1030,9 +1258,12 @@
    "ko": "범고래",
    "pt": "Orca",
    "ru": "Косатка",
+   "th": "วาฬเพชฌฆาต",
+   "vi": "Cá hổ kình",
    "zh-Hans": "虎鲸",
    "zh-Hant": "虎鯨"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "blue_whale",
@@ -1053,9 +1284,12 @@
    "ko": "대왕고래",
    "pt": "Baleia-azul",
    "ru": "Синий кит",
+   "th": "วาฬสีน้ำเงิน",
+   "vi": "Cá voi xanh",
    "zh-Hans": "蓝鲸",
    "zh-Hant": "藍鯨"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "sperm_whale",
@@ -1076,9 +1310,12 @@
    "ko": "향유고래",
    "pt": "Cachalote",
    "ru": "Кашалот",
+   "th": "วาฬหัวทุย",
+   "vi": "Cá nhà táng",
    "zh-Hans": "抹香鲸",
    "zh-Hant": "抹香鯨"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "humpback_whale",
@@ -1099,9 +1336,12 @@
    "ko": "혹등고래",
    "pt": "Jubarte",
    "ru": "Горбач",
+   "th": "วาฬหลังค่อม",
+   "vi": "Cá voi gù",
    "zh-Hans": "座头鲸",
    "zh-Hant": "大翅鯨"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "tuna",
@@ -1122,9 +1362,12 @@
    "ko": "참치",
    "pt": "Atum",
    "ru": "Тунец",
+   "th": "ปลาทูน่า",
+   "vi": "Cá ngừ",
    "zh-Hans": "金枪鱼",
    "zh-Hant": "鮪魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "barracuda",
@@ -1145,9 +1388,12 @@
    "ko": "꼬치고기",
    "pt": "Barracuda",
    "ru": "Барракуда",
+   "th": "ปลาสาก",
+   "vi": "Cá nhồng",
    "zh-Hans": "梭鱼",
    "zh-Hant": "金梭魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "mahi_mahi",
@@ -1168,9 +1414,12 @@
    "ko": "만새기",
    "pt": "Dourado",
    "ru": "Корифена",
+   "th": "ปลาอีโต้มอญ",
+   "vi": "Cá nục heo",
    "zh-Hans": "鲯鳅",
    "zh-Hant": "鬼頭刀"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "swordfish",
@@ -1191,9 +1440,12 @@
    "ko": "황새치",
    "pt": "Espadarte",
    "ru": "Меч-рыба",
+   "th": "ปลากระโทง",
+   "vi": "Cá kiếm",
    "zh-Hans": "剑鱼",
    "zh-Hant": "劍旗魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "snapper",
@@ -1214,9 +1466,12 @@
    "ko": "도미",
    "pt": "Pargo",
    "ru": "Луциан",
+   "th": "ปลากะพงแดง",
+   "vi": "Cá hồng",
    "zh-Hans": "笛鲷",
    "zh-Hant": "笛鯛"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "ghost",
@@ -1237,9 +1492,12 @@
    "ko": "유령",
    "pt": "Fantasma",
    "ru": "Призрак",
+   "th": "ผี",
+   "vi": "Hồn ma",
    "zh-Hans": "幽灵",
    "zh-Hant": "幽靈"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "skeleton",
@@ -1260,9 +1518,12 @@
    "ko": "해골",
    "pt": "Esqueleto",
    "ru": "Скелет",
+   "th": "ก้างปลา",
+   "vi": "Bộ xương",
    "zh-Hans": "鱼骨",
    "zh-Hant": "魚骨"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "robot",
@@ -1283,9 +1544,12 @@
    "ko": "로봇",
    "pt": "Robô",
    "ru": "Робот",
+   "th": "หุ่นยนต์",
+   "vi": "Robot",
    "zh-Hans": "机器鱼",
    "zh-Hant": "機器魚"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "balloon",
@@ -1306,9 +1570,12 @@
    "ko": "풍선",
    "pt": "Balão",
    "ru": "Шарик",
+   "th": "ลูกโป่ง",
+   "vi": "Bóng bay",
    "zh-Hans": "气球",
    "zh-Hant": "氣球"
-  }
+  },
+  "habitat": "tank"
  },
  {
   "id": "submarine",
@@ -1329,8 +1596,751 @@
    "ko": "잠수함",
    "pt": "Submarino",
    "ru": "Подлодка",
+   "th": "เรือดำน้ำ",
+   "vi": "Tàu ngầm",
    "zh-Hans": "潜艇",
    "zh-Hant": "潛水艇"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "rock_goby",
+  "case": "rockGoby",
+  "pack": "tidePool",
+  "image": "fish/rock_goby.png",
+  "tankScale": 1.0,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Rock goby",
+   "ar": "قوبيون",
+   "de": "Felsgrundel",
+   "es": "Gobio",
+   "fr": "Gobie",
+   "it": "Ghiozzo",
+   "ja": "ハゼ",
+   "ko": "망둑어",
+   "pt": "Amboré",
+   "ru": "Кругляк",
+   "th": "ปลาบู่หิน",
+   "vi": "Cá bống đá",
+   "zh-Hans": "虾虎鱼",
+   "zh-Hant": "蝦虎"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "crab",
+  "case": "crab",
+  "pack": "tidePool",
+  "image": "fish/crab.png",
+  "tankScale": 1.0,
+  "swimStyle": "crawler",
+  "footing": 0.15,
+  "names": {
+   "en": "Crab",
+   "ar": "سلطعون",
+   "de": "Krabbe",
+   "es": "Cangrejo",
+   "fr": "Crabe",
+   "it": "Granchio",
+   "ja": "カニ",
+   "ko": "게",
+   "pt": "Caranguejo",
+   "ru": "Краб",
+   "th": "ปู",
+   "vi": "Cua",
+   "zh-Hans": "螃蟹",
+   "zh-Hant": "螃蟹"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "cuttlefish",
+  "case": "cuttlefish",
+  "pack": "tidePool",
+  "image": "fish/cuttlefish.png",
+  "tankScale": 1.0,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Cuttlefish",
+   "ar": "سيبيا",
+   "de": "Sepia",
+   "es": "Sepia",
+   "fr": "Seiche",
+   "it": "Seppia",
+   "ja": "コウイカ",
+   "ko": "갑오징어",
+   "pt": "Sépia",
+   "ru": "Каракатица",
+   "th": "หมึกกระดอง",
+   "vi": "Mực nang",
+   "zh-Hans": "墨鱼",
+   "zh-Hant": "花枝"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "hermit_crab",
+  "case": "hermitCrab",
+  "pack": "tidePool",
+  "image": "fish/hermit_crab.png",
+  "tankScale": 1.0,
+  "swimStyle": "crawler",
+  "footing": 0.17,
+  "names": {
+   "en": "Hermit crab",
+   "ar": "سلطعون ناسك",
+   "de": "Einsiedler",
+   "es": "Ermitaño",
+   "fr": "Pagure",
+   "it": "Paguro",
+   "ja": "ヤドカリ",
+   "ko": "소라게",
+   "pt": "Ermitão",
+   "ru": "Отшельник",
+   "th": "ปูเสฉวน",
+   "vi": "Ốc mượn hồn",
+   "zh-Hans": "寄居蟹",
+   "zh-Hant": "寄居蟹"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "sea_urchin",
+  "case": "seaUrchin",
+  "pack": "tidePool",
+  "image": "fish/sea_urchin.png",
+  "tankScale": 1.0,
+  "swimStyle": "uprightCreeper",
+  "footing": 0.23,
+  "names": {
+   "en": "Sea urchin",
+   "ar": "قنفذ البحر",
+   "de": "Seeigel",
+   "es": "Erizo",
+   "fr": "Oursin",
+   "it": "Riccio",
+   "ja": "ウニ",
+   "ko": "성게",
+   "pt": "Ouriço",
+   "ru": "Морской ёж",
+   "th": "เม่นทะเล",
+   "vi": "Nhím biển",
+   "zh-Hans": "海胆",
+   "zh-Hant": "海膽"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "plesiosaur",
+  "case": "plesiosaur",
+  "pack": "dinosaur",
+  "image": "fish/plesiosaur.png",
+  "tankScale": 1.25,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Plesiosaur",
+   "ar": "بليزوصور",
+   "de": "Plesiosaurier",
+   "es": "Plesiosaurio",
+   "fr": "Plésiosaure",
+   "it": "Plesiosauro",
+   "ja": "首長竜",
+   "ko": "수장룡",
+   "pt": "Plesiossauro",
+   "ru": "Плезиозавр",
+   "th": "เพลสิโอซอร์",
+   "vi": "Plesiosaur",
+   "zh-Hans": "蛇颈龙",
+   "zh-Hant": "蛇頸龍"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "mosasaur",
+  "case": "mosasaur",
+  "pack": "dinosaur",
+  "image": "fish/mosasaur.png",
+  "tankScale": 1.5,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Mosasaur",
+   "ar": "موزاصور",
+   "de": "Mosasaurier",
+   "es": "Mosasaurio",
+   "fr": "Mosasaure",
+   "it": "Mosasauro",
+   "ja": "モササウルス",
+   "ko": "모사사우루스",
+   "pt": "Mosassauro",
+   "ru": "Мозазавр",
+   "th": "โมซาซอร์",
+   "vi": "Thương long",
+   "zh-Hans": "沧龙",
+   "zh-Hant": "滄龍"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "ichthyosaurus",
+  "case": "ichthyosaurus",
+  "pack": "dinosaur",
+  "image": "fish/ichthyosaurus.png",
+  "tankScale": 1.1,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Ichthyosaur",
+   "ar": "إكتيوصور",
+   "de": "Fischsaurier",
+   "es": "Ictiosaurio",
+   "fr": "Ichtyosaure",
+   "it": "Ittiosauro",
+   "ja": "魚竜",
+   "ko": "어룡",
+   "pt": "Ictiossauro",
+   "ru": "Ихтиозавр",
+   "th": "อิกทิโอซอร์",
+   "vi": "Ngư long",
+   "zh-Hans": "鱼龙",
+   "zh-Hant": "魚龍"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "megalodon",
+  "case": "megalodon",
+  "pack": "dinosaur",
+  "image": "fish/megalodon.png",
+  "tankScale": 1.5,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Megalodon",
+   "ar": "ميغالودون",
+   "de": "Megalodon",
+   "es": "Megalodón",
+   "fr": "Mégalodon",
+   "it": "Megalodonte",
+   "ja": "メガロドン",
+   "ko": "메갈로돈",
+   "pt": "Megalodonte",
+   "ru": "Мегалодон",
+   "th": "เมกาโลดอน",
+   "vi": "Megalodon",
+   "zh-Hans": "巨齿鲨",
+   "zh-Hant": "巨齒鯊"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "ammonite",
+  "case": "ammonite",
+  "pack": "dinosaur",
+  "image": "fish/ammonite.png",
+  "tankScale": 1.0,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Ammonite",
+   "ar": "أمونيت",
+   "de": "Ammonit",
+   "es": "Amonita",
+   "fr": "Ammonite",
+   "it": "Ammonite",
+   "ja": "アンモナイト",
+   "ko": "암모나이트",
+   "pt": "Amonite",
+   "ru": "Аммонит",
+   "th": "แอมโมไนต์",
+   "vi": "Cúc đá",
+   "zh-Hans": "菊石",
+   "zh-Hant": "菊石"
+  },
+  "habitat": "tank"
+ },
+ {
+  "id": "monarch",
+  "case": "monarch",
+  "pack": "butterfly",
+  "image": "fish/monarch.png",
+  "tankScale": 0.9,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Monarch",
+   "ar": "فراشة ملكية",
+   "de": "Monarch",
+   "es": "Monarca",
+   "fr": "Monarque",
+   "it": "Monarca",
+   "ja": "モナーク",
+   "ko": "제왕나비",
+   "pt": "Monarca",
+   "ru": "Монарх",
+   "th": "ผีเสื้อจักรพรรดิ",
+   "vi": "Bướm vua",
+   "zh-Hans": "帝王蝶",
+   "zh-Hant": "帝王斑蝶"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.2
+  }
+ },
+ {
+  "id": "cabbage_white",
+  "case": "cabbageWhite",
+  "pack": "butterfly",
+  "image": "fish/cabbage_white.png",
+  "tankScale": 1.0,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Cabbage white",
+   "ar": "فراشة الملفوف",
+   "de": "Kohlweißling",
+   "es": "Blanquita",
+   "fr": "Piéride",
+   "it": "Cavolaia",
+   "ja": "モンシロ",
+   "ko": "배추흰나비",
+   "pt": "Branca",
+   "ru": "Капустница",
+   "th": "ผีเสื้อกะหล่ำ",
+   "vi": "Bướm cải",
+   "zh-Hans": "菜粉蝶",
+   "zh-Hant": "紋白蝶"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.16
+  }
+ },
+ {
+  "id": "tiger_swallowtail",
+  "case": "tigerSwallowtail",
+  "pack": "butterfly",
+  "image": "fish/tiger_swallowtail.png",
+  "tankScale": 0.9,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Tiger swallowtail",
+   "ar": "ذيل السنونو",
+   "de": "Ritterfalter",
+   "es": "Tigre",
+   "fr": "Porte-queue",
+   "it": "Tigre",
+   "ja": "アゲハ",
+   "ko": "호랑나비",
+   "pt": "Tigre",
+   "ru": "Парусник",
+   "th": "ผีเสื้อหางติ่ง",
+   "vi": "Đuôi én",
+   "zh-Hans": "虎纹凤蝶",
+   "zh-Hant": "虎紋鳳蝶"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.1
+  }
+ },
+ {
+  "id": "pink_glasswing",
+  "case": "pinkGlasswing",
+  "pack": "butterfly",
+  "image": "fish/pink_glasswing.png",
+  "tankScale": 1.0,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Pink glasswing",
+   "ar": "جناح زجاجي",
+   "de": "Glasflügel",
+   "es": "Cristal",
+   "fr": "Aile de verre",
+   "it": "Ali di vetro",
+   "ja": "ベニスカシ",
+   "ko": "유리나비",
+   "pt": "Asa-de-vidro",
+   "ru": "Стеклянная",
+   "th": "ผีเสื้อปีกแก้ว",
+   "vi": "Cánh gương",
+   "zh-Hans": "玻璃翼蝶",
+   "zh-Hant": "玻璃翼蝶"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.19
+  }
+ },
+ {
+  "id": "red_admiral",
+  "case": "redAdmiral",
+  "pack": "butterfly",
+  "image": "fish/red_admiral.png",
+  "tankScale": 0.9,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Red admiral",
+   "ar": "أميرال أحمر",
+   "de": "Admiral",
+   "es": "Almirante",
+   "fr": "Vulcain",
+   "it": "Atalanta",
+   "ja": "アカタテハ",
+   "ko": "붉은제독나비",
+   "pt": "Almirante",
+   "ru": "Адмирал",
+   "th": "ผีเสื้อแดง",
+   "vi": "Đô đốc đỏ",
+   "zh-Hans": "优红蛱蝶",
+   "zh-Hant": "優紅蛺蝶"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.15
+  }
+ },
+ {
+  "id": "blue_swallowtail",
+  "case": "blueSwallowtail",
+  "pack": "butterfly2",
+  "image": "fish/blue_swallowtail.png",
+  "tankScale": 0.9,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Blue swallowtail",
+   "ar": "فراشة يوليسيس",
+   "de": "Ulysses",
+   "es": "Ulises",
+   "fr": "Ulysse",
+   "it": "Ulisse",
+   "ja": "ユリシス",
+   "ko": "율리시스나비",
+   "pt": "Ulisses",
+   "ru": "Улисс",
+   "th": "ผีเสื้อยูลิสซีส",
+   "vi": "Đuôi én xanh",
+   "zh-Hans": "天堂凤蝶",
+   "zh-Hant": "天堂鳳蝶"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.08
+  }
+ },
+ {
+  "id": "buckeye",
+  "case": "buckeye",
+  "pack": "butterfly2",
+  "image": "fish/buckeye.png",
+  "tankScale": 0.9,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Buckeye",
+   "ar": "عين الظبي",
+   "de": "Buckeye",
+   "es": "Junonia",
+   "fr": "Ocellé",
+   "it": "Junonia",
+   "ja": "タテハモドキ",
+   "ko": "남방공작나비",
+   "pt": "Junônia",
+   "ru": "Юнония",
+   "th": "ผีเสื้อแพนซี",
+   "vi": "Bướm hoa",
+   "zh-Hans": "眼蛱蝶",
+   "zh-Hant": "眼蛺蝶"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.13
+  }
+ },
+ {
+  "id": "peacock",
+  "case": "peacock",
+  "pack": "butterfly2",
+  "image": "fish/peacock.png",
+  "tankScale": 0.9,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Peacock",
+   "ar": "الطاووس",
+   "de": "Pfauenauge",
+   "es": "Pavo real",
+   "fr": "Paon-du-jour",
+   "it": "Vanessa io",
+   "ja": "孔雀蝶",
+   "ko": "공작나비",
+   "pt": "Pavão",
+   "ru": "Павлин",
+   "th": "ผีเสื้อนกยูง",
+   "vi": "Bướm công",
+   "zh-Hans": "孔雀蛱蝶",
+   "zh-Hant": "孔雀蛺蝶"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.14
+  }
+ },
+ {
+  "id": "sulphur",
+  "case": "sulphur",
+  "pack": "butterfly2",
+  "image": "fish/sulphur.png",
+  "tankScale": 0.9,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Sulphur",
+   "ar": "فراشة صفراء",
+   "de": "Gelbling",
+   "es": "Azufre",
+   "fr": "Soufré",
+   "it": "Cedronella",
+   "ja": "モンキチョウ",
+   "ko": "노랑나비",
+   "pt": "Amarela",
+   "ru": "Желтушка",
+   "th": "ผีเสื้อเณร",
+   "vi": "Bướm vàng",
+   "zh-Hans": "黄粉蝶",
+   "zh-Hant": "黃蝶"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.17
+  }
+ },
+ {
+  "id": "zebra_longwing",
+  "case": "zebraLongwing",
+  "pack": "butterfly2",
+  "image": "fish/zebra_longwing.png",
+  "tankScale": 1.0,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Zebra longwing",
+   "ar": "فراشة مخططة",
+   "de": "Zebrafalter",
+   "es": "Cebra",
+   "fr": "Zèbre",
+   "it": "Zebra",
+   "ja": "ゼブラ",
+   "ko": "얼룩말나비",
+   "pt": "Zebra",
+   "ru": "Зебра",
+   "th": "ผีเสื้อม้าลาย",
+   "vi": "Bướm vằn",
+   "zh-Hans": "黄条袖蝶",
+   "zh-Hant": "黃條袖蝶"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.18
+  }
+ },
+ {
+  "id": "rosy_maple_moth",
+  "case": "rosyMapleMoth",
+  "pack": "moth",
+  "image": "fish/rosy_maple_moth.png",
+  "tankScale": 1.0,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Rosy maple moth",
+   "ar": "عثة القيقب",
+   "de": "Ahornmotte",
+   "es": "Arce rosado",
+   "fr": "Érable rose",
+   "it": "Acero rosa",
+   "ja": "メープルモス",
+   "ko": "장미단풍나방",
+   "pt": "Rosada",
+   "ru": "Кленовая",
+   "th": "ผีเสื้อเมเปิล",
+   "vi": "Ngài phong",
+   "zh-Hans": "玫瑰枫叶蛾",
+   "zh-Hant": "玫瑰楓葉蛾"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.13
+  }
+ },
+ {
+  "id": "atlas_moth",
+  "case": "atlasMoth",
+  "pack": "moth",
+  "image": "fish/atlas_moth.png",
+  "tankScale": 1.0,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Atlas moth",
+   "ar": "عثة أطلس",
+   "de": "Atlas",
+   "es": "Atlas",
+   "fr": "Atlas",
+   "it": "Atlante",
+   "ja": "ヨナグニサン",
+   "ko": "아틀라스나방",
+   "pt": "Atlas",
+   "ru": "Атлас",
+   "th": "ผีเสื้อยักษ์",
+   "vi": "Bướm khế",
+   "zh-Hans": "皇蛾",
+   "zh-Hant": "皇蛾"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.05
+  }
+ },
+ {
+  "id": "white_moth",
+  "case": "whiteMoth",
+  "pack": "moth",
+  "image": "fish/white_moth.png",
+  "tankScale": 1.0,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "White moth",
+   "ar": "عثة بيضاء",
+   "de": "Weiße Motte",
+   "es": "Polilla blanca",
+   "fr": "Phalène",
+   "it": "Falena",
+   "ja": "白い蛾",
+   "ko": "흰나방",
+   "pt": "Mariposa",
+   "ru": "Мотылёк",
+   "th": "ผีเสื้อขาว",
+   "vi": "Ngài trắng",
+   "zh-Hans": "白飞蛾",
+   "zh-Hant": "白飛蛾"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.18
+  }
+ },
+ {
+  "id": "luna_moth",
+  "case": "lunaMoth",
+  "pack": "moth",
+  "image": "fish/luna_moth.png",
+  "tankScale": 1.0,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Luna moth",
+   "ar": "عثة قمرية",
+   "de": "Luna",
+   "es": "Luna",
+   "fr": "Papillon lune",
+   "it": "Luna",
+   "ja": "オオミズアオ",
+   "ko": "달나방",
+   "pt": "Mariposa-lua",
+   "ru": "Сатурния",
+   "th": "ผีเสื้อลูน่า",
+   "vi": "Ngài Luna",
+   "zh-Hans": "月蛾",
+   "zh-Hant": "月蛾"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": -0.02
+  }
+ },
+ {
+  "id": "tiger_moth",
+  "case": "tigerMoth",
+  "pack": "moth",
+  "image": "fish/tiger_moth.png",
+  "tankScale": 1.0,
+  "swimStyle": "swimmer",
+  "footing": 0.0,
+  "names": {
+   "en": "Tiger moth",
+   "ar": "عثة النمر",
+   "de": "Brauner Bär",
+   "es": "Polilla tigre",
+   "fr": "Écaille",
+   "it": "Falena tigre",
+   "ja": "ヒトリガ",
+   "ko": "불나방",
+   "pt": "Tigresa",
+   "ru": "Медведица",
+   "th": "ผีเสื้อลายเสือ",
+   "vi": "Ngài hổ",
+   "zh-Hans": "豹灯蛾",
+   "zh-Hant": "豹燈蛾"
+  },
+  "habitat": "garden",
+  "bug": {
+   "style": "flutterer",
+   "fromAbove": true,
+   "lie": 0.0,
+   "stand": 0.14
   }
  }
 ]

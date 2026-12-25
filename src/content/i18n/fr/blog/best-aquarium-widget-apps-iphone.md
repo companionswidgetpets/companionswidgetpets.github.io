@@ -19,7 +19,7 @@ Quatre questions suffisent pour faire le tri.
 
 | App | Le widget | Entretien | Idéal pour |
 |---|---|---|---|
-| Companions | Gratuit en petit, moyen et grand format, avec huit poissons | Aucun : rien à nourrir, rien ne meurt | Des poissons qui nagent toute la journée, partout |
+| Companions | Gratuit dans toutes les tailles, avec huit poissons | Aucun : rien à nourrir, rien ne meurt | Des poissons qui nagent toute la journée, partout |
 | Aquarium Widgets | Réservé à la version premium | Repas, nettoyage, bonheur, niveaux | Ceux qui aiment s’occuper de leurs poissons |
 | ReefPocket | Gratuit, avec des packs de poissons payants | Un toucher pour nourrir ; les poissons ne meurent jamais | Un récif gratuit, avec un widget pour l’écran verrouillé |
 | Glass Aquarium | Gratuit, avec une option premium en achat unique | Mode animal de compagnie facultatif | Des bocaux de verre à décorer |
@@ -31,13 +31,15 @@ Companions est né d’une idée simple : faire nager les poissons sur votre é
 
 Sans rien payer, vous avez :
 
-- le widget dans les trois tailles, et en mode En veille
+- le widget dans toutes les tailles, y compris en très grand sous iOS 27, et en mode En veille
 - huit poissons : les trois avec lesquels chaque aquarium commence (Tropical, Sardine et Ballon) et le Pack Eau douce
-- les huit styles d’aquarium, les dix-neuf décorations, la page « Mes aquariums » pour garder toute une étagère de compositions, et dix-huit aquariums tout prêts sur la page « Découvrir »
+- les neuf couleurs d’eau, les 39 décorations, la page « Mes aquariums » pour garder toute une étagère de compositions, et des aquariums tout prêts dans toutes les tailles
 
-En tout, 58 espèces dessinées à la main, réparties en douze packs. Les autres packs s’achètent une fois pour toutes, ou tous ensemble avec l’offre Tous les poissons, qui ajoute aussi l’heure, la date, la météo, votre objectif de pas ou la phase de la Lune dans un coin de l’aquarium. Chaque taille de widget est un aquarium à part, avec ses cinq poissons à lui : un petit récif et un grand aquarium de baleines peuvent donc partager le même écran d’accueil.
+En tout, 68 espèces dessinées à la main, réparties en quatorze packs. Les autres packs s’achètent une fois pour toutes, ou tous ensemble avec l’offre Tous les poissons + insectes, qui ajoute aussi l’heure, la date, la météo, votre objectif de pas, un décompte ou la phase de la Lune dans un coin de l’aquarium. Chaque taille de widget est un aquarium à part, avec ses cinq poissons à lui : un petit récif et un grand aquarium de baleines peuvent donc partager le même écran d’accueil.
 
-Il n’y a rien à entretenir. Le repas existe parce que c’est amusant (lâchez une pincée de flocons dans l’eau et regardez les poissons se lancer à sa poursuite), mais personne ne crie famine si vous ne les nourrissez jamais. Ni compte, ni publicité, ni suivi, et l’app parle douze langues. Le même aquarium s’affiche sur l’Apple Watch et, grâce aux widgets pour iPhone, sur le bureau du Mac ; il existe aussi une app Companions complète pour iPad.
+Il n’y a rien à entretenir. Le repas existe parce que c’est amusant (lâchez une pincée de flocons dans l’eau et regardez les poissons se lancer à sa poursuite), mais personne ne crie famine si vous ne les nourrissez jamais. Ni compte, ni publicité, ni suivi, et l’app parle quatorze langues. Le même aquarium s’affiche sur l’Apple Watch et, grâce aux widgets pour iPhone, sur le bureau du Mac ; il existe aussi une app Companions complète pour iPad.
+
+Les insectes de cette offre habitent juste à côté. Balayez vers le haut depuis l’aquarium : il y a [un jardin](/fr/gardens/), avec des papillons de jour et de nuit, une abeille, et son propre widget.
 
 Ce qu’il ne fait pas : Companions vit sur l’écran d’accueil, pas sur l’écran verrouillé, dont les widgets sont dessinés d’une seule teinte qui réduirait les poissons à des contours gris. En revanche, le mode En veille affiche l’aquarium en couleurs. Il nécessite iOS 26 ou version ultérieure.
 
@@ -76,7 +78,7 @@ Si vous voulez des poissons qui nagent vraiment, toute la journée, gratuitement
 
 ### Existe-t-il un widget aquarium gratuit pour iPhone ?
 
-Oui. Companions installe gratuitement son aquarium sur votre écran d’accueil, en petit, moyen et grand format, avec huit poissons, tous les styles d’aquarium et toutes les décorations. Les widgets de ReefPocket sont gratuits eux aussi. D’autres apps d’aquarium sont gratuites à télécharger mais font payer le widget lui-même : vérifiez avant de vous abonner.
+Oui. Companions installe gratuitement son aquarium sur votre écran d’accueil, dans toutes les tailles, avec huit poissons, toutes les couleurs d’eau et toutes les décorations. Les widgets de ReefPocket sont gratuits eux aussi. D’autres apps d’aquarium sont gratuites à télécharger mais font payer le widget lui-même : vérifiez avant de vous abonner.
 
 ### Un widget aquarium vide-t-il la batterie ?
 

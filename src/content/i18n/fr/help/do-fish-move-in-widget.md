@@ -10,4 +10,6 @@ Companions décrit la nage de chaque poisson comme une poignée de ces aiguilles
 
 Les poissons sont dessinés à la vitesse et à la taille choisies dans les Réglages, dans le style de l’aquarium, quel qu’il soit. Deux choses n’existent que dans l’app : le plouf quand un poisson tombe dans l’eau, et le repas.
 
+Les papillons et les abeilles d’un [widget jardin](/fr/help/garden-widget/) se déplacent de la même façon. En **mode économie d’énergie**, iOS redessine moins souvent les widgets : tout ce petit monde peut alors avancer par à-coups, jusqu’à ce que vous le désactiviez.
+
 Sur le Mac, les widgets de votre iPhone sont reproduits depuis le téléphone : ce que vous voyez dépend donc de la fréquence à laquelle macOS demande une nouvelle image.

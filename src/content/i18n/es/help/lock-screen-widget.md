@@ -1,8 +1,8 @@
 ---
 question: "¿Puedo poner el acuario en la pantalla bloqueada?"
-summary: "Todavía no. Companions ofrece widgets de pantalla de inicio a todo color en tres tamaños; los de la pantalla bloqueada son pequeños y de un solo color, y no les harían justicia a los peces. El modo En reposo muestra la pecera mientras el iPhone se carga."
+summary: "Todavía no. Companions ofrece widgets de pantalla de inicio a todo color; los de la pantalla bloqueada son pequeños y de un solo color, y no les harían justicia a los peces. El modo En reposo muestra la pecera mientras el iPhone se carga."
 ---
-Companions ofrece los tres widgets de pantalla de inicio: pequeño, mediano y grande, a todo color. La pantalla bloqueada usa otro tipo de widget, pequeño y de un solo color, así que ahí una pecera sería un contorno gris de peces en lugar de los peces mismos. Por ahora hemos decidido no crear ese widget.
+Companions ofrece widgets de pantalla de inicio en todos los tamaños, a todo color. La pantalla bloqueada usa otro tipo de widget, pequeño y de un solo color, así que ahí una pecera sería un contorno gris de peces en lugar de los peces mismos. Por ahora hemos decidido no crear ese widget.
 
 Hay dos opciones que se acercan bastante:
 

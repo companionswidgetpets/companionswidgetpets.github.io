@@ -2,6 +2,7 @@
 title: "The best virtual pet widgets for iPhone in 2026"
 description: "Pixel pets in the Dynamic Island, pets raised with friends and fish that never need feeding: the best virtual pet widgets for iPhone, and what each one asks of you."
 published: 2026-11-09
+updated: 2026-12-25
 category: app-picks
 order: 4
 tank: { style: pond, size: medium, fish: [axolotl, frog, terrapin, tadpole] }
@@ -22,11 +23,11 @@ Both are lovely. It helps to know which you're signing up for.
 
 ## 1. Companions: fish that can never die
 
-Companions puts a small aquarium in a Home Screen widget, and the fish in it really swim, all day, with the app closed. You choose them from 58 hand-drawn species, from neon tetras to an axolotl, a frog and a blue whale, give each one a name, and arrange their tank with water styles and props.
+Companions puts a small aquarium in a Home Screen widget, and the fish in it really swim, all day, with the app closed. You choose them from 68 hand-drawn species, from neon tetras to an axolotl, a frog and a blue whale, give each one a name, and arrange their tank with water styles and props.
 
 It is firmly a company pet. The fish don't get hungry, don't get sick and never die; leave for a month and they are exactly where you left them. Feeding is there as a little game for when you feel like it: pinch some flakes into the water and they chase them. Some mornings a fish says hello as the app opens.
 
-The widget is free in small, medium and large, with eight fish, every water style and every prop. The same tank goes to StandBy, Apple Watch and your Mac, and there is an iPad app too. No account, no ads, no tracking, and no weekly fee to keep a pet alive. That last one was the reason we made it.
+The widget is free in every size, with eight fish, every water style and every prop. If you would rather keep butterflies, there is [a garden](/gardens/) under the tank, with a widget of its own. The same tank goes to StandBy, Apple Watch and your Mac, and there is an iPad app too. No account, no ads, no tracking, and no weekly fee to keep a pet alive. That last one was the reason we made it.
 
 ## 2. Pixel Pals: pets in the Dynamic Island
 

@@ -104,4 +104,4 @@ Maintenez le doigt sur l’écran d’accueil, touchez **Modifier**, puis **Pers
 
 ### Peut-on assortir ses widgets à son fond d’écran ?
 
-Oui. Avec des icônes en Transparent, beaucoup de widgets deviennent du verre qui laisse voir votre fond d’écran. Dans Companions, l’eau se change en verre et les poissons nagent sur votre fond d’écran ; vous pouvez aussi choisir l’une des huit eaux pour l’assortir.
+Oui. Avec des icônes en Transparent, beaucoup de widgets deviennent du verre qui laisse voir votre fond d’écran. Dans Companions, l’eau se change en verre et les poissons nagent sur votre fond d’écran ; vous pouvez aussi choisir l’une des neuf eaux pour l’assortir.

@@ -2,6 +2,7 @@
 title: "8 aesthetic iPhone Home Screen ideas (with a tank to match)"
 description: "Eight calm, colourful iPhone Home Screen setups for iOS 26 and iOS 27: the wallpaper, the icon look, the widget layout and a matching aquarium for each one."
 published: 2026-11-09
+updated: 2026-12-25
 category: home-screen
 order: 1
 tank: { style: blossom, size: medium, fish: [betta, guppy, discus, axolotl] }
@@ -109,4 +110,4 @@ Touch and hold the Home Screen, tap **Edit**, then **Customise**, and choose **T
 
 ### Can widgets match my wallpaper?
 
-Yes. With Clear icons, many widgets become glass that shows your wallpaper through it. In Companions, the water turns to glass and the fish swim over your wallpaper; or choose one of the eight water styles to match it instead.
+Yes. With Clear icons, many widgets become glass that shows your wallpaper through it. In Companions, the water turns to glass and the fish swim over your wallpaper; or choose one of the nine water styles to match it instead.

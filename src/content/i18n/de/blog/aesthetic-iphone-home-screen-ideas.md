@@ -104,4 +104,4 @@ Halte den Home-Bildschirm gedrückt, tippe auf **Bearbeiten** und dann auf **Anp
 
 ### Können Widgets zu meinem Hintergrundbild passen?
 
-Ja. Bei transparenten Symbolen werden viele Widgets zu Glas, durch das dein Hintergrundbild scheint. In Companions wird das Wasser zu Glas, und die Fische schwimmen über deinem Hintergrundbild; oder du wählst stattdessen einen der acht Aquarium-Stile, der dazu passt.
+Ja. Bei transparenten Symbolen werden viele Widgets zu Glas, durch das dein Hintergrundbild scheint. In Companions wird das Wasser zu Glas, und die Fische schwimmen über deinem Hintergrundbild; oder du wählst stattdessen einen der neun Aquarium-Stile, der dazu passt.

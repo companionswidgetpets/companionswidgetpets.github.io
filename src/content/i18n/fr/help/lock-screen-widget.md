@@ -1,8 +1,8 @@
 ---
 question: "Peut-on mettre l’aquarium sur l’écran verrouillé de l’iPhone ?"
-summary: "Pas encore. Le widget aquarium de Companions existe en trois tailles, en couleur, pour l’écran d’accueil ; l’écran verrouillé n’accepte que de petits widgets monochromes, peu flatteurs pour les poissons. Le mode En veille affiche l’aquarium pendant la charge."
+summary: "Pas encore. Le widget aquarium de Companions existe en couleur, pour l’écran d’accueil ; l’écran verrouillé n’accepte que de petits widgets monochromes, peu flatteurs pour les poissons. Le mode En veille affiche l’aquarium pendant la charge."
 ---
-Companions propose les trois widgets de l’écran d’accueil : petit, moyen et grand, en couleur. L’écran verrouillé utilise un autre type de widget, petit et dessiné d’une seule couleur : un aquarium y serait un contour gris de poissons plutôt que les poissons eux-mêmes. Nous avons choisi de ne pas en faire pour l’instant.
+Companions propose des widgets pour l’écran d’accueil, dans toutes les tailles et en couleur. L’écran verrouillé utilise un autre type de widget, petit et dessiné d’une seule couleur : un aquarium y serait un contour gris de poissons plutôt que les poissons eux-mêmes. Nous avons choisi de ne pas en faire pour l’instant.
 
 Deux solutions s’en rapprochent :
 

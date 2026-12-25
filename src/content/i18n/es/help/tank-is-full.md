@@ -9,4 +9,4 @@ Para agregar otro pez:
 - **Libera un espacio**: toca un pez en la bandeja y elige **Quitar**. El pez se disuelve en el agua y su espacio queda libre.
 - **Usa otra pecera**: desliza la página principal hacia un lado hasta la pecera mediana o la grande. Cada tamaño de widget tiene sus propios cinco peces, así que entre los tres caben quince.
 
-El límite es el mismo para todas las peceras, gratis o no: es lo que permite que un widget pequeño se entienda de un vistazo.
+El límite es el mismo para todas las peceras, gratis o no: es lo que permite que un widget pequeño se entienda de un vistazo. En un jardín caben cinco insectos, y el aviso dice **El jardín está lleno**. En el tamaño extragrande, en iOS 27, caben siete.

@@ -1,18 +1,18 @@
 ---
-title: "12 ideias de aquários temáticos para a Tela de Início"
-description: "Do recife de Procurando Nemo a um aquário de Halloween: 12 aquários temáticos para montar no widget do Companions, com peixes, água e enfeites de cada um."
+title: "14 ideias de aquários temáticos para a Tela de Início"
+description: "Do recife de Procurando Nemo a um aquário de Halloween: 14 aquários temáticos para montar no widget do Companions, com peixes, água e enfeites de cada um."
 ---
-Um aquário fica mais bonito com um tema: peixes que fazem sentido juntos, uma água que combine com eles e alguns enfeites que contem uma pequena história. Aqui estão doze aquários para montar no widget do Companions, de um recife que todo mundo vai reconhecer a um aquário cheio de coisas que não têm nada a ver com água.
+Um aquário fica mais bonito com um tema: peixes que fazem sentido juntos, uma água que combine com eles e alguns enfeites que contem uma pequena história. Aqui estão catorze aquários para montar no widget do Companions, de um recife que todo mundo vai reconhecer a um aquário cheio de coisas que não têm nada a ver com água.
 
 Para cada um, você encontra os peixes (um aquário comporta cinco), o estilo da água e os enfeites. Dois deles não custam nada.
 
 ## Como montar qualquer um deles
 
 <ol class="steps">
-<li>Abra o Companions e deslize até o tamanho que você quer: pequeno, médio ou grande. Cada tamanho é um aquário à parte, com seus próprios cinco peixes.</li>
+<li>Abra o Companions e deslize até o tamanho que você quer. Cada tamanho é um aquário à parte, com seus próprios cinco peixes.</li>
 <li>Toque no <strong>+</strong> no fim da bandeja, logo abaixo do aquário, para adicionar cada peixe.</li>
 <li>Toque em <strong>⋯</strong> e depois em <strong>Editar Este Aquário</strong>. Escolha a água no menu de estilos, no alto, e toque em <strong>Enfeite</strong> para cada enfeite. Arraste, use o gesto de pinça para mudar o tamanho, vire.</li>
-<li>Toque em <strong>Fechar</strong>. O aquário é salvo automaticamente, e o widget se atualiza.</li>
+<li>Toque no <strong>✓</strong> no alto da página para salvar o aquário. O widget se atualiza para combinar.</li>
 </ol>
 
 O guia [Como montar o seu aquário](/pt/blog/design-a-tank/) explica cada detalhe da página “Editar aquário”.
@@ -89,17 +89,31 @@ Tudo o que pula, se agita e fica à espreita entre os nenúfares: a rã e o sapo
 
 Peixinhos tranquilos de rios tropicais quentes numa água lavanda bem clarinha, com o camarão andando pelo fundo entre os seixos. Pacote Água Doce 2.
 
+## 13. Uma poça na maré baixa
+
+**Peixes:** Amboré, Caranguejo, Sépia, Ermitão, Ouriço. **Água:** Junco. **Enfeites:** Pilar de pedra, Rocha marrom, Múrex.
+
+Todo mundo que você torcia para encontrar debaixo de uma pedra nas férias na praia. Dois caranguejos correm pelo fundo, o ouriço-do-mar não tem pressa nenhuma, e a sépia desliza por cima de todos. Pacote Poças de Maré.
+
+## 14. O mar pré-histórico
+
+**Peixes:** Megalodonte, Plesiossauro, Mosassauro, Ictiossauro, Amonite. **Água:** Crepúsculo. **Enfeites:** Crânio, Fóssil, Pilar de pedra.
+
+Cinco animais que ninguém nunca criou, em uma água quase preta no fundo. Dê a eles o widget grande, porque o megalodonte e o mosassauro são desenhados uma vez e meia maiores que os peixes comuns. A rigor, nenhum deles era um dinossauro, e o nosso post sobre [dinossauros marinhos](/pt/blog/sea-dinosaurs/) explica por quê. Pacote Dinossauros.
+
 ## Deixe com a sua cara e compartilhe
 
-Quando um aquário ficar do jeito que você quer, guarde: em **Meus Aquários** cabem quantos aquários você quiser por tamanho, então dá para trocar o recife pelo aquário assombrado em outubro e depois voltar. A página **Explorar**, no menu ⋯, tem dezoito aquários prontos para você começar.
+Quando um aquário ficar do jeito que você quer, guarde: em **Meus Aquários** cabem quantos aquários você quiser por tamanho, então dá para trocar o recife pelo aquário assombrado em outubro e depois voltar. **Explorar Aquários**, no menu ⋯, tem aquários prontos em todos os tamanhos para você começar.
 
 Para mostrar a um amigo, toque em **⋯** e depois em **Compartilhar Este Aquário**. O Companions cria uma imagem do aquário e um código; quem abrir o código recebe a sua água e os seus enfeites na prateleira dele, com os próprios peixes lá dentro.
+
+E, se acabarem os aquários para montar, deslize para cima. Embaixo de cada aquário há [um jardim](/pt/gardens/) para plantar, com borboletas.
 
 ## Perguntas frequentes
 
 ### Quantos peixes posso colocar em um aquário?
 
-Cinco por aquário. Cada tamanho de widget (pequeno, médio e grande) é um aquário à parte, com seus próprios cinco, então dá para ter quinze peixes somando os três. Mais detalhes em [Quantos peixes cabem em um aquário?](/pt/help/how-many-fish/)
+Cinco por aquário, ou sete no extragrande do iOS 27. Cada tamanho de widget é um aquário à parte, com seus próprios peixes, então dá para ter quinze somando o pequeno, o médio e o grande. Mais detalhes em [Quantos peixes cabem em um aquário?](/pt/help/how-many-fish/)
 
 ### Quais desses aquários são grátis?
 

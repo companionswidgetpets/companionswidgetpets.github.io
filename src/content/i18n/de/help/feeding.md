@@ -11,5 +11,6 @@ Ein paar andere Dinge passieren nur, weil sie schön sind:
 - **Tippe ans Glas**, und unter deinem Finger steigt eine kleine Wolke aus Bläschen auf.
 - Beim Schwimmen atmen die Fische ab und zu ein kleines Bläschen aus.
 - An manchen Morgen und Nachmittagen begrüßt dich ein Fisch in einer kleinen Gedankenblase, wenn sich die App öffnet. Tippe darauf, und sie platzt.
+- Unten im Garten wird aus Messer und Gabel eine [Gießkanne](/de/help/water-the-garden/).
 
 Nichts davon wird gezählt, und nichts davon wird je von dir verlangt.

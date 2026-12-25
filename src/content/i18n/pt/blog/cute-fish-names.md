@@ -71,7 +71,7 @@ Ou dê a ele o nome de alguém que você ama. Um peixe com o nome da avó, de um
 
 Todo peixe do Companions começa com o nome da espécie. Toque nele na bandeja abaixo do aquário para mudar o nome. Os nomes aparecem na bandeja, e o VoiceOver lê cada um quando descreve o widget, então a sua Tela de Início pode virar a casa do Raul Peixas e do Fin Diesel. Dois peixes da mesma espécie só se diferenciam pelo nome, e metade da graça está aí. Os nomes ficam no seu dispositivo e nunca saem dele.
 
-Precisa de peixes para batizar primeiro? Oito vêm de graça, e [os 58 estão todos aqui](/pt/blog/all-the-fish/).
+Precisa de peixes para batizar primeiro? Oito vêm de graça, e [os 68 estão todos aqui](/pt/blog/all-the-fish/).
 
 ## Perguntas frequentes
 

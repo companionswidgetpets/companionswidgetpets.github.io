@@ -45,11 +45,14 @@ Arrastra un widget sobre otro del mismo tamaño y se convierten en un **grupo in
 
 ## ¿Qué tamaño le va mejor a un acuario?
 
-Companions viene en tamaño pequeño, mediano y grande, y cada tamaño es una pecera aparte con sus propios cinco peces, así que puedes usar más de uno:
+Companions viene en todos, y cada tamaño es una pecera aparte con sus propios peces, así que puedes usar más de uno:
 
 - **Pequeño**, para una pecerita en una esquina y para el modo En reposo por la noche.
 - **Mediano**, para un arrecife a lo ancho o un estanque con koi que se deslizan de un lado a otro.
 - **Grande**, para ballenas y tiburones, o para todo un arrecife con una fila entera de adornos.
+- **Extragrande**, en iOS 27, para una página entera de agua, con siete peces en lugar de cinco.
+
+Su [widget de jardín](/es/gardens/), con mariposas en lugar de peces, viene en los mismos tamaños.
 
 En la app, desliza la página principal hacia los lados para ver cada tamaño exactamente como se verá en tu pantalla de inicio. Los pasos están en [cómo agregar un widget de acuario](/es/blog/add-the-widget/).
 

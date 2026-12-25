@@ -10,9 +10,9 @@ Companions, die erste App auf der Liste, machen wir selbst. Die anderen sind App
 
 ### Companions: ein Aquarium, in dem die Fische wirklich schwimmen
 
-Die meisten Widgets sind Standbilder, die iOS ab und zu austauscht. Das Widget von Companions ist ein Aquarium, in dem die Fische ununterbrochen schwimmen, sich drehen, dahingleiten und ab und zu ein Bläschen aufsteigen lassen, bei geschlossener App und ohne am Akku zu zehren. Du wählst die Fische aus 58 handgezeichneten Arten, gibst ihnen Namen und dekorierst ihr Aquarium.
+Die meisten Widgets sind Standbilder, die iOS ab und zu austauscht. Das Widget von Companions ist ein Aquarium, in dem die Fische ununterbrochen schwimmen, sich drehen, dahingleiten und ab und zu ein Bläschen aufsteigen lassen, bei geschlossener App und ohne am Akku zu zehren. Du wählst die Fische aus 68 handgezeichneten Arten, gibst ihnen Namen und dekorierst ihr Aquarium. Wischst du in der App nach oben, kommst du außerdem in [einen Garten](/de/gardens/) mit Schmetterlingen, der ein eigenes Widget hat.
 
-Nützlich ist es auch: Mit „Alle Fische“ kann eine Ecke des Aquariums die Uhrzeit, das Datum, das Wetter, dein Schrittziel oder die Mondphase zeigen, so erledigt ein Widget zwei Aufgaben. Das Widget ist kostenlos in Klein, Mittel und Groß, mit acht Fischen, und es funktioniert im StandBy, auf der Apple Watch, dem iPad und dem Mac. [Wie die Fische schwimmen](/de/blog/how-the-widget-animates/) erklärt den Trick.
+Nützlich ist es auch: Mit „Alle Fische + Insekten“ kann eine Ecke des Aquariums die Uhrzeit, das Datum, das Wetter, dein Schrittziel, einen Countdown oder die Mondphase zeigen, so erledigt ein Widget zwei Aufgaben. Das Widget ist in jeder Größe kostenlos, mit acht Fischen, und es funktioniert im StandBy, auf der Apple Watch, dem iPad und dem Mac. [Wie die Fische schwimmen](/de/blog/how-the-widget-animates/) erklärt den Trick.
 
 ### Pixel Pals: ein Haustier auf Wanderschaft
 

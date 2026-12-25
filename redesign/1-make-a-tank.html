@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make a tank</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="art/icon.webp">
+<link rel="stylesheet" href="base.css">
+<style>
+@property --tint { syntax: '<color>'; inherits: true; initial-value: rgb(159 211 255); }
+body { --tint: rgb(159 211 255); --side: clamp(20px, 5vw, 72px); --h1: clamp(34px, min(3.9vw, 6.3svh), 76px); transition: --tint .7s ease; font-size: 19px; }
+h1 { font-size: var(--h1); }
+h2 { font-size: clamp(30px, 3.4vw, 48px); }
+.lead { font-size: clamp(18px, 1.5vw, 21px); color: var(--ink-2); text-wrap: pretty; }
+
+.hero { position: relative; margin-top: -68px; padding-top: 68px; background: linear-gradient(var(--tint), #fff 86%); overflow-x: clip; }
+.nav { position: relative; z-index: 6; display: flex; align-items: center; gap: 28px; height: 68px; padding: 0 var(--side); font-size: 16px; }
+.nav a { color: var(--ink); }
+.nav__home { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 750 17px var(--title); font-stretch: 130%; }
+.nav__home:hover { text-decoration: none; }
+.nav__home img { border-radius: 8px; }
+.nav__links { display: flex; gap: 28px; }
+.nav__get { background: var(--ink); border-radius: 12px; padding: 9px 16px; font-weight: 600; }
+.nav a.nav__get { color: #fff; }
+.nav__get:hover { text-decoration: none; background: #26303f; }
+.nav__menu { display: none; }
+
+.say { text-align: center; padding: clamp(8px, 2.6vh, 34px) var(--side) 0; }
+.say .lead { margin: 12px auto 20px; color: #26313f; text-wrap: balance; }
+.say h1 span { display: block; }
+
+.toy { --w: min(100vw - 2 * var(--side), 1080px, max(600px, (100svh - 443px - 2.24 * var(--h1)) * 364 / 170)); container-type: inline-size; position: relative; width: var(--w); margin: clamp(18px, 2.8vh, 30px) auto 0; }
+.frame { position: relative; aspect-ratio: 364 / 170; overflow: hidden; border-radius: calc(var(--w) * .069); }
+@supports (corner-shape: squircle) { .frame { border-radius: calc(var(--w) * .0934); corner-shape: superellipse(1.54); } }
+.reel { height: 100%; transition: transform .8s cubic-bezier(.3, 1.12, .4, 1); }
+.reel .tank + .tank { margin-top: 28px; }
+.toy.is-garden .reel { transform: translateY(calc(-100% - 28px)); }
+.tank { cursor: pointer; }
+
+.set { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 16px; }
+.which { display: flex; gap: 20px; }
+.which button { display: flex; align-items: center; gap: 7px; font-weight: 600; opacity: .42; transition: opacity .2s; }
+.which button:hover { opacity: .75; }
+.which button[aria-pressed="true"] { opacity: 1; }
+.which img { width: 30px; height: 30px; }
+.dots { display: flex; gap: 11px; }
+.dot { position: relative; width: 26px; height: 26px; border-radius: 50%; background: var(--dot); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5), 0 1px 3px rgb(11 18 32 / .22); transition: scale .2s cubic-bezier(.3, 1.6, .5, 1); }
+.dot::before { content: ""; position: absolute; inset: -8px -5px; }
+.dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; transition: opacity .2s; }
+.dot:hover { scale: 1.12; }
+.dot[aria-pressed="true"]::after { opacity: 1; }
+@container (max-width: 690px) { .which { gap: 14px; } .dots { gap: 8px; } .dot { width: 22px; height: 22px; } .dot::before { inset: -10px -4px; } }
+.shuffle { justify-self: end; font-weight: 600; }
+.shuffle:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+.tray { position: relative; margin-top: 12px; padding-bottom: 12px; }
+.tray__scroll { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; mask: linear-gradient(90deg, transparent, #000 var(--side), #000 calc(100% - var(--side)), transparent); }
+.tray__scroll::-webkit-scrollbar { display: none; }
+.packs { display: flex; gap: 34px; width: max-content; padding: 0 calc(var(--side) + 6px); }
+.pack__name { position: sticky; left: calc(var(--side) + 14px); display: inline-block; margin-left: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.pack__row { display: flex; }
+.pick { width: 88px; padding: 6px 0 4px; border-radius: 16px; text-align: center; font-size: 13px; line-height: 1.25; color: var(--ink-2); -webkit-tap-highlight-color: transparent; }
+.pick img { width: 62px; height: 62px; margin: 0 auto 3px; transition: transform .3s cubic-bezier(.3, 1.7, .5, 1), opacity .3s; }
+.pick:hover img { transform: translateY(-5px) rotate(-7deg); }
+.pick:active img { transform: scale(.9); }
+.pick[aria-pressed="true"] img { opacity: .2; transform: none; }
+.pick[aria-pressed="true"] span { opacity: .5; }
+.pick span { display: block; padding: 0 3px; text-wrap: balance; }
+.tray__go { position: absolute; top: 36px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(11 18 32 / .1), 0 4px 14px rgb(11 18 32 / .14); display: grid; place-items: center; transition: opacity .2s; }
+.tray__go--back { left: 18px; } .tray__go--on { right: 18px; }
+.tray__go[disabled] { opacity: 0; pointer-events: none; }
+.tray__go svg { width: 18px; height: 18px; }
+
+.leap { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.leap__over { position: absolute; overflow: hidden; }
+.leap img { position: absolute; left: 0; top: 0; width: 1px; height: auto; max-width: none; transform-origin: 50% 50%; will-change: transform; }
+
+.part { padding: clamp(80px, 11vw, 150px) var(--side) 0; }
+.part > h2, .part > .lead { text-align: center; margin-inline: auto; }
+.part > h2 { max-width: 20em; }
+.part > .lead { max-width: 36em; margin-top: 14px; }
+
+.show { display: grid; grid-template-columns: 1fr minmax(0, 372px) 1fr; align-items: center; gap: clamp(20px, 5vw, 84px); max-width: 1240px; margin: clamp(36px, 5vw, 60px) auto 0; }
+.show figcaption { margin-top: 20px; text-align: center; color: var(--ink-2); font-size: 17px; }
+.phone { position: relative; aspect-ratio: 450 / 920; container-type: inline-size; }
+.phone__screen { position: absolute; left: 5.222%; top: 2.446%; width: 89.333%; height: 95%; overflow: hidden; border-radius: 13.4cqw; background: #000; }
+.phone__screen > img { width: 100%; height: 100%; }
+.phone > img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.widget { position: absolute; top: 10.3%; width: 40.88%; }
+.widget--1 { left: 6.63%; } .widget--2 { left: 52.49%; }
+.widget p { text-align: center; color: #fff; font-size: 2.72cqw; line-height: 1.2; margin-top: 1.6cqw; }
+.show__phone { overflow: hidden; height: min(620px, 160vw); mask: linear-gradient(#000 78%, transparent); }
+.standby { position: relative; width: min(100%, 440px); justify-self: end; margin: 0; }
+.standby__phone { position: relative; aspect-ratio: 920 / 450; container-type: inline-size; }
+.standby__phone > img { position: absolute; left: 50%; top: 50%; width: 48.913cqw; height: 100cqw; max-width: none; translate: -50% -50%; rotate: -90deg; }
+.standby__screen { position: absolute; inset: 5.2% 2.4%; border-radius: 6.6cqw; background: #000; color: #fff; }
+.standby__tank { position: absolute; left: 11%; top: 9%; width: auto; height: 82%; aspect-ratio: 1; }
+.standby__clock { position: absolute; left: 53%; right: 6%; top: 50%; translate: 0 -50%; font: 600 15.5cqw/1 var(--title); letter-spacing: -.04em; font-variant-numeric: tabular-nums; text-align: center; }
+.watch { width: min(62%, 210px); margin: 0; }
+.watch__in { position: relative; }
+.watch .tank { position: absolute; left: 12.84%; top: 21.82%; width: 74.31%; height: 56.37%; aspect-ratio: auto; }
+.watch img.watch__case { position: relative; width: 100%; pointer-events: none; }
+
+.garden { position: relative; margin-top: clamp(80px, 11vw, 150px); padding: 0 var(--side) clamp(270px, 24vw, 330px); text-align: center; overflow-x: clip; cursor: pointer; }
+.garden h2, .garden .lead { position: relative; z-index: 4; }
+.garden .lead { max-width: 34em; margin: 14px auto 0; }
+.bed { position: absolute; inset: auto 0 0; height: 260px; overflow: hidden; pointer-events: none; }
+.bed::after { content: ""; position: absolute; inset: auto 0 0; height: 44px; background: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / .55) 45%, #fff); }
+.plant { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--s) * -1px); height: calc(var(--h) * var(--k, 1.18) * 1px); width: auto; max-width: none; translate: -50% 0; }
+.garden .stage { z-index: 3; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(48px, 7vw, 110px); width: min(100% - 2 * var(--side), 1100px); margin-inline: auto; padding-inline: 0; }
+.two h2 { text-align: left; margin: 0; }
+.words p { font-size: clamp(20px, 1.6vw, 23px); line-height: 1.5; text-wrap: pretty; }
+.words p + p { margin-top: .7em; }
+
+.lists h2 { font-size: clamp(26px, 2.4vw, 34px); margin-bottom: 16px; }
+.lists li, .lists details { border-top: 1px solid var(--line); }
+.lists li a, .lists summary { display: block; padding: 15px 0; color: var(--ink); }
+.lists summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.lists summary::-webkit-details-marker { display: none; }
+.lists summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 7px 5px 0 0; border: solid var(--ink-2); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .2s; }
+.lists details[open] summary::after { rotate: 225deg; translate: 0 5px; }
+.lists details p { padding: 0 28px 18px 0; color: var(--ink-2); font-size: 18px; }
+.lists .more { display: inline-block; margin-top: 18px; }
+
+.last { text-align: center; padding-bottom: clamp(80px, 10vw, 130px); }
+.last h2 { max-width: 20em; }
+.last .badge { margin-top: 28px; }
+
+.foot { border-top: 1px solid var(--line); padding: 36px var(--side) 40px; display: grid; gap: 18px; font-size: 16px; color: var(--ink-2); }
+.foot a { color: var(--ink-2); }
+.foot__made { display: flex; align-items: center; gap: 0; color: var(--ink); }
+.foot__made img { border-radius: 50%; } .foot__made img + img { margin-left: -10px; box-shadow: 0 0 0 2px #fff; } .foot__made span { margin-left: 12px; }
+.foot__links, .foot__lang { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot__legal { font-size: 13px; }
+
+@media (max-width: 1000px) {
+  .show { grid-template-columns: 1fr 1fr; justify-items: center; }
+  .show__phone { grid-column: 1 / -1; grid-row: 1; width: min(100%, 372px); }
+  .standby { justify-self: center; }
+}
+@media (max-width: 700px) {
+  body { font-size: 18px; }
+  h1 { font-size: clamp(30px, 8.7vw, 40px); font-stretch: 125%; }
+  h2 { font-stretch: 125%; }
+  .nav { height: 58px; gap: 12px; }
+  .hero { margin-top: -58px; padding-top: 58px; }
+  .nav__links { display: none; }
+  .nav__get { padding: 7px 13px; font-size: 15px; }
+  .nav__menu { display: block; position: relative; }
+  .nav__menu summary { display: grid; gap: 6px; padding: 14px 4px; list-style: none; cursor: pointer; } .nav__menu summary::-webkit-details-marker { display: none; }
+  .nav__menu i { width: 22px; height: 2px; border-radius: 2px; background: var(--ink); }
+  .nav__menu nav { position: absolute; right: -4px; top: 46px; z-index: 20; width: 190px; padding: 8px 0; background: #fff; border-radius: 18px; box-shadow: 0 10px 40px rgb(11 18 32 / .2); }
+  .nav__menu nav a { display: block; padding: 11px 20px; font-size: 18px; }
+  .say { padding-top: 10px; }
+  .say .lead { margin: 8px auto 14px; font-size: 17px; line-height: 1.45; }
+  .say .badge img { height: 48px; }
+  .toy { --w: calc(100vw - 32px); margin-top: 16px; }
+  .toy .set { grid-template-columns: 1fr auto; margin-top: 10px; }
+  .which img { width: 26px; height: 26px; }
+  .dot { width: 26px; height: 26px; }
+  .dots { position: absolute; left: 6px; right: 6px; top: calc(100% + 136px); justify-content: space-between; }
+  .tray { margin-top: 8px; padding-bottom: 58px; }
+  .tray__go { display: none; }
+  .packs { gap: 22px; } .pick { width: 78px; } .pick img { width: 56px; height: 56px; }
+  .watch { width: 74%; }
+  .show { gap: 28px 20px; } .show figcaption { margin-top: 12px; font-size: 16px; }
+  .plant { --k: .9; }
+  .plant[data-i="0"], .plant[data-i="3"], .plant[data-i="5"], .plant[data-i="7"], .plant[data-i="9"], .plant[data-i="11"], .plant[data-i="13"], .plant[data-i="15"], .plant[data-i="17"], .plant[data-i="19"] { display: none; }
+  .garden { padding-bottom: 240px; }
+  .two { grid-template-columns: 1fr; gap: 14px 0; }
+  .lists { gap: 56px 0; }
+}
+</style>
+</head>
+<body id="top">
+<header class="nav">
+  <a class="nav__home" href="#top"><img src="art/icon.webp" width="32" height="32" alt="">Companions</a>
+  <nav class="nav__links" aria-label="Site"><a href="/packs/">Fish</a><a href="/gardens/">Gardens</a><a href="/blog/">Blog</a><a href="/help/">Help</a></nav>
+  <a class="nav__get" href="https://apps.apple.com/app/companions-widget-pets/id6811950512" target="_blank" rel="noopener">Get the app</a>
+  <details class="nav__menu"><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Menu"><a href="/packs/">Fish</a><a href="/gardens/">Gardens</a><a href="/blog/">Blog</a><a href="/help/">Help</a></nav></details>
+</header>
+<main>
+<section class="hero" aria-label="Make a tank">
+  <div class="say">
+    <h1><span>A tiny aquarium</span> <span>on your Home&nbsp;Screen.</span></h1>
+    <p class="lead">Companions is a free aquarium widget for iPhone. Pick your fish and they swim there all day.</p>
+    <a class="badge " href="https://apps.apple.com/app/companions-widget-pets/id6811950512" target="_blank" rel="noopener" aria-label="Download Companions on the App Store"><img src="art/badge.webp" width="184" height="52" alt="Download on the App Store"></a>
+  </div>
+  <div class="toy" role="group" aria-label="Make a tank">
+    <div class="frame"><div class="reel"><div class="tank tank--medium" id="tank"></div><div class="tank tank--medium" id="garden"></div></div></div>
+    <div class="set">
+      <div class="which">
+        <button type="button" data-on="tank" aria-pressed="true"><img src="art/fish/tang.webp" alt="">Tank</button>
+        <button type="button" data-on="garden" aria-pressed="false"><img src="art/fish/blue_morpho.webp" alt="">Garden</button>
+      </div>
+      <div class="dots"><button class="dot" type="button" data-style="minimal" aria-pressed="false" aria-label="Minimal water" title="Minimal" style="--dot:rgb(105 184 250)"></button><button class="dot" type="button" data-style="deepOcean" aria-pressed="false" aria-label="Twilight water" title="Twilight" style="--dot:rgb(28 76 163)"></button><button class="dot" type="button" data-style="pond" aria-pressed="false" aria-label="Pond water" title="Pond" style="--dot:rgb(122 204 135)"></button><button class="dot" type="button" data-style="reed" aria-pressed="false" aria-label="Reed water" title="Reed" style="--dot:rgb(110 204 168)"></button><button class="dot" type="button" data-style="blossom" aria-pressed="false" aria-label="Blossom water" title="Blossom" style="--dot:rgb(252 153 194)"></button><button class="dot" type="button" data-style="dark" aria-pressed="false" aria-label="Dark water" title="Dark" style="--dot:rgb(28 28 31)"></button><button class="dot" type="button" data-style="pumpkin" aria-pressed="false" aria-label="Pumpkin water" title="Pumpkin" style="--dot:rgb(252 168 87)"></button><button class="dot" type="button" data-style="holly" aria-pressed="false" aria-label="Holly water" title="Holly" style="--dot:rgb(255 87 89)"></button><button class="dot" type="button" data-style="lavender" aria-pressed="false" aria-label="Lavender water" title="Lavender" style="--dot:rgb(204 161 245)"></button></div>
+      <button class="shuffle" type="button">Surprise me</button>
+    </div>
+  </div>
+  <div class="tray">
+    <button class="tray__go tray__go--back" type="button" aria-label="Back" disabled><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></button>
+    <div class="tray__scroll" data-of="tank"><ul class="packs"><li class="pack"><a class="pack__name" href="/packs/">Free with the app</a><div class="pack__row"><button class="pick" type="button" data-id="tang" aria-pressed="false"><img src="art/fish/tang.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Tang</span></button><button class="pick" type="button" data-id="sardine" aria-pressed="false"><img src="art/fish/sardine.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Sardine</span></button><button class="pick" type="button" data-id="puffer" aria-pressed="false"><img src="art/fish/puffer.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Puffer</span></button><button class="pick" type="button" data-id="neon" aria-pressed="false"><img src="art/fish/neon.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Neon</span></button><button class="pick" type="button" data-id="guppy" aria-pressed="false"><img src="art/fish/guppy.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Guppy</span></button><button class="pick" type="button" data-id="goldfish" aria-pressed="false"><img src="art/fish/goldfish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Goldfish</span></button><button class="pick" type="button" data-id="angel_fish" aria-pressed="false"><img src="art/fish/angel_fish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Angelfish</span></button><button class="pick" type="button" data-id="betta" aria-pressed="false"><img src="art/fish/betta.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Betta</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/reef/">Reef Pack</a><div class="pack__row"><button class="pick" type="button" data-id="clownfish" aria-pressed="false"><img src="art/fish/clownfish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Clownfish</span></button><button class="pick" type="button" data-id="moorish_idol" aria-pressed="false"><img src="art/fish/moorish_idol.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Idol</span></button><button class="pick" type="button" data-id="regal_tang" aria-pressed="false"><img src="art/fish/regal_tang.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Regal tang</span></button><button class="pick" type="button" data-id="parrot_fish" aria-pressed="false"><img src="art/fish/parrot_fish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Parrotfish</span></button><button class="pick" type="button" data-id="lion_fish" aria-pressed="false"><img src="art/fish/lion_fish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Lionfish</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/pond/">Pond Pack</a><div class="pack__row"><button class="pick" type="button" data-id="spotted_koi" aria-pressed="false"><img src="art/fish/spotted_koi.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Koi</span></button><button class="pick" type="button" data-id="gold_koi" aria-pressed="false"><img src="art/fish/gold_koi.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Gold koi</span></button><button class="pick" type="button" data-id="catfish" aria-pressed="false"><img src="art/fish/catfish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Catfish</span></button><button class="pick" type="button" data-id="trout" aria-pressed="false"><img src="art/fish/trout.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Trout</span></button><button class="pick" type="button" data-id="terrapin" aria-pressed="false"><img src="art/fish/terrapin.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Terrapin</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/seaCreatures/">Sea Creatures Pack</a><div class="pack__row"><button class="pick" type="button" data-id="sea_turtle" aria-pressed="false"><img src="art/fish/sea_turtle.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Sea turtle</span></button><button class="pick" type="button" data-id="seahorse" aria-pressed="false"><img src="art/fish/seahorse.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Seahorse</span></button><button class="pick" type="button" data-id="squid" aria-pressed="false"><img src="art/fish/squid.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Squid</span></button><button class="pick" type="button" data-id="jellyfish" aria-pressed="false"><img src="art/fish/jellyfish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Jellyfish</span></button><button class="pick" type="button" data-id="octopus" aria-pressed="false"><img src="art/fish/octopus.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Octopus</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/pondCreatures/">Pond Creatures Pack</a><div class="pack__row"><button class="pick" type="button" data-id="minnow" aria-pressed="false"><img src="art/fish/minnow.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Minnow</span></button><button class="pick" type="button" data-id="axolotl" aria-pressed="false"><img src="art/fish/axolotl.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Axolotl</span></button><button class="pick" type="button" data-id="frog" aria-pressed="false"><img src="art/fish/frog.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Frog</span></button><button class="pick" type="button" data-id="toad" aria-pressed="false"><img src="art/fish/toad.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Toad</span></button><button class="pick" type="button" data-id="tadpole" aria-pressed="false"><img src="art/fish/tadpole.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Tadpole</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/shark/">Shark Pack</a><div class="pack__row"><button class="pick" type="button" data-id="great_white" aria-pressed="false"><img src="art/fish/great_white.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Great white</span></button><button class="pick" type="button" data-id="manta" aria-pressed="false"><img src="art/fish/manta.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Manta</span></button><button class="pick" type="button" data-id="hammerhead" aria-pressed="false"><img src="art/fish/hammerhead.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Hammer</span></button><button class="pick" type="button" data-id="whale_shark" aria-pressed="false"><img src="art/fish/whale_shark.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Whale shark</span></button><button class="pick" type="button" data-id="thresher" aria-pressed="false"><img src="art/fish/thresher.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Thresher</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/whale/">Whale Pack</a><div class="pack__row"><button class="pick" type="button" data-id="dolphin" aria-pressed="false"><img src="art/fish/dolphin.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Dolphin</span></button><button class="pick" type="button" data-id="orca" aria-pressed="false"><img src="art/fish/orca.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Orca</span></button><button class="pick" type="button" data-id="blue_whale" aria-pressed="false"><img src="art/fish/blue_whale.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Blue whale</span></button><button class="pick" type="button" data-id="sperm_whale" aria-pressed="false"><img src="art/fish/sperm_whale.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Sperm whale</span></button><button class="pick" type="button" data-id="humpback_whale" aria-pressed="false"><img src="art/fish/humpback_whale.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Humpback</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/reef2/">Reef Pack II</a><div class="pack__row"><button class="pick" type="button" data-id="angelfish" aria-pressed="false"><img src="art/fish/angelfish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Emperor</span></button><button class="pick" type="button" data-id="yellow_butterfly" aria-pressed="false"><img src="art/fish/yellow_butterfly.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Butterfly</span></button><button class="pick" type="button" data-id="triggerfish" aria-pressed="false"><img src="art/fish/triggerfish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Triggerfish</span></button><button class="pick" type="button" data-id="dartfish" aria-pressed="false"><img src="art/fish/dartfish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Dartfish</span></button><button class="pick" type="button" data-id="starfish" aria-pressed="false"><img src="art/fish/starfish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Starfish</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/freshwater2/">Freshwater Pack II</a><div class="pack__row"><button class="pick" type="button" data-id="discus" aria-pressed="false"><img src="art/fish/discus.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Discus</span></button><button class="pick" type="button" data-id="zebra_danio" aria-pressed="false"><img src="art/fish/zebra_danio.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Zebrafish</span></button><button class="pick" type="button" data-id="rummynose" aria-pressed="false"><img src="art/fish/rummynose.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Rummynose</span></button><button class="pick" type="button" data-id="pearl_gourami" aria-pressed="false"><img src="art/fish/pearl_gourami.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Gourami</span></button><button class="pick" type="button" data-id="ghost_shrimp" aria-pressed="false"><img src="art/fish/ghost_shrimp.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Shrimp</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/openOcean/">Open Ocean Pack</a><div class="pack__row"><button class="pick" type="button" data-id="tuna" aria-pressed="false"><img src="art/fish/tuna.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Tuna</span></button><button class="pick" type="button" data-id="barracuda" aria-pressed="false"><img src="art/fish/barracuda.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Barracuda</span></button><button class="pick" type="button" data-id="mahi_mahi" aria-pressed="false"><img src="art/fish/mahi_mahi.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Mahi-mahi</span></button><button class="pick" type="button" data-id="swordfish" aria-pressed="false"><img src="art/fish/swordfish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Swordfish</span></button><button class="pick" type="button" data-id="snapper" aria-pressed="false"><img src="art/fish/snapper.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Snapper</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/special/">Special Pack</a><div class="pack__row"><button class="pick" type="button" data-id="ghost" aria-pressed="false"><img src="art/fish/ghost.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Ghost</span></button><button class="pick" type="button" data-id="skeleton" aria-pressed="false"><img src="art/fish/skeleton.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Skeleton</span></button><button class="pick" type="button" data-id="robot" aria-pressed="false"><img src="art/fish/robot.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Robot</span></button><button class="pick" type="button" data-id="balloon" aria-pressed="false"><img src="art/fish/balloon.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Balloon</span></button><button class="pick" type="button" data-id="submarine" aria-pressed="false"><img src="art/fish/submarine.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Submarine</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/tidePool/">Tide Pool Pack</a><div class="pack__row"><button class="pick" type="button" data-id="rock_goby" aria-pressed="false"><img src="art/fish/rock_goby.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Rock goby</span></button><button class="pick" type="button" data-id="crab" aria-pressed="false"><img src="art/fish/crab.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Crab</span></button><button class="pick" type="button" data-id="cuttlefish" aria-pressed="false"><img src="art/fish/cuttlefish.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Cuttlefish</span></button><button class="pick" type="button" data-id="hermit_crab" aria-pressed="false"><img src="art/fish/hermit_crab.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Hermit crab</span></button><button class="pick" type="button" data-id="sea_urchin" aria-pressed="false"><img src="art/fish/sea_urchin.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Sea urchin</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/dinosaur/">Dinosaur Pack</a><div class="pack__row"><button class="pick" type="button" data-id="plesiosaur" aria-pressed="false"><img src="art/fish/plesiosaur.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Plesiosaur</span></button><button class="pick" type="button" data-id="mosasaur" aria-pressed="false"><img src="art/fish/mosasaur.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Mosasaur</span></button><button class="pick" type="button" data-id="ichthyosaurus" aria-pressed="false"><img src="art/fish/ichthyosaurus.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Ichthyosaur</span></button><button class="pick" type="button" data-id="megalodon" aria-pressed="false"><img src="art/fish/megalodon.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Megalodon</span></button><button class="pick" type="button" data-id="ammonite" aria-pressed="false"><img src="art/fish/ammonite.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Ammonite</span></button></div></li></ul></div>
+    <div class="tray__scroll" data-of="garden" hidden><ul class="packs"><li class="pack"><a class="pack__name" href="/packs/">Free with the app</a><div class="pack__row"><button class="pick" type="button" data-id="blue_morpho" aria-pressed="false"><img src="art/fish/blue_morpho.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Blue morpho</span></button><button class="pick" type="button" data-id="honey_bee" aria-pressed="false"><img src="art/fish/honey_bee.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Honey bee</span></button><button class="pick" type="button" data-id="caterpillar" aria-pressed="false"><img src="art/fish/caterpillar.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Caterpillar</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/butterfly/">Butterfly Pack</a><div class="pack__row"><button class="pick" type="button" data-id="monarch" aria-pressed="false"><img src="art/fish/monarch.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Monarch</span></button><button class="pick" type="button" data-id="cabbage_white" aria-pressed="false"><img src="art/fish/cabbage_white.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Cabbage white</span></button><button class="pick" type="button" data-id="tiger_swallowtail" aria-pressed="false"><img src="art/fish/tiger_swallowtail.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Tiger swallowtail</span></button><button class="pick" type="button" data-id="pink_glasswing" aria-pressed="false"><img src="art/fish/pink_glasswing.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Pink glasswing</span></button><button class="pick" type="button" data-id="red_admiral" aria-pressed="false"><img src="art/fish/red_admiral.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Red admiral</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/moth/">Moth Pack</a><div class="pack__row"><button class="pick" type="button" data-id="rosy_maple_moth" aria-pressed="false"><img src="art/fish/rosy_maple_moth.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Rosy maple moth</span></button><button class="pick" type="button" data-id="atlas_moth" aria-pressed="false"><img src="art/fish/atlas_moth.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Atlas moth</span></button><button class="pick" type="button" data-id="white_moth" aria-pressed="false"><img src="art/fish/white_moth.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>White moth</span></button><button class="pick" type="button" data-id="luna_moth" aria-pressed="false"><img src="art/fish/luna_moth.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Luna moth</span></button><button class="pick" type="button" data-id="tiger_moth" aria-pressed="false"><img src="art/fish/tiger_moth.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Tiger moth</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/butterfly2/">Butterfly Pack II</a><div class="pack__row"><button class="pick" type="button" data-id="blue_swallowtail" aria-pressed="false"><img src="art/fish/blue_swallowtail.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Blue swallowtail</span></button><button class="pick" type="button" data-id="buckeye" aria-pressed="false"><img src="art/fish/buckeye.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Buckeye</span></button><button class="pick" type="button" data-id="peacock" aria-pressed="false"><img src="art/fish/peacock.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Peacock</span></button><button class="pick" type="button" data-id="sulphur" aria-pressed="false"><img src="art/fish/sulphur.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Sulphur</span></button><button class="pick" type="button" data-id="zebra_longwing" aria-pressed="false"><img src="art/fish/zebra_longwing.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Zebra longwing</span></button></div></li></ul></div>
+    <button class="tray__go tray__go--on" type="button" aria-label="More"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3l6 6-6 6"/></svg></button>
+  </div>
+  <div class="leap" aria-hidden="true"></div>
+</section>
+
+<section class="part">
+  <h2>Then put it on your Home&nbsp;Screen.</h2>
+  <p class="lead">Touch and hold an empty spot, tap Edit, then Add Widget, and choose Companions. The same fish turn up in StandBy, on your Mac and on your wrist.</p>
+  <div class="show">
+    <figure class="standby"><div class="standby__phone"><div class="standby__screen"><div class="tank standby__tank" id="on-standby"></div><p class="standby__clock">9:41</p></div><img src="art/bezel.webp" alt=""></div><figcaption>In StandBy, beside the clock</figcaption></figure>
+    <div class="show__phone"><div class="phone"><div class="phone__screen"><img src="art/home-two.webp" alt="An iPhone Home Screen with a tank and a garden side by side"><div class="widget widget--1"><div class="tank tank--small" id="on-home"></div><p>Companions</p></div><div class="widget widget--2"><div class="tank tank--small" id="on-home-2"></div><p>Companions</p></div></div><img src="art/bezel.webp" alt=""></div></div>
+    <figure class="watch"><div class="watch__in"><div class="tank tank--watch" id="on-watch"></div><img class="watch__case" src="art/watch.webp" alt=""></div><figcaption>On Apple Watch</figcaption></figure>
+  </div>
+</section>
+
+<section class="garden" id="meadow">
+  <h2>Swipe up and there’s a garden.</h2>
+  <p class="lead words-end">It has a <a href="/gardens/">widget of its own</a>, where butterflies, moths, a bee and one slow caterpillar go from flower to flower.</p>
+  <div class="bed" aria-hidden="true"><img class="plant" data-i="0" src="art/props/tree.webp" alt="" loading="lazy" style="--x:7;--h:156;--s:18"><img class="plant" data-i="1" src="art/props/bush.webp" alt="" loading="lazy" style="--x:1;--h:104;--s:14"><img class="plant" data-i="2" src="art/props/fence.webp" alt="" loading="lazy" style="--x:14.5;--h:92;--s:8"><img class="plant" data-i="3" src="art/props/sunflower.webp" alt="" loading="lazy" style="--x:13;--h:132;--s:10"><img class="plant" data-i="4" src="art/props/tulip.webp" alt="" loading="lazy" style="--x:19;--h:92;--s:10"><img class="plant" data-i="5" src="art/props/rose.webp" alt="" loading="lazy" style="--x:22.5;--h:88;--s:8"><img class="plant" data-i="6" src="art/props/lavender.webp" alt="" loading="lazy" style="--x:26;--h:112;--s:10"><img class="plant" data-i="7" src="art/props/bush.webp" alt="" loading="lazy" style="--x:32;--h:84;--s:18"><img class="plant" data-i="8" src="art/props/tulip.webp" alt="" loading="lazy" style="--x:36;--h:78;--s:10"><img class="plant" data-i="9" src="art/props/post_box.webp" alt="" loading="lazy" style="--x:41;--h:104;--s:12"><img class="plant" data-i="10" src="art/props/sunflower.webp" alt="" loading="lazy" style="--x:46;--h:104;--s:10"><img class="plant" data-i="11" src="art/props/rose.webp" alt="" loading="lazy" style="--x:50;--h:78;--s:10"><img class="plant" data-i="12" src="art/props/lavender.webp" alt="" loading="lazy" style="--x:54;--h:104;--s:12"><img class="plant" data-i="13" src="art/props/water_can.webp" alt="" loading="lazy" style="--x:59.5;--h:78;--s:8"><img class="plant" data-i="14" src="art/props/tulip.webp" alt="" loading="lazy" style="--x:65;--h:88;--s:8"><img class="plant" data-i="15" src="art/props/bush.webp" alt="" loading="lazy" style="--x:70;--h:92;--s:16"><img class="plant" data-i="16" src="art/props/sunflower.webp" alt="" loading="lazy" style="--x:74.5;--h:140;--s:10"><img class="plant" data-i="17" src="art/props/lavender.webp" alt="" loading="lazy" style="--x:79;--h:118;--s:10"><img class="plant" data-i="18" src="art/props/fence.webp" alt="" loading="lazy" style="--x:84;--h:92;--s:8"><img class="plant" data-i="19" src="art/props/rose.webp" alt="" loading="lazy" style="--x:87;--h:96;--s:10"><img class="plant" data-i="20" src="art/props/tree.webp" alt="" loading="lazy" style="--x:93.5;--h:150;--s:18"><img class="plant" data-i="21" src="art/props/tulip.webp" alt="" loading="lazy" style="--x:98.5;--h:96;--s:10"></div>
+</section>
+
+<section class="part two words">
+  <h2>It’s free.</h2>
+  <div><p>Eight fish and three bugs come with the app, along with every water, every plant and every widget size.</p>
+  <p>There are 60 more fish and 15 more bugs, in <a href="/packs/">packs of five</a> that you buy once and keep. No ads, no account, and if you forget about your fish for a month they’ll be exactly as happy as you left them.</p></div>
+</section>
+
+<section class="part two lists">
+  <div><h2>Questions</h2><details name="q"><summary>How do I add the Companions widget to my Home Screen?</summary><p>Touch and hold an empty spot on your Home Screen, tap Edit, then Add Widget, search for Companions, choose the small, medium or large tank and tap Add Widget. <a href="/help/add-widget-home-screen/">Read more</a></p></details><details name="q"><summary>Do the fish actually move in the widget?</summary><p>Yes. The fish swim continuously in the Home Screen widget, smoothly, without the app running, because their paths are built from the same kind of motion iOS uses to sweep a clock widget's hands. <a href="/help/do-fish-move-in-widget/">Read more</a></p></details><details name="q"><summary>Does Companions drain my battery?</summary><p>No. The widget runs no code of its own: iOS draws the fish from a description the app hands it, the same way it sweeps a clock widget's hands. Nothing runs in the background. <a href="/help/battery/">Read more</a></p></details><details name="q"><summary>Do I have to feed the fish?</summary><p>No. Nothing in Companions needs feeding, cleaning or attention, and no fish ever dies. Feeding is a little game you can play when you feel like it: tap the fork and knife, pinch some food into the water and watch them chase it. <a href="/help/feeding/">Read more</a></p></details><details name="q"><summary>Which fish are free?</summary><p>Eight: every tank can have the Tang, Sardine and Puffer, and the Freshwater Pack (Neon, Guppy, Goldfish, Angelfish and Betta) comes with the app. The other packs are one-time purchases. <a href="/help/first-fish-and-free-fish/">Read more</a></p></details><details name="q"><summary>How do I put a butterfly garden on my Home Screen?</summary><p>Open Companions and swipe up on your tank to meet your garden. Then touch and hold your Home Screen, tap Edit and Add Widget, search for Companions and swipe along to Garden. It is free, in every size. <a href="/help/garden-widget/">Read more</a></p></details><a class="more" href="/help/">All questions</a></div>
+  <div><h2>From the blog</h2><ul><li><a href="/blog/best-aquarium-widget-apps-iphone/">The best aquarium widget apps for iPhone in 2026</a></li><li><a href="/blog/aquarium-tank-ideas/">Fish tank ideas: 14 themed aquariums for your Home Screen</a></li><li><a href="1-article.html">The best garden, flower and butterfly widgets for iPhone</a></li><li><a href="/blog/cute-fish-names/">Cute fish names: 150 ideas for every kind of fish</a></li><li><a href="/blog/iphone-widget-sizes/">iPhone widget sizes: small, medium, large and extra large</a></li><li><a href="/blog/christmas-iphone-home-screen-ideas/">Christmas iPhone Home Screen ideas: 9 festive setups</a></li></ul><a class="more" href="/blog/">All posts</a></div>
+</section>
+
+<section class="part last">
+  <h2><span id="crew">Goldfish, Betta, Tang and Angelfish</span> <span id="crew-verb">would like to live on your phone.</span></h2>
+  <a class="badge " href="https://apps.apple.com/app/companions-widget-pets/id6811950512" target="_blank" rel="noopener" aria-label="Download Companions on the App Store"><img src="art/badge.webp" width="184" height="52" alt="Download on the App Store"></a>
+</section>
+</main>
+<footer class="foot">
+  <p class="foot__made"><img src="art/tiaan.webp" width="44" height="44" alt=""><img src="art/shea.webp" width="44" height="44" alt=""><span>Made by Tiaan and Shea in South Korea.</span></p>
+  <nav class="foot__links" aria-label="Footer"><a href="/packs/">Fish and packs</a><a href="/gardens/">Gardens</a><a href="/styles/">Tank styles</a><a href="/blog/">Blog</a><a href="/help/">Help</a><a href="/whats-new/">What's new</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+  <nav class="foot__lang" aria-label="Language"><span aria-current="true">English</span><a href="/de/">Deutsch</a><a href="/es/">Español</a><a href="/fr/">Français</a><a href="/pt/">Português</a><a href="/ru/">Русский</a><a href="/ja/">日本語</a><a href="/ko/">한국어</a><a href="/zh-hans/">简体中文</a><a href="/zh-hant/">繁體中文</a></nav>
+  <p class="foot__legal">© 2026 Companions. Apple, the Apple logo, iPhone, iPad, Mac, Apple Watch and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="leap.js"></script>
+<script src="sketch.js"></script>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const D = DATA, MAX = 5;
+const props = (habitat, size, style) => {
+  const set = D[habitat === 'garden' ? 'gardens' : 'tanks'][size], stand = habitat === 'garden' ? { pumpkin: 'minimal', reed: 'pond' } : { pumpkin: 'reed', lavender: 'blossom' };
+  const list = set[style] || set[stand[style]] || set.minimal;
+  return list.some((p) => p.prop === 'pineappleHouse') ? (mild[size + style] ||= list.map((p) => (p.prop === 'pineappleHouse' ? { prop: 'coral', x: p.x, y: 1.03, side: p.side * 0.92 } : p))) : list;
+};
+const mild = {};
+/* What the visitor has made: a tank and a garden, each with its own water and animals. */
+const mine = {
+  tank: { style: 'minimal', animals: ['goldfish', 'betta', 'tang', 'angel_fish'] },
+  garden: { style: 'pond', animals: ['blue_morpho', 'honey_bee', 'caterpillar'] },
+};
+let on = 'tank', touched = false;
+const make = (el, habitat, size, extra) => new Scene(el, { size, habitat, style: mine[habitat].style, fish: mine[habitat].animals, props: props(habitat, size === 'watch' ? 'small' : size, mine[habitat].style), ...extra });
+const big = { tank: make($('#tank'), 'tank', 'medium', { tap: 'bubbles' }), garden: make($('#garden'), 'garden', 'medium', { tap: 'petals' }) };
+const copies = { tank: [make($('#on-home'), 'tank', 'small', { tap: 'bubbles' }), make($('#on-watch'), 'tank', 'watch', { tap: 'bubbles' }), make($('#on-standby'), 'tank', 'small', { glass: false })], garden: [make($('#on-home-2'), 'garden', 'small', { tap: 'petals' })] };
+const names = (ids) => { const n = ids.map((id) => D.species[id].name); return n.length < 2 ? n.join('') : n.slice(0, -1).join(', ') + ' and ' + n.at(-1); };
+
+function show() {
+  const m = mine[on];
+  document.body.style.setProperty('--tint', D.styles.find((s) => s.id === m.style).tint);
+  $('.toy').classList.toggle('is-garden', on === 'garden');
+  for (const b of $$('.which button')) b.setAttribute('aria-pressed', b.dataset.on === on);
+  for (const b of $$('.dot')) b.setAttribute('aria-pressed', b.dataset.style === m.style);
+  for (const t of $$('.tray__scroll')) t.hidden = t.dataset.of !== on;
+  for (const b of $$('.pick')) b.setAttribute('aria-pressed', mine.tank.animals.includes(b.dataset.id) || mine.garden.animals.includes(b.dataset.id));
+  $('#crew').textContent = mine.tank.animals.length ? names(mine.tank.animals) : 'A few good fish';
+  $('#crew-verb').textContent = mine.tank.animals.length === 1 ? 'would like to live on your phone.' : 'would like to live on your phone.';
+  edges();
+}
+
+function toggle(id, button) {
+  const bug = Boolean(D.species[id].bug), habitat = bug ? 'garden' : 'tank', m = mine[habitat];
+  if (m.animals.includes(id)) {
+    m.animals = m.animals.filter((x) => x !== id);
+    big[habitat].remove(id);
+    copies[habitat].forEach((s) => s.remove(id));
+  } else {
+    while (m.animals.length >= MAX) { const old = m.animals.shift(); big[habitat].remove(old); copies[habitat].forEach((s) => s.remove(old)); }
+    m.animals = [...m.animals, id];
+    leap(big[habitat], id, button && $('img', button), $('.leap'));
+    copies[habitat].forEach((s) => s.add(id));
+  }
+  show();
+}
+function water(style) {
+  const m = mine[on];
+  if (m.style === style) return;
+  const before = props(on, 'medium', m.style), after = props(on, 'medium', style);
+  m.style = style;
+  big[on].water(style);
+  if (before !== after) big[on].decorate(after);
+  for (const s of copies[on]) { s.water(style); s.decorate(props(on, 'small', style)); }
+  show();
+}
+function surprise() {
+  const m = mine[on], draw = (list) => list[Math.floor(Math.random() * list.length)], pool = Object.values(D.species).filter((s) => Boolean(s.bug) === (on === 'garden') && !m.animals.includes(s.id));
+  const next = [];
+  while (next.length < (on === 'garden' ? 4 : 5)) { const s = draw(pool); if (!next.includes(s.id) && next.filter((id) => D.species[id].scale > 1.2).length < (s.scale > 1.2 ? 1 : 9)) next.push(s.id); }
+  for (const s of [big[on], ...copies[on]]) for (const id of m.animals) s.remove(id);
+  m.animals = next;
+  next.forEach((id, i) => { big[on].add(id, { wait: 0.35 + i * 0.22 }); copies[on].forEach((s) => s.add(id)); });
+  water(draw(D.styles.filter((s) => s.id !== m.style)).id);
+  show();
+}
+
+$('.which').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { on = b.dataset.on; touched = true; show(); } });
+$('.dots').addEventListener('click', (e) => { const b = e.target.closest('.dot'); if (b) { touched = true; water(b.dataset.style); } });
+$('.shuffle').addEventListener('click', () => { touched = true; surprise(); });
+$('.tray').addEventListener('click', (e) => { const b = e.target.closest('.pick'); if (b) { touched = true; toggle(b.dataset.id, b); } });
+
+/* The tray: arrows on a computer, and one Tab stop with the arrow keys moving through it. */
+const tray = () => $$('.tray__scroll').find((t) => !t.hidden), [back, forth] = $$('.tray__go');
+function edges() { const t = tray(); back.disabled = t.scrollLeft < 8; forth.disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8; }
+for (const t of $$('.tray__scroll')) {
+  t.addEventListener('scroll', edges, { passive: true });
+  const all = $$('.pick', t);
+  all.forEach((b, i) => { b.tabIndex = i ? -1 : 0; });
+  t.addEventListener('keydown', (e) => {
+    const i = all.indexOf(document.activeElement), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key];
+    if (i < 0 || to === undefined || !all[to]) return;
+    e.preventDefault();
+    all[i].tabIndex = -1; all[to].tabIndex = 0; all[to].focus({ preventScroll: true });
+    all[to].scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+  });
+}
+for (const [b, way] of [[back, -1], [forth, 1]]) b.addEventListener('click', () => tray().scrollBy({ left: way * innerWidth * 0.7, behavior: calm.matches ? 'auto' : 'smooth' }));
+addEventListener('resize', edges);
+
+/* The garden along the foot of its section: bugs that land on the flowers. */
+const meadow = $('#meadow');
+const wild = new Scene(meadow, {
+  size: { unit: (w) => (w < 700 ? 1.45 : 2) }, habitat: 'garden', tap: 'petals', keep: (u) => ({ bed: 6, top: ($('.words-end').getBoundingClientRect().bottom - $('#meadow').getBoundingClientRect().top) / u }),
+  fish: innerWidth < 700 ? ['monarch', 'luna_moth', 'blue_morpho', 'honey_bee'] : ['monarch', 'luna_moth', 'blue_morpho', 'honey_bee', 'tiger_swallowtail', 'rosy_maple_moth', 'caterpillar'],
+  perches: () => {
+    const box = meadow.getBoundingClientRect();
+    return $$('.plant').filter((p) => p.offsetParent && p.complete && p.naturalWidth).map((p) => { const r = p.getBoundingClientRect(); return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height * 0.16 }; }).filter((p) => p.x > 40 && p.x < box.width - 40);
+  },
+});
+addEventListener('load', () => wild.settle());
+new IntersectionObserver((e, me) => { if (e[0].isIntersecting) { me.disconnect(); setTimeout(() => wild.settle(), 600); } }, { rootMargin: '400px' }).observe(meadow);
+
+show();
+/* Nobody reads instructions, so the first fish shows how it works by hopping in on its own. */
+setTimeout(() => { if (!touched && scrollY < 200 && !document.hidden) toggle('puffer', $('.pick[data-id="puffer"]')); else if (!touched) toggle('puffer'); }, 1500);
+</script>
+</body>
+</html>

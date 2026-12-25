@@ -10,4 +10,6 @@ O Companions descreve o nado de cada peixe como um punhado desses ponteiros gira
 
 Os peixes são desenhados na velocidade e no tamanho escolhidos nos Ajustes, no estilo que o aquário tiver. Só duas coisas ficam no app: o tchibum de quando um peixe cai na água e a hora de dar comida.
 
+As borboletas, as mariposas e as abelhas de um [widget de jardim](/pt/help/garden-widget/) se movem do mesmo jeito. No **Modo Pouca Energia**, o iOS desenha os widgets com menos frequência, então todo mundo pode parecer um pouco travado até você desativá-lo.
+
 No Mac, os widgets do iPhone são espelhados do celular, então o que você vê depende da frequência com que o macOS pede uma imagem nova.

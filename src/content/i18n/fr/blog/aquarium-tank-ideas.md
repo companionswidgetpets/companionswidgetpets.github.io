@@ -1,18 +1,18 @@
 ---
-title: "12 idées d’aquariums à thème pour votre écran d’accueil"
-description: "Du récif du Monde de Nemo à l’aquarium hanté d’Halloween : 12 aquariums à thème à composer dans le widget Companions, avec poissons, eau et décorations."
+title: "14 idées d’aquariums à thème pour votre écran d’accueil"
+description: "Du récif du Monde de Nemo à l’aquarium hanté d’Halloween : 14 aquariums à thème à composer dans le widget Companions, avec poissons, eau et décorations."
 ---
-Un aquarium n’est jamais aussi beau qu’avec un thème : des poissons qui vont ensemble, une eau qui leur convient et quelques décorations qui racontent une petite histoire. Voici douze aquariums à composer dans le widget Companions, du récif que tout le monde reconnaîtra à un aquarium rempli de choses qui n’ont rien à faire dans l’eau.
+Un aquarium n’est jamais aussi beau qu’avec un thème : des poissons qui vont ensemble, une eau qui leur convient et quelques décorations qui racontent une petite histoire. Voici quatorze aquariums à composer dans le widget Companions, du récif que tout le monde reconnaîtra à un aquarium rempli de choses qui n’ont rien à faire dans l’eau.
 
 Pour chacun, vous trouverez ses poissons (un aquarium en accueille cinq), son style d’eau et ses décorations. Deux ne coûtent absolument rien.
 
 ## Comment composer ces aquariums
 
 <ol class="steps">
-<li>Ouvrez Companions et balayez jusqu’à la taille voulue : petit, moyen ou grand. Chaque taille est un aquarium à part, avec ses cinq poissons à lui.</li>
+<li>Ouvrez Companions et balayez jusqu’à la taille voulue. Chaque taille est un aquarium à part, avec ses cinq poissons à lui.</li>
 <li>Touchez le <strong>+</strong> au bout du plateau, sous l’aquarium, pour ajouter chaque poisson.</li>
 <li>Touchez <strong>⋯</strong>, puis <strong>Modifier cet aquarium</strong>. Choisissez l’eau dans le menu des styles, en haut, puis touchez <strong>Décor</strong> pour chaque décoration. Faites glisser, pincez pour redimensionner, retournez.</li>
-<li>Touchez <strong>Fermer</strong>. L’aquarium s’enregistre tout seul, et votre widget se met à jour.</li>
+<li>Touchez le <strong>✓</strong> en haut de la page pour conserver l’aquarium. Votre widget se met à jour.</li>
 </ol>
 
 [Composer un aquarium](/fr/blog/design-a-tank/) détaille tout ce que propose la page « Modifier l’aquarium ».
@@ -89,17 +89,31 @@ Tout ce qui saute, gigote et se tapit entre les nénuphars : la grenouille et l
 
 De petits poissons paisibles des rivières tropicales dans une eau lavande pâle, et la crevette qui arpente le fond entre les galets. Pack Eau douce 2.
 
+## 13. Une flaque à marée basse
+
+**Poissons :** Gobie, Crabe, Seiche, Pagure (le bernard-l’ermite), Oursin. **Eau :** Roseau. **Décorations :** Pilier rocheux, Rocher brun, Murex.
+
+Tous ceux que vous espériez trouver sous un caillou pendant les vacances à la mer. Le crabe et le bernard-l’ermite trottinent sur le fond, l’oursin n’est absolument pas pressé, et la seiche plane au-dessus de tout ce petit monde. Pack Marée basse.
+
+## 14. La mer préhistorique
+
+**Poissons :** Mégalodon, Plésiosaure, Mosasaure, Ichtyosaure, Ammonite. **Eau :** Crépuscule. **Décorations :** Crâne, Fossile, Pilier rocheux.
+
+Cinq animaux que personne n’a jamais eus chez soi, dans une eau presque noire au fond. Offrez-leur le grand widget, car le mégalodon et le mosasaure font une fois et demie la taille des poissons ordinaires. À proprement parler, aucun n’était un dinosaure : notre article sur [les dinosaures marins](/fr/blog/sea-dinosaurs/) explique pourquoi. Pack Dinosaures.
+
 ## Gardez vos aquariums, et partagez-les
 
-Quand un aquarium vous plaît, gardez-le : **Mes aquariums** conserve autant de compositions que vous le voulez pour chaque taille, si bien que vous pouvez passer du récif à l’aquarium hanté en octobre, puis revenir au récif. La page **Découvrir**, dans le menu ⋯, propose dix-huit aquariums tout prêts pour démarrer.
+Quand un aquarium vous plaît, gardez-le : **Mes aquariums** conserve autant de compositions que vous le voulez pour chaque taille, si bien que vous pouvez passer du récif à l’aquarium hanté en octobre, puis revenir au récif. **Découvrir des aquariums**, dans le menu ⋯, en propose de tout prêts pour démarrer, dans toutes les tailles.
 
 Pour le montrer à un ami, touchez **⋯**, puis **Partager cet aquarium**. Companions crée une image de l’aquarium et un code ; l’ami qui ouvre le code retrouve votre eau et vos décorations sur son étagère, avec ses propres poissons dedans.
+
+Et si vous n’avez plus d’aquariums à composer, balayez vers le haut. Sous chaque aquarium, il y a [un jardin](/fr/gardens/) à planter, avec des papillons dedans.
 
 ## Questions fréquentes
 
 ### Combien de poissons un aquarium peut-il accueillir ?
 
-Cinq par aquarium. Chaque taille de widget (petit, moyen et grand) est un aquarium à part, avec ses cinq poissons à lui : vous pouvez donc garder quinze poissons en tout sur les trois. Pour en savoir plus : [Combien de poissons peut-on mettre dans un aquarium ?](/fr/help/how-many-fish/)
+Cinq par aquarium, ou sept dans le très grand aquarium sous iOS 27. Chaque taille de widget est un aquarium à part, avec ses poissons à lui : vous pouvez donc en garder quinze entre le petit, le moyen et le grand. Pour en savoir plus : [Combien de poissons peut-on mettre dans un aquarium ?](/fr/help/how-many-fish/)
 
 ### Lesquels de ces aquariums sont gratuits ?
 

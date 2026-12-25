@@ -17,11 +17,11 @@ Las dos son encantadoras. Conviene saber en cuál te estás metiendo.
 
 ## 1. Companions: peces que nunca se mueren
 
-Companions pone un pequeño acuario en un widget de la pantalla de inicio, y sus peces nadan de verdad, todo el día, con la app cerrada. Los eliges entre 58 especies dibujadas a mano, desde tetras neón hasta un ajolote, una rana y una ballena azul, le pones nombre a cada uno y decoras su pecera con estilos de agua y adornos.
+Companions pone un pequeño acuario en un widget de la pantalla de inicio, y sus peces nadan de verdad, todo el día, con la app cerrada. Los eliges entre 68 especies dibujadas a mano, desde tetras neón hasta un ajolote, una rana y una ballena azul, le pones nombre a cada uno y decoras su pecera con estilos de agua y adornos.
 
 Es, sin duda, una mascota de compañía. Los peces no pasan hambre, no se enferman y nunca se mueren; vete de viaje un mes y seguirán exactamente donde los dejaste. Darles de comer es un pequeño juego para cuando tengas ganas: pellizca unas escamas sobre el agua y verás cómo van tras ellas. Algunas mañanas, un pez te saluda al abrir la app.
 
-El widget es gratis en tamaño pequeño, mediano y grande, con ocho peces, todos los estilos de agua y todos los adornos. La misma pecera llega al modo En reposo, al Apple Watch y a tu Mac, y también hay una app para iPad. Sin cuenta, sin anuncios, sin rastreo y sin pagar cada semana para mantener viva a una mascota. Esto último fue justo lo que nos llevó a crearla.
+El widget es gratis en todos los tamaños, con ocho peces, todos los estilos de agua y todos los adornos. Si prefieres tener mariposas, hay [un jardín](/es/gardens/) debajo de la pecera, con su propio widget. La misma pecera llega al modo En reposo, al Apple Watch y a tu Mac, y también hay una app para iPad. Sin cuenta, sin anuncios, sin rastreo y sin pagar cada semana para mantener viva a una mascota. Esto último fue justo lo que nos llevó a crearla.
 
 ## 2. Pixel Pals: mascotas en la Dynamic Island
 

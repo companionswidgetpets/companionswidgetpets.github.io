@@ -1,12 +1,12 @@
 ---
 question: "Can I put the aquarium on my Lock Screen?"
-summary: "Not yet. Companions makes Home Screen widgets in the three colour sizes; the Lock Screen takes small monochrome widgets, which wouldn't do the fish justice. StandBy shows the tank while your iPhone charges."
+summary: "Not yet. Companions makes Home Screen widgets in full colour; the Lock Screen takes small monochrome widgets, which wouldn't do the fish justice. StandBy shows the tank while your iPhone charges."
 category: widgets
 order: 5
-updated: 2026-11-09
+updated: 2026-12-25
 related: ["standby", "which-widget-sizes", "/blog/iphone-widget-sizes/"]
 ---
-Companions makes the three Home Screen widgets: small, medium and large, in full colour. The Lock Screen uses a different kind of widget, small and drawn in a single colour, so a tank there would be a grey outline of fish rather than the fish themselves. We have chosen not to make one for now.
+Companions makes widgets for the Home Screen, in every size and in full colour. The Lock Screen uses a different kind of widget, small and drawn in a single colour, so a tank there would be a grey outline of fish rather than the fish themselves. We have chosen not to make one for now.
 
 Two places come close:
 

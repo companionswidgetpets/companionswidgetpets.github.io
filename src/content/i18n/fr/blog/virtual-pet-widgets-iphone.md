@@ -17,11 +17,11 @@ Les deux sont charmants. Mieux vaut simplement savoir dans quoi on s’engage.
 
 ## 1. Companions : des poissons qui ne peuvent pas mourir
 
-Companions installe un petit aquarium dans un widget de l’écran d’accueil, et les poissons y nagent vraiment, toute la journée, app fermée. Vous les choisissez parmi 58 espèces dessinées à la main, du néon à l’axolotl en passant par une grenouille et une baleine bleue, vous donnez un nom à chacun et vous aménagez leur aquarium avec des styles d’eau et des décorations.
+Companions installe un petit aquarium dans un widget de l’écran d’accueil, et les poissons y nagent vraiment, toute la journée, app fermée. Vous les choisissez parmi 68 espèces dessinées à la main, du néon à l’axolotl en passant par une grenouille et une baleine bleue, vous donnez un nom à chacun et vous aménagez leur aquarium avec des styles d’eau et des décorations.
 
 Il appartient résolument à la seconde catégorie : celle qui vous tient compagnie. Les poissons n’ont jamais faim, ne tombent jamais malades et ne meurent jamais ; partez un mois, et vous les retrouverez exactement là où vous les avez laissés. Le repas est un petit jeu, pour quand l’envie vous prend : lâchez une pincée de flocons dans l’eau, et ils se lancent à leur poursuite. Certains matins, un poisson vous dit bonjour à l’ouverture de l’app.
 
-Le widget est gratuit en petit, moyen et grand format, avec huit poissons, tous les styles d’aquarium et toutes les décorations. Le même aquarium vous suit en mode En veille, sur l’Apple Watch et sur votre Mac, et il existe aussi une app pour iPad. Ni compte, ni publicité, ni suivi, et pas d’abonnement hebdomadaire pour garder un animal en vie. C’est d’ailleurs pour ce dernier point que nous l’avons créé.
+Le widget est gratuit dans toutes les tailles, avec huit poissons, tous les styles d’aquarium et toutes les décorations. Si vous préférez les papillons, il y a [un jardin](/fr/gardens/) sous l’aquarium, avec son propre widget. Le même aquarium vous suit en mode En veille, sur l’Apple Watch et sur votre Mac, et il existe aussi une app pour iPad. Ni compte, ni publicité, ni suivi, et pas d’abonnement hebdomadaire pour garder un animal en vie. C’est d’ailleurs pour ce dernier point que nous l’avons créé.
 
 ## 2. Pixel Pals : des animaux dans la Dynamic Island
 

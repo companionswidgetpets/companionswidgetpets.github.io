@@ -12,6 +12,10 @@ En la página principal, toca el botón del **tenedor y el cuchillo** en la part
 
 Toca el vidrio en cualquier parte y sube una nube de burbujas desde debajo de tu dedo, meciéndose mientras asciende, aplastándose contra la superficie y reventando con un pequeño anillo. Los peces también sueltan alguna que otra burbujita mientras nadan. Las burbujas son el único adorno que no colocas tú: la pecera las hace sola.
 
+## Abajo, en el jardín
+
+Desliza hacia arriba desde la pecera y estarás en [el jardín](/es/gardens/), que tiene sus propios pequeños detalles. Tócalo y saldrán volando pétalos y briznas de hierba. Toca la **regadera** de arriba y luego toca o mantén presionado para que llueva: donde cae el agua crece una flor. En cuanto un insecto ha bebido de ella, suelta sus pétalos.
+
 ## Saludos
 
 Algunas mañanas, tardes y noches, uno de tus peces te saluda al abrir la app: un saludo corto en una burbuja de pensamiento sobre la bandeja, que dura unos segundos y desaparece. Algunas tardes son solo burbujas. Toca la burbuja para reventarla. Si quieres que un pez hable, en las versiones de prueba la sección para desarrolladores de Configuración tiene un botón **Say hello**; en la app publicada se deja al azar, más o menos la mitad de las veces, una vez por cada franja del día.
@@ -39,7 +43,7 @@ En **Configuración** están **Compartir Companions**, que abre la hoja para com
 
 ## Velocidad, tamaño e idioma
 
-También en Configuración: **Velocidad de nado** (cinco niveles, de un cuarto más lenta a un cuarto más rápida), **Tamaño de los peces** (cinco niveles, del 75 % al 125 %), **Temperatura**, para la complicación del clima, e **Idioma**, que cambia la app entre sus doce idiomas sin tocar el idioma de tu teléfono.
+También en Configuración: **Velocidad de nado** (cinco niveles, de un cuarto más lenta a un cuarto más rápida), **Tamaño de los animales** (cinco niveles, del 75 % al 125 %) e **Idioma y accesibilidad**, que cambia la app entre sus catorce idiomas sin tocar el idioma de tu teléfono y tiene texto más grande, más contraste y un modo oscuro para probar.
 
 ## Avisos de la primera vez
 

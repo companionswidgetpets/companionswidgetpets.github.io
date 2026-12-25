@@ -71,7 +71,7 @@ O ponle el nombre de alguien a quien quieres. Un pez que se llama como tu abuela
 
 En Companions, cada pez empieza llamándose como su especie. Tócalo en la bandeja que hay debajo de la pecera para cambiarle el nombre. Los nombres aparecen en la bandeja, y VoiceOver los lee al describir el widget, así que en tu pantalla de inicio pueden vivir Aleta Franklin y Fin Diesel. Dos peces de la misma especie solo se distinguen por su nombre, y eso es la mitad de la gracia. Los nombres se quedan en tu dispositivo y nunca salen de él.
 
-¿Primero necesitas peces a los que ponerles nombre? Ocho vienen gratis, y [aquí están los 58](/es/blog/all-the-fish/).
+¿Primero necesitas peces a los que ponerles nombre? Ocho vienen gratis, y [aquí están los 68](/es/blog/all-the-fish/).
 
 ## Preguntas frecuentes
 

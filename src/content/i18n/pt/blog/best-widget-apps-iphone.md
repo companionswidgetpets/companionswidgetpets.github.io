@@ -10,9 +10,9 @@ O Companions, o primeiro da lista, é feito por nós. Os outros são apps que ad
 
 ### Companions: um aquário com peixes que nadam de verdade
 
-A maioria dos widgets é feita de imagens paradas que o iOS troca de tempos em tempos. O widget do Companions é um aquário onde os peixes nadam sem parar, virando, deslizando e soltando uma bolhinha de vez em quando, com o app fechado e sem pesar na bateria. Você escolhe os peixes entre 58 espécies desenhadas à mão, dá um nome a cada um e decora o aquário deles.
+A maioria dos widgets é feita de imagens paradas que o iOS troca de tempos em tempos. O widget do Companions é um aquário onde os peixes nadam sem parar, virando, deslizando e soltando uma bolhinha de vez em quando, com o app fechado e sem pesar na bateria. Você escolhe os peixes entre 68 espécies desenhadas à mão, dá um nome a cada um e decora o aquário deles. Deslize para cima no app e há também [um jardim](/pt/gardens/), com borboletas e um widget só dele.
 
-E ainda é útil: com Todos os Peixes, um canto do aquário pode mostrar a hora, a data, o clima, sua meta de passos ou a fase da Lua, e um widget só faz o trabalho de dois. O widget é grátis nos tamanhos pequeno, médio e grande, com oito peixes, e funciona no modo Em Espera, no Apple Watch, no iPad e no Mac. O post [Como os peixes nadam](/pt/blog/how-the-widget-animates/) explica o truque.
+E ainda é útil: com Todos os Peixes + Insetos, um canto do aquário pode mostrar a hora, a data, o clima, sua meta de passos, os dias que faltam para uma data ou a fase da Lua, e um widget só faz o trabalho de dois. O widget é grátis em todos os tamanhos, com oito peixes, e funciona no modo Em Espera, no Apple Watch, no iPad e no Mac. O post [Como os peixes nadam](/pt/blog/how-the-widget-animates/) explica o truque.
 
 ### Pixel Pals: um pet que passeia pela tela
 

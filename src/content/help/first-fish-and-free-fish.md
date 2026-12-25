@@ -4,8 +4,8 @@ summary: "Eight: every tank can have the Tang, Sardine and Puffer, and the Fresh
 category: getting-started
 order: 4
 featured: true
-updated: 2026-11-09
-related: ["packs-and-pricing", "/packs/freshwater/", "/packs/stock/", "/blog/aquarium-tank-ideas/"]
+updated: 2026-12-25
+related: ["packs-and-pricing", "/packs/freshwater/", "which-bugs", "/blog/aquarium-tank-ideas/"]
 ---
 Companions is free to download, and eight of its fish are free to keep:
 
@@ -14,4 +14,6 @@ Companions is free to download, and eight of its fish are free to keep:
 
 A fresh install puts the three stock fish in the small tank, so there is something swimming in your widget straight away. Add the freshwater fish from the **+** in the tray, under **Freshwater Pack**.
 
-The other packs are unlocked in the app: the Reef Pack, Pond Pack, Sea Creatures Pack, Pond Creatures Pack, Shark Pack, Whale Pack, Reef Pack II, Freshwater Pack II, Open Ocean Pack and Special Pack, each a one-time purchase, or all of them at once with **All Fish**. See [How much does Companions cost?](/help/packs-and-pricing/) and [every fish, every pack](/packs/).
+The other packs are unlocked in the app: the Reef Pack, Pond Pack, Sea Creatures Pack, Pond Creatures Pack, Shark Pack, Whale Pack, Reef Pack II, Freshwater Pack II, Open Ocean Pack, Special Pack, Tide Pool Pack and Dinosaur Pack, each a one-time purchase, or all of them at once with **All Fish + Bugs**. See [How much does Companions cost?](/help/packs-and-pricing/) and [every fish, every pack](/packs/).
+
+The garden has three free residents too: a blue morpho, a honey bee and a caterpillar. See [which butterflies and bugs there are](/help/which-bugs/).

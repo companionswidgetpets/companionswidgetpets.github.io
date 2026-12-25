@@ -1,249 +1,231 @@
 ---
 /**
- * The home page's opening: sky fading to white, the phone standing in the middle with the
- * fish swimming in its widget, and, as the page scrolls, the phone sliding right and
- * shrinking while the headline arrives from the left (scripts/hero.js drives --p and --tp).
+ * The home page's opening. The window is full of sea, with the headline in it and fish that
+ * can be fed; scrolling pulls back until all of it is the widget on an iPhone's Home Screen.
+ * scripts/hero.js does the pulling back. Without it, or for a visitor who has asked for less
+ * movement, the sea and the phone simply follow each other.
+ *
+ * The words come first and stay clear: everyone swims below them, but for one pale whale
+ * behind the headline.
  */
-import Phone from './Phone.astro';
-import Tank from './Tank.astro';
+import { Image } from 'astro:assets';
 import Badge from './Badge.astro';
-import { heroTank } from '../lib/tanks';
-import { sizesAttr } from '../lib/pictures';
+import Phone from './Phone.astro';
+import reefLeft from '../assets/sea/reef-left.webp';
+import reefRight from '../assets/sea/reef-right.webp';
+import { fitLines } from '../lib/fit';
+import { bubble, sceneFish, sceneProp, type Animal } from '../lib/scene';
 import { useLocale } from '../i18n/index.ts';
 
-const { t } = useLocale(Astro.url);
+const { t, l, name } = useLocale(Astro.url);
 
-// How wide the phone is drawn (--phone-w in the styles below), so its pictures are
-// fetched no larger than needed. The widget is 164.33 points of the phone's 450.
-const phoneSizes = [
-  { media: '(min-width: 1100px)', width: 'min(29vw, 620px)' },
-  { media: '(min-width: 768px)', width: 'min(40vw, 420px)' },
-  { width: 'min(78vw, 360px)' },
+const wide = (species: string, more: Partial<Animal> = {}): Animal => ({ species, only: 'wide', ...more });
+// In the distance, behind the plants.
+const far: Animal[] = [
+  wide('humpback_whale', { far: 0.99, lane: [0.05, 0.36] }),
+  { species: 'humpback_whale', far: 0.9, only: 'phone' },
+  { species: 'sardine', far: 0.5 },
+  { species: 'tuna', far: 0.6 },
+  wide('barracuda', { far: 0.6 }),
+  wide('hammerhead', { far: 0.7 }),
 ];
-const widgetSizes = sizesAttr(phoneSizes, 164.33 / 450);
+// In front of them. The first five are the ones on the phone.
+const crew = ['clownfish', 'regal_tang', 'sea_turtle', 'parrot_fish', 'puffer'];
+const near: Animal[] = [
+  ...crew.map((species) => ({ species })),
+  { species: 'jellyfish' },
+  { species: 'starfish' },
+  ...['yellow_butterfly', 'octopus', 'moorish_idol', 'crab'].map((species) => wide(species)),
+];
+const scene = { below: '.sea__words', bed: 4 };
+const farScene = { id: 'far', ...scene, fish: await sceneFish('far', far, name) };
+const nearScene = { id: 'near', ...scene, fish: await sceneFish('near', near, name), tap: 'food', dash: 2.1, bubble: await bubble() };
 
-// On wide screens the headline is two fixed lines beside the phone, sized so that the
-// English "on your Home Screen." (15.5 times the font size wide) ends just short of it.
-// A language whose line runs longer is set proportionally smaller, so it never reaches
-// the phone. The widths are SF Pro's at the title's width and weight, near enough; every
-// Chinese, Japanese or Korean character is one font size wide.
-const ENGLISH_EM = 15.5;
-function lineEm(text: string): number {
-  let em = 0;
-  for (const ch of text) {
-    if (/[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef]/.test(ch)) em += 1.02;
-    else if (/\s/.test(ch)) em += 0.4;
-    else if (/[.,:;!?'’"“”„«»()\-–—·¡¿]/.test(ch)) em += 0.44;
-    else if (/[ilIjtfr1]/.test(ch)) em += 0.54;
-    else if (/[mwMWЖШЩЮМжшщюмы]/.test(ch)) em += 1.22;
-    else if (/\p{Lu}/u.test(ch)) em += 1.02;
-    else em += 0.86;
-  }
-  return em;
-}
-const lines = t.hero.titleHtml
-  .split(/<br\s*\/?>/)
-  .map((line) => line.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim());
-const fit = Math.min(1, ENGLISH_EM / Math.max(...lines.map(lineEm)));
+/* What grows in the two reef pictures: the plant or coral, which picture, its middle and its
+   foot in that picture's own pixels, how big, and whether it is mirrored. The tank on the
+   phone gets the same ones in the same places, so the sea can turn into it. */
+const growing: [string, 'left' | 'right', number, number, number, boolean?][] = [
+  ['ferns', 'left', 220, 1109, 1105],
+  ['ferns', 'right', 843, 1015, 1011, true],
+  ['brainCoral', 'left', 449, 1124, 270],
+  ['tubeSponge', 'left', 219, 1134, 330],
+  ['branches', 'right', 249, 1000, 482],
+  ['coral', 'left', 641, 1126, 574],
+  ['rock', 'right', 288, 984, 132],
+  ['sponge', 'right', 563, 1016, 572],
+];
+const reef = {
+  heights: { left: reefLeft.height, right: reefRight.height },
+  growing: await Promise.all(growing.map(async ([prop, side, x, y, size, flipped = false]) => ({ prop: await sceneProp(prop), side, x, y, size, flipped }))),
+};
 ---
 
-<section class="hero" data-hero aria-label={t.hero.label} style={`--title-fit:${fit.toFixed(3)}`}>
-  <div class="hero__stage">
-    <div class="hero__sky" aria-hidden="true"></div>
-
-    <div class="hero__copy">
-      <h1 class="hero__title" set:html={t.hero.titleHtml} />
-      <p class="hero__sub">{t.app.subtitle}</p>
-      <div class="hero__cta">
+<section class="dive" data-dive data-reef={JSON.stringify(reef)}>
+  <div class="dive__view">
+    <div class="sea">
+      <div class="sea__scene" data-far data-by-hand data-tank={JSON.stringify(farScene)}></div>
+      <Image class="reef reef--left" src={reefLeft} alt="" widths={[467, 934]} sizes="(max-width: 700px) 50vw, 36vw" format="webp" quality={86} loading="eager" fetchpriority="high" />
+      <Image class="reef reef--right" src={reefRight} alt="" widths={[574, 1148]} sizes="(max-width: 700px) 60vw, 42vw" format="webp" quality={86} loading="eager" fetchpriority="high" />
+      <div class="sea__scene" data-near data-by-hand data-tank={JSON.stringify(nearScene)}></div>
+      <div class="sea__words">
+        <h1 style={fitLines(t.hero.titleHtml)} set:html={t.hero.titleHtml} />
+        <p class="lead">{t.hero.lead}</p>
         <Badge loading="eager" />
+        <p class="sea__tip">{t.hero.tap}</p>
       </div>
     </div>
-
-    <div class="hero__phone">
-      <Phone loading="eager" sizes={phoneSizes}>
-        <Tank
-          id={heroTank.id}
-          size={heroTank.size}
-          style={heroTank.style}
-          look="widget"
-          sizes={widgetSizes}
-          fish={heroTank.fish}
-          props={heroTank.props}
-          fishSize={0}
-          label={t.hero.tankLabel}
-        />
-      </Phone>
-    </div>
-
-    <div class="hero__hint" aria-hidden="true">
-      <span>{t.hero.scroll}</span>
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5l5 5 5-5" /></svg>
+    <div class="fits">
+      <div class="fits__words">
+        <h2>{t.hero.fitsTitle}</h2>
+        <p class="lead" set:html={t.hero.fitsHtml({ ipad: l('/help/ipad/'), mac: l('/help/mac/'), watch: l('/help/apple-watch/'), standby: l('/help/standby/') })} />
+      </div>
+      <Phone crew={crew} />
+      <div class="fits__mist"></div>
     </div>
   </div>
 </section>
 
 <style is:global>
-  .hero {
-    /* Defaults show the finished state, for no JavaScript and for Reduce Motion. */
-    --p: 1;
-    --tp: 1;
-    --s1: 0.74;
-    --dx: 24vw;
-    --dy: -8vh;
-    --phone-w: min(29vw, 620px);
-    --phone-top: 27vh;
-    position: relative;
-    height: 230vh;
-    margin-top: 0;
+  .dive {
+    /* One window's worth; the cap is for something measuring the page in an endless one. */
+    --view: min(100lvh, 2400px);
+    height: calc(var(--view) + 190svh);
   }
-  .hero--static {
-    height: 100vh;
-  }
-  @media (scripting: none) {
-    .hero {
-      height: 100vh;
-    }
-  }
-  .hero__stage {
+  .dive__view {
     position: sticky;
     top: 0;
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
+    height: var(--view);
+    min-height: 560px;
+    overflow: clip;
   }
-  .hero__sky {
+  .sea {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, var(--sky-1) 0%, var(--sky-2) 48%, var(--bg) 74%);
+    z-index: 3;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: linear-gradient(var(--sky), #fff 96%);
+    cursor: pointer;
+    touch-action: manipulation;
+    will-change: transform, clip-path;
   }
-  .hero__phone {
+  .sea__scene {
     position: absolute;
+    inset: 0;
+  }
+  .reef {
+    position: absolute;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+  .reef--left {
+    left: 0;
+    height: min(56svh, 40vw);
+  }
+  .reef--right {
+    right: 0;
+    height: min(49svh, 35.2vw);
+  }
+  .sea__words {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    right: 0;
+    top: 15.5svh;
+    padding: 0 var(--side);
+    text-align: center;
+    pointer-events: none;
+  }
+  .sea__words h1 {
+    font-size: min(clamp(2.25rem, 5.2vw, 4.875rem), calc((100vw - 2 * var(--side)) / var(--line)));
+    line-height: 1.08;
+  }
+  .sea__words .lead {
+    margin: 16px auto 24px;
+    max-width: 36em;
+  }
+  .sea__words .badge-link {
+    pointer-events: auto;
+  }
+  .sea__tip {
+    margin-top: 16px;
+    font-size: 1rem;
+    color: #26313f;
+  }
+
+  .fits {
+    position: absolute;
+    inset: 0;
     z-index: 2;
-    left: 50%;
-    top: var(--phone-top);
-    width: var(--phone-w);
-    margin-left: calc(var(--phone-w) / -2);
-    transform: translate(calc(var(--p) * var(--dx)), calc(var(--p) * var(--dy))) scale(calc(1 + var(--p) * (var(--s1) - 1)));
-    transform-origin: 50% 50%;
-    will-change: transform;
   }
-  .hero__phone .phone {
-    width: 100%;
-  }
-  .hero__copy {
+  .fits__words {
     position: absolute;
-    z-index: 3;
-    left: 14.5vw;
-    top: 50%;
-    transform: translateY(-50%) translateX(calc((1 - var(--tp)) * -48px));
-    opacity: var(--tp);
+    z-index: 1;
+    left: 0;
+    right: 0;
+    top: clamp(76px, 11svh, 120px);
+    padding: 0 var(--side);
+    text-align: center;
   }
-  /* Two fixed lines, as in the mockup. The size is whatever lets "on your Home Screen."
-     (15.5 times the font size wide at this width and tracking) end 3vw short of the
-     phone, whose final left edge is 73.5vw minus half its 39.1vh width. --title-fit
-     (set above) shrinks it for a language whose headline runs longer than that. */
-  .hero__title {
-    font-size: clamp(calc(28px * var(--title-fit, 1)), calc((3.61vw - 1.26vh) * var(--title-fit, 1)), 64px);
-    white-space: nowrap;
-    color: var(--ink);
+  .fits__words h2 {
+    font-size: clamp(2rem, 4.2vw, 3.875rem);
   }
-  .hero__sub {
-    margin-top: clamp(16px, 1.8vw, 24px);
-    font-size: clamp(1.1rem, 1.7vw, 1.6rem);
-    line-height: 1.35;
-    color: var(--ink-3);
-    max-width: 30ch;
-    text-wrap: pretty;
+  .fits__words .lead {
+    max-width: 36em;
+    margin: 12px auto 0;
+    color: var(--ink-2);
   }
-  .hero__cta {
-    margin-top: clamp(24px, 3vw, 40px);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    align-items: flex-start;
+  .fits__words a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgb(11 18 32 / 0.3);
   }
-  .hero__hint {
+  .fits__words a:hover {
+    text-decoration-color: currentColor;
+  }
+  .fits__mist {
     position: absolute;
-    z-index: 3;
-    left: 50%;
-    bottom: 22px;
-    transform: translateX(-50%);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--ink-3);
-    opacity: calc(1 - var(--p) * 2);
-    animation: hero-hint 2.4s ease-in-out infinite;
+    inset: auto 0 0;
+    z-index: 2;
+    height: 130px;
+    background: linear-gradient(rgb(255 255 255 / 0), #fff);
+    pointer-events: none;
   }
-  .hero--settled .hero__hint,
-  .hero--static .hero__hint {
-    display: none;
-  }
-  @media (scripting: none) {
-    .hero__hint {
-      display: none;
+
+  @media (max-width: 700px) {
+    .sea__words {
+      top: 11svh;
     }
-  }
-  @keyframes hero-hint {
-    0%,
-    100% {
-      translate: 0 0;
+    .sea__words h1 {
+      font-size: min(clamp(2.125rem, 10.2vw, 2.875rem), calc((100vw - 2 * var(--side)) / var(--word)));
     }
-    50% {
-      translate: 0 5px;
+    .reef--left {
+      left: -17vw;
+      height: 58vw;
     }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hero__hint {
-      animation: none;
+    .reef--right {
+      right: -21vw;
+      height: 50vw;
     }
   }
 
-  @media (max-width: 767px), (max-width: 999px) and (orientation: portrait) {
-    .hero {
-      --phone-w: min(78vw, 360px);
-      --phone-top: 19vh;
-      --dx: 0px;
-      --dy: 35vh;
-      --s1: 0.6;
+  /* No pulling back: the sea, and then the phone. */
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
+    .dive,
+    .dive__view {
+      height: auto;
     }
-    .hero__copy {
-      left: var(--gutter);
-      right: var(--gutter);
-      top: calc(var(--topbar-h) + 44px);
-      max-width: none;
-      transform: translateY(calc((1 - var(--tp)) * 18px));
+    .dive__view {
+      position: relative;
+      overflow: visible;
     }
-    .hero__title {
-      font-size: min(8vw, 2.3rem);
-      white-space: normal;
-    }
-    .hero__sub {
-      font-size: 1rem;
-      max-width: 36ch;
-    }
-    .hero__cta {
-      margin-top: 18px;
-      flex-direction: row;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px 16px;
-    }
-    .hero__cta .badge-link img {
-      height: 44px;
-    }
-  }
-  @media (min-width: 768px) and (max-width: 1099px) and (orientation: landscape), (min-width: 1000px) and (max-width: 1099px) {
-    .hero {
-      --phone-w: min(40vw, 420px);
-    }
-    .hero__copy {
-      left: var(--gutter);
-    }
-    .hero__title {
-      font-size: clamp(calc(22px * var(--title-fit, 1)), calc((72vw - 19.6vh - var(--gutter) - 24px) / 15.5 * var(--title-fit, 1)), 44px);
+    .sea,
+    .fits {
+      position: relative;
+      height: min(100svh, 2400px);
+      overflow: hidden;
     }
   }
 </style>

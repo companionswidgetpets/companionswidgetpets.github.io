@@ -6,11 +6,11 @@ Companions guarda tu pecera en un espacio de almacenamiento que lee el widget, y
 
 <ol class="steps">
 <li>Abre Companions, desliza hasta el tamaño de pecera que muestra el widget y vuelve a la pantalla de inicio. Al abrir la app, los widgets se actualizan.</li>
-<li>Comprueba que el widget muestre la pecera que crees. Cada tamaño tiene su propia pecera y sus propios peces; el widget pequeño muestra la pecera pequeña, no la mediana.</li>
+<li>Comprueba que el widget muestre la pecera que crees. Cada tamaño tiene su propia pecera y sus propios peces; el widget pequeño muestra la pecera pequeña, no la mediana, y el jardín tiene su propio widget.</li>
 <li>Si el widget parece congelado o vacío, mantenlo presionado, elige <strong>Eliminar widget</strong> y vuelve a agregarlo.</li>
 <li>Reinicia tu iPhone. A veces iOS conserva una instantánea antigua de un widget hasta que se reinicia.</li>
 </ol>
 
-Si una pecera que recibiste con un código o desde Explorar aparece sin su complicación, es lo esperado: la hora, la fecha, el clima, los pasos y la Luna vienen con Todos los peces.
+Si una pecera que recibiste con un código o desde Explorar aparece sin su complicación, es lo esperado: las complicaciones vienen con Todos los peces + insectos.
 
 ¿Sigue igual? Escribe a [companionswidgetpets@gmail.com](mailto:companionswidgetpets@gmail.com) con el modelo de tu iPhone y la versión de iOS.

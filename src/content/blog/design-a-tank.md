@@ -2,6 +2,7 @@
 title: "Design your own aquarium widget: styles, props and tanks"
 description: "Everything on the Edit Tank page and in My Tanks: choosing a water style, placing and resizing props, undo and redo, several tanks per size, and ready-made tanks."
 published: 2026-11-09
+updated: 2026-12-25
 category: guides
 order: 5
 tank: { style: blossom, size: medium, fish: [betta, guppy, angel_fish] }
@@ -9,35 +10,38 @@ related: ["christmas-aquarium-widget", "aquarium-tank-ideas", "aesthetic-iphone-
 ---
 A tank in Companions is a design: a water style, props standing on the bed, and perhaps a complication in a corner. Fish are kept separately, per widget size, so you can change the whole look of a tank and the same fish swim on in it.
 
+Gardens are made in just the same way. Swipe up from your tank, and everything below works there too, with flowers and trees.
+
 ## Where tanks live: My Tanks
 
-Tap **⋯** at the top of the main page and choose **My Tanks**. The page has a shelf of tanks for each widget size; swipe sideways to move between small, medium and large, as on the main page. One tank per shelf is **in use**, and that is the one the widget of that size shows.
+Tap **⋯** at the top of the main page and choose **My Tanks**. The page has a shelf of tanks for each widget size; swipe sideways to move between the sizes, as on the main page. One tank per shelf is **in use**, and that is the one the widget of that size shows.
 
-- Tap a tank on the shelf to see it large, with your fish resting in it, and **Use this tank** to switch to it.
-- Tap the dashed **+** to start a new, empty tank.
+- Tap a tank on the shelf to use it. The app and the widget switch to it at once.
+- Tap the **+** at the end of the shelf to start a new, empty tank.
 - Touch and hold a tank for **Edit**, **Duplicate** and **Delete**. Duplicate is the way to try a variation without losing the original.
-- The **Edit** button opens the Edit Tank page for the tank you're looking at.
+- **Edit**, at the top of the page, opens the Edit Tank page for the tank in use.
 
 ## Ready-made tanks: Explore
 
-**⋯ › Explore** lists eighteen ready-made tanks, six for each size, in the six older styles. Tap **Add** and a copy goes on your shelf, ready to use or to change; the original stays on the Explore page, so you can add it again later.
+**⋯ › Explore tanks** has ready-made tanks for every size, with your own fish already swimming in them. Tap one, then **Save and use**, and a copy goes on your shelf and into your widget. The original stays on the Explore page, so you can add it again later.
 
 ## The Edit Tank page
 
-Open it with **⋯ › Edit this tank** for the tank in use, or from My Tanks. It is a card that rises over the page, with the tank at the top, drawn at the size of that widget.
+Open it with **⋯ › Edit this tank** for the tank in use, or from My Tanks. The tank is at the top, drawn as it is on the main page, with its fish swimming.
 
 ### Water
 
-The **style menu** at the top shows the eight waters as swatches: Minimal, Twilight, Pond, Reed, Blossom, Dark, Pumpkin and Lavender. Tap one and the tank changes at once. [The eight tank styles](/styles/) shows each in full.
+The **style menu** at the top shows the nine waters as swatches: Minimal, Twilight, Pond, Reed, Blossom, Dark, Pumpkin, Holly and Lavender. Tap one and the tank changes at once. [The nine tank styles](/styles/) shows each in full.
 
 ### Props
 
-Tap **Add prop** and choose from the nineteen: Coral, Ferns, Sponge, Branches, Plants, Vallisneria, Rock, Pebble, Murex Shell, Scallop, Pearl, Conch, Coral Reef, Anemone, Brain Coral, Tube Sponge, Pineapple House, Moai House and Rock House. A prop drops onto the bed, a little to the left; from there:
+Tap **Add prop** and choose from thirty-nine: corals, ferns, rocks, shells and little houses for the water, a skull and a fossil, twelve flowers, trees and other things from the garden, and four for Christmas. All of them are free, and [decorating the tank](/help/decorate-tank/) lists every one. A tank holds up to fifteen. Once a prop is in:
 
-- **Drag** it anywhere. Props stand with their feet on the bed line, the same line the starfish and the shrimp live on.
-- **Resize** with two fingers, or by dragging a corner of the box around the selected prop. The large tank has room for bigger props than the small one.
-- Tap a prop to select it, then **Flip** to mirror it or **Remove** to take it out.
-- Props are drawn from the back of the tank to the front in the order you added them, so add the background first.
+- **Drag** it anywhere: down on the bed, where the starfish and the crab live, or up the glass, if it's a wreath.
+- **Resize** it with two fingers, or by dragging a corner of the box around it.
+- **Flip** mirrors it, and **Delete prop** takes it out.
+- Tap a prop and it comes to the front. **Send to back** puts it behind the others.
+- **Clear tank** takes out everything, for a fresh start.
 
 A prop can be in a tank several times over, and props are placed as fractions of the glass, so a tank arranged on the iPhone looks the same in the widget and on an iPad.
 
@@ -47,11 +51,11 @@ The two arrows beside the style menu undo and redo; one touch is one step, so a 
 
 ### Complications
 
-Under the actions, **Complications** adds the time, the date, the weather, your steps or the Moon to a corner. They come with All Fish; see [the complications guide](/blog/complications/).
+Next to Add prop, **Complication** puts the time, the weather, your steps, a countdown or the Moon in a corner. There are eight, and they come with All Fish + Bugs; see [the complications guide](/blog/complications/).
 
 ### Saving
 
-There is no Save button. Tap **Close**, or swipe the card down, and the tank is saved as it stands; the widget updates to match.
+Tap the **✓** at the top of the page to keep the tank. It goes on its shelf and into use, and the widget updates to match. The **✕** closes the page without saving.
 
 ## Sharing a design
 

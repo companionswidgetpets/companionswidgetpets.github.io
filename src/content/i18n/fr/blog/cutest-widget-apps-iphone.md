@@ -15,11 +15,13 @@ Voici les apps de widgets les plus mignonnes du moment sur iPhone. La première,
 
 ## 1. Companions : un tout petit aquarium où les poissons nagent vraiment
 
-Companions installe un aquarium dans un widget de l’écran d’accueil, et les poissons y nagent toute la journée, app fermée : ils se tournent dans le sens où ils vont et lâchent de temps en temps une bulle. Les 58 espèces sont toutes dessinées à la main : des poissons-clowns, des hippocampes, un axolotl qui sourit, une grenouille qui flotte au lieu de nager, un poisson-ballon, une baleine bleue, et quelques créatures qui n’ont rien à faire dans un aquarium, comme un fantôme et un petit sous-marin.
+Companions installe un aquarium dans un widget de l’écran d’accueil, et les poissons y nagent toute la journée, app fermée : ils se tournent dans le sens où ils vont et lâchent de temps en temps une bulle. Les 68 espèces sont toutes dessinées à la main : des poissons-clowns, des hippocampes, un axolotl qui sourit, une grenouille qui flotte au lieu de nager, un poisson-ballon, une baleine bleue, et quelques créatures qui n’ont rien à faire dans un aquarium, comme un fantôme et un petit sous-marin.
 
 Les détails mignons sont partout. Donnez à chaque poisson le nom de qui vous voulez. Certains matins, l’un d’eux vous dit bonjour dans une bulle de pensée. Touchez la vitre, et des bulles s’élèvent. Choisissez l’eau rose du style Fleur ou le mauve pâle de Lavande, posez une maison ananas sur le fond, et assortissez l’icône de l’app.
 
-Le widget est gratuit en petit, moyen et grand format, avec huit poissons, tous les styles et toutes les décorations. Ni publicité, ni compte. Les autres poissons arrivent par packs, achetés une fois pour toutes.
+Balayez vers le haut : il y a aussi [un jardin](/fr/gardens/), avec son propre widget, où des papillons se posent sur les fleurs et où une chenille fait sa promenade.
+
+Le widget est gratuit dans toutes les tailles, avec huit poissons, trois insectes, tous les styles et toutes les décorations. Ni publicité, ni compte. Les autres poissons arrivent par packs, achetés une fois pour toutes.
 
 ## 2. Pixel Pals : un animal dans la Dynamic Island
 

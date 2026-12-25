@@ -25,12 +25,17 @@ Le widget affiche exactement ce que l’app affiche pour cette taille, y compris
 - **Petit** : un carré de la taille de quatre icônes. C’est aussi la taille qu’utilisent le mode En veille et l’Apple Watch.
 - **Moyen** : toute la largeur de l’écran, sur deux rangées d’icônes de haut. Un aquarium tout en largeur, idéal pour les bancs de petits poissons.
 - **Grand** : toute la largeur de l’écran, sur quatre rangées d’icônes de haut, avec de la place pour les baleines et une belle brochette de décorations.
+- **Très grand**, sous iOS 27 : une page entière de l’écran d’accueil, avec de la place pour sept poissons au lieu de cinq.
 
 Dans l’app, balayez la page principale pour voir chaque taille telle qu’elle apparaîtra. Vous pouvez ajouter plusieurs widgets, de la même taille ou de tailles différentes. Vous changez d’avis ? Maintenez le doigt sur le widget, sur l’écran d’accueil, et choisissez une autre taille.
 
 ## Un aquarium différent dans chaque taille
 
-Chaque taille de widget est un aquarium à part, avec ses cinq poissons à lui, son style, ses décorations et sa complication. Dans l’app, balayez jusqu’à l’aquarium moyen : le plateau affiche alors les poissons de cet aquarium, qui démarre vide ; ajoutez-y ce qui convient à un aquarium tout en largeur. La page **Mes aquariums** (dans le menu **⋯**) garde une étagère de compositions pour chaque taille, et la page **Découvrir** propose dix-huit aquariums tout prêts, six par taille, pour démarrer.
+Chaque taille de widget est un aquarium à part, avec ses cinq poissons à lui, son style, ses décorations et sa complication. Dans l’app, balayez jusqu’à l’aquarium moyen : le plateau affiche alors les poissons de cet aquarium, qui démarre vide ; ajoutez-y ce qui convient à un aquarium tout en largeur. La page **Mes aquariums** (dans le menu **⋯**) garde une étagère de compositions pour chaque taille, et **Découvrir des aquariums** en propose de tout prêts pour démarrer, dans toutes les tailles.
+
+## Le widget jardin
+
+Au moment d’ajouter un widget, continuez à balayer après les aquariums et vous arrivez à **Jardin**, dans les mêmes tailles, avec des papillons à la place des poissons. Les étapes sont dans [ajouter le widget jardin](/fr/help/garden-widget/), et [la page des jardins](/fr/gardens/) vous présente ses habitants.
 
 ## Si le widget n’apparaît pas
 

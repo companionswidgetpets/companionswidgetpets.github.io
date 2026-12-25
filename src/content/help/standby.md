@@ -4,7 +4,7 @@ summary: "Yes. StandBy shows small widgets while your iPhone charges on its side
 category: other-devices
 order: 1
 featured: true
-updated: 2026-11-09
+updated: 2026-12-25
 related: ["/blog/standby/", "lock-screen-widget", "/blog/best-standby-widgets/", "/blog/standby-not-working/"]
 ---
 Yes. StandBy is the full-screen view your iPhone shows when it is charging, locked and lying on its side, and its widget view takes the same small widgets as the Home Screen.
@@ -17,6 +17,6 @@ Yes. StandBy is the full-screen view your iPhone shows when it is charging, lock
 <li>Choose <strong>Companions</strong>, then <strong>Add Widget</strong>, then <strong>Done</strong>.</li>
 </ol>
 
-The tank is the small tank, with its fish and props and the style you gave it, drawn full size beside the other widget. The **Dark** style was made with bedside tables in mind: it is as black as the screen allows, so the tank sits quietly in the dark.
+The tank is the small tank, with its fish and props and the style you gave it, drawn full size beside the other widget. The small garden works here too. The **Dark** style was made with bedside tables in mind: it is as black as the screen allows, so the tank sits quietly in the dark.
 
 On iPhones with an always-on display, StandBy stays visible overnight, dimming as the room darkens; other iPhones show it when you tap the screen or the table.

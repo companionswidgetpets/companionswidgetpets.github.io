@@ -1,109 +1,81 @@
 ---
 /**
- * An iPhone showing a Home Screen, with the Companions widget slot ready for a live tank.
+ * The iPhone at the end of the home page's dive, with a live widget on its Home Screen: a
+ * medium tank, or on a phone, where that would be too small to enjoy, a small tank and a
+ * small garden side by side.
  *
  * The bezel and the Home Screen are the promo film's own pictures: a 450×920-point phone
- * whose screen is 402×874 points at (23.5, 22.5), and a Home Screen with the widget's
- * 164.33-point square at (26.67, 90), the label "Companions" under it. Whatever is put in
- * the default slot lands exactly in that square.
+ * whose screen is 402×874 points at (23.5, 22.5). The widgets stand where iOS puts them. The
+ * tanks are set going by scripts/hero.js, which has the sea outside become one of them.
  */
 import { Image } from 'astro:assets';
 import bezel from '../assets/phone/bezel.png';
-import home from '../assets/phone/home-minimal.png';
+import home from '../assets/phone/home.webp';
+import Tank from './Tank.astro';
+import { gardenProps } from '../lib/tanks';
 import { useLocale } from '../i18n/index.ts';
-import { sizesAttr, type DrawnSize } from '../lib/pictures';
 
 interface Props {
-  class?: string;
-  /** Loading priority for the pictures; the hero's phone is `eager`, and fetched first. */
-  loading?: 'eager' | 'lazy';
-  /** How wide the phone is drawn, for the pictures' `sizes`. */
-  sizes: DrawnSize[];
+  /** The fish on the Home Screen, which are some of the ones in the sea outside. */
+  crew: string[];
 }
-const { class: className = '', loading = 'lazy', sizes } = Astro.props;
+const { crew } = Astro.props;
 const { t } = useLocale(Astro.url);
-const fetchpriority = loading === 'eager' ? 'high' : 'auto';
-// The bezel is the phone's full width; the Home Screen inside it is 402 of its 450 points.
-const bezelSizes = sizesAttr(sizes);
-const homeSizes = sizesAttr(sizes, 402 / 450);
+// How wide the phone is drawn (--pw below), so its pictures are fetched no larger than needed.
+const drawn = 'min(430px, 82vw, 62vh)';
 ---
 
-<div class={`phone ${className}`} aria-hidden="false">
+<div class="phone">
   <div class="phone__screen">
-    <Image
-      src={home}
-      alt={t.hero.phoneAlt}
-      widths={[400, 520, 640, 800, 1000, 1206]}
-      sizes={homeSizes}
-      format="webp"
-      quality={82}
-      loading={loading}
-      fetchpriority={fetchpriority}
-      class="phone__home"
-    />
-    <div class="phone__widget">
-      <slot />
+    <Image src={home} alt={t.hero.phoneAlt} widths={[402, 804]} sizes={`calc(${drawn} * 0.8934)`} format="webp" quality={84} loading="lazy" />
+    <div class="slot slot--wide">
+      <Tank id="widget-wide" size="medium" fish={crew.map((species) => ({ species }))} label="" byHand />
+      <p>Companions</p>
+    </div>
+    <div class="slot slot--tank">
+      <Tank id="widget-small" size="small" fish={crew.slice(0, 4).map((species) => ({ species }))} label="" byHand />
+      <p>Companions</p>
+    </div>
+    <div class="slot slot--garden">
+      <Tank
+        id="widget-garden"
+        habitat="garden"
+        size="small"
+        style="pond"
+        fish={['monarch', 'blue_morpho', 'honey_bee'].map((species) => ({ species }))}
+        props={gardenProps('small', 'pond')}
+        label=""
+      />
+      <p>Companions</p>
     </div>
   </div>
-  <Image
-    src={bezel}
-    alt=""
-    widths={[450, 600, 750, 900, 1100, 1350]}
-    sizes={bezelSizes}
-    format="webp"
-    quality={85}
-    loading={loading}
-    fetchpriority={fetchpriority}
-    class="phone__bezel"
-  />
+  <Image src={bezel} alt="" widths={[430, 860]} sizes={drawn} format="webp" loading="lazy" class="phone__bezel" />
 </div>
 
-<style is:global>
+<style>
   .phone {
-    position: relative;
-    width: var(--phone-w, 400px);
-    aspect-ratio: 450 / 920;
-    user-select: none;
-  }
-  /* Black glass under the screen, reaching 3 points in under the bezel. The bezel's
-     opening is anti-aliased and runs about a pixel past the screen on the right and at the
-     bottom; without this, the page shows through that soft edge as a thin white line. */
-  .phone::before {
-    content: '';
+    --pw: min(430px, 82vw, 62svh);
     position: absolute;
-    left: calc(20.5 / 450 * 100%);
-    top: calc(19.5 / 920 * 100%);
-    width: calc(408 / 450 * 100%);
-    height: calc(880 / 920 * 100%);
-    border-radius: calc(63 / 408 * 100%) / calc(63 / 880 * 100%);
-    background: #000;
+    left: 50%;
+    top: clamp(236px, 33svh, 320px);
+    width: var(--pw);
+    margin-left: calc(var(--pw) / -2);
+    aspect-ratio: 450 / 920;
+    container-type: inline-size;
+    transform-origin: 0 0;
+    will-change: transform;
   }
   .phone__screen {
     position: absolute;
-    left: calc(23.5 / 450 * 100%);
-    top: calc(22.5 / 920 * 100%);
-    width: calc(402 / 450 * 100%);
-    height: calc(874 / 920 * 100%);
+    left: 5.222%;
+    top: 2.446%;
+    width: 89.333%;
+    height: 95%;
     overflow: hidden;
-    border-radius: calc(60 / 402 * 100% / 1) / calc(60 / 874 * 100%);
+    border-radius: 13.4cqw;
     background: #000;
   }
-  .phone__home {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .phone__widget {
-    position: absolute;
-    left: calc(26.67 / 402 * 100%);
-    top: calc(90 / 874 * 100%);
-    width: calc(164.33 / 402 * 100%);
-    height: calc(164.33 / 874 * 100%);
-  }
-  .phone__widget .tank-frame,
-  .phone__widget .tank {
+  .phone__screen > img {
     width: 100%;
     height: 100%;
   }
@@ -113,6 +85,40 @@ const homeSizes = sizesAttr(sizes, 402 / 450);
     width: 100%;
     height: 100%;
     pointer-events: none;
-    filter: drop-shadow(0 30px 60px rgb(10 30 60 / 0.25));
+  }
+  .slot {
+    position: absolute;
+    left: 6.63%;
+    top: 10.3%;
+    width: 86.73%;
+  }
+  .slot p {
+    margin-top: 1.6cqw;
+    font-size: 2.72cqw;
+    line-height: 1.2;
+    text-align: center;
+    color: #fff;
+  }
+  .slot--tank,
+  .slot--garden {
+    display: none;
+  }
+  @media (max-width: 700px) {
+    .phone {
+      --pw: min(76vw, 50svh);
+    }
+    .slot {
+      width: 40.88%;
+    }
+    .slot--wide {
+      display: none;
+    }
+    .slot--tank,
+    .slot--garden {
+      display: block;
+    }
+    .slot--garden {
+      left: 52.48%;
+    }
   }
 </style>

@@ -2,6 +2,7 @@
 title: "Apps for fish lovers: the best fishy iPhone apps in 2026"
 description: "A tiny aquarium on your Home Screen, fish ID from a photo, aquarium trackers, live aquarium cams and fishy games: the iPhone apps every fish lover should know."
 published: 2026-11-09
+updated: 2026-12-25
 category: app-picks
 order: 6
 tank: { style: minimal, size: large, fish: [whale_shark, manta, clownfish, octopus, starfish] }
@@ -15,9 +16,9 @@ We make the first app on the list, Companions. The rest we picked because they'r
 
 ### Companions
 
-Companions keeps a small aquarium in a widget on your Home Screen, and the fish swim all day with the app closed. There are 58 hand-drawn species to choose from, true to their real selves: the clownfish, the regal tang and the Moorish idol of the reef, koi and catfish from the pond, axolotls and frogs, four sharks and a manta ray, whales, an octopus and a seahorse. The starfish creeps along the bed, the shrimp walks it at a scuttle, and the great whales are drawn half again as big as everyone else.
+Companions keeps a small aquarium in a widget on your Home Screen, and the fish swim all day with the app closed. There are 68 hand-drawn species to choose from, true to their real selves: the clownfish, the regal tang and the Moorish idol of the reef, koi and catfish from the pond, axolotls and frogs, four sharks and a manta ray, whales, an octopus and a seahorse, and even [a plesiosaur and a megalodon](/packs/dinosaur/). The starfish creeps along the bed, the shrimp and the crabs walk it at a scuttle, and the great whales are drawn half again as big as everyone else.
 
-You name each fish, choose its water from eight styles and decorate the bed with corals, ferns and shells. Nothing needs feeding or cleaning, and nothing dies, which makes it the one aquarium that is never a worry. The widget is free in every size with eight fish, and it follows you to StandBy, Apple Watch and your Mac, with an iPad app too.
+You name each fish, choose its water from nine styles and decorate the bed with corals, ferns and shells. Nothing needs feeding or cleaning, and nothing dies, which makes it the one aquarium that is never a worry. The widget is free in every size with eight fish, and it follows you to StandBy, Apple Watch and your Mac, with an iPad app too.
 
 ## Name that fish
 
@@ -72,7 +73,7 @@ Yes. Monterey Bay Aquarium and Georgia Aquarium both stream their exhibits on th
 
 ### Is there a fish tank widget for iPhone?
 
-Yes: Companions puts a small aquarium on your Home Screen where the fish swim all day, free in small, medium and large. We compared it with the others in [the best aquarium widget apps](/blog/best-aquarium-widget-apps-iphone/).
+Yes: Companions puts a small aquarium on your Home Screen where the fish swim all day, free in every size. We compared it with the others in [the best aquarium widget apps](/blog/best-aquarium-widget-apps-iphone/).
 
 ### Why do fish lovers find aquariums so calming?
 

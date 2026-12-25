@@ -1,7 +1,12 @@
 ---
+/** Every question, under its topic, with the short answer in place. */
 import Base from '../../../layouts/Base.astro';
+import Opening from '../../../components/Opening.astro';
+import Shore from '../../../components/Shore.astro';
 import { absolute, app } from '../../../lib/site';
 import { getHelp } from '../../../lib/content';
+import { fitWords } from '../../../lib/fit';
+import { scenes } from '../../../lib/scenes';
 import { useLocale, localePaths } from '../../../i18n/index.ts';
 
 export function getStaticPaths() {
@@ -36,55 +41,62 @@ const crumbs = {
 const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
 ---
 
-<Base title={t.help.title} description={t.help.description} jsonLd={entries.length ? [faqLd, crumbs] : [crumbs]}>
-  <section class="page-head">
-    <div class="container container--narrow">
-      <span class="kicker">{t.help.kicker}</span>
-      <h1>{t.help.h1}</h1>
-      <p class="lead" set:html={t.help.leadHtml(email)} />
-    </div>
-  </section>
+<Base title={t.help.title} description={t.help.description} jsonLd={entries.length ? [faqLd, crumbs] : [crumbs]} water={scenes.help}>
+  <Opening {...scenes.help} low>
+    <h1 style={fitWords(t.help.h1)}>{t.help.h1}</h1>
+    <p class="lead" set:html={t.help.leadHtml(email)} />
+  </Opening>
 
-  <section class="section--tight">
-    <div class="container container--narrow">
-      <nav class="help-toc" aria-label={t.help.categoriesLabel}>
-        <ul class="chip-row">
-          {groups.map((g) => <li><a class="chip" href={`#${g.key}`}>{g.title}</a></li>)}
-        </ul>
-      </nav>
-      {
-        groups.map((g) => (
-          <section class="help-group" id={g.key}>
-            <h2>{g.title}</h2>
-            <div class="qa">
-              {g.items.map((e) => (
-                <details>
-                  <summary>{e.data.question}</summary>
-                  <div class="qa__body">
-                    <p>{e.data.summary}</p>
-                    <a class="qa__more" href={l(`/help/${e.id}/`)}>{t.help.fullAnswer}</a>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </section>
-        ))
-      }
-    </div>
-  </section>
+  <nav class="part part--first" aria-label={t.help.categoriesLabel}>
+    <ul class="links topics">
+      {groups.map((g) => <li><a href={`#${g.key}`}>{g.title}</a></li>)}
+    </ul>
+  </nav>
+  <div class="part">
+    {
+      groups.map((g) => (
+        <section class="two" id={g.key}>
+          <h2>{g.title}</h2>
+          <div class="rows">
+            {g.items.map((e) => (
+              <details>
+                <summary>{e.data.question}</summary>
+                <p>
+                  {e.data.summary} <a href={l(`/help/${e.id}/`)}>{t.help.fullAnswer}</a>
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <Shore />
 </Base>
 
 <style>
-  .help-toc ul {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 clamp(32px, 5vw, 56px);
+  .topics {
+    justify-content: center;
+    max-width: 52em;
+    margin-inline: auto;
   }
-  .help-group + .help-group {
-    margin-top: clamp(40px, 6vw, 72px);
+  .part + .part {
+    padding-top: clamp(56px, 6.4vw, 92px);
   }
-  .help-group h2 {
-    font-size: 1.2rem;
-    margin-bottom: 14px;
+  .two {
+    scroll-margin-top: 32px;
+  }
+  .two h2 {
+    font-size: clamp(1.5625rem, 2.2vw, 2rem);
+  }
+  .two .rows {
+    margin-top: 0;
+  }
+  .two .rows > :first-child {
+    border-top: 0;
+  }
+  .two .rows > :first-child summary {
+    padding-top: 6px;
   }
 </style>

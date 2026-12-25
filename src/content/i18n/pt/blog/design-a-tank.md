@@ -4,35 +4,38 @@ description: "Tudo da página “Editar aquário” e de Meus Aquários: a água
 ---
 No Companions, um aquário é um design: um estilo de água, enfeites apoiados no fundo e, talvez, uma complicação em um canto. Os peixes ficam guardados à parte, por tamanho de widget, então você pode mudar todo o visual de um aquário e os mesmos peixes continuam nadando nele.
 
+Os jardins são montados do mesmo jeito. Deslize para cima a partir do aquário, e tudo o que vem a seguir vale lá também, com flores e árvores.
+
 ## Onde ficam os aquários: Meus Aquários
 
-Toque em **⋯** no alto da página principal e escolha **Meus Aquários**. A página tem uma prateleira de aquários para cada tamanho de widget; deslize para o lado para passar entre pequeno, médio e grande, do mesmo jeito que na página principal. Em cada prateleira, um aquário fica **em uso**, e é esse que o widget daquele tamanho mostra.
+Toque em **⋯** no alto da página principal e escolha **Meus Aquários**. A página tem uma prateleira de aquários para cada tamanho de widget; deslize para o lado para passar de um tamanho a outro, do mesmo jeito que na página principal. Em cada prateleira, um aquário fica **em uso**, e é esse que o widget daquele tamanho mostra.
 
-- Toque em um aquário da prateleira para vê-lo em tamanho grande, com seus peixes descansando dentro dele, e em **Usar Este Aquário** para trocar para ele.
-- Toque no **+** tracejado para começar um aquário novo, vazio.
+- Toque em um aquário da prateleira para usá-lo. O app e o widget trocam para ele na hora.
+- Toque no **+** no fim da prateleira para começar um aquário novo, vazio.
 - Mantenha um aquário pressionado para ver **Editar**, **Duplicar** e **Apagar**. Duplicar é o jeito de testar uma variação sem perder o original.
-- O botão **Editar** abre a página “Editar aquário” do aquário que você está vendo.
+- **Editar**, no alto da página, abre a página “Editar aquário” do aquário em uso.
 
 ## Aquários prontos: Explorar
 
-**⋯ › Explorar** traz dezoito aquários prontos, seis para cada tamanho, nos seis estilos mais antigos. Toque em **Adicionar** e uma cópia vai para a sua prateleira, pronta para usar ou para mudar; o original continua na página Explorar, então dá para adicioná-lo de novo depois.
+**⋯ › Explorar Aquários** tem aquários prontos para todos os tamanhos, já com os seus peixes nadando neles. Toque em um e depois em **Salvar e Usar**, e uma cópia vai para a sua prateleira e para o widget. O original continua na página Explorar, então dá para adicioná-lo de novo depois.
 
 ## A página “Editar aquário”
 
-Abra a página pelo **⋯ › Editar Este Aquário**, para o aquário em uso, ou pela página Meus Aquários. Ela é um cartão que sobe por cima da página, com o aquário no alto, desenhado no tamanho daquele widget.
+Abra a página pelo **⋯ › Editar Este Aquário**, para o aquário em uso, ou pela página Meus Aquários. O aquário fica no alto, desenhado como na página principal, com os peixes nadando.
 
 ### A água
 
-O **menu de estilos**, no alto, mostra as oito águas como amostras de cor: Minimalista, Crepúsculo, Lago, Junco, Flor, Escuro, Abóbora e Lavanda. Toque em uma e o aquário muda na hora. A página [Os oito estilos de aquário](/pt/styles/) mostra cada uma por inteiro.
+O **menu de estilos**, no alto, mostra as nove águas como amostras de cor: Minimalista, Crepúsculo, Lago, Junco, Flor, Escuro, Abóbora, Azevinho e Lavanda. Toque em uma e o aquário muda na hora. A página [Os nove estilos de aquário](/pt/styles/) mostra cada uma por inteiro.
 
 ### Os enfeites
 
-Toque em **Enfeite** e escolha entre os dezenove: Coral, Samambaias, Esponja, Galhos, Plantas, Valisnéria, Rocha, Seixo, Múrex, Vieira, Pérola, Concha, Recife de coral, Anêmona, Coral-cérebro, Esponja tubular, Casa de abacaxi, Casa de moai e Casa de pedra. O enfeite cai no fundo, um pouco à esquerda; a partir daí:
+Toque em **Enfeite** e escolha entre trinta e nove: corais, samambaias, rochas, conchas e casinhas para a água, um crânio e um fóssil, doze flores, árvores e outras coisas de jardim, e quatro de Natal. Todos são grátis, e a lista completa está em [como decorar o aquário](/pt/help/decorate-tank/). Um aquário comporta até quinze. Com o enfeite no lugar:
 
-- **Arraste** o enfeite para onde quiser. Os enfeites ficam com a base apoiada na linha do fundo, a mesma onde vivem a estrela-do-mar e o camarão.
-- **Mude o tamanho** com dois dedos, ou arrastando um canto da moldura em volta do enfeite selecionado. O aquário grande tem espaço para enfeites maiores que o pequeno.
-- Toque em um enfeite para selecioná-lo e depois em **Virar**, para espelhá-lo, ou em **Apagar Enfeite**, para tirá-lo do aquário.
-- Os enfeites são desenhados de trás para a frente, na ordem em que você os adicionou, então adicione primeiro o que vai ficar lá atrás.
+- **Arraste** o enfeite para onde quiser: lá embaixo, no fundo, onde vivem a estrela-do-mar e o caranguejo, ou vidro acima, se for uma guirlanda.
+- **Mude o tamanho** com dois dedos, ou arrastando um canto da moldura em volta dele.
+- **Virar** espelha o enfeite, e **Apagar Enfeite** o tira do aquário.
+- Toque em um enfeite e ele vem para a frente. **Enviar para Trás** o coloca atrás dos outros.
+- **Esvaziar Aquário** tira tudo, para começar do zero.
 
 Um enfeite pode aparecer várias vezes no mesmo aquário, e a posição de cada um é guardada em proporção ao vidro, então um aquário arrumado no iPhone fica igual no widget e no iPad.
 
@@ -42,11 +45,11 @@ As duas setas ao lado do menu de estilos desfazem e refazem; cada toque conta co
 
 ### Complicações
 
-Abaixo dos botões de ação, **Complicações** coloca a hora, a data, o clima, seus passos ou a Lua em um canto. Elas vêm com Todos os Peixes; veja o [guia das complicações](/pt/blog/complications/).
+Ao lado de Enfeite, **Complicação** coloca a hora, o clima, seus passos, os dias que faltam para uma data ou a Lua em um canto. São oito, e vêm com Todos os Peixes + Insetos; veja o [guia das complicações](/pt/blog/complications/).
 
 ### Como salvar
 
-Não existe botão de salvar. Toque em **Fechar**, ou deslize o cartão para baixo, e o aquário é salvo do jeito que está; o widget se atualiza para combinar.
+Toque no **✓** no alto da página para salvar o aquário. Ele vai para a prateleira e entra em uso, e o widget se atualiza para combinar. O **✕** fecha a página sem salvar.
 
 ## Como compartilhar um aquário
 

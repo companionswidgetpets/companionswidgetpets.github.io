@@ -2,6 +2,7 @@
 title: "How to make your iPhone less boring: 12 apps and tricks"
 description: "Bored of your phone? Fish swimming on your Home Screen, a pet in the Dynamic Island, an app that names birdsong, a map of the stars, and built-in tricks worth knowing."
 published: 2026-11-09
+updated: 2026-12-25
 category: app-picks
 order: 5
 tank: { style: lavender, size: medium, fish: [submarine, balloon, robot, ghost] }
@@ -15,7 +16,7 @@ We make the first app here, Companions. The rest are other people's apps we love
 
 ### 1. Companions: fish on your Home Screen
 
-The quickest cure for a boring Home Screen is something alive on it. Companions puts a little aquarium in a widget, and the fish really swim, all day, with the app closed. You pick them from 58 hand-drawn species (including a ghost, a robot and a tiny submarine, for when fish feel too sensible), give them names, and decorate the tank. Some mornings one of them says hello. The widget is free in every size.
+The quickest cure for a boring Home Screen is something alive on it. Companions puts a little aquarium in a widget, and the fish really swim, all day, with the app closed. You pick them from 68 hand-drawn species (including a ghost, a robot and a tiny submarine, for when fish feel too sensible), give them names, and decorate the tank. Some mornings one of them says hello. Or have butterflies instead, in [the garden](/gardens/) under the tank. Both widgets are free in every size.
 
 ### 2. Pixel Pals: a pet in the Dynamic Island
 

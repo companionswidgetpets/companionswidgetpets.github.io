@@ -1,13 +1,15 @@
 ---
+/** A post, in the water its `tank` names, with the animals it is about. */
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import Opening from '../../../components/Opening.astro';
+import Shore from '../../../components/Shore.astro';
 import Tank from '../../../components/Tank.astro';
-import BlogCard from '../../../components/BlogCard.astro';
-import BlogCta from '../../../components/BlogCta.astro';
 import { absolute, app, isoDate } from '../../../lib/site';
 import { entryPaths, getBlog, sortPosts } from '../../../lib/content';
 import { closingQuestions, readingMinutes } from '../../../lib/blog';
-import { premadeProps } from '../../../lib/tanks';
+import { fitWords } from '../../../lib/fit';
+import { readyMadeProps } from '../../../lib/tanks';
 import { useLocale } from '../../../i18n/index.ts';
 
 export async function getStaticPaths() {
@@ -17,9 +19,7 @@ const { item, locales } = Astro.props;
 const { locale, t, l, date } = useLocale(Astro.url);
 const b = t.blog;
 const { Content, headings } = await render(item.entry);
-// The contents box numbers the sections itself, so a heading's own number ("1. Companions")
-// is left out of it.
-const toc = headings.filter((h) => h.depth === 2).map((h) => ({ ...h, text: h.text.replace(/^\d+[.)]\s*/, '') }));
+const toc = headings.filter((h) => h.depth === 2);
 const minutes = readingMinutes(item.entry.body);
 const topic = b.categories[item.data.category];
 
@@ -33,13 +33,13 @@ const more = [
   ...posts,
 ]
   .filter((p, i, all): p is (typeof posts)[number] => Boolean(p) && all.findIndex((x) => x?.id === p!.id) === i)
-  .slice(0, 3);
+  .slice(0, 5);
 
-// The live tank at the top: the post's water and fish, standing among the props of the
-// Explore page's ready-made tank in that style.
-const tank = item.data.tank;
-const fish = tank.fish.map((species, i) => ({ species, seed: `${item.id}-${i}` }));
-const props = premadeProps(tank.size === 'watch' ? 'small' : tank.size, tank.style);
+// A guide is about the widget itself, so its animals are in a live one, in the size and with
+// the clock the post is about, instead of loose in the water around it.
+const { tank } = item.data;
+const guide = item.data.category === 'guides';
+const scene = { style: tank.style, habitat: tank.habitat, fish: guide ? [] : tank.fish };
 
 const url = absolute(l(`/blog/${item.id}/`));
 const published = isoDate(item.data.published);
@@ -60,7 +60,7 @@ const postLd = {
   timeRequired: `PT${minutes}M`,
   isPartOf: { '@type': 'Blog', '@id': `${absolute(l('/blog/'))}#blog`, name: b.feedTitle },
   // A guide is about the app; every other post mentions it.
-  [item.data.category === 'guides' ? 'about' : 'mentions']: { '@id': `${app.siteUrl}/#app` },
+  [guide ? 'about' : 'mentions']: { '@id': `${app.siteUrl}/#app` },
 };
 const crumbs = {
   '@type': 'BreadcrumbList',
@@ -85,120 +85,102 @@ const byline = [
   item.data.updated && t.common.updated(date(item.data.updated)),
   b.readingTime(minutes),
   // Guides follow the app, so they say which version they describe.
-  item.data.category === 'guides' && `Companions ${app.version}`,
+  guide && `Companions ${app.version}`,
 ].filter(Boolean);
 ---
 
-<Base title={item.data.title} description={item.data.description} type="article" jsonLd={faqLd ? [postLd, faqLd, crumbs] : [postLd, crumbs]} published={published} modified={modified} locales={locales}>
+<Base title={item.data.title} description={item.data.description} type="article" jsonLd={faqLd ? [postLd, faqLd, crumbs] : [postLd, crumbs]} published={published} modified={modified} locales={locales} water={scene}>
   <link slot="head" rel="alternate" type="application/rss+xml" title={b.feedTitle} href={absolute(l('/blog/rss.xml'))} />
   <article>
-    <header class="page-head">
-      <div class="container container--narrow">
-        <nav class="breadcrumbs" aria-label={t.common.breadcrumb}>
-          <ol>
-            <li><a href={l('/')}>Companions</a></li>
-            <li><a href={l('/blog/')}>{t.nav.blog}</a></li>
-          </ol>
-        </nav>
-        <span class="kicker">{topic.name}</span>
-        <h1>{item.data.title}</h1>
-        <p class="lead">{item.data.description}</p>
-        <p class="meta">{byline.join(' · ')}</p>
-      </div>
-    </header>
-    <div class={`container container--narrow post-tank post-tank--${tank.size}`}>
-      <Tank
-        id={`post-${item.id}`}
-        size={tank.size}
-        style={tank.style}
-        fish={fish}
-        props={props}
-        complication={tank.complication ? { kind: tank.complication, corner: 'topLeft' } : undefined}
-      />
-    </div>
-    <div class="container container--narrow">
+    <Opening {...scene}>
+      <nav class="up" aria-label={t.common.breadcrumb}><a href={l('/blog/')}>{t.nav.blog}</a></nav>
+      <h1 style={fitWords(item.data.title)}>{item.data.title}</h1>
+      <p class="lead">{item.data.description}</p>
+      <p class="meta">{byline.join(' · ')}</p>
+      {
+        guide && (
+          <div class={`widget widget--${tank.size}`}>
+            <Tank
+              id={item.id}
+              habitat={tank.habitat}
+              size={tank.size}
+              style={tank.style}
+              fish={tank.fish.map((species) => ({ species }))}
+              props={readyMadeProps(tank.habitat, tank.size === 'watch' ? 'small' : tank.size, tank.style)}
+              complication={tank.complication ? { kind: tank.complication, corner: 'topLeft' } : undefined}
+            />
+          </div>
+        )
+      }
+    </Opening>
+    <div class="part part--first article">
       {
         toc.length > 2 && (
-          <nav class="toc" aria-label={b.onThisPage}>
-            <p class="card__kicker">{b.onThisPage}</p>
-            <ol>
-              {toc.map((h) => (
-                <li>
-                  <a href={`#${h.slug}`}>{h.text}</a>
-                </li>
-              ))}
-            </ol>
+          <nav class="column rows toc" aria-label={b.onThisPage}>
+            <details>
+              <summary>{b.onThisPage}</summary>
+              <ol>
+                {toc.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
           </nav>
         )
       }
       <div class="prose">
         <Content />
       </div>
-      <BlogCta />
     </div>
-    {
-      more.length > 0 && (
-        <aside class="container more">
-          <h2>{b.more}</h2>
-          <div class="grid grid--3">
-            {more.map((p) => (
-              <BlogCard post={p} topic />
-            ))}
-          </div>
-        </aside>
-      )
-    }
   </article>
+  {
+    more.length > 0 && (
+      <aside class="part">
+        <div class="column">
+          <h2>{b.more}</h2>
+          <ul class="rows">
+            {more.map((p) => (
+              <li>
+                <a href={l(`/blog/${p.id}/`)}>{p.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    )
+  }
+
+  <Shore explain />
 </Base>
 
 <style>
-  .post-tank {
-    margin-bottom: clamp(32px, 5vw, 48px);
-  }
-  .post-tank :global(.tank-frame) {
-    margin-inline: auto;
-  }
-  .post-tank--small :global(.tank-frame),
-  .post-tank--watch :global(.tank-frame) {
-    max-width: 260px;
-  }
-  .post-tank--medium :global(.tank-frame) {
-    max-width: 620px;
-  }
-  .post-tank--large :global(.tank-frame) {
-    max-width: 520px;
-  }
   .toc {
-    margin-bottom: clamp(28px, 4vw, 40px);
-    padding: 18px 22px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-m);
-    background: var(--surface);
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--line);
   }
   .toc ol {
-    margin: 0;
-    padding-left: 1.2em;
-    columns: 2;
-    column-gap: 24px;
-    font-size: 0.95rem;
+    padding: 0 0 18px;
   }
-  .toc li {
-    break-inside: avoid;
+  .toc li a {
+    display: block;
+    padding: 5px 0;
+    color: var(--link);
   }
-  .toc li + li {
-    margin-top: 6px;
+  .widget {
+    margin: 34px auto 0;
   }
-  @media (max-width: 600px) {
-    .toc ol {
-      columns: 1;
-    }
+  .widget--small {
+    width: 200px;
   }
-  .more {
-    margin-top: clamp(48px, 7vw, 80px);
-    padding-bottom: clamp(48px, 7vw, 80px);
+  .widget--watch {
+    width: 170px;
   }
-  .more h2 {
-    font-size: 1.2rem;
-    margin-bottom: 18px;
+  .widget--medium {
+    width: min(420px, 100%);
+  }
+  .widget--large {
+    width: min(360px, 100%);
   }
 </style>

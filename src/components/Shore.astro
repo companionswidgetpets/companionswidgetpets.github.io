@@ -1,0 +1,54 @@
+---
+/** Where every page ends up: the way to the App Store, and someone walking past it. */
+import Badge from './Badge.astro';
+import { sceneFish } from '../lib/scene';
+import { useLocale } from '../i18n/index.ts';
+
+interface Props {
+  /** Says what Companions is, for a page that may not have. */
+  explain?: boolean;
+}
+const { explain = false } = Astro.props;
+const { t, name } = useLocale(Astro.url);
+const config = {
+  id: 'shore',
+  unit: [1.6, 2.1],
+  bed: 2,
+  speed: 2,
+  fish: await sceneFish('shore', [{ species: 'crab' }, { species: 'hermit_crab' }, { species: 'starfish', only: 'wide' }, { species: 'sea_urchin', only: 'wide' }], name),
+};
+---
+
+<section class="shore" id="shore" data-tank={JSON.stringify(config)}>
+  <h2>{t.shore.title}</h2>
+  {explain && <p class="lead">{t.shore.text}</p>}
+  <Badge />
+  <div class="stage"></div>
+</section>
+
+<style is:global>
+  .shore {
+    position: relative;
+    margin-top: var(--gap);
+    padding: clamp(60px, 8vw, 110px) var(--side) 150px;
+    overflow: clip;
+    text-align: center;
+    background: linear-gradient(#fff, rgb(178 219 252));
+  }
+  .shore h2 {
+    font-size: clamp(2rem, 4.2vw, 3.875rem);
+  }
+  .shore .lead {
+    margin-top: 12px;
+    color: var(--ink-2);
+  }
+  .shore .badge-link {
+    margin-top: 26px;
+    position: relative;
+    z-index: 3;
+  }
+</style>
+
+<script>
+  import '../scripts/tank.js';
+</script>

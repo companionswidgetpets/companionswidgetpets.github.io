@@ -19,7 +19,7 @@ Quatro perguntas separam os bons do resto.
 
 | App | O widget | Cuidados | Ideal para |
 |---|---|---|---|
-| Companions | Grátis nos tamanhos pequeno, médio e grande, com oito peixes | Nenhum: nada para alimentar, ninguém morre | Peixes que nadam o dia todo, em todo lugar |
+| Companions | Grátis em todos os tamanhos, com oito peixes | Nenhum: nada para alimentar, ninguém morre | Peixes que nadam o dia todo, em todo lugar |
 | Aquarium Widgets | Só com o upgrade premium | Comida, limpeza, felicidade, níveis | Quem quer um jogo de cuidar |
 | ReefPocket | Grátis, com pacotes de peixes à venda | Toque para soltar comida; os peixes nunca morrem | Um recife grátis com widget na Tela Bloqueada |
 | Glass Aquarium | Grátis, com premium de compra única | Modo pet opcional | Aquários com visual de vidro para decorar |
@@ -31,13 +31,15 @@ O Companions nasceu de uma ideia só: os peixes têm que nadar na Tela de Iníci
 
 O que vem de graça:
 
-- o widget nos três tamanhos, e também no modo Em Espera
+- o widget em todos os tamanhos, incluindo o extragrande no iOS 27, e também no modo Em Espera
 - oito peixes: o Tropical, a Sardinha e o Baiacu com que todo aquário começa, mais o Pacote Água Doce
-- os oito estilos de aquário, os dezenove enfeites, a página Meus Aquários, onde você guarda uma prateleira inteira de criações, e dezoito aquários prontos na página Explorar
+- as nove cores de água, os 39 enfeites, a página Meus Aquários, onde você guarda uma prateleira inteira de criações, e aquários prontos em todos os tamanhos
 
-Ao todo, são 58 espécies desenhadas à mão, em doze pacotes. Os outros pacotes são compras únicas, ou vêm todos juntos com Todos os Peixes, que também coloca um relógio, a data, o clima, sua meta de passos ou a fase da Lua em um canto do aquário. Cada tamanho de widget é um aquário à parte, com seus próprios cinco peixes, então um recife pequeno e um aquário grande de baleias podem dividir a mesma Tela de Início.
+Ao todo, são 68 espécies desenhadas à mão, em catorze pacotes. Os outros pacotes são compras únicas, ou vêm todos juntos com Todos os Peixes + Insetos, que também coloca a hora, a data, o clima, sua meta de passos, os dias que faltam para uma data ou a fase da Lua em um canto do aquário. Cada tamanho de widget é um aquário à parte, com seus próprios cinco peixes, então um recife pequeno e um aquário grande de baleias podem dividir a mesma Tela de Início.
 
-Não há nada para cuidar. A opção de dar comida existe porque é divertido (solte uma pitada de ração na água e veja os peixes correrem atrás), mas ninguém passa fome se você nunca usar. Sem conta, sem publicidade, sem rastreamento, e o app fala doze idiomas. O mesmo aquário aparece no Apple Watch e, pelos widgets do iPhone, na Mesa do Mac; para o iPad, existe também um app completo do Companions.
+Não há nada para cuidar. A opção de dar comida existe porque é divertido (solte uma pitada de ração na água e veja os peixes correrem atrás), mas ninguém passa fome se você nunca usar. Sem conta, sem publicidade, sem rastreamento, e o app fala catorze idiomas. O mesmo aquário aparece no Apple Watch e, pelos widgets do iPhone, na Mesa do Mac; para o iPad, existe também um app completo do Companions.
+
+Os insetos de Todos os Peixes + Insetos moram na casa ao lado. Deslize para cima a partir do aquário e lá está [um jardim](/pt/gardens/), com borboletas, mariposas e uma abelha, e um widget só dele.
 
 O que ele não faz: o Companions mora na Tela de Início, não na Tela Bloqueada, onde os widgets são desenhados em uma cor só, o que transformaria os peixes em contornos cinza. Em vez disso, o aquário aparece com todas as cores no modo Em Espera. Requer o iOS 26 ou posterior.
 
@@ -76,7 +78,7 @@ Se você quer peixes que nadam de verdade, o dia todo, de graça em todos os tam
 
 ### Existe widget de aquário grátis para iPhone?
 
-Sim. O Companions coloca o aquário na sua Tela de Início de graça, nos tamanhos pequeno, médio e grande, com oito peixes, todos os estilos de aquário e todos os enfeites. Os widgets do ReefPocket também são grátis. Alguns outros apps de aquário são gratuitos para baixar, mas cobram pelo próprio widget, então confira antes de assinar.
+Sim. O Companions coloca o aquário na sua Tela de Início de graça, em todos os tamanhos, com oito peixes, todas as cores de água e todos os enfeites. Os widgets do ReefPocket também são grátis. Alguns outros apps de aquário são gratuitos para baixar, mas cobram pelo próprio widget, então confira antes de assinar.
 
 ### Widget de aquário gasta bateria?
 

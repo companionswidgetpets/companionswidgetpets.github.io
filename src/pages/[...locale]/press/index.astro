@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Badge from '../../../components/Badge.astro';
-import { absolute, app, species, packs, styles, props as allProps } from '../../../lib/site';
+import { absolute, app, fishSpecies, fishPacks, bugSpecies, bugPacks, styles, props as allProps } from '../../../lib/site';
 import { screenshots } from '../../../lib/pictures';
 import sync from '../../../data/sync.json';
 import { useLocale, localePaths } from '../../../i18n/index.ts';
@@ -21,7 +21,8 @@ const facts: [string, string][] = [
   [f.what, f.whatValue],
   [f.price, f.priceValue],
   [f.platforms, f.platformsValue(app.minimumOS)],
-  [f.fish, f.fishValue(species.length, packs.length)],
+  [f.fish, f.fishValue(fishSpecies.length, fishPacks.length)],
+  [f.bugs, f.bugsValue(bugSpecies.length, bugPacks.length)],
   [f.styles, list(styles.map((s) => name(s)))],
   [f.props, f.propsValue(decorations)],
   [f.complications, f.complicationsValue],
@@ -57,7 +58,7 @@ const email = `<a href="mailto:${app.supportEmail}">${app.supportEmail}</a>`;
       <p>{t.app.oneLiner}</p>
 
       <h2>{p.paragraphTitle}</h2>
-      <p>{p.paragraph({ species: species.length, props: decorations, languages: sync.languages.length, developer: app.developer })}</p>
+      <p>{p.paragraph({ species: fishSpecies.length, bugs: bugSpecies.length, props: decorations, languages: sync.languages.length, developer: app.developer })}</p>
 
       <h2>{p.factsTitle}</h2>
       <table>

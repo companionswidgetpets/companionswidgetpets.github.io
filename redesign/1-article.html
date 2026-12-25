@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make a tank: an article</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="art/icon.webp">
+<link rel="stylesheet" href="base.css">
+<style>
+@property --tint { syntax: '<color>'; inherits: true; initial-value: rgb(159 211 255); }
+body { --tint: rgb(159 211 255); --side: clamp(20px, 5vw, 72px); --h1: clamp(34px, min(3.9vw, 6.3svh), 76px); transition: --tint .7s ease; font-size: 19px; }
+h1 { font-size: var(--h1); }
+h2 { font-size: clamp(30px, 3.4vw, 48px); }
+.lead { font-size: clamp(18px, 1.5vw, 21px); color: var(--ink-2); text-wrap: pretty; }
+
+.hero { position: relative; margin-top: -68px; padding-top: 68px; background: linear-gradient(var(--tint), #fff 86%); overflow-x: clip; }
+.nav { position: relative; z-index: 6; display: flex; align-items: center; gap: 28px; height: 68px; padding: 0 var(--side); font-size: 16px; }
+.nav a { color: var(--ink); }
+.nav__home { display: flex; align-items: center; gap: 10px; margin-right: auto; font: 750 17px var(--title); font-stretch: 130%; }
+.nav__home:hover { text-decoration: none; }
+.nav__home img { border-radius: 8px; }
+.nav__links { display: flex; gap: 28px; }
+.nav__get { background: var(--ink); border-radius: 12px; padding: 9px 16px; font-weight: 600; }
+.nav a.nav__get { color: #fff; }
+.nav__get:hover { text-decoration: none; background: #26303f; }
+.nav__menu { display: none; }
+
+.say { text-align: center; padding: clamp(8px, 2.6vh, 34px) var(--side) 0; }
+.say .lead { margin: 12px auto 20px; color: #26313f; text-wrap: balance; }
+.say h1 span { display: block; }
+
+.toy { --w: min(100vw - 2 * var(--side), 1080px, max(600px, (100svh - 443px - 2.24 * var(--h1)) * 364 / 170)); container-type: inline-size; position: relative; width: var(--w); margin: clamp(18px, 2.8vh, 30px) auto 0; }
+.frame { position: relative; aspect-ratio: 364 / 170; overflow: hidden; border-radius: calc(var(--w) * .069); }
+@supports (corner-shape: squircle) { .frame { border-radius: calc(var(--w) * .0934); corner-shape: superellipse(1.54); } }
+.reel { height: 100%; transition: transform .8s cubic-bezier(.3, 1.12, .4, 1); }
+.reel .tank + .tank { margin-top: 28px; }
+.toy.is-garden .reel { transform: translateY(calc(-100% - 28px)); }
+.tank { cursor: pointer; }
+
+.set { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 16px; }
+.which { display: flex; gap: 20px; }
+.which button { display: flex; align-items: center; gap: 7px; font-weight: 600; opacity: .42; transition: opacity .2s; }
+.which button:hover { opacity: .75; }
+.which button[aria-pressed="true"] { opacity: 1; }
+.which img { width: 30px; height: 30px; }
+.dots { display: flex; gap: 11px; }
+.dot { position: relative; width: 26px; height: 26px; border-radius: 50%; background: var(--dot); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5), 0 1px 3px rgb(11 18 32 / .22); transition: scale .2s cubic-bezier(.3, 1.6, .5, 1); }
+.dot::before { content: ""; position: absolute; inset: -8px -5px; }
+.dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; transition: opacity .2s; }
+.dot:hover { scale: 1.12; }
+.dot[aria-pressed="true"]::after { opacity: 1; }
+@container (max-width: 690px) { .which { gap: 14px; } .dots { gap: 8px; } .dot { width: 22px; height: 22px; } .dot::before { inset: -10px -4px; } }
+.shuffle { justify-self: end; font-weight: 600; }
+.shuffle:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+.tray { position: relative; margin-top: 12px; padding-bottom: 12px; }
+.tray__scroll { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; mask: linear-gradient(90deg, transparent, #000 var(--side), #000 calc(100% - var(--side)), transparent); }
+.tray__scroll::-webkit-scrollbar { display: none; }
+.packs { display: flex; gap: 34px; width: max-content; padding: 0 calc(var(--side) + 6px); }
+.pack__name { position: sticky; left: calc(var(--side) + 14px); display: inline-block; margin-left: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.pack__row { display: flex; }
+.pick { width: 88px; padding: 6px 0 4px; border-radius: 16px; text-align: center; font-size: 13px; line-height: 1.25; color: var(--ink-2); -webkit-tap-highlight-color: transparent; }
+.pick img { width: 62px; height: 62px; margin: 0 auto 3px; transition: transform .3s cubic-bezier(.3, 1.7, .5, 1), opacity .3s; }
+.pick:hover img { transform: translateY(-5px) rotate(-7deg); }
+.pick:active img { transform: scale(.9); }
+.pick[aria-pressed="true"] img { opacity: .2; transform: none; }
+.pick[aria-pressed="true"] span { opacity: .5; }
+.pick span { display: block; padding: 0 3px; text-wrap: balance; }
+.tray__go { position: absolute; top: 36px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(11 18 32 / .1), 0 4px 14px rgb(11 18 32 / .14); display: grid; place-items: center; transition: opacity .2s; }
+.tray__go--back { left: 18px; } .tray__go--on { right: 18px; }
+.tray__go[disabled] { opacity: 0; pointer-events: none; }
+.tray__go svg { width: 18px; height: 18px; }
+
+.leap { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.leap__over { position: absolute; overflow: hidden; }
+.leap img { position: absolute; left: 0; top: 0; width: 1px; height: auto; max-width: none; transform-origin: 50% 50%; will-change: transform; }
+
+.part { padding: clamp(80px, 11vw, 150px) var(--side) 0; }
+.part > h2, .part > .lead { text-align: center; margin-inline: auto; }
+.part > h2 { max-width: 20em; }
+.part > .lead { max-width: 36em; margin-top: 14px; }
+
+.show { display: grid; grid-template-columns: 1fr minmax(0, 372px) 1fr; align-items: center; gap: clamp(20px, 5vw, 84px); max-width: 1240px; margin: clamp(36px, 5vw, 60px) auto 0; }
+.show figcaption { margin-top: 20px; text-align: center; color: var(--ink-2); font-size: 17px; }
+.phone { position: relative; aspect-ratio: 450 / 920; container-type: inline-size; }
+.phone__screen { position: absolute; left: 5.222%; top: 2.446%; width: 89.333%; height: 95%; overflow: hidden; border-radius: 13.4cqw; background: #000; }
+.phone__screen > img { width: 100%; height: 100%; }
+.phone > img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.widget { position: absolute; top: 10.3%; width: 40.88%; }
+.widget--1 { left: 6.63%; } .widget--2 { left: 52.49%; }
+.widget p { text-align: center; color: #fff; font-size: 2.72cqw; line-height: 1.2; margin-top: 1.6cqw; }
+.show__phone { overflow: hidden; height: min(620px, 160vw); mask: linear-gradient(#000 78%, transparent); }
+.standby { position: relative; width: min(100%, 440px); justify-self: end; margin: 0; }
+.standby__phone { position: relative; aspect-ratio: 920 / 450; container-type: inline-size; }
+.standby__phone > img { position: absolute; left: 50%; top: 50%; width: 48.913cqw; height: 100cqw; max-width: none; translate: -50% -50%; rotate: -90deg; }
+.standby__screen { position: absolute; inset: 5.2% 2.4%; border-radius: 6.6cqw; background: #000; color: #fff; }
+.standby__tank { position: absolute; left: 11%; top: 9%; width: auto; height: 82%; aspect-ratio: 1; }
+.standby__clock { position: absolute; left: 53%; right: 6%; top: 50%; translate: 0 -50%; font: 600 15.5cqw/1 var(--title); letter-spacing: -.04em; font-variant-numeric: tabular-nums; text-align: center; }
+.watch { width: min(62%, 210px); margin: 0; }
+.watch__in { position: relative; }
+.watch .tank { position: absolute; left: 12.84%; top: 21.82%; width: 74.31%; height: 56.37%; aspect-ratio: auto; }
+.watch img.watch__case { position: relative; width: 100%; pointer-events: none; }
+
+.garden { position: relative; margin-top: clamp(80px, 11vw, 150px); padding: 0 var(--side) clamp(270px, 24vw, 330px); text-align: center; overflow-x: clip; cursor: pointer; }
+.garden h2, .garden .lead { position: relative; z-index: 4; }
+.garden .lead { max-width: 34em; margin: 14px auto 0; }
+.bed { position: absolute; inset: auto 0 0; height: 260px; overflow: hidden; pointer-events: none; }
+.bed::after { content: ""; position: absolute; inset: auto 0 0; height: 44px; background: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / .55) 45%, #fff); }
+.plant { position: absolute; left: calc(var(--x) * 1%); bottom: calc(var(--s) * -1px); height: calc(var(--h) * var(--k, 1.18) * 1px); width: auto; max-width: none; translate: -50% 0; }
+.garden .stage { z-index: 3; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(48px, 7vw, 110px); width: min(100% - 2 * var(--side), 1100px); margin-inline: auto; padding-inline: 0; }
+.two h2 { text-align: left; margin: 0; }
+.words p { font-size: clamp(20px, 1.6vw, 23px); line-height: 1.5; text-wrap: pretty; }
+.words p + p { margin-top: .7em; }
+
+.lists h2 { font-size: clamp(26px, 2.4vw, 34px); margin-bottom: 16px; }
+.lists li, .lists details { border-top: 1px solid var(--line); }
+.lists li a, .lists summary { display: block; padding: 15px 0; color: var(--ink); }
+.lists summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.lists summary::-webkit-details-marker { display: none; }
+.lists summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 7px 5px 0 0; border: solid var(--ink-2); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .2s; }
+.lists details[open] summary::after { rotate: 225deg; translate: 0 5px; }
+.lists details p { padding: 0 28px 18px 0; color: var(--ink-2); font-size: 18px; }
+.lists .more { display: inline-block; margin-top: 18px; }
+
+.last { text-align: center; padding-bottom: clamp(80px, 10vw, 130px); }
+.last h2 { max-width: 20em; }
+.last .badge { margin-top: 28px; }
+
+.foot { border-top: 1px solid var(--line); padding: 36px var(--side) 40px; display: grid; gap: 18px; font-size: 16px; color: var(--ink-2); }
+.foot a { color: var(--ink-2); }
+.foot__made { display: flex; align-items: center; gap: 0; color: var(--ink); }
+.foot__made img { border-radius: 50%; } .foot__made img + img { margin-left: -10px; box-shadow: 0 0 0 2px #fff; } .foot__made span { margin-left: 12px; }
+.foot__links, .foot__lang { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot__legal { font-size: 13px; }
+
+@media (max-width: 1000px) {
+  .show { grid-template-columns: 1fr 1fr; justify-items: center; }
+  .show__phone { grid-column: 1 / -1; grid-row: 1; width: min(100%, 372px); }
+  .standby { justify-self: center; }
+}
+@media (max-width: 700px) {
+  body { font-size: 18px; }
+  h1 { font-size: clamp(30px, 8.7vw, 40px); font-stretch: 125%; }
+  h2 { font-stretch: 125%; }
+  .nav { height: 58px; gap: 12px; }
+  .hero { margin-top: -58px; padding-top: 58px; }
+  .nav__links { display: none; }
+  .nav__get { padding: 7px 13px; font-size: 15px; }
+  .nav__menu { display: block; position: relative; }
+  .nav__menu summary { display: grid; gap: 6px; padding: 14px 4px; list-style: none; cursor: pointer; } .nav__menu summary::-webkit-details-marker { display: none; }
+  .nav__menu i { width: 22px; height: 2px; border-radius: 2px; background: var(--ink); }
+  .nav__menu nav { position: absolute; right: -4px; top: 46px; z-index: 20; width: 190px; padding: 8px 0; background: #fff; border-radius: 18px; box-shadow: 0 10px 40px rgb(11 18 32 / .2); }
+  .nav__menu nav a { display: block; padding: 11px 20px; font-size: 18px; }
+  .say { padding-top: 10px; }
+  .say .lead { margin: 8px auto 14px; font-size: 17px; line-height: 1.45; }
+  .say .badge img { height: 48px; }
+  .toy { --w: calc(100vw - 32px); margin-top: 16px; }
+  .toy .set { grid-template-columns: 1fr auto; margin-top: 10px; }
+  .which img { width: 26px; height: 26px; }
+  .dot { width: 26px; height: 26px; }
+  .dots { position: absolute; left: 6px; right: 6px; top: calc(100% + 136px); justify-content: space-between; }
+  .tray { margin-top: 8px; padding-bottom: 58px; }
+  .tray__go { display: none; }
+  .packs { gap: 22px; } .pick { width: 78px; } .pick img { width: 56px; height: 56px; }
+  .watch { width: 74%; }
+  .show { gap: 28px 20px; } .show figcaption { margin-top: 12px; font-size: 16px; }
+  .plant { --k: .9; }
+  .plant[data-i="0"], .plant[data-i="3"], .plant[data-i="5"], .plant[data-i="7"], .plant[data-i="9"], .plant[data-i="11"], .plant[data-i="13"], .plant[data-i="15"], .plant[data-i="17"], .plant[data-i="19"] { display: none; }
+  .garden { padding-bottom: 240px; }
+  .two { grid-template-columns: 1fr; gap: 14px 0; }
+  .lists { gap: 56px 0; }
+}
+
+.meta { text-wrap: balance; }
+.prose { max-width: 680px; margin-inline: auto; font-size: 19px; line-height: 1.62; }
+.prose > * + * { margin-top: 1.05em; }
+.prose h2 { font-size: clamp(25px, 2.2vw, 32px); line-height: 1.2; margin-top: 1.9em; text-align: left; }
+.prose h3 { font: 650 20px/1.4 var(--text); margin-top: 1.6em; }
+.prose h2 + *, .prose h3 + * { margin-top: .6em; }
+.prose a { text-decoration: underline; text-decoration-color: rgb(8 115 196 / .35); text-underline-offset: .18em; }
+.prose a:hover { text-decoration-color: currentColor; }
+.prose ul { list-style: none; } .prose li { position: relative; padding-left: 1.3em; } .prose li + li { margin-top: .4em; }
+.prose li::before { content: ""; position: absolute; left: .15em; top: .66em; width: .42em; height: .42em; border-radius: 50%; background: var(--spot, #7acc87); }
+.scroll { overflow-x: auto; margin-inline: calc(-1 * max(0px, min(90px, (100vw - 800px) / 2))); }
+.prose table { border-collapse: collapse; width: 100%; font-size: 17px; line-height: 1.4; }
+.prose th { text-align: left; font-weight: 650; padding: 0 18px 10px 0; }
+.prose td { vertical-align: top; padding: 13px 18px 13px 0; border-top: 1px solid var(--line); }
+.prose td:first-child { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) { .prose { font-size: 18px; } .prose table { min-width: 560px; font-size: 16px; } }
+
+body { --tint: rgb(178 230 182); }
+.say h1 { font-size: clamp(30px, 3.3vw, 48px); max-width: 21em; margin-inline: auto; }
+.say .lead { max-width: 36em; margin: 14px auto 0; }
+.say .meta { margin-top: 12px; font-size: 16px; color: #41504a; }
+.toy { --w: min(100vw - 2 * var(--side), 680px); }
+.frame .tank { height: 100%; }
+.hero { padding-bottom: 8px; }
+.article { padding: clamp(30px, 4vw, 54px) var(--side) 0; }
+.nextup { max-width: 680px; margin-inline: auto; }
+.nextup h2 { font-size: clamp(25px, 2.2vw, 32px); text-align: left; margin-bottom: 14px; }
+.nextup li { border-top: 1px solid var(--line); } .nextup li a { display: block; padding: 15px 0; color: var(--ink); }
+@media (max-width: 700px) { .toy { --w: calc(100vw - 32px); } .say .lead { font-size: 18px; } .tray { padding-bottom: 12px; } }
+</style>
+</head>
+<body id="top">
+<header class="nav">
+  <a class="nav__home" href="1-make-a-tank.html"><img src="art/icon.webp" width="32" height="32" alt="">Companions</a>
+  <nav class="nav__links" aria-label="Site"><a href="/packs/">Fish</a><a href="/gardens/">Gardens</a><a href="/blog/">Blog</a><a href="/help/">Help</a></nav>
+  <a class="nav__get" href="https://apps.apple.com/app/companions-widget-pets/id6811950512" target="_blank" rel="noopener">Get the app</a>
+  <details class="nav__menu"><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Menu"><a href="/packs/">Fish</a><a href="/gardens/">Gardens</a><a href="/blog/">Blog</a><a href="/help/">Help</a></nav></details>
+</header>
+<main>
+<article>
+<header class="hero">
+  <div class="say"><h1>The best garden, flower and butterfly widgets for iPhone</h1><p class="lead">Garden widgets for iPhone compared: butterflies that fly about all day, a flower box that follows the seasons, a new flower each morning and a plant to water.</p><p class="meta">By Tiaan, 25 December 2026. A 4 minute read.</p></div>
+  <div class="toy" role="group" aria-label="Make a garden"><div class="frame"><div class="tank tank--medium" id="garden"></div></div></div>
+  <div class="tray"><button class="tray__go tray__go--back" type="button" aria-label="Back" disabled><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 3 5.5 9l6 6"/></svg></button><div class="tray__scroll"><ul class="packs"><li class="pack"><a class="pack__name" href="/packs/">Free with the app</a><div class="pack__row"><button class="pick" type="button" data-id="blue_morpho" aria-pressed="false"><img src="art/fish/blue_morpho.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Blue morpho</span></button><button class="pick" type="button" data-id="honey_bee" aria-pressed="false"><img src="art/fish/honey_bee.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Honey bee</span></button><button class="pick" type="button" data-id="caterpillar" aria-pressed="false"><img src="art/fish/caterpillar.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Caterpillar</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/butterfly/">Butterfly Pack</a><div class="pack__row"><button class="pick" type="button" data-id="monarch" aria-pressed="false"><img src="art/fish/monarch.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Monarch</span></button><button class="pick" type="button" data-id="cabbage_white" aria-pressed="false"><img src="art/fish/cabbage_white.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Cabbage white</span></button><button class="pick" type="button" data-id="tiger_swallowtail" aria-pressed="false"><img src="art/fish/tiger_swallowtail.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Tiger swallowtail</span></button><button class="pick" type="button" data-id="pink_glasswing" aria-pressed="false"><img src="art/fish/pink_glasswing.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Pink glasswing</span></button><button class="pick" type="button" data-id="red_admiral" aria-pressed="false"><img src="art/fish/red_admiral.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Red admiral</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/moth/">Moth Pack</a><div class="pack__row"><button class="pick" type="button" data-id="rosy_maple_moth" aria-pressed="false"><img src="art/fish/rosy_maple_moth.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Rosy maple moth</span></button><button class="pick" type="button" data-id="atlas_moth" aria-pressed="false"><img src="art/fish/atlas_moth.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Atlas moth</span></button><button class="pick" type="button" data-id="white_moth" aria-pressed="false"><img src="art/fish/white_moth.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>White moth</span></button><button class="pick" type="button" data-id="luna_moth" aria-pressed="false"><img src="art/fish/luna_moth.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Luna moth</span></button><button class="pick" type="button" data-id="tiger_moth" aria-pressed="false"><img src="art/fish/tiger_moth.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Tiger moth</span></button></div></li><li class="pack"><a class="pack__name" href="/packs/butterfly2/">Butterfly Pack II</a><div class="pack__row"><button class="pick" type="button" data-id="blue_swallowtail" aria-pressed="false"><img src="art/fish/blue_swallowtail.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Blue swallowtail</span></button><button class="pick" type="button" data-id="buckeye" aria-pressed="false"><img src="art/fish/buckeye.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Buckeye</span></button><button class="pick" type="button" data-id="peacock" aria-pressed="false"><img src="art/fish/peacock.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Peacock</span></button><button class="pick" type="button" data-id="sulphur" aria-pressed="false"><img src="art/fish/sulphur.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Sulphur</span></button><button class="pick" type="button" data-id="zebra_longwing" aria-pressed="false"><img src="art/fish/zebra_longwing.webp" width="64" height="64" alt="" loading="lazy" draggable="false"><span>Zebra longwing</span></button></div></li></ul></div><button class="tray__go tray__go--on" type="button" aria-label="More"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3l6 6-6 6"/></svg></button></div>
+  <div class="leap" aria-hidden="true"></div>
+</header>
+<div class="article"><div class="prose">
+<p>A garden widget puts something growing on your iPhone Home Screen: a box of flowers, a houseplant, or a whole garden with butterflies in it. There are only a handful, and no two work the same way. One moves all day, one follows the seasons, one brings a new flower every morning, and one tells you when it is thirsty.</p>
+<p>We make the one with the butterflies, Companions, so read this knowing that. Everything we say about the others comes from their own App Store listings as they stood on 25 December 2026.</p>
+<h2 id="the-quick-comparison">The quick comparison</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>What you see</th>
+<th>Where it goes</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Companions</td>
+<td>A garden with butterflies, moths and bees flying about</td>
+<td>Home Screen, in every size</td>
+<td>Free, with more bugs to buy</td>
+</tr>
+<tr>
+<td>Bloembox</td>
+<td>A flower box from above, in season</td>
+<td>Home Screen, small and medium</td>
+<td>Free, with themed boxes to buy</td>
+</tr>
+<tr>
+<td>WidgetGarden</td>
+<td>A miniature garden that changes with the time of day</td>
+<td>Home Screen, small and large</td>
+<td>Free, with a monthly plan</td>
+</tr>
+<tr>
+<td>Flora</td>
+<td>A new flower every morning, with its name</td>
+<td>Home Screen and Lock Screen</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>NanoPlant</td>
+<td>A houseplant that looks real</td>
+<td>Home Screen or Lock Screen</td>
+<td>Free, with one purchase for everything</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-companions-a-garden-with-butterflies-in-it">1. Companions: a garden with butterflies in it</h2>
+<p>Most garden widgets are a picture of a garden. This one has somebody living in it.</p>
+<p>Companions began as an aquarium widget, and since December 2026 there is a garden under the tank: swipe up and you are in it. Butterflies wander about, come down on a rose or a fence post, and sit there opening and closing their wings. The honey bee hovers. The caterpillar walks along the ground and climbs things. It all happens on the Home Screen too, with the app closed, because iOS moves them the way it sweeps the hands of a clock. <a href="/blog/how-the-widget-animates/">How the widget moves</a> explains the trick.</p>
+<p>What you get for free:</p>
+<ul>
+<li>the garden widget in small, medium and large, and in extra large on iOS 27</li>
+<li>three bugs: a blue morpho, a honey bee and a caterpillar</li>
+<li>every flower, tree and fence, in every colour of garden</li>
+<li>ready-made gardens to start from, or an empty one to plant yourself</li>
+</ul>
+<p>There are 18 bugs in all. The other fifteen come in three packs, <a href="/gardens/">two of butterflies and one of moths</a>, each bought once. Nothing needs looking after. There is a watering can, and a flower grows wherever you use it, but that is a game and not a chore.</p>
+<p>What it doesn’t do: there is no Lock Screen widget, and it needs iOS 26 or later.</p>
+<h2 id="2-bloembox-a-flower-box-that-follows-the-seasons">2. Bloembox: a flower box that follows the seasons</h2>
+<p>Bloembox: Flower Widget is a flower box seen from above. What grows in it changes with the season and the time of day. All four seasons and four planters are free, in small and medium, and its listing promises no account, no ads and no tracking. Themed boxes, such as a butterfly meadow, are sold one at a time or all together. A lovely choice if you want flowers and no fuss.</p>
+<h2 id="3-widgetgarden-a-small-garden-by-the-hour">3. WidgetGarden: a small garden by the hour</h2>
+<p>WidgetGarden shows a miniature garden as a picture that changes through the day, from morning to noon, evening and night. There are Japanese gardens, moss, a tea house, cherry blossom and an English garden, in small and large. It is free to download, with a monthly plan. Pick it for a quiet Home Screen that keeps time with the day.</p>
+<h2 id="4-flora-a-new-flower-every-morning">4. Flora: a new flower every morning</h2>
+<p>Flora – Flower of The Day is more almanac than garden. Each morning brings a photo of a different flower, with its name, its Latin name and a fact about it, on the Home Screen or the Lock Screen. It is free. Pick it if you’d like to know what you are looking at on your next walk.</p>
+<h2 id="5-nanoplant-a-houseplant-that-needs-you">5. NanoPlant: a houseplant that needs you</h2>
+<p>NanoPlant is a single, very real-looking houseplant in a widget, on the Home Screen or the Lock Screen. You water it by hand, and it lets you know when it is thirsty. It is for iPhone only, free to download, and one purchase opens every pot and every view. If you like to be needed a little, this is the one.</p>
+<h2 id="if-you-want-a-garden-game-instead">If you want a garden game instead</h2>
+<p>Window Garden and My Little Terrarium are both gentle games about growing plants. They are apps you open and play rather than widgets first, so look there if you want something to do and not only something to look at.</p>
+<h2 id="how-to-add-a-garden-widget">How to add a garden widget</h2>
+<p>Open the app once. Then touch and hold an empty part of your Home Screen, tap <strong>Edit</strong>, then <strong>Add Widget</strong>, find the app and choose a size. In Companions, swipe past the fish tanks until you reach <strong>Garden</strong>. The <a href="/help/garden-widget/">step-by-step guide</a> has the details.</p>
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="is-there-a-butterfly-widget-for-iphone">Is there a butterfly widget for iPhone?</h3>
+<p>Yes. Companions has a garden widget where butterflies and moths fly about on your Home Screen all day and land on the flowers you plant. It is free, with a blue morpho, a honey bee and a caterpillar to start with.</p>
+<h3 id="is-there-a-free-flower-widget-for-iphone">Is there a free flower widget for iPhone?</h3>
+<p>Yes, several. Bloembox’s four seasons are free, Flora shows a new flower every day at no cost, and Companions comes with all of its flowers and three bugs.</p>
+<h3 id="do-garden-widgets-move">Do garden widgets move?</h3>
+<p>Most are pictures that change with the hour, the day or the season. In Companions the butterflies, the moths and the bee are always on the move, even with the app closed.</p>
+<h3 id="do-i-have-to-water-a-garden-widget">Do I have to water a garden widget?</h3>
+<p>Only in NanoPlant, where watering is the whole idea. In Companions you can water the garden for fun, and nothing happens if you never do.</p>
+</div></div>
+</article>
+<section class="part last"><h2><span id="crew"></span> would like to live on your phone.</h2><a class="badge " href="https://apps.apple.com/app/companions-widget-pets/id6811950512" target="_blank" rel="noopener" aria-label="Download Companions on the App Store"><img src="art/badge.webp" width="184" height="52" alt="Download on the App Store"></a></section>
+<section class="nextup" style="padding-inline:var(--side);box-sizing:content-box;padding-bottom:clamp(70px,9vw,120px)"><h2>Keep reading</h2><ul><li><a href="/blog/butterfly-or-moth/">Butterfly or moth? How to tell the difference</a></li><li><a href="/blog/best-aquarium-widget-apps-iphone/">The best aquarium widget apps for iPhone in 2026</a></li><li><a href="/blog/cutest-widget-apps-iphone/">The cutest widget apps for your iPhone (2026)</a></li><li><a href="/blog/aesthetic-iphone-home-screen-ideas/">8 aesthetic iPhone Home Screen ideas (with a tank to match)</a></li></ul></section>
+</main>
+<footer class="foot">
+  <p class="foot__made"><img src="art/tiaan.webp" width="44" height="44" alt=""><img src="art/shea.webp" width="44" height="44" alt=""><span>Made by Tiaan and Shea in South Korea.</span></p>
+  <nav class="foot__links" aria-label="Footer"><a href="/packs/">Fish and packs</a><a href="/gardens/">Gardens</a><a href="/styles/">Tank styles</a><a href="/blog/">Blog</a><a href="/help/">Help</a><a href="/whats-new/">What's new</a><a href="/press/">Press kit</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+  <nav class="foot__lang" aria-label="Language"><span aria-current="true">English</span><a href="/de/">Deutsch</a><a href="/es/">Español</a><a href="/fr/">Français</a><a href="/pt/">Português</a><a href="/ru/">Русский</a><a href="/ja/">日本語</a><a href="/ko/">한국어</a><a href="/zh-hans/">简体中文</a><a href="/zh-hant/">繁體中文</a></nav>
+  <p class="foot__legal">© 2026 Companions. Apple, the Apple logo, iPhone, iPad, Mac, Apple Watch and App Store are trademarks of Apple Inc.</p>
+</footer>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="leap.js"></script>
+<script src="sketch.js"></script>
+<script>
+const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const D = DATA;
+let mine = ["monarch","blue_morpho","luna_moth","honey_bee","caterpillar"];
+const garden = new Scene($('#garden'), { size: 'medium', habitat: 'garden', style: 'pond', fish: mine, props: D.gardens.medium.pond, tap: 'petals' });
+function show() {
+  const n = mine.map((id) => D.species[id].name);
+  $('#crew').textContent = n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n.at(-1) : n[0] || 'A butterfly or two';
+  for (const b of $$('.pick')) b.setAttribute('aria-pressed', mine.includes(b.dataset.id));
+}
+$('.tray').addEventListener('click', (e) => {
+  const b = e.target.closest('.pick'), id = b?.dataset.id;
+  if (!b) return;
+  if (mine.includes(id)) { mine = mine.filter((x) => x !== id); garden.remove(id); }
+  else { while (mine.length >= 5) garden.remove(mine.shift()); mine.push(id); leap(garden, id, $('img', b), $('.leap')); }
+  show();
+});
+const t = $('.tray__scroll'), [back, forth] = $$('.tray__go');
+const edges = () => { back.disabled = t.scrollLeft < 8; forth.disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8; };
+t.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges);
+for (const [b, way] of [[back, -1], [forth, 1]]) b.addEventListener('click', () => t.scrollBy({ left: way * innerWidth * 0.7, behavior: calm.matches ? 'auto' : 'smooth' }));
+show(); edges();
+</script>
+</body>
+</html>

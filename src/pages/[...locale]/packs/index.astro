@@ -1,13 +1,19 @@
 ---
+/** Every pack of fish and of bugs, and how packs work. */
 import Base from '../../../layouts/Base.astro';
+import Opening from '../../../components/Opening.astro';
 import PackGrid from '../../../components/PackGrid.astro';
-import { absolute, species, packs, freeSpecies } from '../../../lib/site';
+import Shore from '../../../components/Shore.astro';
+import { absolute, packs, fishSpecies, freeFish, fishPacks, bugSpecies, bugPacks } from '../../../lib/site';
+import { fitWords } from '../../../lib/fit';
+import { scenes } from '../../../lib/scenes';
 import { useLocale, localePaths } from '../../../i18n/index.ts';
 
 export function getStaticPaths() {
   return localePaths();
 }
 const { t, l, name } = useLocale(Astro.url);
+const p = t.packs;
 
 const crumbs = {
   '@type': 'BreadcrumbList',
@@ -16,29 +22,39 @@ const crumbs = {
     { '@type': 'ListItem', position: 2, name: t.footer.packs, item: absolute(l('/packs/')) },
   ],
 };
+// In the order the page shows them: the fish, then the bugs.
 const list = {
   '@type': 'ItemList',
-  name: t.packs.listName,
+  name: p.listName,
   numberOfItems: packs.length,
-  itemListElement: packs.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: name(p), url: absolute(l(`/packs/${p.id}/`)) })),
+  itemListElement: [...fishPacks, ...bugPacks].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: name(x), url: absolute(l(`/packs/${x.id}/`)) })),
 };
 ---
 
-<Base title={t.packs.title} description={t.packs.description(species.length, freeSpecies.length)} jsonLd={[crumbs, list]}>
-  <section class="page-head">
-    <div class="container">
-      <span class="kicker">{t.packs.kicker(species.length, packs.length)}</span>
-      <h1>{t.packs.h1}</h1>
-      <p class="lead">{t.packs.lead(freeSpecies.length)}</p>
-    </div>
+<Base title={p.title} description={p.description({ species: fishSpecies.length, free: freeFish.length, bugs: bugSpecies.length })} jsonLd={[crumbs, list]} water={scenes.packs}>
+  <Opening {...scenes.packs}>
+    <h1 style={fitWords(p.h1)}>{p.h1}</h1>
+    <p class="lead">{p.lead(freeFish.length)}</p>
+  </Opening>
+
+  <section class="part part--first" id="fish">
+    <PackGrid packs={fishPacks} />
   </section>
-  <section class="section--tight">
-    <div class="container">
-      <PackGrid />
-      <div class="prose" style="margin-top:56px">
-        <h2>{t.packs.howTitle}</h2>
-        {t.packs.howHtml.map((paragraph) => <p set:html={paragraph} />)}
+
+  <section class="part part--middle" id="bugs">
+    <h2>{p.bugsTitle}</h2>
+    <p class="lead" set:html={p.bugsLeadHtml(l('/gardens/'))} />
+    <PackGrid packs={bugPacks} level="h3" />
+  </section>
+
+  <section class="part" id="how">
+    <div class="two">
+      <h2>{p.howTitle}</h2>
+      <div class="prose">
+        {p.howHtml.map((paragraph) => <p set:html={paragraph} />)}
       </div>
     </div>
   </section>
+
+  <Shore explain />
 </Base>

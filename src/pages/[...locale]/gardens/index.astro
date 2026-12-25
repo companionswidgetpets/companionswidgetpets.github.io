@@ -1,0 +1,148 @@
+---
+/** The gardens: what goes on in one, every bug, the ready-made ones and how to add the widget. */
+import Base from '../../../layouts/Base.astro';
+import Badge from '../../../components/Badge.astro';
+import Opening from '../../../components/Opening.astro';
+import PackGrid from '../../../components/PackGrid.astro';
+import Shore from '../../../components/Shore.astro';
+import Tank from '../../../components/Tank.astro';
+import { absolute, app, bugPacks, bugSpecies, styleById } from '../../../lib/site';
+import { fitWords } from '../../../lib/fit';
+import { scenes } from '../../../lib/scenes';
+import { gardenProps, readyGardens } from '../../../lib/tanks';
+import { useLocale, localePaths } from '../../../i18n/index.ts';
+
+export function getStaticPaths() {
+  return localePaths();
+}
+const { t, l, name } = useLocale(Astro.url);
+const g = t.gardens;
+
+const pageLd = {
+  '@type': 'WebPage',
+  name: g.title,
+  description: g.description(bugSpecies.length),
+  url: absolute(l('/gardens/')),
+  about: { '@id': `${app.siteUrl}/#app` },
+};
+const faqLd = {
+  '@type': 'FAQPage',
+  mainEntity: g.questions.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const crumbs = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Companions', item: absolute(l('/')) },
+    { '@type': 'ListItem', position: 2, name: t.footer.gardens, item: absolute(l('/gardens/')) },
+  ],
+};
+---
+
+<Base title={g.title} description={g.description(bugSpecies.length)} jsonLd={[pageLd, faqLd, crumbs]} water={scenes.gardens}>
+  <Opening {...scenes.gardens} label={g.tankLabel}>
+    <h1 style={fitWords(g.h1)}>{g.h1}</h1>
+    <p class="lead">{g.lead}</p>
+    <Badge loading="eager" />
+  </Opening>
+
+  <section class="part part--first" id="life">
+    <h2>{g.lifeTitle}</h2>
+    <div class="three">
+      {
+        g.life.map((item) => (
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="part part--middle" id="bugs">
+    <h2>{g.bugsTitle}</h2>
+    <p class="lead">{g.bugsLead}</p>
+    <PackGrid packs={bugPacks} level="h3" />
+  </section>
+
+  <section class="part part--middle" id="plants">
+    <h2>{g.plantTitle}</h2>
+    <p class="lead">{g.plantLead}</p>
+    <div class="ready">
+      {
+        readyGardens.map(({ style, bugs }) => (
+          <Tank
+            id={`ready-${style}`}
+            habitat="garden"
+            size="small"
+            style={style}
+            fish={bugs.map((species) => ({ species }))}
+            props={gardenProps('small', style)}
+            label={g.plantLabel(name(styleById(style)))}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="part" id="widget">
+    <div class="two two--even">
+      <div>
+        <h2>{g.howTitle}</h2>
+        <div class="prose steps">
+          <ol>
+            {g.stepsHtml.map((step) => <li set:html={step} />)}
+          </ol>
+          <p>{g.after}</p>
+        </div>
+      </div>
+      <div>
+        <h2>{g.questionsTitle}</h2>
+        <div class="rows">
+          {
+            g.questions.map(({ q, a }) => (
+              <details name="questions">
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))
+          }
+        </div>
+        <a class="more" href={l('/help/#gardens')}>{g.allQuestions}</a>
+      </div>
+    </div>
+  </section>
+
+  <Shore />
+</Base>
+
+<style>
+  .three {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px clamp(28px, 4.4vw, 64px);
+    margin-top: 28px;
+  }
+  .three h3 {
+    margin-bottom: 6px;
+  }
+  .three p {
+    color: var(--ink-2);
+  }
+  .ready {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 32px);
+  }
+  .steps {
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) {
+    .three {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ready {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

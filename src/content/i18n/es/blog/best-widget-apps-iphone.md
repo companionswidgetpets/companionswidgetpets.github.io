@@ -10,9 +10,9 @@ Companions, la primera de la lista, la hacemos nosotros. Las demás son apps que
 
 ### Companions: un acuario con peces que nadan de verdad
 
-La mayoría de los widgets son imágenes fijas que iOS cambia cada cierto tiempo. El widget de Companions es una pecera donde los peces nadan sin parar, girando, deslizándose y soltando alguna que otra burbuja, con la app cerrada y sin gastar batería. Eliges los peces entre 58 especies dibujadas a mano, les pones nombre y decoras su pecera.
+La mayoría de los widgets son imágenes fijas que iOS cambia cada cierto tiempo. El widget de Companions es una pecera donde los peces nadan sin parar, girando, deslizándose y soltando alguna que otra burbuja, con la app cerrada y sin gastar batería. Eliges los peces entre 68 especies dibujadas a mano, les pones nombre y decoras su pecera. Si deslizas hacia arriba en la app, también hay [un jardín](/es/gardens/) con mariposas, que tiene su propio widget.
 
-Además es útil: con Todos los peces, una esquina de la pecera puede mostrar la hora, la fecha, el clima, tu meta de pasos o la fase lunar, así que un solo widget cumple dos funciones. El widget es gratis en tamaño pequeño, mediano y grande, con ocho peces, y funciona en el modo En reposo, en el Apple Watch, en el iPad y en Mac. En [cómo nadan los peces](/es/blog/how-the-widget-animates/) te explicamos el truco.
+Además es útil: con Todos los peces + insectos, una esquina de la pecera puede mostrar la hora, la fecha, el clima, tu meta de pasos, una cuenta atrás o la fase lunar, así que un solo widget cumple dos funciones. El widget es gratis en todos los tamaños, con ocho peces, y funciona en el modo En reposo, en el Apple Watch, en el iPad y en Mac. En [cómo nadan los peces](/es/blog/how-the-widget-animates/) te explicamos el truco.
 
 ### Pixel Pals: una mascota que se pasea
 

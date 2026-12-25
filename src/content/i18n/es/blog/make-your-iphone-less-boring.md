@@ -10,7 +10,7 @@ La primera app de la lista, Companions, la hacemos nosotros. Las demás son apps
 
 ### 1. Companions: peces en tu pantalla de inicio
 
-El remedio más rápido para una pantalla de inicio aburrida es ponerle algo vivo. Companions pone un pequeño acuario en un widget, y los peces nadan de verdad, todo el día, con la app cerrada. Los eliges entre 58 especies dibujadas a mano (entre ellas un fantasma, un robot y un submarino diminuto, para cuando los peces te parezcan demasiado sensatos), les pones nombre y decoras la pecera. Algunas mañanas, uno de ellos te saluda. El widget es gratis en todos los tamaños.
+El remedio más rápido para una pantalla de inicio aburrida es ponerle algo vivo. Companions pone un pequeño acuario en un widget, y los peces nadan de verdad, todo el día, con la app cerrada. Los eliges entre 68 especies dibujadas a mano (entre ellas un fantasma, un robot y un submarino diminuto, para cuando los peces te parezcan demasiado sensatos), les pones nombre y decoras la pecera. Algunas mañanas, uno de ellos te saluda. O ten mariposas en su lugar, en [el jardín](/es/gardens/) que hay debajo de la pecera. Los dos widgets son gratis en todos los tamaños.
 
 ### 2. Pixel Pals: una mascota en la Dynamic Island
 

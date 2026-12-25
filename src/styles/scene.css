@@ -1,0 +1,50 @@
+/* What scripts/tank.js draws into a scene: the animals, and what a tap brings. Shared by the
+   tanks behind glass (Tank.astro) and the open water at the top of a page (Opening.astro). */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.stage > * {
+  position: absolute;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.fish {
+  left: 0;
+  top: 0;
+  width: calc(var(--g) * var(--u, 1px));
+  height: calc(var(--g) * var(--u, 1px));
+  will-change: transform;
+  filter: drop-shadow(0 calc(1 * var(--u, 1px)) calc(2 * var(--u, 1px)) rgb(0 0 0 / 0.12));
+}
+.fish[hidden] {
+  display: none;
+}
+/* In the distance. */
+.fish--far {
+  opacity: 0.34;
+}
+.bubble,
+.petal,
+.flake {
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.petal {
+  border-radius: 70% 70% 50% 50%;
+  filter: drop-shadow(0 1px 1px rgb(20 50 20 / 0.18));
+}
+.petal--grass {
+  border-radius: 100% 0 100% 0;
+}
+.flake {
+  border-radius: 50%;
+}
+.heart {
+  z-index: 5;
+}

@@ -63,19 +63,31 @@ const SAMPLES = {
     ['large', SENTINEL(1), 1],
     ['watch', SENTINEL(1), 2],
   ],
-  'ld.features': [[{ species: 58, packs: 12, props: 19 }]],
+  'tank.gardenLabel': [
+    ['small', SENTINEL(1), 3],
+    ['medium', SENTINEL(1), 5],
+    ['large', SENTINEL(1), 1],
+    ['watch', SENTINEL(1), 2],
+  ],
+  'ld.features': [[{ species: 68, packs: 14, bugs: 18, bugPacks: 4, props: 39 }]],
+  'packs.description': [[{ species: 68, free: 8, bugs: 18 }]],
+  'packs.kicker': [[{ species: 68, bugs: 18, packs: 18 }]],
   'pack.description': [
     [{ tagline: SENTINEL(0), pack: SENTINEL(1), count: 5, fish: SENTINEL(2), free: true }],
     [{ tagline: SENTINEL(0), pack: SENTINEL(1), count: 3, fish: SENTINEL(2), free: false }],
   ],
-  'pack.fishText': ['swimmer', 'floater', 'creeper', 'crawler'].flatMap((swim) => [1, 1.2, 0.9].map((scale) => [SENTINEL(0), swim, scale])),
-  'press.paragraph': [[{ species: 58, props: 19, languages: 12, developer: SENTINEL(0) }]],
+  'pack.garden.description': [
+    [{ tagline: SENTINEL(0), pack: SENTINEL(1), count: 3, bugs: SENTINEL(2), free: true }],
+    [{ tagline: SENTINEL(0), pack: SENTINEL(1), count: 5, bugs: SENTINEL(2), free: false }],
+  ],
+  'pack.fishText': ['swimmer', 'floater', 'creeper', 'uprightCreeper', 'crawler'].flatMap((swim) => [1, 1.2, 0.9].map((scale) => [SENTINEL(0), swim, scale])),
+  'press.paragraph': [[{ species: 68, bugs: 18, props: 39, languages: 14, developer: SENTINEL(0) }]],
   'footer.legal': [[2026, SENTINEL(1)]],
 };
 /** Lists whose length is the language's own choice. */
 const FREE_LENGTH = ['ld.alternateNames'];
 /** Counts, tried at several sizes so that a language's plural rules are all exercised. */
-const COUNTS = [1, 2, 3, 5, 8, 12, 19, 21, 58, 101];
+const COUNTS = [1, 2, 3, 5, 8, 14, 18, 21, 39, 68, 101];
 
 function kind(value) {
   return Array.isArray(value) ? 'array' : value === null ? 'null' : typeof value;
@@ -211,7 +223,7 @@ function checkContent() {
   const packs = JSON.parse(readFileSync(join(ROOT, 'src/data/packs.json'), 'utf8')).map((p) => p.id);
   const originals = Object.fromEntries(Object.keys(KINDS).map((k) => [k, list(join(ROOT, 'src/content', k))]));
   // Every address a page may link to, without its language.
-  const routes = new Set(['/', '/help/', '/blog/', '/packs/', '/styles/', '/whats-new/', '/press/', '/support/', '/privacy/']);
+  const routes = new Set(['/', '/help/', '/blog/', '/packs/', '/gardens/', '/styles/', '/whats-new/', '/press/', '/support/', '/privacy/']);
   for (const [k, files] of Object.entries(originals)) for (const f of files) routes.add(`/${KINDS[k].route}/${f.slice(0, -3)}/`);
   for (const id of packs) routes.add(`/packs/${id}/`);
 

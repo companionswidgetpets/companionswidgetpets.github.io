@@ -71,7 +71,7 @@ Oder benenn ihn nach jemandem, den du liebst. Ein Fisch, der nach deiner Oma hei
 
 Jeder Fisch in Companions heißt anfangs wie seine Art. Tippe in der Leiste unter dem Aquarium auf ihn, um ihn umzubenennen. Die Namen stehen in der Leiste, und VoiceOver liest sie vor, wenn es das Widget beschreibt; auf deinem Home-Bildschirm können also Dorsch Vader und Fin Diesel wohnen. Zwei Fische derselben Art unterscheiden sich nur durch ihre Namen, und das ist schon der halbe Spaß. Die Namen bleiben auf deinem Gerät und verlassen es nie.
 
-Du brauchst erst noch Fische zum Benennen? Acht gibt es kostenlos, und [hier sind alle 58](/de/blog/all-the-fish/).
+Du brauchst erst noch Fische zum Benennen? Acht gibt es kostenlos, und [hier sind alle 68](/de/blog/all-the-fish/).
 
 ## Häufige Fragen
 

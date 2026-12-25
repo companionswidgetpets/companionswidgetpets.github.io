@@ -15,6 +15,7 @@ const help = defineCollection({
       'getting-started',
       'widgets',
       'fish-and-packs',
+      'gardens',
       'tanks-and-styles',
       'complications',
       'other-devices',
@@ -46,8 +47,10 @@ const blog = defineCollection({
     order: z.number().default(100),
     /** Shown on the home page. Keep to three. */
     featured: z.boolean().default(false),
-    /** The live tank at the top of the post; its style and first fish also make the card's picture. */
+    /** The live tank at the top of the post, which is also the card's picture. With `habitat`
+        set to `garden` it's a garden, and `fish` names its bugs. */
     tank: z.object({
+      habitat: z.enum(['tank', 'garden']).default('tank'),
       style: z.string(),
       size: z.enum(['small', 'medium', 'large', 'watch']).default('medium'),
       fish: z.array(z.string()).min(1).max(5),

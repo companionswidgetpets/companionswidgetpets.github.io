@@ -1,18 +1,18 @@
 ---
-title: "Aquarium-Ideen: 12 Themen-Aquarien zum Nachbauen"
-description: "Vom Korallenriff wie aus „Findet Nemo“ bis zum gruseligen Aquarium für Halloween: 12 Themen-Aquarien fürs Companions-Widget, jeweils mit Fischen, Wasser und Deko."
+title: "Aquarium-Ideen: 14 Themen-Aquarien zum Nachbauen"
+description: "Vom Korallenriff wie aus „Findet Nemo“ bis zum gruseligen Aquarium für Halloween: 14 Themen-Aquarien fürs Companions-Widget, jeweils mit Fischen, Wasser und Deko."
 ---
-Ein Aquarium sieht am schönsten aus, wenn es ein Thema hat: Fische, die zusammengehören, Wasser, das zu ihnen passt, und ein paar Deko-Teile, die eine kleine Geschichte erzählen. Hier sind zwölf Aquarien zum Nachbauen im Companions-Widget, von einem Riff, das jeder wiedererkennt, bis zu einem Aquarium voller Dinge, die im Wasser eigentlich nichts verloren haben.
+Ein Aquarium sieht am schönsten aus, wenn es ein Thema hat: Fische, die zusammengehören, Wasser, das zu ihnen passt, und ein paar Deko-Teile, die eine kleine Geschichte erzählen. Hier sind vierzehn Aquarien zum Nachbauen im Companions-Widget, von einem Riff, das jeder wiedererkennt, bis zu einem Aquarium voller Dinge, die im Wasser eigentlich nichts verloren haben.
 
 Zu jedem stehen die Fische (in ein Aquarium passen fünf), der Stil und die Deko dabei. Zwei kosten überhaupt nichts.
 
 ## So baust du jedes dieser Aquarien nach
 
 <ol class="steps">
-<li>Öffne Companions und wisch zur gewünschten Größe: klein, mittel oder groß. Jede Größe ist ein eigenes Aquarium mit eigenen fünf Fischen.</li>
+<li>Öffne Companions und wisch zur gewünschten Größe. Jede Größe ist ein eigenes Aquarium mit eigenen fünf Fischen.</li>
 <li>Tippe auf das <strong>+</strong> am Ende der Leiste unter dem Aquarium, um die Fische einzeln hinzuzufügen.</li>
 <li>Tippe auf <strong>⋯</strong> und dann auf <strong>Dieses Aquarium bearbeiten</strong>. Wähl oben im Stil-Menü das Wasser aus und tippe für jedes Deko-Teil auf <strong>Deko</strong>. Verschieb die Teile, ändere ihre Größe mit zwei Fingern und spiegle sie.</li>
-<li>Tippe auf <strong>Schließen</strong>. Das Aquarium wird automatisch gesichert, und dein Widget passt sich an.</li>
+<li>Tippe oben auf der Seite auf das <strong>✓</strong>, um das Aquarium zu sichern. Dein Widget passt sich an.</li>
 </ol>
 
 Alles über die Seite „Aquarium bearbeiten“ steht in [Ein Aquarium gestalten](/de/blog/design-a-tank/).
@@ -89,17 +89,31 @@ Alles, was zwischen den Seerosenblättern hüpft, zappelt und lauert: Frosch und
 
 Friedliche kleine Fische aus warmen tropischen Flüssen in hellem Lavendelwasser, und die Garnele spaziert zwischen den Kieseln über den Boden. Süßwasser-Paket 2.
 
+## 13. Ein Gezeitentümpel bei Ebbe
+
+**Fische:** Felsgrundel, Krabbe, Sepia, Einsiedler (der Einsiedlerkrebs), Seeigel. **Wasser:** Schilf. **Deko:** Felssäule, Brauner Stein, Murex.
+
+Alle, die du im Strandurlaub unter einem Stein zu finden gehofft hast. Krabbe und Einsiedlerkrebs trippeln über den Boden, der Seeigel hat es überhaupt nicht eilig, und die Sepia gleitet über alle hinweg. Gezeitentümpel-Paket.
+
+## 14. Das Urzeitmeer
+
+**Fische:** Megalodon, Plesiosaurier, Mosasaurier, Fischsaurier, Ammonit. **Wasser:** Dämmerung. **Deko:** Schädel, Fossil, Felssäule.
+
+Fünf Tiere, die noch niemand je gehalten hat, in Wasser, das am Grund fast schwarz ist. Gib ihnen das große Widget, denn Megalodon und Mosasaurier sind anderthalbmal so groß gezeichnet wie gewöhnliche Fische. Streng genommen war keiner von ihnen ein Dinosaurier; warum, erklärt unser Artikel über [Meeressaurier](/de/blog/sea-dinosaurs/). Dinosaurier-Paket.
+
 ## Behalten, wechseln, teilen
 
-Sieht ein Aquarium richtig aus, behalte es: In **Meine Aquarien** sicherst du pro Größe so viele Entwürfe, wie du willst, und kannst im Oktober vom Riff zum Grusel-Aquarium wechseln und wieder zurück. Auf der Seite **Entdecken** im Menü ⋯ warten achtzehn fertige Aquarien, mit denen du loslegen kannst.
+Sieht ein Aquarium richtig aus, behalte es: In **Meine Aquarien** sicherst du pro Größe so viele Entwürfe, wie du willst, und kannst im Oktober vom Riff zum Grusel-Aquarium wechseln und wieder zurück. Unter **Aquarien entdecken** im Menü ⋯ warten fertige Aquarien in jeder Größe, mit denen du loslegen kannst.
 
 Um es jemandem zu zeigen, tippe auf **⋯** und dann auf **Dieses Aquarium teilen**. Companions erstellt ein Bild des Aquariums und einen Code; wer den Code öffnet, bekommt dein Wasser und deine Deko ins eigene Regal, mit den eigenen Fischen darin.
+
+Und wenn dir die Aquarien ausgehen, wisch nach oben. Unter jedem Aquarium liegt [ein Garten](/de/gardens/) zum Bepflanzen, mit Schmetterlingen darin.
 
 ## Häufige Fragen
 
 ### Wie viele Fische kann ich in ein Aquarium setzen?
 
-Fünf pro Aquarium. Jede Widget-Größe (klein, mittel und groß) ist ein eigenes Aquarium mit eigenen fünf Fischen, über alle drei verteilt kannst du also fünfzehn Fische haben. Mehr dazu in der Hilfe: [Wie viele Fische passen in ein Aquarium?](/de/help/how-many-fish/)
+Fünf pro Aquarium, im extragroßen unter iOS 27 sieben. Jede Widget-Größe ist ein eigenes Aquarium mit eigenen Fischen, auf klein, mittel und groß verteilt kannst du also fünfzehn haben. Mehr dazu in der Hilfe: [Wie viele Fische passen in ein Aquarium?](/de/help/how-many-fish/)
 
 ### Welche dieser Aquarien sind kostenlos?
 

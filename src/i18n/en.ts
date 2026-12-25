@@ -28,7 +28,7 @@ const en = {
     tagline: 'A tiny aquarium on your Home Screen.',
     subtitle: 'Your fish swim around right on your widget, all day long.',
     oneLiner:
-      'Companions is a free iPhone app that puts a little animated aquarium in a Home Screen widget: pick your fish, name them, and watch them swim every time you look at your phone.',
+      'Companions is a free iPhone app that puts a little animated aquarium, or a garden of butterflies and bees, in a Home Screen widget: pick your fish and bugs, name them, and watch them every time you look at your phone.',
     madeIn: 'South Korea',
   },
 
@@ -44,16 +44,17 @@ const en = {
   ld: {
     jobTitle: 'Independent app developer',
     /** Other things people call the app when they search for it. */
-    alternateNames: ['Companions aquarium widget', 'Companions fish tank widget'],
+    alternateNames: ['Companions aquarium widget', 'Companions fish tank widget', 'Companions garden widget', 'Companions butterfly widget'],
     offer:
-      'Free download with the starter fish and the Freshwater Pack; more fish come in one-time packs or the All Fish unlock.',
-    features: (c: { species: number; packs: number; props: number }) => [
-      'Animated aquarium Home Screen widget in small, medium and large',
+      'Free download with the starter fish, the Freshwater Pack and three garden bugs; more fish and bugs come in one-time packs or the All Fish + Bugs unlock.',
+    features: (c: { species: number; packs: number; bugs: number; bugPacks: number; props: number }) => [
+      'Animated aquarium Home Screen widget in small, medium and large, and extra large on iOS 27',
       `${c.species} fish species in ${c.packs} packs, each tank keeps up to five fish`,
-      `Nine tank styles and ${c.props} props to arrange`,
-      'Time, date, weather, step goal and Moon phase complications in a tank corner',
+      `Animated garden widget with ${c.bugs} butterflies, moths and other bugs in ${c.bugPacks} packs`,
+      `Nine water styles and ${c.props} props to arrange in a tank or a garden`,
+      'Time, date, weather, step goal, Moon phase, day counter, countdown and clock complications in a corner',
       'StandBy, Apple Watch and Mac (iPhone widgets) support',
-      'Share tanks with friends as codes or pictures',
+      'Share tanks and gardens with friends as codes or pictures',
       'No account, no advertising, no tracking',
     ],
   },
@@ -69,34 +70,32 @@ const en = {
     site: 'Site',
     homeLabel: 'Companions home',
     menu: 'Menu',
-    /** The top bar. Keep these to a word or two: they share one narrow pill. */
+    /** The top bar and its menu. Keep these to a word or two. */
     help: 'Help',
     blog: 'Blog',
     fish: 'Fish',
+    gardens: 'Gardens',
     styles: 'Styles',
     whatsNew: "What's new",
     support: 'Support',
     press: 'Press kit',
-    /** The App Store button in the top bar, and its one-word form on small phones. */
+    /** The App Store button in the top bar. */
     download: 'Get the app',
-    get: 'Get',
   },
 
   footer: {
-    facts: (os: string) => `Free · ${os} or later · iPhone, iPad, Mac and Apple Watch`,
-    columnSite: 'Companions',
-    columnAbout: 'About',
-    home: 'Home',
+    /** The accessible name of the list of pages. */
+    site: 'Companions',
     help: 'Help and questions',
     blog: 'Blog',
     packs: 'Fish and packs',
+    gardens: 'Gardens',
     styles: 'Tank styles',
     whatsNew: "What's new",
     press: 'Press kit',
     support: 'Support',
     privacy: 'Privacy policy',
-    email: 'Email us',
-    /** The line under the two faces, as at the foot of the app's Settings page. */
+    /** The line beside the two faces, as at the foot of the app's Settings page. */
     madeWith: 'Developed with ♡ in South Korea',
     legal: (year: number, owner: string) =>
       `© ${year} ${owner}. Apple, the Apple logo, iPhone, iPad, Mac, Apple Watch and App Store are trademarks of Apple Inc.`,
@@ -113,161 +112,96 @@ const en = {
   tank: {
     label: (size: 'small' | 'medium' | 'large' | 'watch', style: string, count: number) =>
       `A ${size} ${style} tank with ${count} fish`,
+    /** The same for a garden, which has bugs in it. */
+    gardenLabel: (size: 'small' | 'medium' | 'large' | 'watch', style: string, count: number) =>
+      `A ${size} ${style} garden with ${count} ${count === 1 ? 'bug' : 'bugs'}`,
     /** A fish that has been given a name: "Bubbles, a Clownfish". */
     namedFish: (name: string, species: string) => `${name}, a ${species}`,
   },
 
+  /** The home page's opening: the sea, and the phone it turns into. */
   hero: {
-    label: 'Introduction',
     /** The headline, in two lines. */
     titleHtml: 'A tiny aquarium<br />on your Home&nbsp;Screen.',
-    tankLabel:
-      'The Companions widget: a clownfish, a Moorish idol, a regal tang and a seahorse swimming among ferns and a sponge',
-    phoneAlt: 'An iPhone Home Screen with the Companions aquarium widget in the top-left corner',
-    scroll: 'Scroll',
+    lead: 'Companions is a free aquarium widget for iPhone. Your fish swim there all day.',
+    /** Under the App Store badge: a tap drops a pinch of food. */
+    tap: 'Tap the water to feed them.',
+    /** Over the phone, once the sea has become the widget on it. */
+    fitsTitle: 'All of it fits in a widget.',
+    fitsHtml: (to: { ipad: string; mac: string; standby: string; watch: string }) =>
+      `Small, medium or large, on your iPhone, <a href="${to.ipad}">iPad</a> and <a href="${to.mac}">Mac</a>, in <a href="${to.standby}">StandBy</a> and on <a href="${to.watch}">Apple Watch</a>.`,
+    phoneAlt: 'An iPhone Home Screen with the Companions aquarium widget',
   },
 
   home: {
-    title: (appName: string) => `${appName}: a tiny aquarium on your iPhone Home Screen`,
+    title: (appName: string) => `${appName}: aquarium and garden widgets for iPhone`,
     description: (species: number) =>
-      `Companions is a free iPhone aquarium widget: pick from ${species} fish, name them, and watch them swim on your Home Screen, in StandBy, on your Mac and on Apple Watch. No feeding, no cleaning, no guilt.`,
+      `Companions is a free aquarium widget for iPhone. Pick from ${species} fish and watch them swim on your Home Screen all day, or keep a garden widget of butterflies and bees.`,
 
-    places: {
-      kicker: 'Always in view',
-      title: 'It lives where you look.',
-      lead: 'Add the widget once and your fish are there every time you glance at your phone. Same fish, same water, no need to open the app.',
-      homeScreen: {
-        title: 'Home Screen',
-        text: 'Small, medium or large, in any of nine styles. Keep one tank or a shelf of them, and a different set of fish in each size.',
-      },
-      standby: {
-        title: 'StandBy',
-        text: 'Stand your iPhone on its side while it charges and the tank keeps you company through the night, beside the clock.',
-        /** The date under the clock in the little StandBy picture, as iOS writes it. */
-        date: 'Tue 1',
-      },
-      watch: {
-        title: 'Apple Watch',
-        text: 'The Companions watch app shows your small tank on your wrist, synced from your iPhone. The watch keeps its own clock, so the tank is just fish.',
-      },
-      ipad: {
-        title: 'iPad',
-        text: 'A full, standalone Companions app for iPad. Build your aquarium on the big screen and add widgets to your Home Screen, with no iPhone needed.',
-      },
-      mac: {
-        title: 'Mac',
-        text: 'Bring your iPhone widgets to your Mac desktop with Continuity, or add them from the Mac app. Your fish keep you company between windows.',
-      },
+    gardens: {
+      title: 'Swipe up for a garden.',
+      /** Follows the title: "it" is the garden. `url` is the gardens' page. */
+      textHtml: (url: string) =>
+        `It has a <a href="${url}">widget of its own</a>, where butterflies, moths, a bee and one slow caterpillar go from flower to flower.`,
     },
 
     fish: {
-      kicker: (species: number, packs: number) => `${species} species in ${packs} packs`,
-      title: 'Meet the fish.',
-      lead: 'Every tank starts with a Tang, a Sardine and a Puffer, and the Freshwater Pack comes free. The rest arrive in packs you buy once and keep, or all together with All Fish. Each fish swims in its own way, at its own pace, and lets out the odd little bubble.',
-      more: 'Every fish, every pack',
-    },
-
-    customize: {
-      kicker: 'Make it yours',
-      title: 'Your tank, your way.',
-      lead: 'Nine waters, twenty-three props to arrange however you like, something useful in the corner, and an app icon to match.',
-      props: {
-        kicker: (count: number) => `${count} props`,
-        title: 'Decorate the bed',
-        text: 'Ferns, corals, shells, a pineapple house, a Moai. Drag them where you want them, resize, flip, undo. Save as many tanks as you like and swap between them.',
-      },
-      complications: {
-        kicker: 'Complications',
-        title: 'Something useful in the corner',
-        text: "The time, the date, today's weather, your step goal or tonight's Moon, in white over the water. Included with All Fish.",
-      },
-      icons: {
-        kicker: 'Six app icons',
-        title: 'An icon to match',
-        /** The six app icons, by the names the app gives them in Settings. */
-        names: { minimal: 'Minimal', twilight: 'Twilight', pond: 'Pond', reed: 'Reed', blossom: 'Blossom', dark: 'Dark' },
-        text: (names: string) => `${names}: pick the one that suits your Home Screen, in Settings.`,
-      },
+      title: 'Pick your fish.',
+      lead: (species: number) =>
+        `There are ${species} of them, from a goldfish to a megalodon. Eight are free, and the others come in packs of five that you buy once and keep.`,
+      /** Both end in a list of the packs' names, each a link to its page. */
+      packsHtml: (list: string) => `The packs: ${list}.`,
+      bugsHtml: (count: number, list: string) => `And ${count} bugs for the garden: ${list}.`,
     },
 
     calm: {
-      kicker: 'The easy kind of pet',
-      title: 'No feeding. No cleaning. No guilt.',
-      lead: 'Just a few bright companions who are always there.',
-      cards: [
-        {
-          title: 'Nothing ever dies',
-          text: 'Leave for a week, a month, a year. Your fish are exactly as you left them, swimming.',
-        },
-        {
-          title: 'No account, no ads',
-          text: 'Nothing to sign up for, nothing tracking you, nothing to buy to keep playing. Your tank stays on your device.',
-        },
-        {
-          title: 'Feed them if you like',
-          text: 'Tap the fork and knife, pinch some food into the water and watch them chase it. Skip it and nobody minds.',
-        },
-        {
-          title: 'They say hello',
-          text: 'Some mornings a fish greets you as the app opens. Tap the glass and a puff of bubbles rises. Name them after anyone you like.',
-        },
-      ],
+      title: 'Easy to look after.',
+      text: "Nothing needs feeding or cleaning, and nothing ever dies. If you forget about your fish for a month they'll be exactly as happy as you left them.",
+      freeHtml: (to: { styles: string; prices: string }) =>
+        `The app has no ads and no account to make. Every <a href="${to.styles}">water</a>, every plant and every widget size comes with it, <a href="${to.prices}">free</a>.`,
     },
 
     questions: {
-      kicker: 'Questions, answered',
-      title: 'Before you ask.',
-      readFull: 'Read the full answer',
-      all: 'All questions and answers',
-      /** The link after each answer in the structured data search engines read. */
+      title: 'Questions',
+      /** The link after each answer. */
       readMore: 'Read more',
+      all: 'All questions and answers',
     },
 
     blog: {
-      kicker: 'From the blog',
-      title: 'Ideas for a happier Home Screen.',
+      title: 'From the blog',
       all: 'Read the blog',
     },
   },
 
-  /** The three widget sizes with the style picker, on the home page. */
-  sizes: {
-    kicker: 'Three sizes, nine waters',
-    title: 'One tank. Any widget size.',
-    lead: 'The widget comes in small, medium and large, and each size keeps its own fish. Pick a style and every tank changes to match.',
-    pickerLabel: 'Tank style',
-    large: 'Large',
-    medium: 'Medium',
-    small: 'Small',
-    /** `style` is the chosen style's name, already in bold; the page swaps it as the
-        visitor picks another, so the sentence must read well around any style's name. */
-    captionHtml: (style: string) =>
-      `The ${style} tank in all three sizes. Change the style once and every widget on your Home Screen follows.`,
+  /** Where every page ends: the App Store badge, and a crab walking past it. */
+  shore: {
+    title: 'Take a few home.',
+    /** Only on pages that may not have said it yet. */
+    text: 'Companions is a free aquarium and garden widget for iPhone.',
   },
 
   packGrid: {
     comesWithApp: 'Comes with the app',
-    pack: 'Pack',
-  },
-
-  styleRow: {
-    label: (style: string) => `The ${style} tank style`,
+    /** A pack that has just been added (`newPacks` in src/data/app.json). */
+    newPack: 'New pack',
   },
 
   help: {
     title: 'Help and questions',
     description:
-      'Answers to common questions about the Companions aquarium widget: adding the widget to your Home Screen, fish and packs, tank styles, complications, StandBy, Apple Watch, Mac, purchases and privacy.',
-    kicker: 'Help',
+      'Answers to common questions about the Companions aquarium widget: adding the widget to your Home Screen, fish and packs, gardens and bugs, tank styles, complications, StandBy, Apple Watch, Mac, purchases and privacy.',
     h1: 'Questions, answered.',
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
       `Everything people ask about Companions, in one place. Can't find yours? Email ${email} and a person will answer.`,
+    /** The accessible name of the row of links to them. */
     categoriesLabel: 'Categories',
     categories: {
       'getting-started': 'Getting started',
       widgets: 'The widget',
       'fish-and-packs': 'Fish and packs',
+      gardens: 'Gardens and bugs',
       'tanks-and-styles': 'Tanks, styles and props',
       complications: 'Complications',
       'other-devices': 'StandBy, Apple Watch, Mac and iPad',
@@ -276,10 +210,6 @@ const en = {
     },
     fullAnswer: 'Full answer',
     related: 'Related',
-    /** What kind of page a related link leads to. */
-    kindQuestion: 'Question',
-    kindArticle: 'Article',
-    kindPage: 'Page',
     stuckTitle: 'Still stuck?',
     /** `email` is the support address, already a link; `helpUrl` is the help index. */
     stuckHtml: (email: string, helpUrl: string) =>
@@ -290,7 +220,6 @@ const en = {
     title: 'Blog: iPhone widget ideas, app picks and guides',
     description:
       'The best aquarium, pet and cute widget apps for iPhone, aesthetic Home Screen ideas, fish facts and step-by-step guides to the Companions aquarium widget.',
-    kicker: 'Blog',
     h1: 'Ideas for a happier Home Screen.',
     lead: 'Widget and pet apps worth trying, Home Screen ideas, fish facts and step-by-step guides, from the two people who make Companions.',
     /** The accessible name of the row of topic links. */
@@ -306,8 +235,8 @@ const en = {
         lead: 'Colours, layouts and widgets for a Home Screen you enjoy unlocking.',
       },
       fish: {
-        name: 'Fish and aquariums',
-        lead: 'Fish facts, name ideas and themed tanks to build.',
+        name: 'Fish and bugs',
+        lead: 'Fish and butterfly facts, name ideas and themed tanks to build.',
       },
       guides: {
         name: 'Companions guides',
@@ -323,9 +252,6 @@ const en = {
     readingTime: (minutes: number) => `${minutes} min read`,
     onThisPage: 'On this page',
     more: 'Keep reading',
-    /** The box at the end of every post, under the app's name and tagline. */
-    cta: (species: number) =>
-      `Pick your fish from ${species} hand-drawn species, name them, and watch them swim in your widget all day. Free, with eight fish, every tank style and all three widget sizes.`,
     /** The blog's name in feed readers. */
     feedTitle: 'The Companions blog',
     /** The link to the blog's RSS feed. */
@@ -334,18 +260,21 @@ const en = {
 
   packs: {
     title: 'Every fish and every pack',
-    description: (species: number, free: number) =>
-      `All ${species} fish in the Companions aquarium widget, pack by pack: which ${free} come free, what each pack holds, and how the one-time packs and All Fish work.`,
-    kicker: (species: number, packs: number) => `${species} species · ${packs} packs`,
+    description: (c: { species: number; free: number; bugs: number }) =>
+      `All ${c.species} fish in the Companions aquarium widget, pack by pack, and the ${c.bugs} bugs in its garden: the ${c.free} free fish, what each pack holds, and how All Fish + Bugs works.`,
     h1: 'Every fish, every pack.',
     lead: (free: number) =>
-      `Companions comes with ${free} fish: the three every tank starts with and the five of the Freshwater Pack. The other packs are bought once, in the app, and kept for good. All Fish unlocks every pack at once, including packs still to come, and the tank complications with them.`,
+      `The app comes with ${free} free fish: the three every tank starts with and the five of the Freshwater Pack. The other packs you buy once and keep, or all together with All Fish + Bugs.`,
+    bugsTitle: 'And the bugs.',
+    /** `url` is the gardens' page. */
+    bugsLeadHtml: (url: string) =>
+      `Butterflies, moths, a bee and a caterpillar live in <a href="${url}">the garden</a>, next to your tanks. The first three come with the app.`,
     /** The name of the list of packs, for search engines. */
-    listName: 'Fish packs in Companions',
+    listName: 'Fish and bug packs in Companions',
     howTitle: 'How packs work',
     howHtml: [
       'A pack is a one-time purchase through the App Store, in your local currency. Buy it on your iPhone and it is yours on your iPad too, under the same Apple Account; Restore Purchases in Settings brings it back on a new device. Nothing expires, and nothing in a tank is ever taken away.',
-      "<strong>All Fish</strong> comes two ways: a one-time lifetime unlock, or a monthly plan while you want it. Either way it opens every pack, every pack added later, and the complications (the time, date, weather, steps and Moon in a tank's corner). If a monthly plan lapses, the fish you already added keep swimming; only adding new ones from those packs waits until it is renewed.",
+      "<strong>All Fish + Bugs</strong> comes two ways: a one-time lifetime unlock, or a monthly plan while you want it. Either way it opens every pack, fish and bugs alike, every pack added later, and the complications (such as the time, the weather or a countdown in a tank's corner). If a monthly plan lapses, the animals you already added stay; only adding new ones from those packs waits until it is renewed.",
       'Prices are shown in the app, under Settings, in your own currency.',
     ],
   },
@@ -355,11 +284,7 @@ const en = {
     /** `fish` is the pack's fish names, already joined as a list. */
     title: (pack: string, fish: string) => `${pack}: ${fish}`,
     description: (c: { tagline: string; pack: string; count: number; fish: string; free: boolean }) =>
-      `${c.tagline} The ${c.pack} in the Companions aquarium widget holds ${c.count} fish: ${c.fish}. ${c.free ? 'It comes with the app for free.' : 'A one-time in-app purchase, or part of All Fish.'}`,
-    kickerFree: 'Comes with the app',
-    kickerPaid: 'Fish pack',
-    tankLabel: (style: string, pack: string, fish: string) => `A ${style} tank with the ${pack}: ${fish}`,
-    tankCaption: (pack: string, style: string) => `The ${pack} in a ${style} tank, medium widget size.`,
+      `${c.tagline} The ${c.pack} in the Companions aquarium widget holds ${c.count} fish: ${c.fish}. ${c.free ? 'It comes with the app for free.' : 'A one-time in-app purchase, or part of All Fish + Bugs.'}`,
     fishAlt: (fish: string) => `${fish} as drawn in Companions`,
     /**
      * A sentence about one fish: how it moves (`swim`) and, when `scale` is not 1, how big
@@ -367,12 +292,13 @@ const en = {
      * `fish` is the name as the app shows it; it cannot be inflected, so build the
      * sentence around it.
      */
-    fishText: (fish: string, swim: 'swimmer' | 'floater' | 'creeper' | 'crawler', scale: number) => {
+    fishText: (fish: string, swim: 'swimmer' | 'floater' | 'creeper' | 'uprightCreeper' | 'crawler', scale: number) => {
       const how = {
         swimmer: 'swims mid-water, gliding briskly with a little rise and fall',
         floater: 'floats rather than swims: it hangs anywhere a fish might, drifting slowly',
         creeper:
           'keeps to the bed and inches along it, so slowly it is hardly seen to move, leaning a little with its way',
+        uprightCreeper: 'keeps to the bed and creeps along it, so slowly it is hardly seen to move',
         crawler: 'walks the bed at a scuttle, a touch up and down as its legs go',
       }[swim];
       const size =
@@ -383,19 +309,130 @@ const en = {
             : '';
       return `The ${fish.toLowerCase()} ${how}${size}.`;
     },
+    /** A true thing about the real animal, for the packs that have them: by species id. */
+    facts: {
+      rock_goby: 'Its belly fins are joined into a sucker, so it can hold on to a rock when a wave comes in.',
+      crab: 'Most crabs walk sideways, because that is the way their legs bend.',
+      cuttlefish: 'A cuttlefish has three hearts, and can change colour in less than a second.',
+      hermit_crab: 'It lives in an empty shell, and moves into a bigger one as it grows.',
+      sea_urchin: 'A sea urchin gets about on hundreds of tiny tube feet.',
+      plesiosaur: 'Not a dinosaur but a sea reptile, which "flew" through the water on four flippers.',
+      mosasaur: 'A giant sea lizard. Its nearest living relatives are snakes and monitor lizards.',
+      ichthyosaurus: 'A reptile the shape of a dolphin. Its name means "fish lizard".',
+      megalodon: 'The biggest shark that ever lived, with teeth up to 18 centimetres long.',
+      ammonite: 'A cousin of squid and octopuses that lived in a coiled shell. The last ones died out with the dinosaurs.',
+      blue_morpho: 'There is almost no blue in its wings. Tiny ridges on the scales reflect only the blue part of the light.',
+      honey_bee: 'Honey bees tell each other where the flowers are by dancing.',
+      caterpillar: 'A caterpillar has one job, which is eating. Some grow to a thousand times the weight they hatched at.',
+      monarch:
+        'Every autumn monarchs fly up to 4,800 kilometres, from Canada and the United States to the mountains of Mexico.',
+      cabbage_white: 'One of the most widespread butterflies in the world. Its caterpillars eat cabbages, hence the name.',
+      tiger_swallowtail:
+        'Some females are almost black instead of yellow, so birds take them for a butterfly that tastes terrible.',
+      pink_glasswing:
+        'Most of its wings are see-through. It flies low over the rainforest floor, where it is very hard to spot.',
+      red_admiral: 'A friendly one: it sometimes lands on people. Its caterpillars live on stinging nettles.',
+      blue_swallowtail: 'Also called the Ulysses butterfly. It lives in the rainforests of Australia and New Guinea.',
+      buckeye: 'The big eyes on its wings are thought to startle hungry birds.',
+      peacock: 'When something bothers it, it flashes its four eyes and rubs its wings together to hiss.',
+      sulphur: 'Sulphurs like to gather around a puddle and sip the salts from the mud.',
+      zebra_longwing: 'It eats pollen as well as nectar, and lives for months when most butterflies live for weeks.',
+      rosy_maple_moth: 'Pink, yellow and very fluffy. Its caterpillars eat maple leaves, and the moth never eats at all.',
+      atlas_moth: "One of the largest moths in the world, about 24 centimetres across. Its wing tips look like snakes' heads.",
+      white_moth: 'Those feathery antennae are for smelling. A male moth can find a female in the dark by scent alone.',
+      luna_moth: 'Its long tails spin as it flies, so bats go for the tails and miss the moth.',
+      tiger_moth: 'It hides its orange wings until it is disturbed, then flashes them as a warning: it is poisonous.',
+    } as Record<string, string>,
     howTitle: 'How to add these fish',
     step1Html: 'Open Companions and tap the <strong>+</strong> at the end of the tray under the tank.',
     step2Html: (pack: string) => `Find the <strong>${pack}</strong> in the list and tap a fish.`,
     step3FreeHtml: 'It drops into the water with a splash. Give it a name, or keep the one it came with.',
     step3PaidHtml:
-      'If the pack is locked, tap <strong>Unlock</strong> and buy the pack once, or All Fish for every pack. Then the fish drops into the water with a splash. Give it a name, or keep the one it came with.',
+      'If the pack is locked, tap <strong>Unlock</strong> and buy the pack once, or All Fish + Bugs for every pack. Then the fish drops into the water with a splash. Give it a name, or keep the one it came with.',
     after:
       'A tank holds five fish, and each widget size keeps its own set, so the small, medium and large tanks can be stocked differently.',
-    namesTitle: 'Names in other languages',
-    namesIntro: (languages: number) =>
-      `Companions is translated into ${languages} languages. These are the names the app uses for these fish:`,
-    languageHeader: 'Language',
+    /** The same for a pack of bugs, whose page shows a garden instead of a tank. */
+    garden: {
+      description: (c: { tagline: string; pack: string; count: number; bugs: string; free: boolean }) =>
+        `${c.tagline} The ${c.pack} in the Companions garden widget holds ${c.count} bugs: ${c.bugs}. ${c.free ? 'It comes with the app for free.' : 'A one-time in-app purchase, or part of All Fish + Bugs.'}`,
+      howTitle: 'How to add these bugs',
+      step1Html:
+        'Open Companions and swipe up on your tank. You are in the garden: tap the <strong>+</strong> at the end of the tray under it.',
+      step2Html: (pack: string) => `Find the <strong>${pack}</strong> in the list and tap a bug.`,
+      step3FreeHtml: 'It comes down into the garden. Give it a name, or keep the one it came with.',
+      step3PaidHtml:
+        'If the pack is locked, tap <strong>Unlock</strong> and buy the pack once, or All Fish + Bugs for every pack. Then the bug comes down into the garden. Give it a name, or keep the one it came with.',
+      after:
+        'A garden holds five bugs, and each widget size keeps its own set. Butterflies and moths land on whatever you plant, so give them a few flowers.',
+    },
     others: 'Other packs',
+  },
+
+  /** The gardens' own page, at /gardens/. */
+  gardens: {
+    title: 'Butterfly and garden widget for iPhone',
+    description: (bugs: number) =>
+      `A tiny garden for your iPhone Home Screen, where butterflies, moths and bees fly about and land on the flowers. The widget is free, with ${bugs} bugs to collect.`,
+    h1: 'A garden on your Home Screen.',
+    lead: 'Butterflies, moths, a honey bee and one slow caterpillar, out and about in your widget all day. Plant a few flowers and they come down to sit on them.',
+    tankLabel:
+      'A garden with a tree, a fence, sunflowers, roses and lavender, where a blue morpho, a monarch, a luna moth, a honey bee and a caterpillar go about their day',
+    lifeTitle: 'What goes on in there',
+    life: [
+      {
+        title: 'They land on your flowers',
+        text: 'A butterfly wanders about, comes down on a rose or a fence post, and sits there opening and closing its wings. The bee hovers. The caterpillar walks.',
+      },
+      {
+        title: 'Rain makes a flower grow',
+        text: 'Tap the watering can at the top of the app, then hold a finger on the garden. It rains, a flower comes up, and your bugs fly over for a drink.',
+      },
+      {
+        title: 'No weeding, ever',
+        text: 'Nobody goes hungry and nothing dies. Leave the garden for a month and your bugs are just as you left them.',
+      },
+    ],
+    bugsTitle: 'Meet the bugs.',
+    bugsLead:
+      'Every garden starts with a Blue morpho, a Honey bee and a Caterpillar, and they are free to keep. The others come in packs you buy once, or all together with All Fish + Bugs.',
+    plantTitle: 'Plant it your way.',
+    plantLead:
+      'Tulips, roses, sunflowers, lavender, trees, a bush, a bird\'s nest, a fence, a post box, a watering can. Start from a ready-made garden or an empty one, and drag things about until it feels like yours.',
+    /** A small ready-made garden's description for screen readers. */
+    plantLabel: (style: string) => `A small ready-made garden in the ${style} style`,
+    howTitle: 'How to add the garden widget',
+    stepsHtml: [
+      'Open Companions and swipe up on your tank. That is your garden, with the first three bugs already in it.',
+      'Go back to your Home Screen, touch and hold an empty spot, then tap <strong>Edit</strong> and <strong>Add Widget</strong>.',
+      'Search for <strong>Companions</strong> and swipe past the fish tanks to <strong>Garden</strong>.',
+      'Pick a size and tap <strong>Add Widget</strong>.',
+    ],
+    after:
+      'The garden and the tank are two separate widgets, so you can keep both on one Home Screen, each with its own animals. The garden works in StandBy, on iPad, on your Mac and on Apple Watch too.',
+    questionsTitle: 'Questions about gardens',
+    questions: [
+      {
+        q: 'Is there a butterfly widget for iPhone?',
+        a: 'Yes. Companions has a free garden widget where butterflies, moths and bees fly about on your Home Screen all day. It comes in small, medium and large, and in extra large on iOS 27.',
+      },
+      {
+        q: 'Is the garden widget free?',
+        a: 'Yes. The garden, its widget in every size, all the flowers and three bugs come with the free app: a blue morpho, a honey bee and a caterpillar. The other fifteen bugs come in three packs you can buy once.',
+      },
+      {
+        q: 'Do the butterflies really move on the widget?',
+        a: 'Yes, all day, with the app closed. iOS moves them the way it sweeps the hands of a clock, so nothing runs in the background. In Low Power Mode the movement can look a little choppy.',
+      },
+      {
+        q: 'Do I have to water the garden?',
+        a: 'No. Watering makes a flower grow and your bugs come to drink from it, but nothing happens if you never do.',
+      },
+      {
+        q: 'Can I have a fish tank and a garden at the same time?',
+        a: 'Yes. They are two widgets from the same app, so you can have either one or both, in any size.',
+      },
+    ],
+    allQuestions: 'All questions and answers',
   },
 
   styles: {
@@ -403,11 +440,11 @@ const en = {
     /** `styles` is the styles' names, already joined as a list. */
     description: (styles: string) =>
       `Every water the Companions aquarium widget comes in: ${styles}. What each looks like, which fish suit it, and how to change the style of a tank.`,
-    kicker: (count: number) => `${count} styles`,
     h1: 'The same glass, different water.',
-    lead: "A style colours the water and the bed; the glass, its rim and its highlights stay the same, so the small, medium and large tanks read as the same tank, just bigger. Change a tank's style on the Edit Tank page and every widget showing that tank follows.",
+    lead: 'Every tank and every garden can have its own water. All nine are free, and your widget changes as soon as you pick another.',
+    /** The accessible name of the row of nine drops that colour the page itself. */
+    pickerLabel: 'Tank style',
     tankLabel: (style: string) => `The ${style} tank style, medium widget size`,
-    counter: (index: number, count: number) => `Style ${index} of ${count}`,
     blurbs: {
       minimal:
         'The blue tank the app launched with: lighter azure at the top, settling into a bright sky blue through the middle, over a white mist. Bright, clean, and the one most fish look best in.',
@@ -429,10 +466,10 @@ const en = {
     stepsHtml: [
       'Open Companions and tap the <strong>⋯</strong> button at the top of the page, then <strong>Edit this tank</strong>.',
       'Open the style menu at the top of the Edit Tank page and pick a water. The tank changes under your finger.',
-      'Tap <strong>Close</strong>. The tank saves itself, and the widget on your Home Screen updates to match.',
+      'Tap the <strong>✓</strong> at the top of the page to keep the tank. The widget on your Home Screen updates to match.',
     ],
     after:
-      'Styles belong to tanks, not to the app: on the My Tanks page you can keep a Blossom small tank and a Dark large tank side by side, and switch which one your widget shows.',
+      'Styles belong to tanks, not to the app: on the My Tanks page you can keep a Blossom small tank and a Dark large tank side by side, and switch which one your widget shows. Gardens come in the same styles.',
   },
 
   whatsNew: {
@@ -440,7 +477,6 @@ const en = {
     /** `date` is the release date, already written out in the reader's language. */
     description: (version: string, date: string) =>
       `Release notes for the Companions aquarium widget app, version by version. The current version is ${version}, released ${date}.`,
-    kicker: "What's new",
     h1: 'Every version, in order.',
     lead: (version: string, date: string) =>
       `The current version is Companions ${version}, released ${date}. Updates arrive through the App Store.`,
@@ -448,7 +484,7 @@ const en = {
     heading: (version: string, title: string) => `${version}: ${title}`,
     /** A release's own page title. */
     entryTitle: (version: string, title: string) => `Companions ${version}: ${title}`,
-    versionKicker: (version: string) => `Version ${version}`,
+    version: (version: string) => `Version ${version}`,
     all: 'All versions',
   },
 
@@ -456,7 +492,6 @@ const en = {
     title: 'Support',
     description: (email: string) =>
       `Help with the Companions aquarium widget: common fixes, and how to reach the developer at ${email}.`,
-    kicker: 'Support',
     h1: "We'll sort it out.",
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
@@ -475,7 +510,7 @@ const en = {
     purchasesTitle: 'Purchases and refunds',
     /** `reportUrl` is Apple's refund page, reportaproblem.apple.com. */
     purchasesHtml: (reportUrl: string) =>
-      `Packs and All Fish are sold by Apple through the App Store, so refunds go through Apple: visit <a href="${reportUrl}" rel="noopener">reportaproblem.apple.com</a>, sign in, and choose the purchase. If a pack you bought shows as locked, open Settings in the app and tap <strong>Restore Purchases</strong>; make sure you are signed in with the Apple Account that bought it.`,
+      `Packs and All Fish + Bugs are sold by Apple through the App Store, so refunds go through Apple: visit <a href="${reportUrl}" rel="noopener">reportaproblem.apple.com</a>, sign in, and choose the purchase. If a pack you bought shows as locked, open Settings in the app and tap <strong>Restore Purchases</strong>; make sure you are signed in with the Apple Account that bought it.`,
     privacyTitle: 'Privacy',
     privacyHtml: (privacyUrl: string) =>
       `Companions keeps your tank on your device and collects no personal information. The <a href="${privacyUrl}">privacy policy</a> has the details.`,
@@ -486,33 +521,36 @@ const en = {
   press: {
     title: 'Press kit',
     description:
-      'Facts, description, icon and screenshots for Companions, the aquarium Home Screen widget for iPhone, for anyone writing about it.',
-    kicker: 'Press kit',
+      'Facts, description, icon and screenshots for Companions, the aquarium and garden Home Screen widget for iPhone, for anyone writing about it.',
     h1: 'Writing about Companions?',
     /** `email` is the support address, already a link. */
     leadHtml: (email: string) =>
       `Everything here may be quoted and the pictures used freely in coverage of the app. For anything else, email ${email}.`,
     sentenceTitle: 'In one sentence',
     paragraphTitle: 'In a paragraph',
-    paragraph: (c: { species: number; props: number; languages: number; developer: string }) =>
-      `Companions is a free iPhone app that keeps a little fish tank in a Home Screen widget. You pick your fish from ${c.species} hand-drawn species, give each a name, and they swim in their own way at their own pace, every time you unlock your phone: in the widget, in StandBy while the phone charges, on your Mac desktop and on Apple Watch. There is nothing to feed and nothing can die; feeding is a game you can play if you like. Tanks come in nine water styles with ${c.props} props to arrange, and can carry the time, the date, the weather, your step goal or the Moon in a corner. Eight fish come with the app; the rest arrive in packs bought once, or all together with All Fish. Companions has no account, no advertising and no tracking, and is translated into ${c.languages} languages. It is made by ${c.developer} and Shea in South Korea.`,
+    paragraph: (c: { species: number; bugs: number; props: number; languages: number; developer: string }) =>
+      `Companions is a free iPhone app that keeps a little fish tank in a Home Screen widget. You pick your fish from ${c.species} hand-drawn species, give each a name, and they swim in their own way at their own pace, every time you unlock your phone: in the widget, in StandBy while the phone charges, on your Mac desktop and on Apple Watch. Next to the tank is a garden, with a widget of its own, where ${c.bugs} butterflies, moths and other bugs fly about and land on the flowers. There is nothing to feed and nothing can die; feeding is a game you can play if you like. Tanks and gardens come in nine water styles with ${c.props} props to arrange, and can carry the time, the date, the weather, your step goal, the Moon or a countdown in a corner. Eight fish and three bugs come with the app; the rest arrive in packs bought once, or all together with All Fish + Bugs. Companions has no account, no advertising and no tracking, and is translated into ${c.languages} languages. It is made by ${c.developer} and Shea in South Korea.`,
     factsTitle: 'Facts',
     facts: {
       name: 'Name',
       what: 'What it is',
-      whatValue: 'An iPhone app and Home Screen widget: an animated aquarium you stock with fish and watch all day',
+      whatValue:
+        'An iPhone app with two Home Screen widgets: an animated aquarium you stock with fish and watch all day, and a garden for butterflies, moths and bees',
       price: 'Price',
       priceValue:
-        'Free. Fish packs are one-time in-app purchases; All Fish unlocks everything as a lifetime purchase or a monthly plan',
+        'Free. Packs of fish and bugs are one-time in-app purchases; All Fish + Bugs unlocks everything as a lifetime purchase or a monthly plan',
       platforms: 'Platforms',
       platformsValue: (os: string) => `iPhone and iPad (${os} or later), Apple Watch app, Mac via iPhone widgets on Mac`,
       fish: 'Fish',
       fishValue: (species: number, packs: number) => `${species} species in ${packs} packs; eight come with the app`,
+      bugs: 'Bugs',
+      bugsValue: (bugs: number, packs: number) => `${bugs} species in ${packs} packs; three come with the app`,
       styles: 'Tank styles',
       props: 'Props',
-      propsValue: (count: number) => `${count} decorations to arrange on the bed`,
+      propsValue: (count: number) => `${count} decorations to arrange in a tank or a garden`,
       complications: 'Complications',
-      complicationsValue: 'Time, date, weather, step goal and Moon phase, in a corner of the tank',
+      complicationsValue:
+        'Time, date, weather, step goal, Moon phase, day counter, countdown and clock, in a corner of the tank or garden',
       languages: 'Languages',
       firstReleased: 'First released',
       currentVersion: 'Current version',
@@ -535,7 +573,6 @@ const en = {
     title: 'Privacy policy',
     description:
       'Companions does not collect, sell or share any personal information. Your tank stays on your device; the only thing sent anywhere is anonymous usage statistics, which you can turn off.',
-    kicker: 'Privacy policy',
     h1: 'Your fish are your business.',
     /** `date` is already written out in the reader's language. */
     meta: (date: string) => `Last updated: ${date}. This is the same policy shown in the app under Settings.`,

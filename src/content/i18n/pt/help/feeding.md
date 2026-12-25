@@ -11,5 +11,6 @@ Outras coisinhas acontecem só por charme:
 - **Toque no vidro** e uma nuvenzinha de bolhas sobe debaixo do seu dedo.
 - Os peixes soltam uma bolhinha de vez em quando enquanto nadam.
 - Em algumas manhãs e tardes, um peixe dá oi num balãozinho de pensamento quando o app abre. Toque no balão para estourá-lo.
+- Lá embaixo, no jardim, o garfo e a faca viram um [regador](/pt/help/water-the-garden/).
 
 Ninguém está contando pontos, e nada disso é obrigação.

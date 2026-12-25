@@ -15,11 +15,13 @@ Estes são os apps de widgets mais fofos para iPhone hoje. O primeiro, o Compani
 
 ## 1. Companions: um aquariozinho com peixes que nadam de verdade
 
-O Companions coloca um aquário em um widget da Tela de Início, e os peixes nadam o dia todo, virando para o lado em que vão e soltando uma bolhinha de vez em quando, com o app fechado. As 58 espécies são todas desenhadas à mão: peixes-palhaço, cavalos-marinhos, um axolote sorridente, uma rã que flutua em vez de nadar, um baiacu, uma baleia-azul e umas coisas que não têm nada a ver com aquário, como um fantasma e um submarino pequenininho.
+O Companions coloca um aquário em um widget da Tela de Início, e os peixes nadam o dia todo, virando para o lado em que vão e soltando uma bolhinha de vez em quando, com o app fechado. As 68 espécies são todas desenhadas à mão: peixes-palhaço, cavalos-marinhos, um axolote sorridente, uma rã que flutua em vez de nadar, um baiacu, uma baleia-azul e umas coisas que não têm nada a ver com aquário, como um fantasma e um submarino pequenininho.
 
 Os detalhes fofos estão por toda parte. Dê a cada peixe o nome de quem você quiser. Em algumas manhãs, um deles dá oi num balão de pensamento. Toque no vidro e sobem bolhas. Escolha a água rosa do estilo Flor ou a do Lavanda, bem clarinha, coloque uma casa de abacaxi no fundo e troque o ícone do app para combinar.
 
-O widget é grátis nos tamanhos pequeno, médio e grande, com oito peixes e todos os estilos e enfeites. Sem anúncios, sem conta. Mais peixes vêm em pacotes que você compra uma vez só.
+Deslize para cima e há também [um jardim](/pt/gardens/), com um widget só dele, onde borboletas pousam nas flores e uma lagarta sai para passear.
+
+O widget é grátis em todos os tamanhos, com oito peixes, três insetos e todos os estilos e enfeites. Sem anúncios, sem conta. Mais peixes vêm em pacotes que você compra uma vez só.
 
 ## 2. Pixel Pals: um pet na Dynamic Island
 

@@ -1,0 +1,72 @@
+---
+/** The plants along the foot of a page's opening, or of the home page's garden (lib/beds.ts). */
+import { Image } from 'astro:assets';
+import { beds, type Bed } from '../lib/beds';
+import { propMeta } from '../lib/pictures';
+import { props as allProps } from '../lib/site';
+
+interface Props {
+  bed: Bed;
+  /** On screen as the page opens. */
+  eager?: boolean;
+}
+const { bed, eager = false } = Astro.props;
+const picture = (id: string) => propMeta(allProps.find((p) => p.id === id)!.raw);
+---
+
+<div class="bed" aria-hidden="true">
+  {
+    beds[bed].map(({ prop, x, height, sink = 10, flipped, phone }) => (
+      <Image
+        class:list={['plant', { 'plant--phone': phone, 'plant--flipped': flipped }]}
+        src={picture(prop)}
+        alt=""
+        width={150}
+        height={150}
+        densities={[1, 2]}
+        format="webp"
+        loading={eager ? 'eager' : 'lazy'}
+        style={`--x:${x};--h:${height};--s:${sink}${phone ? `;--px:${phone[0]};--ph:${phone[1]}` : ''}`}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .bed {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  /* The white they stand in, as on the bed of a tank. */
+  .bed::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 46px;
+    background: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / 0.6) 50%, #fff);
+  }
+  .plant {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    bottom: calc(var(--s) * var(--tall, 1) * -1px);
+    width: calc(var(--h) * var(--tall, 1) * 1px);
+    height: calc(var(--h) * var(--tall, 1) * 1px);
+    max-width: none;
+    translate: -50% 0;
+  }
+  .plant--flipped {
+    scale: -1 1;
+  }
+  @media (max-width: 700px) {
+    .plant {
+      display: none;
+    }
+    .plant--phone {
+      --x: var(--px) !important;
+      --h: var(--ph) !important;
+      display: block;
+    }
+  }
+</style>

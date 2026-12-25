@@ -7,7 +7,8 @@ Copies every fish and prop picture into src/assets/, and reads the app's own sou
 the facts the pages are built from, so the site can never drift from the app:
 
   src/data/species.json   every species: its pack, picture, tank scale, swim style and
-                          its name in all 12 languages (from Localizable.xcstrings)
+                          its name in every app language (from Localizable.xcstrings);
+                          a bug also says how it gets about its garden
   src/data/packs.json     the packs in the app's order, with names, taglines and which
                           come free
   src/data/styles.json    the tank styles with water, with their names and GlassPalette
@@ -17,6 +18,7 @@ the facts the pages are built from, so the site can never drift from the app:
                           are seasonal
   src/data/premade.json   the Explore page's ready-made tanks, per widget size: the
                           Christmas tank, then the six for any time of year
+  src/data/gardens.json   the same for the gardens, the ones for any time of year
   src/data/sync.json      when this ran and from which app commit
 
 The Swift sources are read with small, deliberate regular expressions that match the
@@ -35,7 +37,7 @@ from datetime import date
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 APP = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT.parent / "companions").resolve()
 SRC = APP / "companions"
-LANGS = ["en", "ar", "de", "es", "fr", "it", "ja", "ko", "pt", "ru", "zh-Hans", "zh-Hant"]
+LANGS = ["en", "ar", "de", "es", "fr", "it", "ja", "ko", "pt", "ru", "th", "vi", "zh-Hans", "zh-Hant"]
 DATA = ROOT / "src" / "data"
 ASSETS = ROOT / "src" / "assets"
 
@@ -108,9 +110,18 @@ pack_body = block(species_src, r"enum FishPack\b")
 pack_cases = cases(pack_body)
 pack_names = localized_switch(block(pack_body, r"var displayName: String"))
 pack_taglines = localized_switch(block(pack_body, r"var tagline: String"))
-free_packs = set(re.findall(r"self == \.(\w+)", block(pack_body, r"var comesWithApp: Bool")))
-assert len(pack_cases) == 12, pack_cases
-assert free_packs == {"stock", "freshwater"}, free_packs
+free_packs = {
+    name for name, comes in grouped_switch(block(pack_body, r"var comesWithApp: Bool")).items() if comes == "true"
+}
+# Fish live in the tanks and bugs in the gardens, a whole pack at a time.
+pack_habitat = {
+    name: value.lstrip(".")
+    for line in re.sub(r",\n\s+", ", ", block(pack_body, r"var habitat: Habitat")).splitlines()
+    for name, value in grouped_switch(line).items()
+}
+assert len(pack_cases) == 18, pack_cases
+assert free_packs == {"stock", "stockBugs", "freshwater"}, free_packs
+assert sorted(n for n, h in pack_habitat.items() if h == "garden") == ["butterfly", "butterfly2", "moth", "stockBugs"], pack_habitat
 
 species_body = block(species_src, r"enum FishSpecies\b")
 species_cases = cases(species_body)
@@ -119,7 +130,34 @@ species_scale = grouped_switch(block(species_body, r"var tankScale: CGFloat"))
 species_swim = grouped_switch(block(species_body, r"var swimStyle: SwimStyle"))
 species_footing = grouped_switch(block(species_body, r"var footing: CGFloat"))
 species_names = localized_switch(block(species_body, r"var displayName: String"))
-assert len(species_cases) == 58, len(species_cases)  # 11 packs of five and the three stock fish
+assert len(species_cases) == 86, len(species_cases)  # 16 packs of five, three stock fish and three stock bugs
+# The few pictures not named after their species.
+image_body = block(species_body, r"var imageName: String")
+species_image = dict(re.findall(r'case \.(\w+): "([^"]+)"', image_body))
+for moth in re.findall(r"\.(\w+Moth)\b", image_body):
+    species_image[moth] = dict(species_cases)[moth].removesuffix("_moth")
+# How each bug gets about its garden, and how its picture stands.
+species_bug = {
+    name: {"style": style, "fromAbove": bool(above), "lie": float(lie or 0), "stand": float(stand)}
+    for name, style, above, lie, stand in re.findall(
+        r"case \.(\w+): Bug\(style: \.(\w+)(, isSeenFromAbove: true)?(?:, lie: (-?[\d.]+) \* \.pi / 180)?, stand: (-?[\d.]+)",
+        block(species_body, r"var bug: Bug\?"),
+    )
+}
+assert len(species_bug) == 18, species_bug
+# The tray's captions are cut to fit under a chip ("Cabbage", "Atlas"). In English the App
+# Store listing gives these bugs their full names, and so does the site.
+FULL_ENGLISH = {
+    "blueMorpho": "Blue morpho",
+    "cabbageWhite": "Cabbage white",
+    "tigerSwallowtail": "Tiger swallowtail",
+    "pinkGlasswing": "Pink glasswing",
+    "blueSwallowtail": "Blue swallowtail",
+    "zebraLongwing": "Zebra longwing",
+    "rosyMapleMoth": "Rosy maple moth",
+    "atlasMoth": "Atlas moth",
+    "lunaMoth": "Luna moth",
+}
 
 image_dirs = [d for d in (SRC / "Images").iterdir() if d.is_dir()]
 
@@ -134,7 +172,7 @@ shutil.rmtree(ASSETS / "fish", ignore_errors=True)
 (ASSETS / "fish").mkdir(parents=True)
 species = []
 for name, raw in species_cases:
-    picture = find_picture(raw)
+    picture = find_picture(species_image.get(name, raw))
     shutil.copy2(picture, ASSETS / "fish" / f"{raw}.png")
     species.append(
         {
@@ -145,7 +183,9 @@ for name, raw in species_cases:
             "tankScale": float(species_scale.get(name, "1")),
             "swimStyle": species_swim.get(name, ".swimmer").lstrip("."),
             "footing": float(species_footing.get(name, "0")),
-            "names": names(species_names[name]),
+            "names": names(species_names[name]) | ({"en": FULL_ENGLISH[name]} if name in FULL_ENGLISH else {}),
+            "habitat": pack_habitat[species_pack[name].lstrip(".")],
+            **({"bug": species_bug[name]} if name in species_bug else {}),
         }
     )
 
@@ -156,6 +196,7 @@ for name, raw in pack_cases:
             "id": name,
             "names": names(pack_names[name]),
             "taglines": names(pack_taglines[name]),
+            "habitat": pack_habitat[name],
             "comesWithApp": name in free_packs,
             "species": [s["id"] for s in species if s["pack"] == name],
         }
@@ -230,15 +271,22 @@ prop_body = block(prop_src, r"enum Prop\b")
 prop_cases = cases(prop_body)
 prop_names = localized_switch(block(prop_body, r"var displayName: String"))
 # The Add prop sheet offers the seasonal props first, under a heading of their own, then
-# the ones for any time of year: the presets, then the rest as they were added.
-presets = re.findall(r"\.(\w+)", re.search(r"static let presets: \[Prop\] = \[([^\]]*)\]", prop_body).group(1))
-seasonal = re.findall(r"\.(\w+)", re.search(r"static let seasonal: \[Prop\] = \[([^\]]*)\]", prop_body).group(1))
-year_round = presets + re.findall(r"\.(\w+)", block(prop_body, r"static let yearRound: \[Prop\] = presets \+", "[", "]"))
-assert re.search(r"static let decorations: \[Prop\] = seasonal \+ yearRound", prop_body), "decorations changed shape"
-decorations = seasonal + year_round
-assert len(prop_cases) == 24, prop_cases
+# the ones made for a tank (the presets first), then the ones made for a garden. Any prop
+# can go in either.
+def prop_list(start: str) -> list[str]:
+    return re.findall(r"\.(\w+)", block(prop_body, start, "[", "]"))
+
+
+presets = prop_list(r"static let presets: \[Prop\] =")
+seasonal = prop_list(r"static let seasonal: \[Prop\] =")
+for_tanks = presets + prop_list(r"static let forTanks: \[Prop\] = presets \+")
+for_gardens = prop_list(r"static let forGardens: \[Prop\] =")
+assert re.search(r"static let decorations: \[Prop\] = seasonal \+ forTanks \+ forGardens", prop_body), "decorations changed shape"
+decorations = seasonal + for_tanks + for_gardens
+assert len(prop_cases) == 40, prop_cases
 assert seasonal == ["christmasTree", "snowman", "present", "wreath"], seasonal
-assert len(decorations) == 23, decorations  # every prop but the bubble, which the tank draws itself
+assert len(for_gardens) == 12, for_gardens
+assert len(decorations) == 39, decorations  # every prop but the bubble, which the tank draws itself
 fit_allowance = grouped_switch(block(prop_src, r"private var fitAllowance: CGFloat"))
 
 shutil.rmtree(ASSETS / "props", ignore_errors=True)
@@ -277,6 +325,7 @@ for name, raw in prop_cases:
             "fitAllowance": float(fit_allowance.get(name, "1")),
             "isDecoration": name in decorations,
             "isSeasonal": name in seasonal,
+            "isForGardens": name in for_gardens,
         }
     )
 
@@ -284,10 +333,10 @@ for name, raw in prop_cases:
 premade_src = read("Models/PremadeTanks.swift")
 
 
-def tanks_in(body: str) -> list[dict]:
-    """Every `tank(.style, [standing(…), …])` in `body`, in order."""
+def tanks_in(body: str, kind: str = "tank") -> list[dict]:
+    """Every `tank(.style, [standing(…), …])` in `body` (or `garden(…)`), in order."""
     tanks = []
-    for m in re.finditer(r"tank\(\.(\w+), \[(.*?)\]\)", body, re.S):
+    for m in re.finditer(kind + r"\(\.(\w+), \[(.*?)\]\)", body, re.S):
         placed = [
             {"prop": p, "x": float(x), "y": float(y), "side": float(s), "flipped": bool(f)}
             for p, x, y, s, f in re.findall(
@@ -310,6 +359,29 @@ for size in ("small", "medium", "large"):
     assert len(year_round_tanks) == 6, (size, len(year_round_tanks))
     premade[size] = christmas + year_round_tanks
 
+# ---- the ready-made gardens -----------------------------------------------------------
+garden_src = read("Models/PremadeGardens.swift")
+gardens = {
+    size: tanks_in(block(garden_src, rf"private static let {size}: \[TankDesign\] =", "[", "]"), "garden")
+    for size in ("small", "medium")
+}
+# The large garden is the small one with every prop `largeScale` times as big, as far
+# across the glass and as far from its foot (`PremadeGardens.grown`). The small glass is
+# 170 points tall and the large 382, each drawn 190 units per 170 points.
+large_scale = float(re.search(r"private static let largeScale = ([\d.]+)", garden_src).group(1))
+assert re.search(r"private static let large: \[TankDesign\] = small\.map", garden_src), "the large gardens changed shape"
+share = large_scale * 170 / 382
+gardens["large"] = [
+    {
+        "style": g["style"],
+        "props": [
+            {**p, "y": round(1 - (1 - p["y"]) * share, 4), "side": round(p["side"] * share, 4)} for p in g["props"]
+        ],
+    }
+    for g in gardens["small"]
+]
+assert all(len(v) == 7 for v in gardens.values()), {k: len(v) for k, v in gardens.items()}
+
 # ---- write ------------------------------------------------------------------------------
 DATA.mkdir(parents=True, exist_ok=True)
 
@@ -323,10 +395,11 @@ write("packs.json", packs)
 write("styles.json", styles)
 write("props.json", props)
 write("premade.json", premade)
+write("gardens.json", gardens)
 write("glass.json", {"hazeRamp": [{"at": a, "opacity": o} for a, o in haze]})
 commit = subprocess.run(["git", "-C", str(APP), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 write("sync.json", {"date": date.today().isoformat(), "appCommit": commit or None, "languages": LANGS})
 print(
     f"{len(species)} species in {len(packs)} packs, {len(styles)} styles, {len(props)} props, "
-    f"{sum(len(v) for v in premade.values())} ready-made tanks, from app commit {commit or '?'}"
+    f"{sum(len(v) for v in premade.values())} ready-made tanks, {sum(len(v) for v in gardens.values())} gardens, from app commit {commit or '?'}"
 )

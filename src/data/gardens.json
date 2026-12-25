@@ -1,0 +1,897 @@
+{
+ "small": [
+  {
+   "style": "pond",
+   "props": [
+    {
+     "prop": "lavender",
+     "x": 0.8762,
+     "y": 1.033,
+     "side": 0.3833,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.8828,
+     "y": 1.0207,
+     "side": 0.2505,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.7852,
+     "y": 1.0032,
+     "side": 0.2641,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.6075,
+     "y": 1.0225,
+     "side": 0.228,
+     "flipped": false
+    },
+    {
+     "prop": "lavender",
+     "x": 0.6936,
+     "y": 1.0172,
+     "side": 0.3576,
+     "flipped": false
+    },
+    {
+     "prop": "tree",
+     "x": 0.255,
+     "y": 1.0084,
+     "side": 0.7217,
+     "flipped": false
+    },
+    {
+     "prop": "fence",
+     "x": 0.0588,
+     "y": 0.9891,
+     "side": 0.2566,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "minimal",
+   "props": [
+    {
+     "prop": "evergreen",
+     "x": 0.1255,
+     "y": 0.9926,
+     "side": 0.8398,
+     "flipped": false
+    },
+    {
+     "prop": "pebble",
+     "x": 0.8479,
+     "y": 1.0118,
+     "side": 0.2846,
+     "flipped": true
+    },
+    {
+     "prop": "rock",
+     "x": 0.6211,
+     "y": 1.026,
+     "side": 0.2436,
+     "flipped": false
+    },
+    {
+     "prop": "nest",
+     "x": 0.7571,
+     "y": 1.033,
+     "side": 0.2737,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "dark",
+   "props": [
+    {
+     "prop": "tree",
+     "x": 0.1709,
+     "y": 0.9944,
+     "side": 0.7191,
+     "flipped": false
+    },
+    {
+     "prop": "fence",
+     "x": 0.8791,
+     "y": 0.9751,
+     "side": 0.3349,
+     "flipped": false
+    },
+    {
+     "prop": "postBox",
+     "x": 0.3037,
+     "y": 0.9891,
+     "side": 0.2305,
+     "flipped": true
+    },
+    {
+     "prop": "bush",
+     "x": 1.0,
+     "y": 1.0014,
+     "side": 0.4547,
+     "flipped": false
+    },
+    {
+     "prop": "wateringCan",
+     "x": 0.696,
+     "y": 1.0084,
+     "side": 0.2223,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "blossom",
+   "props": [
+    {
+     "prop": "sunflower",
+     "x": 0.5379,
+     "y": 1.0049,
+     "side": 0.4849,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.8907,
+     "y": 0.9716,
+     "side": 0.4237,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.3105,
+     "y": 1.0189,
+     "side": 0.3633,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.7275,
+     "y": 1.0049,
+     "side": 0.3705,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.1298,
+     "y": 1.0102,
+     "side": 0.4654,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "holly",
+   "props": [
+    {
+     "prop": "rose",
+     "x": 0.8819,
+     "y": 0.9804,
+     "side": 0.298,
+     "flipped": false
+    },
+    {
+     "prop": "fence",
+     "x": 0.2017,
+     "y": 0.9961,
+     "side": 0.4055,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.7175,
+     "y": 1.0102,
+     "side": 0.2787,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.5774,
+     "y": 1.0207,
+     "side": 0.313,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.5036,
+     "y": 1.0014,
+     "side": 0.1968,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.8144,
+     "y": 1.0418,
+     "side": 0.2329,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "lavender",
+   "props": [
+    {
+     "prop": "tulip",
+     "x": 0.6625,
+     "y": 1.0295,
+     "side": 0.2581,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.3035,
+     "y": 1.026,
+     "side": 0.2465,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.482,
+     "y": 1.0312,
+     "side": 0.3318,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.1181,
+     "y": 1.0049,
+     "side": 0.3223,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.8467,
+     "y": 1.0418,
+     "side": 0.3524,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "deepOcean",
+   "props": [
+    {
+     "prop": "lavender",
+     "x": 0.1403,
+     "y": 0.9961,
+     "side": 0.4547,
+     "flipped": false
+    },
+    {
+     "prop": "lavender",
+     "x": 0.2568,
+     "y": 1.0137,
+     "side": 0.308,
+     "flipped": false
+    },
+    {
+     "prop": "lavender",
+     "x": 0.3641,
+     "y": 1.0207,
+     "side": 0.3593,
+     "flipped": false
+    },
+    {
+     "prop": "branches",
+     "x": 0.7892,
+     "y": 1.0172,
+     "side": 0.434,
+     "flipped": true
+    }
+   ]
+  }
+ ],
+ "medium": [
+  {
+   "style": "pond",
+   "props": [
+    {
+     "prop": "lavender",
+     "x": 0.912,
+     "y": 1.0495,
+     "side": 0.5749,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.9179,
+     "y": 1.0311,
+     "side": 0.3758,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.8313,
+     "y": 1.0047,
+     "side": 0.3962,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.6736,
+     "y": 1.0337,
+     "side": 0.342,
+     "flipped": false
+    },
+    {
+     "prop": "lavender",
+     "x": 0.75,
+     "y": 1.0258,
+     "side": 0.5365,
+     "flipped": false
+    },
+    {
+     "prop": "tree",
+     "x": 0.1429,
+     "y": 1.0101,
+     "side": 0.8661,
+     "flipped": false
+    },
+    {
+     "prop": "fence",
+     "x": 0.0357,
+     "y": 0.9859,
+     "side": 0.3336,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "minimal",
+   "props": [
+    {
+     "prop": "evergreen",
+     "x": 0.0645,
+     "y": 0.9919,
+     "side": 0.9238,
+     "flipped": false
+    },
+    {
+     "prop": "pebble",
+     "x": 0.8934,
+     "y": 1.0177,
+     "side": 0.4269,
+     "flipped": true
+    },
+    {
+     "prop": "rock",
+     "x": 0.7239,
+     "y": 1.0389,
+     "side": 0.3654,
+     "flipped": false
+    },
+    {
+     "prop": "nest",
+     "x": 0.8256,
+     "y": 1.0495,
+     "side": 0.4106,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "dark",
+   "props": [
+    {
+     "prop": "tree",
+     "x": 0.0958,
+     "y": 0.9933,
+     "side": 0.863,
+     "flipped": false
+    },
+    {
+     "prop": "fence",
+     "x": 0.921,
+     "y": 0.9651,
+     "side": 0.4688,
+     "flipped": false
+    },
+    {
+     "prop": "postBox",
+     "x": 0.1915,
+     "y": 0.9848,
+     "side": 0.3226,
+     "flipped": true
+    },
+    {
+     "prop": "bush",
+     "x": 1.0,
+     "y": 1.002,
+     "side": 0.6366,
+     "flipped": false
+    },
+    {
+     "prop": "wateringCan",
+     "x": 0.7587,
+     "y": 1.0118,
+     "side": 0.3112,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "blossom",
+   "props": [
+    {
+     "prop": "sunflower",
+     "x": 0.3758,
+     "y": 1.0069,
+     "side": 0.7029,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.6628,
+     "y": 1.0114,
+     "side": 0.6487,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.9261,
+     "y": 0.9588,
+     "side": 0.6143,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.2297,
+     "y": 1.0275,
+     "side": 0.5266,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.5234,
+     "y": 1.0069,
+     "side": 0.5373,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.797,
+     "y": 1.0229,
+     "side": 0.5037,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.088,
+     "y": 1.0145,
+     "side": 0.6746,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "holly",
+   "props": [
+    {
+     "prop": "rose",
+     "x": 0.9173,
+     "y": 0.9705,
+     "side": 0.447,
+     "flipped": false
+    },
+    {
+     "prop": "fence",
+     "x": 0.1413,
+     "y": 0.9942,
+     "side": 0.6082,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.7714,
+     "y": 1.0153,
+     "side": 0.418,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.6471,
+     "y": 1.0311,
+     "side": 0.4695,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.5816,
+     "y": 1.0021,
+     "side": 0.2952,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.8574,
+     "y": 1.0626,
+     "side": 0.3494,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "lavender",
+   "props": [
+    {
+     "prop": "tulip",
+     "x": 0.4889,
+     "y": 1.0427,
+     "side": 0.3739,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.2136,
+     "y": 1.0374,
+     "side": 0.3572,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.7556,
+     "y": 1.0382,
+     "side": 0.3511,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.3498,
+     "y": 1.045,
+     "side": 0.4808,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.6241,
+     "y": 1.0229,
+     "side": 0.4579,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.0796,
+     "y": 1.0069,
+     "side": 0.4671,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.8959,
+     "y": 1.0603,
+     "side": 0.5113,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "deepOcean",
+   "props": [
+    {
+     "prop": "lavender",
+     "x": 0.095,
+     "y": 0.9944,
+     "side": 0.6594,
+     "flipped": false
+    },
+    {
+     "prop": "lavender",
+     "x": 0.1875,
+     "y": 1.0198,
+     "side": 0.4466,
+     "flipped": false
+    },
+    {
+     "prop": "lavender",
+     "x": 0.2727,
+     "y": 1.03,
+     "side": 0.521,
+     "flipped": false
+    },
+    {
+     "prop": "branches",
+     "x": 0.8523,
+     "y": 1.0258,
+     "side": 0.6511,
+     "flipped": true
+    }
+   ]
+  }
+ ],
+ "large": [
+  {
+   "style": "pond",
+   "props": [
+    {
+     "prop": "lavender",
+     "x": 0.8762,
+     "y": 1.0272,
+     "side": 0.3156,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.8828,
+     "y": 1.017,
+     "side": 0.2062,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.7852,
+     "y": 1.0026,
+     "side": 0.2174,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.6075,
+     "y": 1.0185,
+     "side": 0.1877,
+     "flipped": false
+    },
+    {
+     "prop": "lavender",
+     "x": 0.6936,
+     "y": 1.0142,
+     "side": 0.2944,
+     "flipped": false
+    },
+    {
+     "prop": "tree",
+     "x": 0.255,
+     "y": 1.0069,
+     "side": 0.5942,
+     "flipped": false
+    },
+    {
+     "prop": "fence",
+     "x": 0.0588,
+     "y": 0.991,
+     "side": 0.2113,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "minimal",
+   "props": [
+    {
+     "prop": "evergreen",
+     "x": 0.1255,
+     "y": 0.9939,
+     "side": 0.6914,
+     "flipped": false
+    },
+    {
+     "prop": "pebble",
+     "x": 0.8479,
+     "y": 1.0097,
+     "side": 0.2343,
+     "flipped": true
+    },
+    {
+     "prop": "rock",
+     "x": 0.6211,
+     "y": 1.0214,
+     "side": 0.2006,
+     "flipped": false
+    },
+    {
+     "prop": "nest",
+     "x": 0.7571,
+     "y": 1.0272,
+     "side": 0.2253,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "dark",
+   "props": [
+    {
+     "prop": "tree",
+     "x": 0.1709,
+     "y": 0.9954,
+     "side": 0.592,
+     "flipped": false
+    },
+    {
+     "prop": "fence",
+     "x": 0.8791,
+     "y": 0.9795,
+     "side": 0.2757,
+     "flipped": false
+    },
+    {
+     "prop": "postBox",
+     "x": 0.3037,
+     "y": 0.991,
+     "side": 0.1898,
+     "flipped": true
+    },
+    {
+     "prop": "bush",
+     "x": 1.0,
+     "y": 1.0012,
+     "side": 0.3744,
+     "flipped": false
+    },
+    {
+     "prop": "wateringCan",
+     "x": 0.696,
+     "y": 1.0069,
+     "side": 0.183,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "blossom",
+   "props": [
+    {
+     "prop": "sunflower",
+     "x": 0.5379,
+     "y": 1.004,
+     "side": 0.3992,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.8907,
+     "y": 0.9766,
+     "side": 0.3488,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.3105,
+     "y": 1.0156,
+     "side": 0.2991,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.7275,
+     "y": 1.004,
+     "side": 0.305,
+     "flipped": false
+    },
+    {
+     "prop": "sunflower",
+     "x": 0.1298,
+     "y": 1.0084,
+     "side": 0.3832,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "holly",
+   "props": [
+    {
+     "prop": "rose",
+     "x": 0.8819,
+     "y": 0.9839,
+     "side": 0.2453,
+     "flipped": false
+    },
+    {
+     "prop": "fence",
+     "x": 0.2017,
+     "y": 0.9968,
+     "side": 0.3338,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.7175,
+     "y": 1.0084,
+     "side": 0.2295,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.5774,
+     "y": 1.017,
+     "side": 0.2577,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.5036,
+     "y": 1.0012,
+     "side": 0.162,
+     "flipped": false
+    },
+    {
+     "prop": "rose",
+     "x": 0.8144,
+     "y": 1.0344,
+     "side": 0.1917,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "lavender",
+   "props": [
+    {
+     "prop": "tulip",
+     "x": 0.6625,
+     "y": 1.0243,
+     "side": 0.2125,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.3035,
+     "y": 1.0214,
+     "side": 0.2029,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.482,
+     "y": 1.0257,
+     "side": 0.2732,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.1181,
+     "y": 1.004,
+     "side": 0.2653,
+     "flipped": false
+    },
+    {
+     "prop": "tulip",
+     "x": 0.8467,
+     "y": 1.0344,
+     "side": 0.2901,
+     "flipped": false
+    }
+   ]
+  },
+  {
+   "style": "deepOcean",
+   "props": [
+    {
+     "prop": "lavender",
+     "x": 0.1403,
+     "y": 0.9968,
+     "side": 0.3744,
+     "flipped": false
+    },
+    {
+     "prop": "lavender",
+     "x": 0.2568,
+     "y": 1.0113,
+     "side": 0.2536,
+     "flipped": false
+    },
+    {
+     "prop": "lavender",
+     "x": 0.3641,
+     "y": 1.017,
+     "side": 0.2958,
+     "flipped": false
+    },
+    {
+     "prop": "branches",
+     "x": 0.7892,
+     "y": 1.0142,
+     "side": 0.3573,
+     "flipped": true
+    }
+   ]
+  }
+ ]
+}

@@ -9,6 +9,8 @@ Toque em **⋯** no alto da página principal e escolha **Compartilhar Este Aqu�
 
 Mande qualquer um dos dois. Quem tem o Companions e abre o código recebe seu aquário na prateleira daquele tamanho, exatamente do jeito que você arrumou, com os próprios peixes nadando nele. O código não leva nada sobre você nem sobre seus peixes; nomes e peixes nunca saem do seu dispositivo. Veja a [política de privacidade](/pt/privacy/).
 
-Se o aquário tiver uma complicação (a hora, a data, o clima, os passos ou a Lua), quem recebe precisa de Todos os Peixes para mantê-la; caso contrário, recebe o aquário sem a complicação, com um aviso de que ela ficou de fora.
+Se o aquário tiver uma complicação, como a hora ou o clima, quem recebe precisa de Todos os Peixes + Insetos para mantê-la; caso contrário, recebe o aquário sem a complicação, com um aviso de que ela ficou de fora. A data e o título das complicações Dias decorridos e Dias restantes nunca são compartilhados.
+
+Os jardins são compartilhados do mesmo jeito. Deslize para cima até o jardim e o menu ⋯ mostra **Compartilhar Este Jardim**.
 
 Você também pode salvar o código QR como imagem no app Fotos; na primeira vez, o iOS pede permissão para adicioná-la.
